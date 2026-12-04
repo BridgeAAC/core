@@ -66,6 +66,7 @@ export class Scanner {
   private gi = 0;
   private ii = 0;
   private loops = 0;
+  private outerLoops = 0;
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(events: ScannerEvents) {
@@ -128,6 +129,7 @@ export class Scanner {
     }
     this.inner = true;
     this.ii = 0;
+    this.outerLoops = this.loops;
     this.loops = 0;
     this.highlight();
     this.scheduleNext();
@@ -188,6 +190,14 @@ export class Scanner {
     const n = this.count();
     let idx = (this.inner ? this.ii : this.gi) + dir;
     if (idx >= n) {
+      if (this.inner) {
+        this.inner = false;
+        this.ii = 0;
+        this.loops = this.outerLoops;
+        this.highlight();
+        this.scheduleNext();
+        return;
+      }
       idx = 0;
       this.loops++;
       const max = this.config.maxLoops;
@@ -225,6 +235,7 @@ export class Scanner {
     this.gi = 0;
     this.ii = 0;
     this.loops = 0;
+    this.outerLoops = 0;
   }
 
   private scheduleNext(): void {

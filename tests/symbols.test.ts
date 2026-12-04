@@ -71,6 +71,39 @@ describe('BridgeAAC symbols', () => {
     expect(getSymbolSvg('no-such-picture')).toBeNull();
   });
 
+  it('never replaces an existing symbol from a newer set', () => {
+    const newer = ['classroom', 'support', 'actions', 'play', 'wildlife', 'meals', 'community'];
+    const sets = import.meta.glob<Record<string, unknown>>('../src/data/symbol-sets/*.ts', { eager: true });
+    const owner = new Map<string, string>();
+    for (const [file, mod] of Object.entries(sets)) {
+      const name = file.split('/').pop()!.replace('.ts', '');
+      if (name === 'draw') continue;
+      for (const set of Object.values(mod)) {
+        if (!set || typeof set !== 'object') continue;
+        for (const id of Object.keys(set)) {
+          const other = owner.get(id);
+          if (other && other !== name) expect([name, other].some((n) => newer.includes(n)), `${id}: ${name} and ${other}`).toBe(false);
+          owner.set(id, name);
+        }
+      }
+    }
+    expect(owner.size).toBe(Object.keys(SYMBOLS).length);
+  });
+
+  it('draws clean markup with no gradients, ids or unfinished values', () => {
+    for (const id of Object.keys(SYMBOLS)) {
+      const s = getSymbolSvg(id)!;
+      expect(s, id).not.toMatch(/NaN|undefined|\[object/);
+      expect(s, id).not.toMatch(/\sid=|url\(/);
+    }
+  });
+
+  it('covers school, safety and health words', () => {
+    for (const w of ['scissors', 'Raise your hand', 'first then', 'speech therapy', 'deep breath', 'First aid', 'feeding tube', 'tell an adult', 'fire drill', 'vet', 'gluten free']) {
+      expect(symbolIdForWord(w), w).toBeDefined();
+    }
+  });
+
   it('keeps aliases from hiding real symbols', () => {
     for (const word of Object.keys(SYMBOL_ALIASES)) {
       expect(Object.prototype.hasOwnProperty.call(SYMBOLS, word), word).toBe(false);

@@ -28,7 +28,7 @@ export function getSvgPictogram(id: string): string | null {
 const wrapSvg = (inner: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">${inner}</svg>`;
 
-const SVG_PICTOGRAMS: Record<string, () => string> = {
+export const SVG_PICTOGRAMS: Record<string, () => string> = {
   'pronoun-i': () =>
     wrapSvg(`
       <circle cx="32" cy="16" r="10" fill="#fbbf24" stroke="#78350f" stroke-width="2.5"/>

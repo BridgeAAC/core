@@ -2,6 +2,7 @@ export interface InsertOptions {
   attach?: boolean;
   noSpace?: boolean;
   autoCapitalize?: boolean;
+  lang?: string;
 }
 
 export interface WordSpan {
@@ -42,9 +43,10 @@ export function insertText(msg: string, text: string, opts: InsertOptions = {}):
   }
 
   if (opts.autoCapitalize) {
-    if (opts.noSpace) {
+    const english = !opts.lang || /^en\b/i.test(opts.lang);
+    if (english && opts.noSpace) {
       if (!/^[\p{L}\p{N}'\u2019]/u.test(t)) base = base.replace(/(^|\s)i$/, '$1I');
-    } else {
+    } else if (english) {
       t = fixPronounI(t);
     }
     if (SENTENCE_END.test(base)) t = capitalizeFirstLetter(t);

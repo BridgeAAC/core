@@ -288,7 +288,7 @@ export function elementsToPage(
     if (!image && imageEl) {
       image = imageEl.sha256 ? `img:${ctx.assetIdForHash(imageEl.sha256)}` : imageEl.url ? `url:${imageEl.url}` : undefined;
     }
-    const actions = ext.actions
+    const actions = Array.isArray(ext.actions)
       ? localActions(ext.actions)
       : actionsFromObf(v.actions, v.load_board ? decodeId(v.load_board.id) : undefined);
     const localSounds = (prevButtons.get(id)?.actions ?? []).filter((a) => a.type === 'playSound');

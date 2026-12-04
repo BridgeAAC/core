@@ -266,7 +266,6 @@ interface CaregiverNote {
 }
 
 export function ToolsModal() {
-  // The built-in content is written in English and translated where it is shown or spoken.
   const moods = MOODS.map((m) => ({ ...m, label: t(m.label), spoken: t(m.spoken), tip: t(m.tip), copingSpeech: t(m.copingSpeech) }));
   const scenarios = EMOTION_SCENARIOS.map((sc) => ({ ...sc, situation: t(sc.situation), explanation: t(sc.explanation) }));
   const challenges = SENTENCE_CHALLENGES.map((c) => ({

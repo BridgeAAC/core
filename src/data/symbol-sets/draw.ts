@@ -47,6 +47,7 @@ export const limb = (d: string, color: string, w = 8) => line(d, O, w + 5) + lin
 export const text = (x: number, y: number, t: string, size: number, fill: string, weight = 800) =>
   `<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" stroke="none">${t}</text>`;
 export const g = (transform: string, inner: string) => `<g transform="${transform}">${inner}</g>`;
+export const shrink = (s: number, inner: string) => g(`translate(50 50) scale(${s}) translate(-50 -50)`, inner);
 export const flip = (inner: string) => g('translate(100 0) scale(-1 1)', inner);
 export const at = (x: number, y: number, s: number, inner: string) => g(`translate(${x} ${y}) scale(${s})`, inner);
 

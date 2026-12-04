@@ -1,9 +1,5 @@
 import type { LangCode } from '../i18n';
 
-/**
- * Translations of the built-in Phrases soundboard, in the same order as DEFAULT_SOUNDBOARD:
- * wants (6), needs (6), feelings (6), quick (6). Each entry is [button label, spoken sentence].
- */
 export const SOUNDBOARD_TRANSLATIONS: Record<Exclude<LangCode, 'en'>, Array<[string, string]>> = {
   es: [
     ['Quiero agua', 'Quiero agua, por favor.'],

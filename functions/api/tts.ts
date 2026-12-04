@@ -4,7 +4,7 @@ const LANG_TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 export const onRequestPost = async (context: { request: Request }) => {
   try {
     const origin = context.request.headers.get('Origin');
-    if (origin && origin !== new URL(context.request.url).origin) {
+    if (!origin || origin !== new URL(context.request.url).origin) {
       return new Response(null, { status: 403, headers: NO_STORE });
     }
     const body = (await context.request.json().catch(() => ({}))) as { q?: unknown; tl?: unknown };

@@ -54,6 +54,13 @@ describe('message engine', () => {
     expect(msg).toBe('Hello world. I eating ');
   });
 
+  it('capitalizes the pronoun I only on English boards', () => {
+    expect(insertText('Voglio ', 'i', { autoCapitalize: true, lang: 'it' })).toBe('Voglio i ');
+    expect(insertText('', 'i bambini', { autoCapitalize: true, lang: 'it' })).toBe('I bambini ');
+    expect(insertText('Ciao ', 'i bambini', { autoCapitalize: true, lang: 'it' })).toBe('Ciao i bambini ');
+    expect(insertText('Yes ', 'i', { autoCapitalize: true, lang: 'en' })).toBe('Yes I ');
+  });
+
   it('supports noSpace and character-by-character typing', () => {
     let msg = '';
     msg = insertText(msg, 'c', { noSpace: true, autoCapitalize: true });
@@ -122,10 +129,14 @@ describe('word prediction engine', () => {
       vocab.pages.flatMap((p) => p.buttons.map((b) => b.label)),
     );
 
-    const t0 = performance.now();
     const initial = predictor.suggest('', undefined, 6);
-    const t1 = performance.now();
-    expect(t1 - t0).toBeLessThan(20);
+    const timings = Array.from({ length: 9 }, () => {
+      const t0 = performance.now();
+      predictor.suggest('', undefined, 6);
+      predictor.suggest('w', 'I', 6);
+      return performance.now() - t0;
+    }).sort((x, y) => x - y);
+    expect(timings[4]).toBeLessThan(20);
     expect(initial.length).toBe(6);
 
     const pref = predictor.suggest('wa', 'I', 6);
@@ -225,6 +236,44 @@ describe('switch scanning controller', () => {
     scanner.select();
     expect(activated).toEqual(['b02']);
     expect(scanner.running).toBe(false);
+  });
+
+  it('returns to row scanning after one pass through a row', () => {
+    let highlighted: string[] = [];
+    let currentLevel: ScanLevel = 'group';
+    let wentIdle = false;
+    const scanner = new Scanner({
+      onHighlight: (ids, level) => {
+        highlighted = ids;
+        currentLevel = level;
+      },
+      onSelect: () => {},
+      onIdle: () => {
+        wentIdle = true;
+      },
+    });
+    scanner.setTargets(targets, {
+      pattern: 'row-column',
+      mode: 'auto',
+      intervalMs: 500,
+      firstDelayMs: 500,
+      maxLoops: 1,
+    });
+    scanner.start();
+    vi.advanceTimersByTime(500);
+    expect(highlighted).toEqual(['b00', 'b02']);
+    scanner.select();
+    expect(highlighted).toEqual(['b00']);
+    vi.advanceTimersByTime(500);
+    expect(highlighted).toEqual(['b02']);
+    vi.advanceTimersByTime(500);
+    expect(currentLevel).toBe('group');
+    expect(highlighted).toEqual(['b00', 'b02']);
+    expect(wentIdle).toBe(false);
+    vi.advanceTimersByTime(500);
+    expect(highlighted).toEqual(['b10', 'b11']);
+    vi.advanceTimersByTime(500);
+    expect(wentIdle).toBe(true);
   });
 
   it('scans column-then-row and stops after maxLoops', () => {

@@ -38,6 +38,7 @@ export class HttpSyncAdapter implements RemoteSyncAdapter {
   private readonly fetchImpl: typeof fetch;
   private readonly now: () => number;
   private access: AccessToken | null = null;
+  private writes: Promise<void> = Promise.resolve();
   private renewing: Promise<AccessToken> | null = null;
 
   constructor(private readonly opts: HttpSyncAdapterOptions) {
@@ -144,6 +145,11 @@ export class HttpSyncAdapter implements RemoteSyncAdapter {
     return res;
   }
 
+  async refreshAssignment(): Promise<EnrollmentInfo['board_set']> {
+    await this.token(true);
+    return (await this.requireEnrolled()).info.board_set;
+  }
+
   async unenroll(): Promise<void> {
     this.access = null;
     await this.store.clear();
@@ -157,14 +163,22 @@ export class HttpSyncAdapter implements RemoteSyncAdapter {
   }
 
   private async markSynced(): Promise<void> {
-    const s = await this.store.load();
-    if (s && !s.revoked) await this.store.save({ ...s, last_sync_at: this.now() });
+    await this.update((s) => (s.revoked ? s : { ...s, last_sync_at: this.now() }));
   }
 
   private async markRevoked(): Promise<void> {
     this.access = null;
-    const s = await this.store.load();
-    if (s) await this.store.save({ ...s, keys: null, revoked: true });
+    await this.update((s) => ({ ...s, keys: null, revoked: true }));
+  }
+
+  private update(change: (s: PersistedSync) => PersistedSync): Promise<void> {
+    const run = async () => {
+      const s = await this.store.load();
+      const next = s && change(s);
+      if (next && next !== s) await this.store.save(next);
+    };
+    this.writes = this.writes.then(run, run);
+    return this.writes;
   }
 
   private async token(force = false): Promise<string> {
@@ -199,7 +213,7 @@ export class HttpSyncAdapter implements RemoteSyncAdapter {
         body: { assertion },
       });
       if (res.board_set !== s.info.board_set) {
-        await this.store.save({ ...s, info: { ...s.info, board_set: res.board_set } });
+        await this.update((cur) => ({ ...cur, info: { ...cur.info, board_set: res.board_set } }));
       }
       this.access = { token: res.access_token, expiresAt: res.access_expires_at * 1000 };
       return this.access;

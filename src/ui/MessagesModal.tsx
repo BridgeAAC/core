@@ -59,7 +59,6 @@ const DEFAULT_SOUNDBOARD: SoundboardItem[] = [
   { id: 'sb-q6', label: 'Tell me more', speech: 'Can you tell me more about that?', emoji: '💬', category: 'quick', bg: '#fbcfe8' },
 ];
 
-/** The built-in phrases in the board's language, so a Spanish board never speaks English sentences. */
 function localizedSoundboard(locale?: string): SoundboardItem[] {
   const code = (locale || 'en').toLowerCase().replace('_', '-').split('-')[0].replace('fil', 'tl');
   const tr = SOUNDBOARD_TRANSLATIONS[code as Exclude<LangCode, 'en'>];

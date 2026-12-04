@@ -132,7 +132,7 @@ export default defineConfig({
           {
             action: './',
             accept: {
-              'application/octet-stream': ['.ce', '.c4v', '.wf', '.bridge'],
+              'application/octet-stream': ['.ce', '.c4v', '.wf', '.bridge', '.bridgebackup'],
               'application/zip': ['.obz'],
               'application/json': ['.obf'],
             },

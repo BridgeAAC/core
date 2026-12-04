@@ -113,3 +113,16 @@ All bodies are JSON. Authenticated calls send `Authorization: Bearer <access tok
 | `rate_limited` | `429`; honor `Retry-After` | yes |
 | `server` | `5xx` | yes |
 | `not_enrolled`, `revoked`, `token_invalid`, `token_expired`, `token_consumed`, `protocol` | permanent for this request | no |
+
+## Client sync cycle
+
+Implemented in [`src/sync/engine.ts`](../src/sync/engine.ts), with app integration in [`src/sync/boardSync.ts`](../src/sync/boardSync.ts).
+
+1. **Capture.** Pages that changed since the last capture are compared with what the server state decodes to, not with the raw server values, so a board authored elsewhere never echoes back as edits. Each difference gets an HLC and joins the pending list, which keeps only the latest change per element. Fields the app doesn't understand are preserved.
+2. **Pull.** All pages are fetched before anything is applied. Local edits made during the download are captured just before applying, in the same step, so they're neither lost nor reverted.
+3. **Push.** Pending changes are sent in batches of up to 400 under a saved `batch_id`, so a batch whose answer was lost is retried as the same batch. A refused batch is halved until the bad change is isolated; that change stays on the tablet only.
+4. **Pictures.** Custom pictures are redrawn to a canvas (at most 1024 px) before hashing. Missing ones are downloaded after the boards are shown.
+
+The cycle runs about every minute while the app is visible, every 5 minutes in the background, about 2 seconds after an edit, and when the tablet comes back online. Failures back off up to 10 minutes. Clock differences of 30 seconds or more are measured from `server_hlc` and corrected when stamping.
+
+If the district's boards are deleted on the tablet, the next cycle that brings changes rebuilds them; it is not treated as deleting the boards for everyone. Leaving or being removed from the district clears sync state and keeps the boards.

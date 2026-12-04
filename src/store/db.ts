@@ -10,22 +10,55 @@ const memVocabs = new Map<string, Vocabulary>();
 const memAssets = new Map<string, AssetBlob>();
 const memKv = new Map<string, unknown>();
 
-function initFallbackStorage(): void {
+const MIRROR_PREFIX = 'bridgeaac.vocab.';
+let mirrorsChecked = false;
+
+function readMirrors(): Vocabulary[] {
+  const out: Vocabulary[] = [];
   try {
-    if (typeof localStorage === 'undefined') return;
+    if (typeof localStorage === 'undefined') return out;
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith('bridgeaac.vocab.')) {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          const v = JSON.parse(raw) as Vocabulary;
-          if (v && v.id) memVocabs.set(v.id, v);
-        }
-      }
+      if (!key?.startsWith(MIRROR_PREFIX)) continue;
+      try {
+        const v = JSON.parse(localStorage.getItem(key) ?? 'null') as Vocabulary | null;
+        if (v?.id && Array.isArray(v.pages)) out.push(v);
+      } catch {}
     }
   } catch {}
+  return out;
 }
-initFallbackStorage();
+
+function writeMirror(v: Vocabulary): boolean {
+  try {
+    localStorage.setItem(MIRROR_PREFIX + v.id, JSON.stringify(v));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function removeMirror(id: string): void {
+  try {
+    localStorage.removeItem(MIRROR_PREFIX + id);
+  } catch {}
+}
+
+async function recoverMirrors(stored: Vocabulary[]): Promise<Vocabulary[]> {
+  if (mirrorsChecked) return stored;
+  mirrorsChecked = true;
+  const byId = new Map(stored.map((v) => [v.id, v]));
+  for (const m of readMirrors()) {
+    const have = byId.get(m.id);
+    if (have && have.updatedAt >= m.updatedAt) {
+      removeMirror(m.id);
+    } else {
+      byId.set(m.id, m);
+      await saveVocab(m);
+    }
+  }
+  return [...byId.values()];
+}
 
 function openDb(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {
@@ -47,7 +80,18 @@ function openDb(): Promise<IDBDatabase> {
           db.createObjectStore('tts_cache', { keyPath: 'key' });
         }
       };
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        const db = req.result;
+        const forget = () => {
+          dbPromise = null;
+        };
+        db.onversionchange = () => {
+          db.close();
+          forget();
+        };
+        db.onclose = forget;
+        resolve(db);
+      };
       req.onerror = () => {
         dbPromise = null;
         reject(req.error ?? new Error('Could not open the local database'));
@@ -67,6 +111,19 @@ function openDb(): Promise<IDBDatabase> {
     throw err;
   });
   return dbPromise;
+}
+
+async function withDb<T>(fn: (db: IDBDatabase) => Promise<T>): Promise<T> {
+  try {
+    return await fn(await openDb());
+  } catch (err) {
+    const name = (err as { name?: string } | null)?.name;
+    if (name !== 'InvalidStateError' && name !== 'UnknownError' && name !== 'TransactionInactiveError') throw err;
+    const stale = dbPromise;
+    dbPromise = null;
+    void stale?.then((db) => db.close()).catch(() => undefined);
+    return fn(await openDb());
+  }
 }
 
 function wrap<T>(req: IDBRequest<T>): Promise<T> {
@@ -113,145 +170,156 @@ export function summarize(v: Vocabulary): VocabSummary {
 }
 
 export async function listVocabs(): Promise<VocabSummary[]> {
+  let all: Vocabulary[];
   try {
-    const db = await openDb();
-    const all = (await wrap(db.transaction('vocabs').objectStore('vocabs').getAll())) as Vocabulary[];
-    for (const v of all) memVocabs.set(v.id, v);
-    return all.map(summarize).sort((a, b) => b.updatedAt - a.updatedAt);
+    const stored = await withDb((db) => wrap(db.transaction('vocabs').objectStore('vocabs').getAll() as IDBRequest<Vocabulary[]>));
+    all = await recoverMirrors(stored);
   } catch {
-    return Array.from(memVocabs.values()).map(summarize).sort((a, b) => b.updatedAt - a.updatedAt);
+    for (const v of readMirrors()) if (!memVocabs.has(v.id)) memVocabs.set(v.id, v);
+    all = [...memVocabs.values()];
   }
+  return all.map(summarize).sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
 export async function loadVocab(id: string): Promise<Vocabulary | undefined> {
+  const held = memVocabs.get(id);
+  if (held) return held;
   try {
-    const db = await openDb();
-    const v = (await wrap(db.transaction('vocabs').objectStore('vocabs').get(id))) as
-      | Vocabulary
-      | undefined;
+    const v = await withDb(
+      (db) => wrap(db.transaction('vocabs').objectStore('vocabs').get(id) as IDBRequest<Vocabulary | undefined>),
+    );
     if (v) {
-      memVocabs.set(v.id, v);
       if (repairLegacyArasaacPictures(v)) void saveVocab(v);
       return v;
     }
   } catch {}
-  return memVocabs.get(id);
+  return readMirrors().find((v) => v.id === id);
 }
 
-export async function saveVocab(v: Vocabulary): Promise<void> {
-  memVocabs.set(v.id, v);
+export async function saveVocab(v: Vocabulary): Promise<boolean> {
   try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(`bridgeaac.vocab.${v.id}`, JSON.stringify(v));
-    }
-  } catch {}
-  try {
-    const db = await openDb();
-    const tx = db.transaction('vocabs', 'readwrite');
-    tx.objectStore('vocabs').put(v);
-    await txDone(tx);
-  } catch {}
+    await withDb(async (db) => {
+      const tx = db.transaction('vocabs', 'readwrite');
+      tx.objectStore('vocabs').put(v);
+      await txDone(tx);
+    });
+    memVocabs.delete(v.id);
+    removeMirror(v.id);
+    return true;
+  } catch {
+    memVocabs.set(v.id, v);
+    return writeMirror(v);
+  }
 }
 
 export async function deleteVocab(id: string): Promise<void> {
   memVocabs.delete(id);
-  try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem(`bridgeaac.vocab.${id}`);
-    }
-  } catch {}
+  removeMirror(id);
   for (const [aid, asset] of memAssets) {
     if (asset.vocabId === id) memAssets.delete(aid);
   }
   try {
-    const db = await openDb();
-    const tx = db.transaction(['vocabs', 'assets'], 'readwrite');
-    tx.objectStore('vocabs').delete(id);
-    const idx = tx.objectStore('assets').index('vocabId');
-    const keys = await wrap(idx.getAllKeys(id));
-    for (const k of keys) tx.objectStore('assets').delete(k);
-    await txDone(tx);
+    await withDb(async (db) => {
+      const tx = db.transaction(['vocabs', 'assets'], 'readwrite');
+      const done = txDone(tx);
+      tx.objectStore('vocabs').delete(id);
+      const idx = tx.objectStore('assets').index('vocabId');
+      const keys = await wrap(idx.getAllKeys(id));
+      for (const k of keys) tx.objectStore('assets').delete(k);
+      await done;
+    });
   } catch {}
 }
 
-export async function putAssets(assets: AssetBlob[]): Promise<void> {
-  if (!assets.length) return;
-  for (const a of assets) memAssets.set(a.id, a);
-  try {
-    const db = await openDb();
-    const CHUNK = 200;
-    for (let i = 0; i < assets.length; i += CHUNK) {
-      const tx = db.transaction('assets', 'readwrite');
-      const store = tx.objectStore('assets');
-      for (const a of assets.slice(i, i + CHUNK)) store.put(a);
-      await txDone(tx);
+export async function putAssets(assets: AssetBlob[]): Promise<boolean> {
+  if (!assets.length) return true;
+  let stored = true;
+  const CHUNK = 200;
+  for (let i = 0; i < assets.length; i += CHUNK) {
+    const chunk = assets.slice(i, i + CHUNK);
+    try {
+      await withDb(async (db) => {
+        const tx = db.transaction('assets', 'readwrite');
+        const store = tx.objectStore('assets');
+        for (const a of chunk) store.put(a);
+        await txDone(tx);
+      });
+      for (const a of chunk) memAssets.delete(a.id);
+    } catch {
+      stored = false;
+      for (const a of chunk) memAssets.set(a.id, a);
     }
-  } catch {}
+  }
+  return stored;
 }
 
 export async function getAsset(id: string): Promise<AssetBlob | undefined> {
+  const held = memAssets.get(id);
+  if (held) return held;
   try {
-    const db = await openDb();
-    const asset = (await wrap(db.transaction('assets').objectStore('assets').get(id))) as
-      | AssetBlob
-      | undefined;
-    if (asset) {
-      memAssets.set(asset.id, asset);
-      return asset;
-    }
-  } catch {}
-  return memAssets.get(id);
+    return await withDb(
+      (db) => wrap(db.transaction('assets').objectStore('assets').get(id) as IDBRequest<AssetBlob | undefined>),
+    );
+  } catch {
+    return undefined;
+  }
 }
 
 export async function getAssetsForVocab(vocabId: string): Promise<AssetBlob[]> {
+  const held = [...memAssets.values()].filter((a) => a.vocabId === vocabId);
   try {
-    const db = await openDb();
-    const assets = (await wrap(
-      db.transaction('assets').objectStore('assets').index('vocabId').getAll(vocabId),
-    )) as AssetBlob[];
-    for (const a of assets) memAssets.set(a.id, a);
-    return assets;
-  } catch {}
-  return Array.from(memAssets.values()).filter((a) => a.vocabId === vocabId);
+    const stored = await withDb(
+      (db) => wrap(db.transaction('assets').objectStore('assets').index('vocabId').getAll(vocabId) as IDBRequest<AssetBlob[]>),
+    );
+    const ids = new Set(held.map((a) => a.id));
+    return [...held, ...stored.filter((a) => !ids.has(a.id))];
+  } catch {
+    return held;
+  }
 }
 
 export async function deleteAsset(id: string): Promise<void> {
   memAssets.delete(id);
   try {
-    const db = await openDb();
-    const tx = db.transaction('assets', 'readwrite');
-    tx.objectStore('assets').delete(id);
-    await txDone(tx);
+    await withDb(async (db) => {
+      const tx = db.transaction('assets', 'readwrite');
+      tx.objectStore('assets').delete(id);
+      await txDone(tx);
+    });
   } catch {}
 }
 
 export async function kvGet<T>(key: string): Promise<T | undefined> {
+  if (memKv.has(key)) return memKv.get(key) as T;
   try {
-    if (typeof indexedDB !== 'undefined') {
-      const db = await openDb();
-      const val = (await wrap(db.transaction('kv').objectStore('kv').get(key))) as T | undefined;
-      if (val !== undefined) return val;
-    }
+    const val = await withDb((db) => wrap(db.transaction('kv').objectStore('kv').get(key) as IDBRequest<T | undefined>));
+    if (val !== undefined) return val;
   } catch {}
   try {
-    if (typeof localStorage !== 'undefined') {
-      const raw = localStorage.getItem(`bridgeaac.kv.${key}`);
-      if (raw !== null) return JSON.parse(raw) as T;
-    }
+    const raw = localStorage.getItem(`bridgeaac.kv.${key}`);
+    if (raw !== null) return JSON.parse(raw) as T;
   } catch {}
-  return memKv.get(key) as T | undefined;
+  return undefined;
 }
 
 export async function kvSet<T>(key: string, value: T): Promise<void> {
-  memKv.set(key, value);
   try {
-    if (typeof indexedDB !== 'undefined') {
-      const db = await openDb();
+    await withDb(async (db) => {
       const tx = db.transaction('kv', 'readwrite');
       tx.objectStore('kv').put(value, key);
       await txDone(tx);
-    }
-  } catch {}
+    });
+    memKv.delete(key);
+    try {
+      localStorage.removeItem(`bridgeaac.kv.${key}`);
+    } catch {}
+  } catch {
+    memKv.set(key, value);
+    if (key.startsWith('sync.')) return;
+    try {
+      localStorage.setItem(`bridgeaac.kv.${key}`, JSON.stringify(value));
+    } catch {}
+  }
 }
 
 export async function requestPersistentStorage(): Promise<boolean> {
@@ -270,34 +338,66 @@ export interface TtsCacheRecord {
 export async function ttsCacheGet(key: string): Promise<ArrayBuffer | undefined> {
   try {
     if (typeof indexedDB === 'undefined') return undefined;
-    const db = await openDb();
-    if (!db.objectStoreNames.contains('tts_cache')) return undefined;
-    const rec = (await wrap(
-      db.transaction('tts_cache').objectStore('tts_cache').get(key),
-    )) as TtsCacheRecord | undefined;
+    const rec = await withDb(async (db) =>
+      db.objectStoreNames.contains('tts_cache')
+        ? ((await wrap(db.transaction('tts_cache').objectStore('tts_cache').get(key))) as TtsCacheRecord | undefined)
+        : undefined,
+    );
     return rec?.data;
   } catch {
     return undefined;
   }
 }
 
+const TTS_CACHE_MAX = 1200;
+const TTS_CACHE_KEEP = 900;
+let ttsPuts = 0;
+
 export async function ttsCachePut(key: string, data: ArrayBuffer): Promise<void> {
   try {
     if (typeof indexedDB === 'undefined') return;
-    const db = await openDb();
-    if (!db.objectStoreNames.contains('tts_cache')) return;
-    const tx = db.transaction('tts_cache', 'readwrite');
-    tx.objectStore('tts_cache').put({ key, data, updatedAt: Date.now() } satisfies TtsCacheRecord);
-    await txDone(tx);
+    await withDb(async (db) => {
+      const tx = db.transaction('tts_cache', 'readwrite');
+      tx.objectStore('tts_cache').put({ key, data, updatedAt: Date.now() } satisfies TtsCacheRecord);
+      await txDone(tx);
+    });
+    if (ttsPuts++ % 50 === 0) await pruneTtsCache();
   } catch {}
+}
+
+export async function pruneTtsCache(max = TTS_CACHE_MAX, keep = TTS_CACHE_KEEP): Promise<number> {
+  return withDb(async (db) => {
+    const tx = db.transaction('tts_cache', 'readwrite');
+    const store = tx.objectStore('tts_cache');
+    const total = await wrap(store.count());
+    if (total <= max) return 0;
+    const ages: Array<{ key: IDBValidKey; at: number }> = [];
+    await new Promise<void>((resolve, reject) => {
+      const req = store.openCursor();
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (!cursor) return resolve();
+        ages.push({ key: cursor.primaryKey, at: (cursor.value as TtsCacheRecord).updatedAt ?? 0 });
+        cursor.continue();
+      };
+    });
+    ages.sort((a, b) => a.at - b.at);
+    const drop = ages.slice(0, total - keep);
+    for (const d of drop) store.delete(d.key);
+    await txDone(tx);
+    return drop.length;
+  });
 }
 
 export async function ttsCacheCount(): Promise<number> {
   try {
     if (typeof indexedDB === 'undefined') return 0;
-    const db = await openDb();
-    if (!db.objectStoreNames.contains('tts_cache')) return 0;
-    return await wrap(db.transaction('tts_cache').objectStore('tts_cache').count());
+    return await withDb(async (db) =>
+      db.objectStoreNames.contains('tts_cache')
+        ? await wrap(db.transaction('tts_cache').objectStore('tts_cache').count())
+        : 0,
+    );
   } catch {
     return 0;
   }
@@ -306,11 +406,12 @@ export async function ttsCacheCount(): Promise<number> {
 export async function ttsCacheClear(): Promise<void> {
   try {
     if (typeof indexedDB === 'undefined') return;
-    const db = await openDb();
-    if (!db.objectStoreNames.contains('tts_cache')) return;
-    const tx = db.transaction('tts_cache', 'readwrite');
-    tx.objectStore('tts_cache').clear();
-    await txDone(tx);
+    await withDb(async (db) => {
+      if (!db.objectStoreNames.contains('tts_cache')) return;
+      const tx = db.transaction('tts_cache', 'readwrite');
+      tx.objectStore('tts_cache').clear();
+      await txDone(tx);
+    });
   } catch {}
 }
 
@@ -318,6 +419,7 @@ export async function resetAllLocalData(): Promise<void> {
   memKv.clear();
   memVocabs.clear();
   memAssets.clear();
+  mirrorsChecked = false;
   try {
     if (typeof localStorage !== 'undefined') {
       const keysToRemove: string[] = [];
@@ -330,14 +432,12 @@ export async function resetAllLocalData(): Promise<void> {
   } catch {}
   try {
     if (typeof indexedDB !== 'undefined') {
-      const db = await openDb();
-      for (const storeName of ['vocabs', 'assets', 'kv', 'tts_cache']) {
-        if (db.objectStoreNames.contains(storeName)) {
-          const tx = db.transaction(storeName, 'readwrite');
-          tx.objectStore(storeName).clear();
-          await txDone(tx);
-        }
-      }
+      await withDb(async (db) => {
+        const names = ['vocabs', 'assets', 'kv', 'tts_cache'].filter((n) => db.objectStoreNames.contains(n));
+        const tx = db.transaction(names, 'readwrite');
+        for (const n of names) tx.objectStore(n).clear();
+        await txDone(tx);
+      });
     }
   } catch {}
 }

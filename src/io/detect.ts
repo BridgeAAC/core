@@ -4,6 +4,7 @@ import type { ImportOptions, ImportResult } from '../model';
 import { importBridge } from './bridge';
 import { importCe } from './ce';
 import { importObf, importObz } from './obf';
+import { isSecureBackup } from './secureBackup';
 import { isZip, safeUnzip } from './util';
 
 function hasSqliteMagic(d: Uint8Array): boolean {
@@ -45,6 +46,10 @@ export async function importAnyFile(
 
   if (!bytes || bytes.byteLength === 0) {
     throw new Error(t("\"{0}\" is empty. If it's stored in iCloud, open it once in Files so it downloads, then try again.", file.name));
+  }
+
+  if (isSecureBackup(bytes)) {
+    throw new Error(t('This is an encrypted BridgeAAC backup. Open it in Settings, under Encrypted backup.'));
   }
 
   if (hasSqliteMagic(bytes)) {

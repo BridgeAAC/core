@@ -61,12 +61,49 @@ function formatCase(word: string, rawPrefix: string): string {
   return word;
 }
 
+const MAX_LEARNED_WORDS = 4000;
+const MAX_LEARNED_PAIRS = 2000;
+const MAX_NEXT_WORDS = 60;
+
+const packBases = new Map<string, Map<string, number>>();
+
+function packBase(lang: string): Map<string, number> | null {
+  const pack = VOCAB_TRANSLATIONS[lang as keyof typeof VOCAB_TRANSLATIONS];
+  if (lang === 'en' || !pack) return null;
+  let base = packBases.get(lang);
+  if (!base) {
+    base = new Map();
+    for (const s of pack.starters) base.set(s.toLowerCase(), 3);
+    for (const v of Object.values(pack.words)) {
+      for (const part of v.split(/\s+/)) {
+        const w = cleanToken(part);
+        if (isWordToken(w) && !base.has(w)) base.set(w, 1.2);
+      }
+    }
+    packBases.set(lang, base);
+  }
+  return base;
+}
+
+function nextWords(bigrams: Record<string, string[]>, prev: string): string[] {
+  return prev && Object.prototype.hasOwnProperty.call(bigrams, prev) ? bigrams[prev] : [];
+}
+
+function trim<V>(map: Map<string, V>, max: number, weight: (v: V) => number): void {
+  if (map.size <= max) return;
+  const drop = [...map].sort((a, b) => weight(a[1]) - weight(b[1])).slice(0, map.size - Math.floor(max * 0.9));
+  for (const [k] of drop) map.delete(k);
+}
+
+const compareWords = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
 export class Predictor {
   private baseScore = new Map<string, number>();
+  private observed = new Map<string, number>();
   private uni = new Map<string, number>();
   private bi = new Map<string, Map<string, number>>();
-  private sortedWords: string[] = [];
-  private dirty = true;
+  private version = 0;
+  private index = new Map<string, { version: number; words: string[] }>();
 
   constructor(seedWords: string[] = COMMON_WORDS) {
     const total = seedWords.length || 1;
@@ -76,27 +113,21 @@ export class Predictor {
       const score = 1 + 9 * Math.pow(1 - i / total, 2);
       this.baseScore.set(w, score);
     }
-    this.dirty = true;
   }
 
   get size(): number {
-    this.ensureIndex();
-    return this.sortedWords.length;
+    return this.words('en').length;
   }
 
-  private ensureIndex(): void {
-    if (!this.dirty) return;
-    const all = new Set<string>(this.baseScore.keys());
+  private words(lang: string): string[] {
+    const hit = this.index.get(lang);
+    if (hit && hit.version === this.version) return hit.words;
+    const all = new Set<string>((packBase(lang) ?? this.baseScore).keys());
+    for (const k of this.observed.keys()) all.add(k);
     for (const k of this.uni.keys()) all.add(k);
-    this.sortedWords = [...all].sort();
-    this.dirty = false;
-  }
-
-  private addWordIfNew(w: string, baseWeight = 0.5): void {
-    if (!this.baseScore.has(w) && !this.uni.has(w)) {
-      this.baseScore.set(w, baseWeight);
-      this.dirty = true;
-    }
+    const words = [...all].sort(compareWords);
+    this.index.set(lang, { version: this.version, words });
+    return words;
   }
 
   learn(text: string): void {
@@ -108,7 +139,7 @@ export class Predictor {
     }
     for (let i = 0; i < words.length; i++) {
       const w = words[i];
-      if (!this.baseScore.has(w) && !this.uni.has(w)) this.dirty = true;
+      if (!this.uni.has(w)) this.version++;
       this.uni.set(w, (this.uni.get(w) ?? 0) + 1);
       if (i > 0) {
         const prev = words[i - 1];
@@ -118,8 +149,18 @@ export class Predictor {
           this.bi.set(prev, nextMap);
         }
         nextMap.set(w, (nextMap.get(w) ?? 0) + 1);
+        trim(nextMap, MAX_NEXT_WORDS, (n) => n);
       }
     }
+    if (this.uni.size > MAX_LEARNED_WORDS) {
+      trim(this.uni, MAX_LEARNED_WORDS, (n) => n);
+      this.version++;
+    }
+    trim(this.bi, MAX_LEARNED_PAIRS, (m) => {
+      let n = 0;
+      for (const c of m.values()) n += c;
+      return n;
+    });
   }
 
   observeVocabulary(labels: Iterable<string>): void {
@@ -127,20 +168,23 @@ export class Predictor {
       if (!label) continue;
       for (const part of label.split(/\s+/)) {
         const w = cleanToken(part);
-        if (isWordToken(w)) this.addWordIfNew(w, 0.8);
+        if (isWordToken(w) && !this.observed.has(w)) {
+          this.observed.set(w, 0.8);
+          this.version++;
+        }
       }
     }
   }
 
-  private scoreWord(w: string, prevLower: string, bigrams: Record<string, string[]> = DEFAULT_BIGRAMS): number {
-    const base = this.baseScore.get(w) ?? 0.2;
-    const u = (this.uni.get(w) ?? 0) * 6;
-    const b = prevLower ? (this.bi.get(prevLower)?.get(w) ?? 0) * 25 : 0;
-    const defaultBi =
-      prevLower && bigrams[prevLower]?.includes(w)
-        ? 14 - bigrams[prevLower].indexOf(w)
-        : 0;
-    return base + u + b + defaultBi;
+  private scorer(lang: string, prev: string, bigrams: Record<string, string[]>): (w: string) => number {
+    const base = packBase(lang) ?? this.baseScore;
+    const learned = prev ? this.bi.get(prev) : undefined;
+    const fallback = new Map(nextWords(bigrams, prev).map((w, i) => [w.toLowerCase(), 14 - i]));
+    return (w) =>
+      (base.get(w) ?? this.observed.get(w) ?? 0.2) +
+      (this.uni.get(w) ?? 0) * 6 +
+      (learned?.get(w) ?? 0) * 25 +
+      (fallback.get(w) ?? 0);
   }
 
   suggest(prefix: string, prevWord?: string, limit = 5, locale = 'en'): string[] {
@@ -150,28 +194,18 @@ export class Predictor {
     const starters = pack ? pack.starters : DEFAULT_STARTERS;
     const bigrams = pack ? pack.bigrams : DEFAULT_BIGRAMS;
 
-    if (pack) {
-      for (const s of starters) this.addWordIfNew(s.toLowerCase(), 3);
-      for (const v of Object.values(pack.words)) {
-        for (const part of v.split(/\s+/)) {
-          const w = cleanToken(part);
-          if (isWordToken(w)) this.addWordIfNew(w, 1.2);
-        }
-      }
-    }
-
-    this.ensureIndex();
     const rawPrefix = prefix.trim();
     const pref = rawPrefix.toLowerCase().replace(/\u2019/g, "'");
     const prev = prevWord ? cleanToken(prevWord) : '';
+
+    const score = this.scorer(lang, prev, bigrams);
 
     if (!pref) {
       const candidates = new Set<string>();
       if (prev) {
         const learnedNext = this.bi.get(prev);
         if (learnedNext) for (const k of learnedNext.keys()) candidates.add(k);
-        const defNext = bigrams[prev];
-        if (defNext) for (const k of defNext) candidates.add(k);
+        for (const k of nextWords(bigrams, prev)) candidates.add(k.toLowerCase());
       }
       for (const s of starters) candidates.add(s.toLowerCase());
       if (lang === 'en') {
@@ -180,12 +214,12 @@ export class Predictor {
           if (candidates.size >= 80) break;
         }
       }
-      const scored = [...candidates].map((w) => ({ w, s: this.scoreWord(w, prev, bigrams) }));
-      scored.sort((a, b) => b.s - a.s || a.w.localeCompare(b.w));
+      const scored = [...candidates].map((w) => ({ w, s: score(w) }));
+      scored.sort((a, b) => b.s - a.s || compareWords(a.w, b.w));
       return scored.slice(0, limit).map((x) => (lang === 'en' ? formatCase(x.w, rawPrefix) : x.w));
     }
 
-    const arr = this.sortedWords;
+    const arr = this.words(lang);
     let lo = 0;
     let hi = arr.length;
     while (lo < hi) {
@@ -198,10 +232,10 @@ export class Predictor {
     for (let i = lo; i < arr.length; i++) {
       const w = arr[i];
       if (!w.startsWith(pref)) break;
-      matches.push({ w, s: this.scoreWord(w, prev, bigrams) });
+      matches.push({ w, s: score(w) });
     }
 
-    matches.sort((a, b) => b.s - a.s || a.w.length - b.w.length || a.w.localeCompare(b.w));
+    matches.sort((a, b) => b.s - a.s || a.w.length - b.w.length || compareWords(a.w, b.w));
     return matches.slice(0, limit).map((x) => (lang === 'en' ? formatCase(x.w, rawPrefix) : x.w));
   }
 
@@ -223,7 +257,7 @@ export class Predictor {
       for (const [k, v] of Object.entries(data.uni)) {
         if (typeof v === 'number' && v > 0) {
           p.uni.set(k, v);
-          p.dirty = true;
+          p.version++;
         }
       }
     }

@@ -4,7 +4,6 @@ import { normalizeLangCode, type LangCode } from '../i18n';
 
 export type Dictionary = Record<string, string>;
 
-/** The active board's language. state.ts keeps this in step with the open board. */
 export const boardLocale = signal<string | undefined>(undefined);
 
 const dictionaries = signal<Partial<Record<LangCode, Dictionary>>>({});
@@ -39,7 +38,6 @@ export function loadLanguage(lang: LangCode): Promise<void> {
   return p;
 }
 
-/** The language the interface is shown in: the user's choice, or else the board's language. */
 export function uiLang(): LangCode {
   const pref = settings.value.uiLanguage;
   if (pref && pref !== 'auto') return normalizeLangCode(pref);
@@ -49,10 +47,6 @@ export function uiLang(): LangCode {
   return 'en';
 }
 
-/**
- * Translates an English interface string. `{0}`, `{1}`… in the text are replaced by the
- * extra arguments. Strings without a translation are shown in English.
- */
 export function t(en: string, ...args: unknown[]): string {
   const lang = uiLang();
   let out = en;

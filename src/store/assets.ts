@@ -6,6 +6,9 @@ export type ResolvedImage = { kind: 'emoji'; text: string } | { kind: 'src'; url
 
 const urlCache = new Map<string, string>();
 const pending = new Map<string, Promise<string | undefined>>();
+const ARASAAC_RETRY_MS = 60_000;
+const arasaacRetryAt = new Map<string, number>();
+if (typeof window !== 'undefined') window.addEventListener('online', () => arasaacRetryAt.clear());
 export const assetsVersion = signal(0);
 
 export function arasaacUrl(id: number | string, size: 300 | 500 = 300): string {
@@ -17,8 +20,10 @@ export function loadArasaacUrl(id: number | string): Promise<string | undefined>
   const cached = urlCache.get(key);
   if (cached) return Promise.resolve(cached);
 
+  if ((arasaacRetryAt.get(key) ?? 0) > Date.now()) return Promise.resolve(undefined);
   let p = pending.get(key);
   if (!p) {
+    arasaacRetryAt.delete(key);
     p = (async () => {
       try {
         const stored = await getAsset(key);
@@ -68,17 +73,6 @@ export function loadArasaacUrl(id: number | string): Promise<string | undefined>
                 data: uint8,
               },
             ]);
-            if (typeof caches !== 'undefined') {
-              try {
-                const cache = await caches.open('arasaac');
-                await cache.put(
-                  remoteUrl,
-                  new Response(buf.slice(0), {
-                    headers: { 'Content-Type': 'image/png' },
-                  }),
-                );
-              } catch {}
-            }
             const blob = new Blob([uint8], { type: 'image/png' });
             const url = URL.createObjectURL(blob);
             urlCache.set(key, url);
@@ -86,6 +80,7 @@ export function loadArasaacUrl(id: number | string): Promise<string | undefined>
           }
         }
       } catch {}
+      arasaacRetryAt.set(key, Date.now() + ARASAAC_RETRY_MS);
       return undefined;
     })().finally(() => {
       pending.delete(key);

@@ -70,6 +70,16 @@ export function Board() {
   const gridRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const dropTargetRef = useRef<DropTarget | null>(null);
+  const triggerRef = useRef<(b: Button) => void>(handleTriggerButton);
+  triggerRef.current = handleTriggerButton;
+
+  useEffect(
+    () => () => {
+      clearTimeout(holdTimerRef.current);
+      clearTimeout(dwellTimerRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!isEdit) {
@@ -113,7 +123,7 @@ export function Board() {
         onSelect: (id) => {
           const cur = currentPage.value;
           const btn = cur?.buttons.find((b) => b.id === id);
-          if (btn) handleTriggerButton(btn);
+          if (btn) triggerRef.current(btn);
         },
         onIdle: () => {
           setScanHighlightIds(new Set());
@@ -136,10 +146,11 @@ export function Board() {
     function onKeyDown(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (cfg.switchSelectKeys.includes(e.code)) {
+      const live = settings.value;
+      if (live.switchSelectKeys.includes(e.code)) {
         e.preventDefault();
         scannerRef.current?.select();
-      } else if (cfg.switchNextKeys.includes(e.code)) {
+      } else if (live.switchNextKeys.includes(e.code)) {
         e.preventDefault();
         scannerRef.current?.next();
       }

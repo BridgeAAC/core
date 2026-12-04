@@ -46,6 +46,7 @@ const BOARD_LANGUAGE_CHANGED: Record<LangCode, string> = {
 };
 import { isStoreApp } from './InstallModal';
 import { saveFile } from '../io/save';
+import { BackupSection } from './BackupSection';
 import { DistrictSection } from './DistrictSection';
 
 export function SettingsModal() {
@@ -1177,7 +1178,7 @@ export function SettingsModal() {
               </div>
 
               <div class="section-box" style={{ marginTop: '10px' }}>
-                <strong>{t("Backup")}</strong>
+                <strong>{t("Settings file")}</strong>
                 <p class="hint" style={{ margin: '2px 0 8px' }}>
                   {t("Save your settings to a file or load them back. The source code is on GitHub.")}
                 </p>
@@ -1277,6 +1278,8 @@ export function SettingsModal() {
                   <strong>{t("encryption")}</strong>{t(". Someone with full access to this browser could still get around it, so keep a screen lock on the device too.")}
                 </p>
               </div>
+
+              <BackupSection />
 
               <DistrictSection />
 

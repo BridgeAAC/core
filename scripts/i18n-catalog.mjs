@@ -1,5 +1,3 @@
-// Lists every interface string that goes through t(), so the locale files can be checked
-// for missing translations. Run: node scripts/i18n-catalog.mjs [--json]
 import { parse } from '@babel/parser';
 import _traverse from '@babel/traverse';
 import fs from 'node:fs';
@@ -10,7 +8,6 @@ const keys = new Set();
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const files = walk('src').filter((f) => /\.(ts|tsx)$/.test(f) && !f.includes('/locales/'));
 
-// Lists of built-in content whose English text is translated where it's shown or spoken.
 const CONTENT = {
   'src/engine/speech.ts': { NEURAL_OFFLINE_MODELS: ['description'] },
   'src/ui/ToolsModal.tsx': {

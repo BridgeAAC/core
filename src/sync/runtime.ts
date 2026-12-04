@@ -20,6 +20,18 @@ const FIRST_HEARTBEAT_DELAY_MS = 5_000;
 const RETRY_MIN_MS = 30_000;
 const RETRY_MAX_MS = 15 * 60_000;
 
+export interface SyncHooks {
+  enrolled(adapter: HttpSyncAdapter, info: EnrollmentInfo): void | Promise<void>;
+  left(): void | Promise<void>;
+  pendingOps(): number;
+}
+
+let hooks: SyncHooks | null = null;
+
+export function setSyncHooks(h: SyncHooks | null): void {
+  hooks = h;
+}
+
 let adapter: HttpSyncAdapter | null = null;
 let activeStore: SyncStore = indexedDbSyncStore;
 let timer: ReturnType<typeof setTimeout> | null = null;
@@ -59,7 +71,10 @@ export async function initSync(store: SyncStore = indexedDbSyncStore): Promise<v
   }
   adapter = createAdapter(store);
   syncStatus.value = await adapter.status();
-  if (syncStatus.value.state === 'enrolled') startHeartbeats(FIRST_HEARTBEAT_DELAY_MS);
+  if (syncStatus.value.state === 'enrolled') {
+    startHeartbeats(FIRST_HEARTBEAT_DELAY_MS);
+    notifyEnrolled();
+  }
 }
 
 export async function joinDistrict(payload: QrEnrollmentPayload): Promise<EnrollmentInfo> {
@@ -68,11 +83,27 @@ export async function joinDistrict(payload: QrEnrollmentPayload): Promise<Enroll
   const info = await adapter.enroll({ method: 'qr', payload });
   syncStatus.value = await adapter.status();
   startHeartbeats(0);
+  notifyEnrolled();
   return info;
+}
+
+function notifyEnrolled(): void {
+  const s = syncStatus.value;
+  if (adapter && s.state === 'enrolled') void Promise.resolve(hooks?.enrolled(adapter, s.info)).catch(() => undefined);
+}
+
+export async function refreshStatus(): Promise<SyncStatus> {
+  if (adapter) syncStatus.value = await adapter.status();
+  if (syncStatus.value.state !== 'enrolled') {
+    stopHeartbeats();
+    await hooks?.left();
+  }
+  return syncStatus.value;
 }
 
 export async function leaveDistrict(): Promise<void> {
   stopHeartbeats();
+  await hooks?.left();
   if (adapter) await adapter.unenroll();
   else await activeStore.clear();
   adapter = null;
@@ -114,14 +145,17 @@ async function beat(): Promise<void> {
     syncStatus.value = await a.status();
     if (res.revoked) {
       stopHeartbeats();
+      await hooks?.left();
       return;
     }
     startHeartbeats(Math.max(60, res.next_in_s) * 1000);
+    notifyEnrolled();
   } catch (err) {
     syncStatus.value = await a.status();
     if (err instanceof SyncError && !err.retryable) {
       if (syncStatus.value.state !== 'enrolled') {
         stopHeartbeats();
+        await hooks?.left();
         return;
       }
     }
@@ -142,7 +176,7 @@ export async function collectHeartbeat(): Promise<Heartbeat> {
     app_version: appVersion(),
     platform: detectPlatform(),
     voice: voiceStatus(),
-    pending_ops: 0,
+    pending_ops: hooks?.pendingOps() ?? 0,
   };
   try {
     const nav = navigator as Navigator & { getBattery?: () => Promise<BatteryManagerLike> };

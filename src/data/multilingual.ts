@@ -866,10 +866,6 @@ function toEnglish(lang: LangCode) {
 
 const STARTER_NAMES = new Set<string>(Object.values(VOCAB_TRANSLATIONS).map((p) => p.name));
 
-/**
- * Translates the built-in words of a board from its current language to another one.
- * Words the dictionaries don't know (the user's own buttons) are left as they are.
- */
 export function translateVocabulary(vocab: Vocabulary, to: LangCode, from: LangCode = normalizeLangCode(vocab.locale)): Vocabulary {
   if (from === to) return { ...vocab, locale: to };
   const src = toEnglish(from);

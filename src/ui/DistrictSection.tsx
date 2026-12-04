@@ -4,6 +4,7 @@ import { settings } from '../settings';
 import { toast } from '../state';
 import { parseEnrollmentQr, SyncError, type QrEnrollmentPayload } from '../sync/RemoteSyncAdapter';
 import { joinDistrict, lastHeartbeatAt, leaveDistrict, syncStatus } from '../sync/runtime';
+import { boardSyncState, syncBoardsNow } from '../sync/boardSync';
 import { decodeQrImage } from '../sync/qr';
 
 function joinErrorMessage(err: unknown): string {
@@ -111,7 +112,22 @@ export function DistrictSection() {
           <dd>{new URL(info.api_base).host}</dd>
           <dt>{t('Last check-in')}</dt>
           <dd>{formatTime(lastHeartbeatAt.value ?? status.last_sync_at)}</dd>
+          {info.board_set && (
+            <>
+              <dt>{t('Boards updated')}</dt>
+              <dd>{formatTime(boardSyncState.value.lastAt)}</dd>
+              <dt>{t('Changes waiting to send')}</dt>
+              <dd>{boardSyncState.value.pending}</dd>
+            </>
+          )}
         </dl>
+        {info.board_set && (
+          <p style={{ margin: '8px 0' }}>
+            <button type="button" class="btn secondary sm" onClick={syncBoardsNow} disabled={boardSyncState.value.syncing}>
+              {boardSyncState.value.syncing ? t('Syncing boards…') : t('Sync boards now')}
+            </button>
+          </p>
+        )}
         <p class="hint" style={{ margin: '8px 0 10px', lineHeight: 1.5 }}>
           {t('Shared with the district: boards, pictures added to buttons, and tablet health such as battery. Speech, messages and About me stay on this tablet.')}
         </p>

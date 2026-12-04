@@ -441,7 +441,6 @@ function normLang(l: string): string {
 const NOVELTY_VOICES =
   /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
 
-/** Higher is better. Prefers the exact region, then natural-sounding voices, and avoids novelty voices. */
 export function voiceQuality(v: VoiceInfo, lang?: string): number {
   let score = 0;
   const name = v.name;
@@ -1732,11 +1731,6 @@ function isAndroidApp(): boolean {
   return !!cap?.isNativePlatform?.() && cap?.getPlatform?.() === 'android';
 }
 
-/**
- * The Android app's web view has no speech voices of its own, so speech goes through
- * the phone's text-to-speech engine (usually Google's), which has natural voices for
- * every language BridgeAAC supports.
- */
 async function speakWithAndroidVoice(
   chunks: Chunk[],
   processed: Processed,
@@ -1794,8 +1788,6 @@ export function speak(text: string, opts: SpeakOptions): void {
     const known = synthNow ? synthNow.getVoices().map(toInfo) : [];
     const voiceLang = langOfVoice(opts.settings.voiceURI, known);
     if (voiceLang && !sameLanguage(voiceLang, opts.lang)) {
-      // The chosen voice speaks another language than this board. Reading Spanish words
-      // with an English voice sounds wrong, so use the best voice for the board's language.
       opts = { ...opts, settings: { ...opts.settings, voiceURI: undefined } };
     }
   }

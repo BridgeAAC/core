@@ -245,7 +245,6 @@ export const PAGE_SETS: PageSetInfo[] = [
 
 const CORE_WORD: Partial<Record<string, string>> = { es: 'Núcleo', fr: 'Base', de: 'Kern', pt: 'Núcleo', it: 'Base', ar: 'الأساسية', zh: '核心', hi: 'मूल', tl: 'Core' };
 
-/** Board names stay recognisable in every language; only "Core" is translated. */
 export function starterName(size: PageSetSize, locale = 'en'): string {
   const lang = normalizeLangCode(locale);
   if (size === 50) return `ARASAAC ${CORE_WORD[lang] ?? 'Core'} 50`;

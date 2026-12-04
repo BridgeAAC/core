@@ -36,6 +36,7 @@ import { createStarterVocabulary, type PageSetSize } from './data/starter';
 import { ensureButtonImage } from './data/icons';
 import { putAssets } from './store/db';
 import { importAnyFile } from './io/detect';
+import { isSecureBackup } from './io/secureBackup';
 import type { ImportResult } from './model';
 
 
@@ -112,6 +113,7 @@ export function toast(
   setTimeout(() => (toasts.value = toasts.value.filter((t) => t.id !== id)), ms);
 }
 
+export const pendingRestore = signal<{ name: string; bytes: Uint8Array } | null>(null);
 export const pinRequest = signal<{ run: () => void } | null>(null);
 export function requireUnlock(run: () => void): void {
   if (!settings.value.pin) run();
@@ -180,7 +182,7 @@ export async function boot(): Promise<void> {
   }
 }
 
-function whenIdle(run: () => void): void {
+export function whenIdle(run: () => void): void {
   const w = globalThis as typeof globalThis & {
     requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
   };
@@ -196,6 +198,7 @@ export async function refreshVocabList(): Promise<void> {
 }
 
 export async function openVocab(id: ID): Promise<void> {
+  if (savePending) await flushSave();
   const v = await loadVocab(id);
   if (!v) throw new Error(t("That vocabulary could not be found."));
   batch(() => {
@@ -203,8 +206,7 @@ export async function openVocab(id: ID): Promise<void> {
     pageId.value = v.homePageId;
     backStack.value = [];
     form.value = FORM_DEFAULT;
-    undoStack = [];
-    redoStack = [];
+    clearUndo();
     mode.value = 'use';
     editTarget.value = null;
     movingButton.value = null;
@@ -221,6 +223,7 @@ export async function openVocab(id: ID): Promise<void> {
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
+let savePending = false;
 let undoStack: Vocabulary[] = [];
 let redoStack: Vocabulary[] = [];
 export const undoDepth = signal(0);
@@ -228,23 +231,80 @@ export const redoDepth = signal(0);
 
 function scheduleSave(): void {
   clearTimeout(saveTimer);
+  savePending = true;
   saveTimer = setTimeout(() => void flushSave(), 350);
 }
 
 export async function flushSave(): Promise<void> {
   clearTimeout(saveTimer);
+  savePending = false;
   const v = vocab.value;
   if (!v) return;
   try {
-    await saveVocab(v);
+    if (!(await saveVocab(v))) warnNotSaved();
     const idx = vocabList.value.findIndex((s) => s.id === v.id);
     const next = [...vocabList.value];
     if (idx >= 0) next[idx] = summarize(v);
     else next.unshift(summarize(v));
     vocabList.value = next;
+    afterSave?.(v);
   } catch (e) {
-    toast('Could not save changes: ' + (e instanceof Error ? e.message : String(e)), 'error');
+    savePending = true;
+    toast(t("Couldn't save changes on this device. Export a backup so you don't lose them."), 'error', undefined, 9000);
+    console.error(e);
   }
+}
+
+let warnedNotSaved = false;
+function warnNotSaved(): void {
+  if (warnedNotSaved) return;
+  warnedNotSaved = true;
+  toast(t("Couldn't save changes on this device. Export a backup so you don't lose them."), 'error', undefined, 9000);
+}
+
+type EditGuard = (prev: Vocabulary, next: Vocabulary) => string | null;
+let editGuard: EditGuard | null = null;
+let afterSave: ((v: Vocabulary) => void) | null = null;
+
+export function setEditGuard(fn: EditGuard | null): void {
+  editGuard = fn;
+}
+
+export function setAfterSave(fn: ((v: Vocabulary) => void) | null): void {
+  afterSave = fn;
+}
+
+function clearUndo(): void {
+  undoStack = [];
+  redoStack = [];
+  undoDepth.value = 0;
+  redoDepth.value = 0;
+}
+
+export async function applySyncedVocabulary(v: Vocabulary): Promise<void> {
+  if (vocab.value?.id === v.id) {
+    batch(() => {
+      vocab.value = v;
+      clearUndo();
+      ensurePageExists();
+      const target = editTarget.value;
+      if (target && !v.pages.some((p) => p.id === target.pageId)) editTarget.value = null;
+    });
+    await flushSave();
+    return;
+  }
+  await saveVocab(v);
+  await refreshVocabList();
+}
+
+if (typeof document !== 'undefined') {
+  const saveNow = () => {
+    if (savePending) void flushSave();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) saveNow();
+  });
+  window.addEventListener('pagehide', saveNow);
 }
 
 export function commit(fn: (v: Vocabulary) => Vocabulary): void {
@@ -252,6 +312,11 @@ export function commit(fn: (v: Vocabulary) => Vocabulary): void {
   if (!v) return;
   const next = fn(v);
   if (next === v) return;
+  const blocked = editGuard?.(v, next);
+  if (blocked) {
+    toast(blocked, 'error');
+    return;
+  }
   undoStack.push(v);
   if (undoStack.length > 60) undoStack.shift();
   redoStack = [];
@@ -369,7 +434,6 @@ export function resolveButton(b: Button, f: number = form.value): ResolvedButton
   };
 }
 
-/** Full language tag for speech, so "es" asks for Latin American Spanish rather than any voice. */
 function speechLang(locale?: string): string {
   if (locale && /^[a-z]{2,3}[-_][A-Za-z]{2,4}$/.test(locale.trim())) return locale.trim().replace('_', '-');
   return getLanguageInfo(locale).bcp47;
@@ -474,6 +538,7 @@ export function insertIntoMessage(
   message.value = insertText(message.value, text, {
     ...opts,
     autoCapitalize: settings.value.autoCapitalize,
+    lang: normalizeLangCode(vocab.value?.locale ?? 'en'),
   });
 }
 
@@ -599,14 +664,18 @@ export function runActions(r: ResolvedButton, _source?: Button): void {
         );
         break;
       case 'copy':
-        void navigator.clipboard?.writeText(message.value).then(() => toast(t("Copied"), 'success'));
+        void navigator.clipboard
+          ?.writeText(message.value)
+          .then(() => toast(t("Copied"), 'success'))
+          .catch(() => toast(t("Couldn't copy"), 'error'));
         break;
       case 'share':
         if (navigator.share) void navigator.share({ text: message.value }).catch(() => undefined);
         else {
           void navigator.clipboard
             ?.writeText(message.value)
-            .then(() => toast(t("Copied (sharing not available)"), 'info'));
+            .then(() => toast(t("Copied (sharing not available)"), 'info'))
+            .catch(() => undefined);
         }
         break;
       case 'saveMessage':
@@ -677,6 +746,12 @@ export async function importBoardFile(
 }
 
 export async function importBoardFileWithToasts(file: { name: string; bytes: Uint8Array }): Promise<void> {
+  if (isSecureBackup(file.bytes)) {
+    requireUnlock(() => {
+      pendingRestore.value = file;
+    });
+    return;
+  }
   toast(t("Opening {0}…", file.name), 'info');
   try {
     const res = await importBoardFile(file);

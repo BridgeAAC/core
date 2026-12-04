@@ -10,6 +10,7 @@ import {
   mode,
   movingButton,
   panel,
+  pendingRestore,
   pinRequest,
   redo,
   requireUnlock,
@@ -17,6 +18,7 @@ import {
   toasts,
   undo,
   vocab,
+  whenIdle,
 } from '../state';
 import { settings } from '../settings';
 import {
@@ -28,15 +30,19 @@ import {
 import { getLanguageInfo, resolveActiveLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Board } from './Board';
-import { ButtonEditorModal } from './ButtonEditorModal';
-import { VocabModal } from './VocabModal';
-import { PagesModal, PageSettingsModal } from './PagesModal';
-import { SettingsModal } from './SettingsModal';
-import { MessagesModal } from './MessagesModal';
 import { KeyboardModal } from './KeyboardModal';
 import { InstallModal } from './InstallModal';
-import { ToolsModal } from './ToolsModal';
-import { PageSetModal } from './PageSetModal';
+import { lazyView, preloadViews } from './lazy';
+
+const ButtonEditorModal = lazyView(() => import('./ButtonEditorModal').then((m) => m.ButtonEditorModal));
+const VocabModal = lazyView(() => import('./VocabModal').then((m) => m.VocabModal));
+const PagesModal = lazyView(() => import('./PagesModal').then((m) => m.PagesModal));
+const PageSettingsModal = lazyView(() => import('./PagesModal').then((m) => m.PageSettingsModal));
+const SettingsModal = lazyView(() => import('./SettingsModal').then((m) => m.SettingsModal));
+const MessagesModal = lazyView(() => import('./MessagesModal').then((m) => m.MessagesModal));
+const RestoreModal = lazyView(() => import('./RestoreModal').then((m) => m.RestoreModal));
+const ToolsModal = lazyView(() => import('./ToolsModal').then((m) => m.ToolsModal));
+const PageSetModal = lazyView<{ isOnboarding?: boolean }>(() => import('./PageSetModal').then((m) => m.PageSetModal));
 
 function PinModal() {
   const req = pinRequest.value;
@@ -50,7 +56,7 @@ function PinModal() {
     if (checking) return;
     const wait = lockoutSeconds('pin');
     if (wait) {
-      setErr(`Too many tries. Wait ${wait} seconds.`);
+      setErr(t('Too many tries. Wait {0} seconds.', wait));
       return;
     }
     setChecking(true);
@@ -65,7 +71,7 @@ function PinModal() {
     } else {
       const locked = recordFailedAttempt('pin');
       setEntered('');
-      setErr(locked ? `Too many tries. Wait ${locked} seconds.` : "That's not the PIN.");
+      setErr(locked ? t('Too many tries. Wait {0} seconds.', locked) : t("That's not the PIN."));
     }
   }
 
@@ -120,6 +126,9 @@ function PinModal() {
 function closeTopOverlay(): boolean {
   if (pinRequest.value) {
     pinRequest.value = null;
+  } else if (pendingRestore.value) {
+    if (document.querySelector('[data-restoring]')) return true;
+    pendingRestore.value = null;
   } else if (editTarget.value) {
     editTarget.value = null;
   } else if (movingButton.value) {
@@ -137,6 +146,7 @@ function closeTopOverlay(): boolean {
 function overlayKey(): string {
   return [
     pinRequest.value ? 'pin' : '',
+    pendingRestore.value ? 'restore' : '',
     editTarget.value ? 'edit' : '',
     movingButton.value ? 'move' : '',
     keyboardOpen.value ? 'kb' : '',
@@ -164,7 +174,7 @@ export function App() {
   const dir = getLanguageInfo(lang).dir;
 
   useEffect(() => {
-    void boot();
+    void boot().then(() => whenIdle(() => void preloadViews()));
   }, []);
 
   useEffect(() => {
@@ -331,6 +341,7 @@ export function App() {
       )}
       <KeyboardModal />
       {editTarget.value && <ButtonEditorModal />}
+      {pendingRestore.value && <RestoreModal />}
       <PinModal />
 
       <div class="toast-stack" aria-live="polite">

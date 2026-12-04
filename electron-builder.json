@@ -3,7 +3,7 @@
   "appId": "org.bridgeaac.app",
   "productName": "BridgeAAC",
   "copyright": "Copyright © BridgeAAC Contributors (bridgeaac.org)",
-  "electronVersion": "35.0.0",
+  "electronVersion": "45.6.1",
   "npmRebuild": false,
   "directories": {
     "output": "release"

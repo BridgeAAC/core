@@ -1,0 +1,50 @@
+# Changelog
+
+## 1.1.1 (December 2026)
+
+### Fixed
+
+- **Switch scanning:** choosing the wrong row no longer traps you in it. After one pass through the row's buttons, scanning goes back to the rows.
+- **Switch scanning:** after moving to another board, guided paths, click sounds and the repeat-press filter work again. New switch keys apply as soon as you set them.
+- **Italian:** automatic capitals no longer change the article "i" to "I". The pronoun "I" is now capitalized only on English boards.
+- **Erase all data** works after iOS drops the database connection in the background. Before, it could finish without erasing anything.
+- Deleting a board or picture after the app was in the background could fail silently, and the board came back.
+- Copying the message now says so if copying isn't allowed.
+- **Desktop:** a board opened by double-click while the app was starting could be lost. It now opens once the app is ready.
+- **Desktop (Windows, Linux):** opening a board while BridgeAAC is running opens it in the running app instead of a second copy.
+- **Desktop (Mac):** clicking the Dock icon after closing the window opens it again.
+- **Desktop:** photos and sounds are served with the right file types.
+
+### Security
+
+- The desktop app now runs on Electron 45.6.1 (was 35.0.0), with current Chromium security fixes.
+- The online voice relay accepts requests only from BridgeAAC itself.
+- Dependency updates: sql.js 1.17, Vite 8.4, Vitest 5.1.2. `npm audit` reports no known vulnerabilities.
+
+## 1.1.0 (November 2026)
+
+### New
+
+- **Encrypted backup** (Settings → Privacy). One locked file with everything: boards, photos, recordings, phrases, planner, moods, About me, notes and settings. Keep it in your own cloud storage and open it on any device with your recovery code. Adding a backup never deletes anything, and keeps both copies of a board that changed on two devices. Nothing is sent to BridgeAAC. See [docs/encrypted-backup.md](docs/encrypted-backup.md).
+- **District board sync.** A tablet that joined a district now receives its boards, and edits made on the tablet go back to staff. It works offline and catches up later. Two people editing different buttons never conflict; for the same button the later edit wins.
+- **Locked boards.** Pages or boards a district locked can't be changed on the tablet, and the app says why.
+- **Settings → Privacy → School district** shows when boards last updated, how many changes are waiting, and a **Sync boards now** button.
+- All new text is translated into all 10 languages, including PIN messages that were only in English.
+
+### Fixed
+
+- Editing a board and quickly switching to another could lose the edit.
+- Closing the app right after an edit could lose it. Unsaved changes are now written when the app goes to the background.
+- A failed save was silent. The app now warns you.
+- After iOS dropped the database connection in the background, saves failed until the app restarted. The app now reconnects.
+- Undo stayed available after switching boards.
+- Word prediction crashed after words such as "constructor".
+- Words from one language showed up in another language's predictions.
+
+### Faster
+
+- Boards are stored once instead of twice, so saving no longer blocks the screen and startup no longer parses a second copy.
+- Pictures are no longer all kept in memory.
+- Less code to load at startup: settings, tools and editors load just after the board appears. They're still available offline.
+- The speech cache and learned words are capped. They used to grow forever.
+- Pictures that failed to download are retried once a minute, not on every redraw.

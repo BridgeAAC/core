@@ -12,17 +12,29 @@ const MIME_TYPES = {
   '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json',
 };
 
 let mainWindow = null;
 let pendingFilePath = null;
+let rendererReady = false;
+let serverPort = 0;
+let launchArgsUsed = false;
 
 function extractFileArg(argv) {
   for (const arg of argv.slice(1)) {
     if (arg.startsWith('-')) continue;
-    if (/\.(ce|c4v|wf|obf|obz|bridge)$/i.test(arg) && fs.existsSync(arg)) {
+    if (/\.(ce|c4v|wf|obf|obz|bridge|bridgebackup)$/i.test(arg) && fs.existsSync(arg)) {
       return path.resolve(arg);
     }
   }
@@ -31,8 +43,9 @@ function extractFileArg(argv) {
 
 function sendFileToRenderer(filePath) {
   if (!filePath || !fs.existsSync(filePath)) return;
-  if (!mainWindow || mainWindow.isDestroyed()) {
+  if (!mainWindow || mainWindow.isDestroyed() || !rendererReady) {
     pendingFilePath = filePath;
+    if (app.isReady() && (!mainWindow || mainWindow.isDestroyed())) void createWindow();
     return;
   }
   try {
@@ -66,7 +79,7 @@ function readBody(req, limit) {
 
 async function handleTts(req, res, port) {
   const origin = req.headers.origin;
-  if (req.method !== 'POST' || (origin && origin !== `http://127.0.0.1:${port}`)) {
+  if (req.method !== 'POST' || origin !== `http://127.0.0.1:${port}`) {
     res.writeHead(403, NO_STORE);
     res.end();
     return;
@@ -130,7 +143,9 @@ function startLocalServer(distDir) {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
         'X-Content-Type-Options': 'nosniff',
       });
-      fs.createReadStream(filePath).pipe(res);
+      fs.createReadStream(filePath)
+        .on('error', () => res.destroy())
+        .pipe(res);
     });
 
     server.listen(0, '127.0.0.1', () => {
@@ -140,9 +155,22 @@ function startLocalServer(distDir) {
   });
 }
 
-async function createWindow() {
+let creating = null;
+
+function createWindow() {
+  if (!creating) {
+    creating = openWindow().finally(() => {
+      creating = null;
+    });
+  }
+  return creating;
+}
+
+async function openWindow() {
   const distDir = path.join(__dirname, '..', 'dist');
-  const port = await startLocalServer(distDir);
+  if (!serverPort) serverPort = await startLocalServer(distDir);
+  const port = serverPort;
+  rendererReady = false;
 
   mainWindow = new BrowserWindow({
     width: 1280,
@@ -174,20 +202,24 @@ async function createWindow() {
     event.preventDefault();
     openOutside(url);
   });
+  mainWindow.webContents.on('did-start-loading', () => {
+    rendererReady = false;
+  });
   mainWindow.webContents.session.setPermissionRequestHandler((_wc, permission, callback) => {
     callback(permission === 'clipboard-sanitized-write');
   });
 
-  await mainWindow.loadURL(`http://127.0.0.1:${port}/`);
-
-  const initialFile = pendingFilePath || extractFileArg(process.argv);
-  if (initialFile) {
-    pendingFilePath = null;
-    setTimeout(() => sendFileToRenderer(initialFile), 600);
+  if (!launchArgsUsed) {
+    launchArgsUsed = true;
+    pendingFilePath = pendingFilePath || extractFileArg(process.argv);
   }
+
+  await mainWindow.loadURL(`http://127.0.0.1:${port}/`);
 }
 
-ipcMain.on('bridge:renderer-ready', () => {
+ipcMain.on('bridge:renderer-ready', (event) => {
+  if (!mainWindow || event.sender !== mainWindow.webContents) return;
+  rendererReady = true;
   if (pendingFilePath) {
     const f = pendingFilePath;
     pendingFilePath = null;
@@ -200,7 +232,24 @@ app.on('open-file', (event, filePath) => {
   sendFileToRenderer(filePath);
 });
 
-app.whenReady().then(createWindow);
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', (_event, argv) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+    }
+    const file = extractFileArg(argv);
+    if (file) sendFileToRenderer(file);
+  });
+
+  app.whenReady().then(createWindow);
+
+  app.on('activate', () => {
+    if (!mainWindow || mainWindow.isDestroyed()) void createWindow();
+  });
+}
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
