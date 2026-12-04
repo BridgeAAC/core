@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "8.0.2",
-    "@capacitor/core": "8.0.0",
+    "@capacitor/core": "9.0.0",
     "@diffusionstudio/vits-web": "^1.0.3",
     "@preact/preset-vite": "^2.10.6",
     "@preact/signals": "^2.11.4",
