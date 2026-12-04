@@ -1,0 +1,32 @@
+SCREEN RECORDING
+[Attach the recording, or paste a link to it here.] Recorded on [iPad model], iPadOS [version]. It starts at launch and shows the typical flow. BridgeAAC has no account registration, login, user-generated content shared between users, or paid content, so none of those appear.
+
+1. PURPOSE AND AUDIENCE
+BridgeAAC is a free augmentative and alternative communication (AAC) app. It gives a voice to children and adults who can't rely on speech, such as autistic people and people with cerebral palsy, apraxia, ALS or aphasia. The user taps picture buttons to build a sentence, and the app speaks it aloud. Most AAC apps cost hundreds of dollars; BridgeAAC is free, with no ads, accounts, purchases or tracking, and it works fully offline. It's open source (MIT) and made by an individual developer, not a company.
+
+2. HOW TO USE IT (no login or setup needed)
+- Launch: the app opens straight to a communication board. Choose a board size if asked.
+- Speak: tap "I", "want", "more". The words appear in the message bar. Tap the message bar to speak it.
+- Folders: tap Food or Feelings to open more words. Tap Home to go back.
+- Settings (gear icon) > Speech: pick a voice. Under "Piper voices", tap Download on "Joe" (about 60 MB) to get a natural voice that runs on the device. Speech then works in Airplane Mode.
+- Edit: tap Edit to change a button's label, color or picture, or add a photo from the camera or library.
+- Tools: a visual daily planner, mood check-in, games and an "About me" page.
+- Import (optional): a sample board is at https://bridgeaac.org/samples/snack-time.obf. Save it to Files, then open it with BridgeAAC (or Settings > Vocabularies > Import).
+- Settings > Privacy > Erase All Local Data deletes everything on the device.
+
+3. EXTERNAL SERVICES
+The app has no login, payment, analytics, advertising or AI services. Speech is made on the device by Apple's AVSpeechSynthesizer or by the bundled offline Piper engine. The app only goes online for:
+- Natural voice downloads, only when the user taps Download: voice model data files from BridgeAAC's server (voices.bridgeaac.org), with Hugging Face, GitHub, jsDelivr, cdnjs and unpkg as backups. These are voice data (neural network weights), not code. The speech engine itself ships inside the app binary and is never downloaded.
+- ARASAAC (arasaac.org), the pictogram library of the Government of Aragón: pictures on the optional ARASAAC board are downloaded once by number, and symbol search is off unless the user turns it on.
+No personal data is collected. Privacy policy: https://bridgeaac.org/privacy
+
+4. REGIONS
+The app works the same in every region. The interface and starter vocabularies are available in 10 languages (English, Spanish, French, German, Portuguese, Italian, Arabic, Chinese, Hindi and Tagalog), chosen by the user.
+
+5. REGULATION AND THIRD-PARTY MATERIAL
+BridgeAAC is communication software, not a medical device. It makes no diagnostic or treatment claims, and the app and website state that it doesn't replace a speech-language pathologist (https://bridgeaac.org/terms). Third-party material is used under its licenses, with credit in Settings and at https://github.com/BridgeAAC/core/blob/main/THIRD-PARTY-NOTICES.md:
+- ARASAAC pictograms: CC BY-NC-SA 4.0. The app is free and non-commercial, and gives the required credit.
+- Voices: Piper voice models under their published licenses (public domain, CC0, CC BY 4.0, CC BY-NC-SA 4.0 and others), listed with their sources.
+- The app's own code and its 770+ built-in symbols are original and MIT licensed.
+
+Contact: hello@kashcotton.com

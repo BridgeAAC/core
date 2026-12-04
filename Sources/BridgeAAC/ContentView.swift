@@ -304,6 +304,19 @@ final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
         return matched
     }
 
+    static let bundledEngineFiles: Set<String> = ["ort-wasm-simd.wasm", "piper_phonemize.wasm", "piper_phonemize.data"]
+
+    static func isEngineCode(_ name: String) -> Bool {
+        name.hasSuffix(".wasm") || name.hasSuffix(".data")
+    }
+
+    static func bundledEngineURL(_ name: String) -> URL? {
+        guard bundledEngineFiles.contains(name),
+              let root = locateWebBundleRoot() else { return nil }
+        let url = root.appendingPathComponent("piper-engine").appendingPathComponent(name)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
     static func safeFileURL(in directory: URL, filename: String) -> URL? {
         guard let safeName = safePiperFileName(filename) else { return nil }
         let dirCanonical = directory.standardizedFileURL
@@ -429,6 +442,17 @@ final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
             }
             let payload = (try? JSONSerialization.data(withJSONObject: validModels)) ?? Data("[]".utf8)
             sendData(payload, mime: "application/json; charset=utf-8", url: url, task: task)
+            return
+        }
+
+        if Self.isEngineCode(safeName) {
+            guard let bundled = Self.bundledEngineURL(safeName),
+                  let data = try? Data(contentsOf: bundled, options: .mappedIfSafe) else {
+                sendStatus(404, url: url, task: task)
+                return
+            }
+            let mime = Self.mimeTypes[bundled.pathExtension.lowercased()] ?? "application/octet-stream"
+            sendData(data, mime: mime, url: url, task: task)
             return
         }
 
@@ -716,6 +740,15 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
     }
 
     private func downloadPiperFileNative(reqId: String, filename: String, urls: [String], minSize: Int) {
+        if BridgeBundleSchemeHandler.isEngineCode(filename) {
+            if let bundled = BridgeBundleSchemeHandler.bundledEngineURL(filename),
+               let size = (try? FileManager.default.attributesOfItem(atPath: bundled.path)[.size]) as? Int {
+                emitPiperDownloadEvent(reqId: reqId, ok: true, size: size, error: nil)
+            } else {
+                emitPiperDownloadEvent(reqId: reqId, ok: false, size: 0, error: "Engine files ship with the app and are never downloaded")
+            }
+            return
+        }
         guard !filename.contains("/"),
               !filename.contains("\\"),
               !filename.contains(".."),
@@ -832,8 +865,6 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
         return p == "fil" ? "tl" : p
     }
 
-    /// The best installed voice for a language: the exact region first, then premium and
-    /// enhanced voices over compact ones, never a novelty voice such as Eddy or Grandma.
     private static func bestVoice(for lang: String) -> AVSpeechSynthesisVoice? {
         let wanted = lang.replacingOccurrences(of: "_", with: "-").lowercased()
         let prefix = languagePrefix(lang)

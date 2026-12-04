@@ -18,6 +18,12 @@
 - The "amy", "hfc female", "hfc male", "riccardo", "kareem" and "huayan" voices stay in the free app for personal use. Their licenses are non-commercial or unclear, so they're turned off on devices that join a school district. If one of them was selected, the device switches to its default voice.
 - Voices now download from BridgeAAC's own server, `voices.bridgeaac.org`, so a tablet doesn't need to contact a third party. Hugging Face and public CDNs are used only if it can't be reached. Every file on the server is pinned to an exact checksum.
 
+### iPhone and iPad
+
+- The offline speech engine now ships inside the app. Only voice data is ever downloaded, never code.
+- The App Store version no longer shows links to other platforms or beta programs, and hides the school district and online speech settings, which aren't available there yet.
+- New sample board for trying an import: [snack-time.obf](https://bridgeaac.org/samples/snack-time.obf).
+
 ### Fixed
 
 - **Settings → Voice download server → Test** checked for a file no voice server has, so it always failed. It now checks the same paths the app downloads from.

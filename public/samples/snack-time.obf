@@ -1,0 +1,112 @@
+{
+  "format": "open-board-0.1",
+  "id": "sample-snack-time",
+  "locale": "en",
+  "name": "Snack Time (sample)",
+  "description_html": "A sample board for trying BridgeAAC's import.",
+  "license": {
+    "type": "CC0",
+    "copyright_notice_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author_name": "BridgeAAC"
+  },
+  "buttons": [
+    {
+      "id": "b1",
+      "label": "I",
+      "background_color": "#fff59d",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b2",
+      "label": "want",
+      "background_color": "#a5d6a7",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b3",
+      "label": "more",
+      "background_color": "#90caf9",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b4",
+      "label": "finished",
+      "background_color": "#90caf9",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b5",
+      "label": "help",
+      "background_color": "#a5d6a7",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b6",
+      "label": "crackers",
+      "background_color": "#ffcc80",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b7",
+      "label": "apple",
+      "background_color": "#ffcc80",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b8",
+      "label": "juice",
+      "background_color": "#ffcc80",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b9",
+      "label": "water",
+      "background_color": "#ffcc80",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b10",
+      "label": "yes",
+      "background_color": "#f48fb1",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b11",
+      "label": "no",
+      "background_color": "#ef9a9a",
+      "border_color": "#555555"
+    },
+    {
+      "id": "b12",
+      "label": "thank you",
+      "background_color": "#f48fb1",
+      "border_color": "#555555"
+    }
+  ],
+  "grid": {
+    "rows": 3,
+    "columns": 4,
+    "order": [
+      [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      [
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      [
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ]
+    ]
+  },
+  "images": [],
+  "sounds": []
+}

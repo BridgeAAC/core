@@ -230,6 +230,7 @@ export function InstallModal() {
             </a>
           </div>
 
+          {!storeApp && (
           <div class="tab-strip" style={{ marginBottom: '14px' }}>
             <button
               type="button"
@@ -267,8 +268,9 @@ export function InstallModal() {
               {t("Linux & Chromebook")}
             </button>
           </div>
+          )}
 
-          {platformTab === 'ios' && (
+          {!storeApp && platformTab === 'ios' && (
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("iPad and iPhone")}</strong>
@@ -321,7 +323,7 @@ export function InstallModal() {
             </div>
           )}
 
-          {platformTab === 'android' && (
+          {!storeApp && platformTab === 'android' && (
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("Android")}</strong>
@@ -379,7 +381,7 @@ export function InstallModal() {
             </div>
           )}
 
-          {platformTab === 'windows' && (
+          {!storeApp && platformTab === 'windows' && (
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("Windows")}</strong>
@@ -439,7 +441,7 @@ export function InstallModal() {
             </div>
           )}
 
-          {platformTab === 'mac' && (
+          {!storeApp && platformTab === 'mac' && (
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("Mac")}</strong>
@@ -491,7 +493,7 @@ export function InstallModal() {
             </div>
           )}
 
-          {platformTab === 'linux' && (
+          {!storeApp && platformTab === 'linux' && (
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("Linux")}</strong>

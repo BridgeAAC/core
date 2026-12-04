@@ -330,6 +330,9 @@ async function S(e, m) {
         }
       }
     } catch {}
+    if (/\\.(wasm|data)$/.test(fileName)) {
+      throw new Error("Speech engine files ship with the iOS app and are never downloaded");
+    }
   }
   let lastErr = null;
   for (const targetUrl of candidates) {

@@ -1303,10 +1303,11 @@ export function SettingsModal() {
 
               <BackupSection />
 
-              <DistrictSection />
+              {!storeApp && <DistrictSection />}
 
               <div class="section-box">
                 <strong>{t("Online features")}</strong>
+                {!storeApp && (
                 <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginTop: '8px' }}>
                   <input
                     type="checkbox"
@@ -1320,6 +1321,7 @@ export function SettingsModal() {
                     <strong>{t("Online speech")}</strong>{t(". What's spoken goes to Google's text-to-speech service.")}
                   </span>
                 </label>
+                )}
                 <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginTop: '8px' }}>
                   <input
                     type="checkbox"
