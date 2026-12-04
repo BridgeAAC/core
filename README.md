@@ -170,3 +170,6 @@ If you're a parent, caregiver, teacher, or SLP and something is broken or gettin
 - **No 911 / emergency calling:** BridgeAAC cannot dial emergency services. Always keep a regular phone available.
 - **Trademarks:** WordPower™ is a trademark of Inman Innovations, Inc. SymbolStix® is a trademark of n2y LLC. File extensions like `.ce`, `.c4v`, `.wf`, and `.obf` are only mentioned for importing user-owned backups. BridgeAAC is an independent project and is not affiliated with PRC-Saltillo, Inman Innovations, n2y, or Apple.
 - **Warranty:** Provided as-is under the **[MIT License](LICENSE)** with no warranty. See **[DISCLAIMER.md](DISCLAIMER.md)** for full details.
+- **Pictures and voices:** The pictographic symbols used are the property of the Government of Aragón and have been created by Sergio Palao for ARASAAC (https://arasaac.org), that distribute them under Creative Commons License BY-NC-SA. Voices and libraries are credited in **[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)**.
+- **Name and logo:** BridgeAAC™ and its logo are trademarks. The MIT License covers the code, not the name; see **[TRADEMARKS.md](TRADEMARKS.md)**.
+- **Terms and privacy:** **[Terms of Use](https://bridgeaac.org/terms)** and **[Privacy Policy](https://bridgeaac.org/privacy)**. Contributions follow **[CONTRIBUTING.md](CONTRIBUTING.md)**.

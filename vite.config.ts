@@ -66,6 +66,8 @@ function bridgeTtsPlugin(): Plugin {
       req.url = '/about/index.html' + query;
     } else if (pathname === '/privacy' || pathname === '/privacy/') {
       req.url = '/privacy.html' + query;
+    } else if (pathname === '/terms' || pathname === '/terms/') {
+      req.url = '/terms.html' + query;
     }
     next();
   };
