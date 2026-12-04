@@ -152,7 +152,7 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
-          sed -i -E 's/(compileSdkVersion|targetSdkVersion) = [0-9]+/\1 = 36/' android/variables.gradle
+          perl -pi -e 's/((?:compileSdkVersion|targetSdkVersion) = )(\d+)/$1 . ($2 < 36 ? 36 : $2)/e' android/variables.gradle
           grep -E "compileSdkVersion|targetSdkVersion" android/variables.gradle
           cp -r resources/android/res/. android/app/src/main/res/
           VERSION_NAME=$(node -p "require('./package.json').version")
