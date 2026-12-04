@@ -2,6 +2,8 @@
 
 ## 1.1.1 (December 2026)
 
+BridgeAAC is free forever, with no paywalls, ads or paid version. A separate, paid service for school districts, BridgeAAC Cloud, is in development. It never takes anything away from the free app.
+
 ### Fixed
 
 - **Switch scanning:** choosing the wrong row no longer traps you in it. After one pass through the row's buttons, scanning goes back to the rows.

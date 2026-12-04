@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/icon.svg" alt="BridgeAAC Logo" width="80" height="80" />
   <h1>BridgeAAC</h1>
-  <p><strong>A free, open-source AAC app that works offline.</strong></p>
+  <p><strong>A free-forever, open-source AAC app that works offline.</strong></p>
   <p>
     Opens <code>.obf</code>, <code>.obz</code>, <code>.bridge</code>, <code>.ce</code>, <code>.c4v</code>, and <code>.wf</code> boards. No accounts, no ads, no tracking.
   </p>
@@ -135,6 +135,18 @@ npm run build      # production PWA build into dist/
 GitHub Actions handles CI/CD automatically:
 - `.github/workflows/ci-deploy.yml` runs typecheck, tests, and builds/deploys the web app to Cloudflare Pages (`bridgeaac.org`).
 - `.github/workflows/build-apps.yml` builds desktop installers and the Android APK and updates GitHub Releases on pushes to `main` and `v*` tags.
+
+---
+
+## Free forever
+
+The BridgeAAC app is free forever: every feature, on every device, with no paywalls, ads, subscriptions or "pro" version. It stays open source under the MIT License.
+
+## For school districts
+
+I'm also working on **BridgeAAC Cloud**, a separate service that helps school districts manage boards across many tablets. SLPs and teachers edit boards from a web dashboard, and the changes reach students' tablets. It's still in development, and it will be a paid, closed-source product for districts.
+
+That doesn't change the app. Families, teachers and therapists keep the full app for free, and nothing is ever taken out of the free app to sell to districts. If your district is interested, email **[support@bridgeaac.org](mailto:support@bridgeaac.org)**.
 
 ---
 

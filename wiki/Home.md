@@ -8,6 +8,8 @@
 > **A Personal Mission**: Built by a 15-year-old developer for his 16-year-old sister who relies on an iPad for an AAC device to speak. Every individual deserves an autonomous, dignified voice without having to pay thousands of dollars for proprietary hardware, software licenses, or locked ecosystems. 
 >
 > **100% Free** &bull; **Open Source (MIT)** &bull; **Completely Offline** &bull; **Zero Subscriptions or Tracking**
+>
+> **Free forever.** The app will never have paywalls, ads or a paid version. A separate, paid and closed-source service for school districts, **BridgeAAC Cloud**, is in development. It never takes anything away from the free app.
 
 ---
 
