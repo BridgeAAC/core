@@ -1,7 +1,8 @@
 const d: Record<string, string> = {
+ "Free for personal use. Turned off on school devices.": "Kostenlos für den privaten Gebrauch. Auf Schulgeräten ausgeschaltet.",
+ "Turned off on school devices because its license allows personal use only.": "Auf Schulgeräten ausgeschaltet, weil ihre Lizenz nur den privaten Gebrauch erlaubt.",
  "Warm US English female neural voice.": "Warme weibliche neuronale Stimme auf US-Englisch.",
  "Italian female neural voice.": "Weibliche neuronale Stimme auf Italienisch.",
- "No longer offered for download because of its license. It keeps working on this device.": "Wegen ihrer Lizenz nicht mehr zum Herunterladen verfügbar. Sie funktioniert auf diesem Gerät weiter.",
  " [download below first]": " [zuerst unten herunterladen]",
  " [offline neural — ready]": " [neuronal offline — bereit]",
  " [offline]": " [offline]",

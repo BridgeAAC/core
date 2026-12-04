@@ -15,7 +15,7 @@ The pictographic symbols used are the property of the Government of Aragón and 
 
 ## Voices
 
-Natural voices are downloaded only when you choose them. Each voice model was trained on a recorded speech dataset, and the dataset's license applies to the voice. Every voice offered for download allows commercial use.
+Natural voices are downloaded only when you choose them. Each voice model was trained on a recorded speech dataset, and the dataset's license applies to the voice. The voices in the first table allow any use.
 
 | Voice | Dataset | License |
 |---|---|---|
@@ -32,7 +32,17 @@ Natural voices are downloaded only when you choose them. Each voice model was tr
 
 Some voices were fine-tuned from a base model. The "joe", "ald", "davefx" and "thorsten" voices start from the "rdh" model (CC0). The "alba", "siwis", "faber" and "paola" voices start from the "hifi_tts_92" model, which uses the voice of reader 92 of the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) by NVIDIA Corporation, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Earlier versions offered the "amy", "hfc female", "hfc male", "riccardo", "kareem" and "huayan" voices. Their licenses are non-commercial or unclear, so they are no longer offered. A copy already downloaded to a device keeps working there.
+These voices are offered for personal use only. Their training data is licensed for non-commercial use, or its license isn't stated, so the app turns them off on devices managed by a school or district:
+
+| Voice | Dataset | License |
+|---|---|---|
+| English (US), "hfc female" and "hfc male" | Hi-Fi-CAPTAIN, NICT | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial) |
+| English (US), "amy" | Mycroft mimic3-voices | Not stated in the model card |
+| Italian, "riccardo" | M-AILABS speech dataset | Not stated in the model card |
+| Arabic, "kareem" | arabicttstrain | Not stated in the model card |
+| Chinese, "huayan" | HuaYan_TTS | Unknown |
+
+The "hfc male", "kareem" and "huayan" voices were fine-tuned from the Piper "lessac" voice, whose dataset is licensed for non-commercial research.
 
 Voice models are from [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) and run with [Piper](https://github.com/rhasspy/piper) through [@diffusionstudio/vits-web](https://github.com/diffusionstudio/vits-web) (MIT) and [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT). Piper turns text into sounds with [piper-phonemize](https://github.com/rhasspy/piper-phonemize) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng), which is licensed under the [GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html). It is downloaded with the voices as `piper_phonemize.wasm` and `piper_phonemize.data`, and its source code is at the eSpeak NG link.
 

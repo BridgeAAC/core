@@ -2,9 +2,9 @@
 
 This server hosts unchanged copies of voice models and speech engine files for the free BridgeAAC app. Every file is listed in `files.tsv` with its source and SHA-256 checksum. Each voice folder also contains the original `MODEL_CARD`.
 
-All files here may be used commercially. Attribution is given below.
+The voices fall into two groups. Voices in the first table may be used for any purpose, including commercially. Voices in the second table are offered only for personal, non-commercial use in the free app, and the app turns them off on devices managed by a school or district. Nothing here is sold, and no fee is charged to download any file.
 
-## Voices
+## Voices for any use
 
 Voice models are from [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices), commit `9642c3d66c983be64ac78d7c95eaa30aee17f638`, made for [Piper](https://github.com/rhasspy/piper).
 
@@ -33,6 +33,21 @@ Base models the voices were fine-tuned from:
 | ort-wasm-simd.wasm | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.18.0, Microsoft | MIT |
 | piper_phonemize.wasm, piper_phonemize.data | [@diffusionstudio/piper-wasm](https://github.com/diffusionstudio/piper-wasm) 1.0.0, built from [piper-phonemize](https://github.com/rhasspy/piper-phonemize) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng) | MIT for the package; eSpeak NG is [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html), and its source is at the eSpeak NG link |
 
+## Voices for personal use only
+
+These voices come from the same commit of [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices). Their training data is licensed for non-commercial use, or its license isn't stated. They are hosted unchanged, with their model cards, for personal use in the free BridgeAAC app only. If you hold rights in one of these voices or datasets and want it removed, open an issue at https://github.com/BridgeAAC/core/issues and it will be taken down.
+
+| Voice | Dataset | License |
+|---|---|---|
+| en_US-hfc_female-medium | [Hi-Fi-CAPTAIN](https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/), NICT | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| en_US-hfc_male-medium | [Hi-Fi-CAPTAIN](https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/), NICT | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| en_US-amy-low | [Mycroft mimic3-voices](https://github.com/MycroftAI/mimic3-voices) | Not stated in the model card |
+| it_IT-riccardo-x_low | [M-AILABS Speech Dataset](https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/) | Not stated in the model card |
+| ar_JO-kareem-medium | [arabicttstrain](https://github.com/AliMokhammad/arabicttstrain/) | Not stated in the model card |
+| zh_CN-huayan-medium | [HuaYan_TTS](https://github.com/PlayVoice/HuaYan_TTS) | Unknown |
+
+The hfc_male, kareem and huayan voices were fine-tuned from the Piper "lessac" voice, whose dataset is licensed for non-commercial research. The hfc_female voice was fine-tuned from hifi_tts_92 (CC BY 4.0, above).
+
 ## Not hosted here
 
-Voices whose licenses are non-commercial or unclear are not hosted: en_US-amy, en_US-hfc_female, en_US-hfc_male, en_US-ryan, it_IT-riccardo, ar_JO-kareem, zh_CN-huayan and the Hindi voices.
+Other Piper voices, including en_US-ryan, en_US-lessac and the Hindi voices, are not hosted.

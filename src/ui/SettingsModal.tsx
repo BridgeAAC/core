@@ -25,8 +25,10 @@ import {
   removeNeuralVoice,
   setVoiceMirrorUrl,
   unlockAudio,
+  voiceAllowed,
   type VoiceInfo,
 } from '../engine/speech';
+import { schoolDevice } from '../schoolDevice';
 import { resetAllLocalData, ttsCacheClear, ttsCacheCount } from '../store/db';
 import { commit, panel, speakText, toast, vocab } from '../state';
 import { getLanguageInfo, normalizeLangCode, SUPPORTED_LANGUAGES, type LangCode } from '../i18n';
@@ -271,7 +273,7 @@ export function SettingsModal() {
                 >
                   <option value="">{t("System Default")}</option>
                   {voices
-                    .filter((voice) => !(storeApp && voice.uri.startsWith('bridge:natural-')))
+                    .filter((voice) => !(storeApp && voice.uri.startsWith('bridge:natural-')) && voiceAllowed(voice.uri))
                     .map((voice) => {
                     const isPiper = voice.uri.startsWith('bridge:piper-');
                     const piperModelId = isPiper ? voice.uri.slice('bridge:piper-'.length) : '';
@@ -448,8 +450,9 @@ export function SettingsModal() {
                   {t("These run on the device and work offline once downloaded.")}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {NEURAL_OFFLINE_MODELS.filter((m) => !m.retired || storedModels.includes(m.modelId)).map((m) => {
+                  {NEURAL_OFFLINE_MODELS.filter((m) => !schoolDevice.value || !m.personalOnly || storedModels.includes(m.modelId)).map((m) => {
                     const isInstalled = storedModels.includes(m.modelId);
+                    const isBlocked = schoolDevice.value && Boolean(m.personalOnly);
                     const isSelected = s.voiceURI === m.voiceURI;
                     const isDownloading = downloadingModel?.id === m.modelId;
                     return (
@@ -479,9 +482,11 @@ export function SettingsModal() {
                           <div class="hint" style={{ margin: 0, fontSize: '0.78rem' }}>
                             {t(m.description)}
                           </div>
-                          {m.retired && (
+                          {m.personalOnly && (
                             <div class="hint" style={{ margin: 0, fontSize: '0.78rem' }}>
-                              {t("No longer offered for download because of its license. It keeps working on this device.")}
+                              {isBlocked
+                                ? t("Turned off on school devices because its license allows personal use only.")
+                                : t("Free for personal use. Turned off on school devices.")}
                             </div>
                           )}
                         </div>
@@ -490,6 +495,17 @@ export function SettingsModal() {
                             <span class="btn secondary sm" style={{ pointerEvents: 'none' }}>
                               {t("Downloading {0}%...", downloadingModel.pct)}
                             </span>
+                          ) : isBlocked ? (
+                            isInstalled && (
+                              <button
+                                type="button"
+                                class="btn secondary sm"
+                                onClick={() => void handleRemoveNeural(m.modelId, m.voiceURI)}
+                                title={t("Remove downloaded model")}
+                              >
+                                {t("Remove")}
+                              </button>
+                            )
                           ) : isInstalled ? (
                             <>
                               <button

@@ -1,5 +1,6 @@
 import { kvGet, kvSet, ttsCacheGet, ttsCachePut } from '../store/db';
 import type { Vocabulary } from '../model';
+import { schoolDevice } from '../schoolDevice';
 
 export interface VoiceInfo {
   uri: string;
@@ -35,7 +36,7 @@ export interface NeuralOfflineModelInfo {
   lang: string;
   sizeLabel: string;
   description: string;
-  retired?: boolean;
+  personalOnly?: boolean;
 }
 
 export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
@@ -124,9 +125,9 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     voiceURI: 'bridge:piper-en_US-amy-low',
     name: 'Amy (US English Female)',
     lang: 'en-US',
-    sizeLabel: '18 MB',
+    sizeLabel: '60 MB',
     description: 'Compact US English neural voice for tablets and phones.',
-    retired: true,
+    personalOnly: true,
   },
   {
     modelId: 'en_US-hfc_female-medium',
@@ -135,7 +136,7 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     lang: 'en-US',
     sizeLabel: '60 MB',
     description: 'Full-quality US English female neural voice.',
-    retired: true,
+    personalOnly: true,
   },
   {
     modelId: 'en_US-hfc_male-medium',
@@ -144,16 +145,16 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     lang: 'en-US',
     sizeLabel: '60 MB',
     description: 'Full-quality US English male neural voice.',
-    retired: true,
+    personalOnly: true,
   },
   {
     modelId: 'it_IT-riccardo-x_low',
     voiceURI: 'bridge:piper-it_IT-riccardo-x_low',
     name: 'Riccardo (Italiano)',
     lang: 'it-IT',
-    sizeLabel: '18 MB',
+    sizeLabel: '28 MB',
     description: 'Compact Italian neural voice.',
-    retired: true,
+    personalOnly: true,
   },
   {
     modelId: 'ar_JO-kareem-medium',
@@ -162,7 +163,7 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     lang: 'ar-JO',
     sizeLabel: '60 MB',
     description: 'Arabic male neural voice.',
-    retired: true,
+    personalOnly: true,
   },
   {
     modelId: 'zh_CN-huayan-medium',
@@ -171,9 +172,20 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     lang: 'zh-CN',
     sizeLabel: '60 MB',
     description: 'Mandarin Chinese female neural voice.',
-    retired: true,
+    personalOnly: true,
   },
 ];
+
+export function neuralModelAllowed(modelId: string): boolean {
+  const id = modelId.startsWith('bridge:piper-') ? modelId.slice('bridge:piper-'.length) : modelId;
+  if (!schoolDevice.value) return true;
+  const model = NEURAL_OFFLINE_MODELS.find((m) => m.modelId === id);
+  return Boolean(model && !model.personalOnly);
+}
+
+export function voiceAllowed(uri: string): boolean {
+  return !uri.startsWith('bridge:piper-') || neuralModelAllowed(uri);
+}
 
 export const BUILTIN_VOICES: VoiceInfo[] = [
   {
@@ -190,7 +202,7 @@ export const BUILTIN_VOICES: VoiceInfo[] = [
     local: false,
     default: false,
   },
-  ...NEURAL_OFFLINE_MODELS.filter((m) => !m.retired).map((m) => ({
+  ...NEURAL_OFFLINE_MODELS.map((m) => ({
     uri: m.voiceURI,
     name: `Piper Neural: ${m.name}`,
     lang: m.lang,
@@ -470,7 +482,7 @@ export async function listVoices(timeoutMs = 800): Promise<VoiceInfo[]> {
       native = [...native, ...webVoices];
     }
   }
-  return [...BUILTIN_VOICES, ...native];
+  return [...BUILTIN_VOICES, ...native].filter((v) => voiceAllowed(v.uri));
 }
 
 function normLang(l: string): string {
@@ -759,7 +771,7 @@ export function warmupNeuralVoice(modelId?: string): void {
   const cleanId = modelId?.startsWith('bridge:piper-')
     ? modelId.slice('bridge:piper-'.length)
     : modelId || getCachedDownloadedNeuralVoices()[0];
-  if (!cleanId || warmedNeuralModels.has(cleanId)) return;
+  if (!cleanId || warmedNeuralModels.has(cleanId) || !neuralModelAllowed(cleanId)) return;
   warmedNeuralModels.add(cleanId);
   void (async () => {
     try {
@@ -780,6 +792,7 @@ export async function downloadNeuralVoice(
   onProgress?: (pct: number) => void,
   vocab?: Vocabulary | null,
 ): Promise<boolean> {
+  if (!neuralModelAllowed(modelId)) return false;
   try {
     unlockAudio();
     onProgress?.(2);
@@ -887,7 +900,7 @@ async function synthesizePiperNeuralWav(
   _settings?: SpeechSettings,
 ): Promise<ArrayBuffer | null> {
   const norm = text.trim();
-  if (!norm) return null;
+  if (!norm || !neuralModelAllowed(modelId)) return null;
   const cacheKey = `piper:v2:${modelId}:${norm.toLowerCase()}`;
   const mem = ttsMp3Cache.get(cacheKey);
   if (mem) return mem;
@@ -1294,7 +1307,7 @@ export async function precacheVocabularyAudio(
   if (!cachedStoredNeuralModels) {
     await getDownloadedNeuralVoices();
   }
-  const storedList = cachedStoredNeuralModels ? Array.from(cachedStoredNeuralModels) : [];
+  const storedList = cachedStoredNeuralModels ? Array.from(cachedStoredNeuralModels).filter(neuralModelAllowed) : [];
   const storedMatch =
     storedList.find((m) => m.toLowerCase().startsWith(langPrefix + '_')) ??
     (langPrefix === 'en' ? storedList[0] : undefined);
@@ -1585,7 +1598,7 @@ async function runFallbackAudioSpeech(
   const { settings } = opts;
   const voiceURI = settings.voiceURI ?? '';
   const forceInstantOffline = voiceURI.startsWith('bridge:offline-');
-  const wantsPiperModel = voiceURI.startsWith('bridge:piper-')
+  const wantsPiperModel = voiceURI.startsWith('bridge:piper-') && neuralModelAllowed(voiceURI)
     ? voiceURI.slice('bridge:piper-'.length)
     : undefined;
   const lang =
@@ -1630,7 +1643,7 @@ async function runFallbackAudioSpeech(
       if (!cachedStoredNeuralModels) {
         await getDownloadedNeuralVoices();
       }
-      const storedList = cachedStoredNeuralModels ? Array.from(cachedStoredNeuralModels) : [];
+      const storedList = cachedStoredNeuralModels ? Array.from(cachedStoredNeuralModels).filter(neuralModelAllowed) : [];
       const storedMatch =
         storedList.find((m) => m.toLowerCase().startsWith(langPrefix + '_')) ??
         (langPrefix === 'en' ? storedList[0] : undefined);

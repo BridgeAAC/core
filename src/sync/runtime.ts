@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
-import { settings } from '../settings';
-import { getCachedDownloadedNeuralVoices } from '../engine/speech';
+import { settings, updateSettings } from '../settings';
+import { getCachedDownloadedNeuralVoices, voiceAllowed } from '../engine/speech';
+import { setSchoolDevice } from '../schoolDevice';
 import { HttpSyncAdapter } from './HttpSyncAdapter';
 import {
   SyncError,
@@ -38,6 +39,12 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 let failures = 0;
 let onlineListener: (() => void) | null = null;
 
+function applyStatus(status: SyncStatus): void {
+  syncStatus.value = status;
+  setSchoolDevice(status.state !== 'unenrolled');
+  if (!voiceAllowed(settings.value.voiceURI)) updateSettings({ voiceURI: '' });
+}
+
 export function appVersion(): string {
   return import.meta.env.VITE_APP_VERSION || '0.0.0';
 }
@@ -66,11 +73,11 @@ export async function initSync(store: SyncStore = indexedDbSyncStore): Promise<v
   activeStore = store;
   const persisted = await store.load();
   if (!persisted) {
-    syncStatus.value = { state: 'unenrolled' };
+    applyStatus({ state: 'unenrolled' });
     return;
   }
   adapter = createAdapter(store);
-  syncStatus.value = await adapter.status();
+  applyStatus(await adapter.status());
   if (syncStatus.value.state === 'enrolled') {
     startHeartbeats(FIRST_HEARTBEAT_DELAY_MS);
     notifyEnrolled();
@@ -81,7 +88,7 @@ export async function joinDistrict(payload: QrEnrollmentPayload): Promise<Enroll
   stopHeartbeats();
   adapter = createAdapter(activeStore);
   const info = await adapter.enroll({ method: 'qr', payload });
-  syncStatus.value = await adapter.status();
+  applyStatus(await adapter.status());
   startHeartbeats(0);
   notifyEnrolled();
   return info;
@@ -93,7 +100,7 @@ function notifyEnrolled(): void {
 }
 
 export async function refreshStatus(): Promise<SyncStatus> {
-  if (adapter) syncStatus.value = await adapter.status();
+  if (adapter) applyStatus(await adapter.status());
   if (syncStatus.value.state !== 'enrolled') {
     stopHeartbeats();
     await hooks?.left();
@@ -108,7 +115,7 @@ export async function leaveDistrict(): Promise<void> {
   else await activeStore.clear();
   adapter = null;
   lastHeartbeatAt.value = null;
-  syncStatus.value = { state: 'unenrolled' };
+  applyStatus({ state: 'unenrolled' });
 }
 
 export function sendHeartbeatNow(): void {
@@ -142,7 +149,7 @@ async function beat(): Promise<void> {
     const res = await a.heartbeat(await collectHeartbeat());
     failures = 0;
     lastHeartbeatAt.value = Date.now();
-    syncStatus.value = await a.status();
+    applyStatus(await a.status());
     if (res.revoked) {
       stopHeartbeats();
       await hooks?.left();
@@ -151,7 +158,7 @@ async function beat(): Promise<void> {
     startHeartbeats(Math.max(60, res.next_in_s) * 1000);
     notifyEnrolled();
   } catch (err) {
-    syncStatus.value = await a.status();
+    applyStatus(await a.status());
     if (err instanceof SyncError && !err.retryable) {
       if (syncStatus.value.state !== 'enrolled') {
         stopHeartbeats();
