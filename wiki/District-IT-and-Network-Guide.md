@@ -33,12 +33,12 @@ Allow these through your web filter and firewall:
 |---|---|---|
 | `bridgeaac.org` | The web app and app updates | Tablets using the web app |
 | `voices.bridgeaac.org` | Natural voice downloads | Tablets |
-| `huggingface.co`, `cdn.jsdelivr.net`, `cdnjs.cloudflare.com` | Backup sources for voice downloads | Tablets, if the voice server can't be reached |
+| `huggingface.co`, `raw.githubusercontent.com`, `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `unpkg.com` | Backup sources for voice downloads | Tablets, if the voice server can't be reached |
 | Your district's BridgeAAC Cloud server address | Pairing, sync and check-ins | Tablets and staff computers |
 | Your district's picture storage address | Uploading and downloading button pictures | Tablets and staff computers |
 | Your district's sign-in service (Google, Microsoft, etc.) | Staff sign-in | Staff computers |
 
-The exact server and storage addresses will be listed here before launch. The pairing QR code contains the server address, and the app refuses any server that doesn't use HTTPS.
+The exact server and storage addresses will be listed here before launch. The complete list of every address the app can contact is in [docs/network.md](https://github.com/BridgeAAC/core/blob/main/docs/network.md), and an automated test keeps it complete. The pairing QR code contains the server address, and the app refuses any server that doesn't use HTTPS.
 
 Optional features in the free app use other services if someone turns them on: ARASAAC symbol search (`api.arasaac.org`, `static.arasaac.org`) and online voices (sent through `bridgeaac.org`). Both are off by default, and the online voices are hidden in the app store versions.
 

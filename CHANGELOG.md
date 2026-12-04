@@ -9,6 +9,8 @@
 - An old-style PIN could be unlocked by typing its stored fingerprint instead of the PIN. Fixed, and all PIN checks now take the same time whether they're right or wrong.
 - Every ID is made with the secure random generator. Fixes code scanning alert #22.
 - **Desktop:** the app has the same Content Security Policy and security headers as the website, every window is sandboxed, embedded web views are blocked, and the spellchecker no longer downloads dictionaries from Google.
+- Online speech now always goes through BridgeAAC's relay. Before, if the relay failed, the device could contact Google's speech service directly, which showed Google your IP address. Now it uses an offline voice instead.
+- New: [docs/network.md](docs/network.md) lists every address the app can contact, when and what it sends, and a test fails if the code ever contacts an address that isn't listed. The privacy policy now also lists the GitHub and unpkg backup sources for voice downloads, and the website's Android beta form.
 
 ### Voices
 
@@ -18,6 +20,7 @@
 
 ### Fixed
 
+- **Settings → Voice download server → Test** checked for a file no voice server has, so it always failed. It now checks the same paths the app downloads from.
 - "Too many tries" and "That's not the passcode" in caregiver notes were shown in English on every board. They're translated now.
 
 ### Legal

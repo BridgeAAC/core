@@ -22,6 +22,7 @@
   - "About Me" Passport
   - Passcode Caregiver Notes
 - [Caregiver & Classroom Guide](Caregiver-and-Classroom-Guide)
+- [Vocabulary Design & Clinical Foundations](Vocabulary-Design-and-Clinical-Foundations)
 
 #### For School Districts
 - [Overview](BridgeAAC-for-School-Districts)

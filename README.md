@@ -56,6 +56,9 @@ I love my sister, and I don't think a family should have to spend hundreds of do
 
 ## What's in it
 
+### Vocabulary design
+**BridgeWords**, the built-in vocabulary, puts core words on the home page, groups them by part of speech, and colors them with the modified Fitzgerald Key. It has word endings for grammar, a keyboard with prediction, and a **Find a Word** guide that highlights each button step by step for modeling. BridgeWords is new and hasn't been studied in published research. If a communicator already does well with an established language system, keep it; BridgeAAC can open backups from some of those apps. How it's designed, and what it is and isn't, is explained in **[Vocabulary Design and Clinical Foundations](https://github.com/BridgeAAC/core/wiki/Vocabulary-Design-and-Clinical-Foundations)**.
+
 ### Boards, symbols, and importing old files
 - Comes with **BridgeWords** starter boards in 42, 60, 84, and 108 button sizes, plus an **ARASAAC Core 50** board.
 - Includes **770+ original built-in symbols** so boards work out of the box without Wi-Fi. You can also upload your own photos or turn on optional ARASAAC symbol search (opt-in; sends search words to `api.arasaac.org`).
@@ -108,7 +111,8 @@ BridgeAAC has 10 starter vocabularies (11 pages each: Home, Questions, Social, P
 BridgeAAC is built for kids, so it collects as little as possible:
 
 - **No accounts, ads, analytics or tracking.** Boards, settings, notes and recordings stay on the device in local storage.
-- **Nothing leaves the device unless you turn it on.** The only network features are optional: online voices, ARASAAC symbol search, voice downloads and joining a school district. The [Privacy Policy](https://bridgeaac.org/privacy) lists exactly what each one sends and where.
+- **Works offline, and stays offline.** After the first load, tapping, building messages and speaking make no network requests. The only connections are app updates, ARASAAC pictures on boards that use them (downloaded once), and features you choose: voice downloads, online voices, ARASAAC search and joining a school district.
+- **Every connection is listed and tested.** **[docs/network.md](docs/network.md)** lists every address the app can contact, when, and what it sends, and an automated test fails if the code ever contacts an address that isn't on that list. Online voices always go through BridgeAAC's relay, so Google never sees your IP address. You can check it yourself: load the app, turn on airplane mode, and keep using it.
 - **Encryption:** caregiver notes and encrypted backups use AES-256-GCM with keys from PBKDF2-SHA256 (600,000 rounds). PIN checks take the same time whether they're right or wrong.
 - **Locked-down app:** the website and desktop app use a strict Content Security Policy. Desktop windows are sandboxed, and the online voice relay only answers BridgeAAC itself.
 - **Checked code:** every change runs type checks, 160+ tests and CodeQL security scanning, and Dependabot keeps dependencies up to date.

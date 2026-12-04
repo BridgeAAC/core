@@ -126,8 +126,9 @@ export function SettingsModal() {
     setTestingMirror(true);
     try {
       const clean = url.replace(/\/+$/, '');
-      const testUrl = `${clean}/en_US-amy-medium.onnx.json`;
-      const res = await fetch(testUrl, { method: 'GET', cache: 'no-store' });
+      const file = 'en_US-ljspeech-medium.onnx.json';
+      let res = await fetch(`${clean}/en/en_US/ljspeech/medium/${file}`, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) res = await fetch(`${clean}/${file}`, { method: 'GET', cache: 'no-store' });
       if (res.ok) {
         toast(t("Voice server is reachable."), 'success');
       } else {

@@ -1160,68 +1160,6 @@ export function isOnlineSpeechAllowed(): boolean {
 
 let ttsProxyMissing = false;
 
-function googleTtsUrl(text: string, lang: string): string {
-  return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(
-    lang,
-  )}&q=${encodeURIComponent(text)}`;
-}
-
-function playRemoteAudioChunk(
-  url: string,
-  settings: SpeechSettings,
-  onCleanupRegister: (fn: () => void) => void,
-): Promise<{ durationSec: number; donePromise: Promise<boolean> } | null> {
-  return new Promise((resolve) => {
-    if (typeof Audio === 'undefined') {
-      resolve(null);
-      return;
-    }
-    const el = primedAudioEl ?? new Audio();
-    let settled = false;
-    let finish: (ok: boolean) => void = () => {};
-    const donePromise = new Promise<boolean>((r) => {
-      finish = r;
-    });
-    const giveUp = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve(null);
-    };
-    const timer = setTimeout(giveUp, 5000);
-    el.onended = () => finish(true);
-    el.onerror = () => {
-      if (settled) finish(false);
-      else giveUp();
-    };
-    onCleanupRegister(() => {
-      el.onended = null;
-      el.onerror = null;
-      el.pause();
-      finish(false);
-    });
-    try {
-      el.preload = 'auto';
-      (el as any).playsInline = true;
-      el.volume = clamp(settings.volume, 0, 1, 1);
-      el.src = url;
-      el.playbackRate = clamp(settings.rate, 0.5, 2, 1);
-      void el
-        .play()
-        .then(() => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          const d = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : 1.5;
-          resolve({ durationSec: d / el.playbackRate, donePromise });
-        })
-        .catch(giveUp);
-    } catch {
-      giveUp();
-    }
-  });
-}
-
 async function fetchNaturalAudioBuffer(
   text: string,
   lang: string,
@@ -1682,43 +1620,6 @@ async function runFallbackAudioSpeech(
             }
           });
         }
-      }
-    }
-
-    if (
-      !buf &&
-      wantsOnlineVoice &&
-      onlineSpeechAllowed &&
-      !(typeof navigator !== 'undefined' && navigator.onLine === false)
-    ) {
-      if (me.cancelled || session !== me) return;
-      let stopRemote: (() => void) | undefined;
-      let remoteTimers: ReturnType<typeof setTimeout>[] = [];
-      me.stopCleanup = () => {
-        for (const t of remoteTimers) clearTimeout(t);
-        stopRemote?.();
-      };
-      const remote = await playRemoteAudioChunk(googleTtsUrl(chunk.text, lang), settings, (fn) => {
-        stopRemote = fn;
-      });
-      if (me.cancelled || session !== me) return;
-      if (remote) {
-        if (!started) {
-          started = true;
-          opts.onStart?.();
-        }
-        remoteTimers = scheduleWordBoundaries(
-          chunk,
-          processed,
-          originalText,
-          remote.durationSec,
-          me,
-          opts.onBoundary,
-        );
-        const ok = await remote.donePromise;
-        for (const t of remoteTimers) clearTimeout(t);
-        if (!ok || me.cancelled || session !== me) return;
-        continue;
       }
     }
 
