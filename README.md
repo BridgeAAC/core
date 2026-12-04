@@ -11,6 +11,7 @@
     <a href="#screenshots"><strong>Screenshots</strong></a> &bull;
     <a href="#install"><strong>Install</strong></a> &bull;
     <a href="#languages"><strong>Languages</strong></a> &bull;
+    <a href="#privacy-and-security"><strong>Privacy</strong></a> &bull;
     <a href="#developing"><strong>Developing</strong></a> &bull;
     <a href="https://ko-fi.com/kashcotton"><strong>Ko-fi</strong></a>
   </p>
@@ -63,14 +64,15 @@ I love my sister, and I don't think a family should have to spend hundreds of do
 ### Offline speech
 Speech works without internet, and by default nothing you type or tap leaves the device. Optional *Online Natural* voices are off until you turn them on (they send spoken text to Google's text-to-speech service — see [Privacy & Security](https://github.com/BridgeAAC/core/wiki/Privacy-HIPAA-and-Security)).
 - **Built-in synth (`meSpeak`)** works immediately with zero downloads.
-- **Downloadable neural voices (Piper VITS ONNX)** run locally on your device once downloaded (`en_US`, `en_GB`, `es_MX`, `es_ES`, `fr_FR`, `de_DE`, `pt_BR`, `it_IT`, `ar_JO`, `zh_CN`).
+- **Downloadable neural voices (Piper)** run on your device once downloaded, in English (US and UK), Spanish (Mexico and Spain), French, German, Portuguese, Italian, Arabic and Chinese. They download from BridgeAAC's own voice server, `voices.bridgeaac.org`, with Hugging Face as a backup, and every file is checked against a fixed checksum.
+- **Personal-use voices:** a few voices (amy, hfc female, hfc male, riccardo, kareem and huayan) have non-commercial or unclear licenses. They're free for personal use and turn off automatically on tablets managed by a school district.
 - **One-click board audio cache** pre-saves spoken clips for every button on your board so taps speak right away.
 - **System voices** (like Apple's Enhanced/Premium voices on iPad) work too, with automatic fallback if a system voice goes silent.
 
 ### Editing and finding words
 - Tap **Edit** to change any button's label, spoken message, color, picture, action, or grammar variants, with 60-step undo/redo.
 - **Find Word** shows the exact folder path from Home to any word in your vocabulary.
-- Optional **PIN lock** for Edit Mode, Vocabularies, and Settings so nobody accidentally changes their board. The PIN is stored as a salted hash (it's an access lock, not encryption).
+- Optional **PIN lock** for Edit Mode, Vocabularies, and Settings so nobody accidentally changes their board. The PIN is stored as a salted PBKDF2 hash, and wrong guesses lock it for longer each time, even after a restart. It's an access lock, not encryption.
 
 ### Access, themes, and extra tools
 - **Themes:** Light, Dark, High Contrast, and **Calm** (warmer, muted colors for sensory comfort).
@@ -85,23 +87,39 @@ BridgeAAC has 10 starter vocabularies (11 pages each: Home, Questions, Social, P
 
 | Code | Language | Native Name | Direction | Offline Prediction | Piper Neural Voices |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `en` | English | English | LTR | Yes | `en_US-amy-low`, `en_US-hfc_female-medium`, `en_US-hfc_male-medium`, `en_GB-alba-medium` |
+| `en` | English | English | LTR | Yes | `en_US-ljspeech-medium`, `en_US-kristin-medium`, `en_US-joe-medium`, `en_GB-alba-medium`, plus `en_US-amy-low`, `en_US-hfc_female-medium`, `en_US-hfc_male-medium`* |
 | `es` | Spanish | Español | LTR | Yes | `es_MX-ald-medium`, `es_ES-davefx-medium` |
 | `fr` | French | Français | LTR | Yes | `fr_FR-siwis-medium` |
 | `de` | German | Deutsch | LTR | Yes | `de_DE-thorsten-medium` |
 | `pt` | Portuguese | Português | LTR | Yes | `pt_BR-faber-medium` |
-| `it` | Italian | Italiano | LTR | Yes | `it_IT-riccardo-x_low` |
-| `ar` | Arabic | العربية | **RTL** | Yes | `ar_JO-kareem-medium` |
-| `zh` | Chinese (Mandarin) | 中文 (普通话) | LTR | Yes | `zh_CN-huayan-medium` |
+| `it` | Italian | Italiano | LTR | Yes | `it_IT-paola-medium`, plus `it_IT-riccardo-x_low`* |
+| `ar` | Arabic | العربية | **RTL** | Yes | `ar_JO-kareem-medium`* |
+| `zh` | Chinese (Mandarin) | 中文 (普通话) | LTR | Yes | `zh_CN-huayan-medium`* |
 | `hi` | Hindi | हिन्दी | LTR | Yes | Built-in synth + System TTS |
 | `tl` | Tagalog / Filipino | Tagalog | LTR | Yes | Built-in synth + System TTS |
+
+\* Personal use only. These voices are turned off on school district devices because of their licenses; those devices use the other voices or the device's own voices.
+
+---
+
+## Privacy and security
+
+BridgeAAC is built for kids, so it collects as little as possible:
+
+- **No accounts, ads, analytics or tracking.** Boards, settings, notes and recordings stay on the device in local storage.
+- **Nothing leaves the device unless you turn it on.** The only network features are optional: online voices, ARASAAC symbol search, voice downloads and joining a school district. The [Privacy Policy](https://bridgeaac.org/privacy) lists exactly what each one sends and where.
+- **Encryption:** caregiver notes and encrypted backups use AES-256-GCM with keys from PBKDF2-SHA256 (600,000 rounds). PIN checks take the same time whether they're right or wrong.
+- **Locked-down app:** the website and desktop app use a strict Content Security Policy. Desktop windows are sandboxed, and the online voice relay only answers BridgeAAC itself.
+- **Checked code:** every change runs type checks, 160+ tests and CodeQL security scanning, and Dependabot keeps dependencies up to date.
+
+Found a security problem? Please follow **[SECURITY.md](SECURITY.md)** instead of opening a public issue.
 
 ---
 
 ## Install
 
 ### iPad & iPhone
-The App Store version is in the works — in the meantime, you can install it right now for free:
+The App Store version is in the works. In the meantime, you can install it right now for free:
 1. Open **[bridgeaac.org](https://bridgeaac.org)** in **Safari**.
 2. Tap **Share** and choose **Add to Home Screen**.
 3. Open **BridgeAAC** from your Home Screen — it runs full-screen and works offline.
@@ -124,17 +142,46 @@ npm run desktop:build:linux
 
 ## Developing
 
+You need Node.js 24 or newer.
+
 ```bash
 npm install
-npm run dev        # local dev server
-npm run typecheck  # TypeScript check
-npm test           # Vitest suite
-npm run build      # production PWA build into dist/
+npm run dev         # local dev server
+npm run typecheck   # TypeScript check
+npm test            # Vitest suite
+npm run i18n:check  # every menu string translated in all 9 languages
+npm run build       # production PWA build into dist/
 ```
+
+### Project layout
+
+| Folder | What's in it |
+| :--- | :--- |
+| `src/` | The app: Preact UI (`ui/`), speech, scanning and prediction (`engine/`), local storage and encryption (`store/`), board import and export (`io/`), school district sync (`sync/`) and translations (`locales/`) |
+| `tests/` | Vitest tests |
+| `electron/` | Windows, macOS and Linux desktop app |
+| `Sources/` | Native iPad and iPhone app (Swift), built with xtool |
+| `worker/`, `functions/` | Cloudflare Worker for the website and the online voice relay |
+| `voices-server/` | Self-hosted voice server for Coolify or Docker. See its **[README](voices-server/README.md)** |
+| `scripts/` | Build helpers, including the dependency patches that point voice downloads at the voice server |
+| `wiki/` | Source for the [GitHub wiki](https://github.com/BridgeAAC/core/wiki) |
+
+### CI and releases
 
 GitHub Actions handles CI/CD automatically:
 - `.github/workflows/ci-deploy.yml` runs typecheck, tests, and builds/deploys the web app to Cloudflare Pages (`bridgeaac.org`).
-- `.github/workflows/build-apps.yml` builds desktop installers and the Android APK and updates GitHub Releases on pushes to `main` and `v*` tags.
+- `.github/workflows/build-apps.yml` builds the desktop installers, Android app and iOS app. Pushes to `main` update the "latest" GitHub release and Google Play internal testing. `v*` tags publish a versioned release and send the iOS build to TestFlight.
+- `.github/workflows/codeql.yml` runs CodeQL security scanning, and Dependabot opens weekly update pull requests.
+
+What changed in each version is in **[CHANGELOG.md](CHANGELOG.md)**.
+
+### Hosting your own voices
+
+Schools, clinics or anyone else can host the voice files themselves. Run the `voices-server` folder with Docker or Coolify, then put its address in **Settings → Speech → Voice download server**. Setup steps are in **[voices-server/README.md](voices-server/README.md)**.
+
+### Contributing
+
+Pull requests are welcome, including ones made with AI tools. Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** first: it covers sign-off (DCO), testing, and what to say about AI help in your pull request.
 
 ---
 

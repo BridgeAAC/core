@@ -1,4 +1,4 @@
-FROM alpine:3.22 AS fetch
+FROM alpine:3.24 AS fetch
 RUN apk add --no-cache curl ca-certificates
 WORKDIR /build
 COPY files.tsv fetch.sh ./
@@ -6,7 +6,7 @@ RUN sh fetch.sh files.tsv /srv
 COPY files.tsv LICENSES.md /srv/
 RUN chmod -R a=rX /srv
 
-FROM caddy:2.10-alpine
+FROM caddy:2.11-alpine
 ENV XDG_CONFIG_HOME=/tmp/caddy-config \
     XDG_DATA_HOME=/tmp/caddy-data
 RUN setcap -r /usr/bin/caddy
