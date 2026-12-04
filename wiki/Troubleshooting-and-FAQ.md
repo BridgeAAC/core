@@ -26,7 +26,7 @@ Find clear answers to setup, speech audio, AAC Backup file migrations, and acces
 1. **Private Browsing / Incognito Mode**:
    - Safari and Chrome disable offline IndexedDB and OPFS file writing while in Private Browsing mode. Open BridgeAAC in a normal browser tab or as an installed Home Screen app.
 2. **School Wi-Fi Web Filters**:
-   - Some school district firewalls restrict downloads from raw model CDNs (`huggingface.co` or `jsdelivr.net`). Temporarily connect the tablet to a phone mobile hotspot or home Wi-Fi to download the ~25 MB voice model. Once downloaded, it stays on the device permanently and requires no internet.
+   - Some school firewalls block voice downloads. Voices download from `voices.bridgeaac.org`, with `huggingface.co`, `cdn.jsdelivr.net` and `cdnjs.cloudflare.com` as backups, so ask IT to allow those, or connect the tablet to a phone hotspot or home Wi-Fi to download the voice (about 60 MB). Once downloaded, it stays on the device and needs no internet. A school can also host the voices itself; see [voices-server](https://github.com/BridgeAAC/core/tree/main/voices-server).
 3. **Storage Quota**:
    - Ensure the device has at least 100 MB of available storage (`Settings > General > iPad Storage`).
 

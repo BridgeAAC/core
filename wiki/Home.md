@@ -9,7 +9,7 @@
 >
 > **100% Free** &bull; **Open Source (MIT)** &bull; **Completely Offline** &bull; **Zero Subscriptions or Tracking**
 >
-> **Free forever.** The app will never have paywalls, ads or a paid version. A separate, paid and closed-source service for school districts, **BridgeAAC Cloud**, is in development. It never takes anything away from the free app.
+> **Free forever.** The app will never have paywalls, ads or a paid version. A separate, paid and closed-source service for school districts, **BridgeAAC Cloud**, is in development. It never takes anything away from the free app. See [BridgeAAC for School Districts](BridgeAAC-for-School-Districts), or email [hello@kashcotton.com](mailto:hello@kashcotton.com).
 
 ---
 

@@ -68,6 +68,8 @@ function bridgeTtsPlugin(): Plugin {
       req.url = '/privacy.html' + query;
     } else if (pathname === '/terms' || pathname === '/terms/') {
       req.url = '/terms.html' + query;
+    } else if (pathname === '/districts' || pathname === '/districts/') {
+      req.url = '/districts.html' + query;
     }
     next();
   };
@@ -145,7 +147,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,wasm,woff2,json}'],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/about/, /^\/try/, /\.[a-zA-Z0-9]+$/],
+        navigateFallbackDenylist: [/^\/api\//, /^\/about/, /^\/try/, /^\/privacy\/?$/, /^\/terms\/?$/, /^\/districts\/?$/, /\.[a-zA-Z0-9]+$/],
         globIgnores: ['about/**', 'try/**', 'images/**', 'og-image.jpg', '404.html', '.well-known/**'],
         runtimeCaching: [
           {

@@ -12,6 +12,7 @@
     <a href="#install"><strong>Install</strong></a> &bull;
     <a href="#languages"><strong>Languages</strong></a> &bull;
     <a href="#privacy-and-security"><strong>Privacy</strong></a> &bull;
+    <a href="DISTRICTS.md"><strong>For districts</strong></a> &bull;
     <a href="#developing"><strong>Developing</strong></a> &bull;
     <a href="https://ko-fi.com/kashcotton"><strong>Ko-fi</strong></a>
   </p>
@@ -193,7 +194,9 @@ The BridgeAAC app is free forever: every feature, on every device, with no paywa
 
 I'm also working on **BridgeAAC Cloud**, a separate service that helps school districts manage boards across many tablets. SLPs and teachers edit boards from a web dashboard, and the changes reach students' tablets. It's still in development, and it will be a paid, closed-source product for districts.
 
-That doesn't change the app. Families, teachers and therapists keep the full app for free, and nothing is ever taken out of the free app to sell to districts. If your district is interested, email **[support@bridgeaac.org](mailto:support@bridgeaac.org)**.
+That doesn't change the app. Families, teachers and therapists keep the full app for free, and nothing is ever taken out of the free app to sell to districts.
+
+Everything about it (what it does, privacy, security, licensing and devices) is on **[DISTRICTS.md](DISTRICTS.md)** and at **[bridgeaac.org/districts](https://bridgeaac.org/districts)**. If your district is interested, or you have any questions, email me directly at **[hello@kashcotton.com](mailto:hello@kashcotton.com)**.
 
 ---
 
@@ -207,7 +210,7 @@ BridgeAAC will always be free, with no paywalls or ads. If it's helped your fami
 
 ## Need help?
 
-If you're a parent, caregiver, teacher, or SLP and something is broken or getting in the way of someone communicating, email **[support@bridgeaac.org](mailto:support@bridgeaac.org)** or open an issue. I take bugs that affect actual communicators seriously and try to fix them fast.
+If you're a parent, caregiver, teacher, or SLP and something is broken or getting in the way of someone communicating, email **[support@bridgeaac.org](mailto:support@bridgeaac.org)** or open an issue. You can also reach me personally at **[hello@kashcotton.com](mailto:hello@kashcotton.com)**. I take bugs that affect actual communicators seriously and try to fix them fast.
 
 ---
 
