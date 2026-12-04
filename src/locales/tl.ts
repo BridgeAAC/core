@@ -810,6 +810,7 @@ const d: Record<string, string> = {
  "Sync boards now": "I-sync na ang mga board",
  "Try again": "Subukan ulit",
  "That's not the PIN.": "Hindi iyan ang PIN.",
+  "That's not the passcode.": "Hindi iyan ang passcode.",
  "Too many tries. Wait {0} seconds.": "Masyadong maraming subok. Maghintay ng {0} segundo.",
  "Couldn't save changes on this device. Export a backup so you don't lose them.": "Hindi na-save ang mga pagbabago sa device na ito. Mag-export ng backup para hindi mawala.",
  "This is an encrypted BridgeAAC backup. Open it in Settings, under Encrypted backup.": "Naka-encrypt na backup ito ng BridgeAAC. Buksan ito sa Settings, sa Naka-encrypt na backup.",

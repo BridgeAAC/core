@@ -810,6 +810,7 @@ const d: Record<string, string> = {
  "Sync boards now": "立即同步沟通板",
  "Try again": "重试",
  "That's not the PIN.": "PIN 码不正确。",
+  "That's not the passcode.": "密码不正确。",
  "Too many tries. Wait {0} seconds.": "尝试次数过多。请等待 {0} 秒。",
  "Couldn't save changes on this device. Export a backup so you don't lose them.": "无法在此设备上保存更改。请导出备份以免丢失。",
  "This is an encrypted BridgeAAC backup. Open it in Settings, under Encrypted backup.": "这是加密的 BridgeAAC 备份。请在“设置”的“加密备份”中打开。",

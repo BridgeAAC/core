@@ -810,6 +810,7 @@ const d: Record<string, string> = {
  "Sync boards now": "Synchroniser les tableaux",
  "Try again": "Réessayer",
  "That's not the PIN.": "Ce n'est pas le bon code PIN.",
+  "That's not the passcode.": "Ce n'est pas le code.",
  "Too many tries. Wait {0} seconds.": "Trop d'essais. Attendez {0} secondes.",
  "Couldn't save changes on this device. Export a backup so you don't lose them.": "Impossible d'enregistrer les modifications sur cet appareil. Exportez une sauvegarde pour ne pas les perdre.",
  "This is an encrypted BridgeAAC backup. Open it in Settings, under Encrypted backup.": "Ceci est une sauvegarde chiffrée de BridgeAAC. Ouvrez-la dans Réglages, sous Sauvegarde chiffrée.",

@@ -37,6 +37,7 @@ import { ensureButtonImage } from './data/icons';
 import { putAssets } from './store/db';
 import { importAnyFile } from './io/detect';
 import { isSecureBackup } from './io/secureBackup';
+import { randomToken } from './store/secure';
 import type { ImportResult } from './model';
 
 
@@ -724,7 +725,7 @@ export function exitEditMode(): void {
 
 export async function installStarter(locale = 'en', size: PageSetSize = 60): Promise<ID> {
   const { vocab: starter, assets } = createStarterVocabulary(locale, size);
-  starter.id = `starter-${size}-${locale}-${Math.random().toString(36).slice(2, 9)}`;
+  starter.id = `starter-${size}-${locale}-${randomToken(8)}`;
   await putAssets(assets.map((a) => ({ ...a, vocabId: starter.id })));
   await saveVocab(starter);
   await refreshVocabList();

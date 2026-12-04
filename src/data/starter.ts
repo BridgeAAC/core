@@ -5,6 +5,7 @@ import { symbolIdForWord } from './symbols';
 import { normalizeLangCode } from '../i18n';
 import { translateVocabularyToLocale } from './multilingual';
 import { getArasaacIdForWord } from './arasaac';
+import { randomToken } from '../store/secure';
 
 type Kind = keyof typeof WORD_CLASS;
 
@@ -570,7 +571,7 @@ export function createBlankVocabulary(name: string, rows = 6, cols = 8, locale =
   const now = Date.now();
   const lang = normalizeLangCode(locale);
   return {
-    id: 'v-' + now.toString(36) + Math.random().toString(36).slice(2, 6),
+    id: 'v-' + now.toString(36) + randomToken(6),
     name: name || 'My Vocabulary',
     locale: lang,
     source: { kind: 'user' },

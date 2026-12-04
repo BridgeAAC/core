@@ -1,4 +1,6 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
+
+app.enableSandbox();
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -58,6 +60,31 @@ function sendFileToRenderer(filePath) {
 }
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
+
+const SECURITY_HEADERS = {
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self' 'wasm-unsafe-eval' blob:",
+    "worker-src 'self' blob:",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "media-src 'self' data: blob: https:",
+    "connect-src 'self' https:",
+    "font-src 'self' data:",
+    "manifest-src 'self'",
+    "frame-src 'none'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; '),
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=()',
+};
 
 function readBody(req, limit) {
   return new Promise((resolve, reject) => {
@@ -139,10 +166,19 @@ function startLocalServer(distDir) {
         } catch {}
       }
       const ext = path.extname(filePath).toLowerCase();
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { Allow: 'GET, HEAD', ...SECURITY_HEADERS });
+        res.end();
+        return;
+      }
       res.writeHead(200, {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-        'X-Content-Type-Options': 'nosniff',
+        ...SECURITY_HEADERS,
       });
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
       fs.createReadStream(filePath)
         .on('error', () => res.destroy())
         .pipe(res);
@@ -186,6 +222,10 @@ async function openWindow() {
       nodeIntegration: false,
       sandbox: true,
       webSecurity: true,
+      webviewTag: false,
+      allowRunningInsecureContent: false,
+      navigateOnDragDrop: false,
+      spellcheck: false,
     },
   });
 
@@ -208,6 +248,8 @@ async function openWindow() {
   mainWindow.webContents.session.setPermissionRequestHandler((_wc, permission, callback) => {
     callback(permission === 'clipboard-sanitized-write');
   });
+  mainWindow.webContents.session.setPermissionCheckHandler((_wc, permission) => permission === 'clipboard-sanitized-write');
+  mainWindow.webContents.on('will-attach-webview', (event) => event.preventDefault());
 
   if (!launchArgsUsed) {
     launchArgsUsed = true;

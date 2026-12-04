@@ -1,12 +1,9 @@
 import type { Button, ButtonStyle, ID, Page, Vocabulary } from './model';
 import { commit, currentPage, gotoPage, pageId, vocab } from './state';
+import { randomToken } from './store/secure';
 
 export function uid(prefix = 'x'): string {
-  const r =
-    typeof crypto !== 'undefined' && 'randomUUID' in crypto
-      ? crypto.randomUUID().slice(0, 12)
-      : Math.random().toString(36).slice(2, 14);
-  return `${prefix}_${r}`;
+  return `${prefix}_${randomToken(12)}`;
 }
 
 function mapPage(v: Vocabulary, id: ID, fn: (p: Page) => Page): Vocabulary {

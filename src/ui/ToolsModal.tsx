@@ -10,6 +10,7 @@ import {
   clearFailedAttempts,
   isEncryptedEnvelope,
   lockoutSeconds,
+  PBKDF2_ITERATIONS,
   recordFailedAttempt,
   verifySecret,
   type DerivedKey,
@@ -557,13 +558,13 @@ export function ToolsModal() {
     const input = passInput.trim();
     const wait = lockoutSeconds('notes');
     if (wait) {
-      setPassError(`Too many tries. Wait ${wait} seconds.`);
+      setPassError(t('Too many tries. Wait {0} seconds.', wait));
       return;
     }
     const fail = () => {
       const locked = recordFailedAttempt('notes');
       setPassInput('');
-      setPassError(locked ? `Too many tries. Wait ${locked} seconds.` : "That's not the passcode.");
+      setPassError(locked ? t('Too many tries. Wait {0} seconds.', locked) : t("That's not the passcode."));
     };
     setNotesBusy(true);
     try {
@@ -573,8 +574,15 @@ export function ToolsModal() {
           fail();
           return;
         }
-        setNotes(Array.isArray(res.value) ? res.value : []);
-        setNotesKey(res.dk);
+        const unlocked = Array.isArray(res.value) ? res.value : [];
+        setNotes(unlocked);
+        if (res.dk.iter < PBKDF2_ITERATIONS) {
+          const stronger = await deriveEncryptionKey(input);
+          await persistNotes(unlocked, stronger);
+          setNotesKey(stronger);
+        } else {
+          setNotesKey(res.dk);
+        }
       } else if (savedPasscode) {
         if (!(await verifySecret(input, savedPasscode))) {
           fail();

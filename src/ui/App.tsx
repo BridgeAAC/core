@@ -20,11 +20,12 @@ import {
   vocab,
   whenIdle,
 } from '../state';
-import { settings } from '../settings';
+import { setSettingsPin, settings } from '../settings';
 import {
   clearFailedAttempts,
   lockoutSeconds,
   recordFailedAttempt,
+  secretNeedsRehash,
   verifySecret,
 } from '../store/secure';
 import { getLanguageInfo, resolveActiveLang } from '../i18n';
@@ -64,6 +65,7 @@ function PinModal() {
     setChecking(false);
     if (ok) {
       clearFailedAttempts('pin');
+      if (secretNeedsRehash(settings.value.pin)) void setSettingsPin(entered.trim()).catch(() => undefined);
       pinRequest.value = null;
       setEntered('');
       setErr('');

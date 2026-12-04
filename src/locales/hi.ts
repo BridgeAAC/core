@@ -810,6 +810,7 @@ const d: Record<string, string> = {
  "Sync boards now": "बोर्ड अभी सिंक करें",
  "Try again": "फिर कोशिश करें",
  "That's not the PIN.": "यह सही PIN नहीं है।",
+  "That's not the passcode.": "यह पासकोड नहीं है।",
  "Too many tries. Wait {0} seconds.": "बहुत बार कोशिश की गई। {0} सेकंड रुकें।",
  "Couldn't save changes on this device. Export a backup so you don't lose them.": "इस डिवाइस पर बदलाव सेव नहीं हो सके। उन्हें खोने से बचाने के लिए बैकअप एक्सपोर्ट करें।",
  "This is an encrypted BridgeAAC backup. Open it in Settings, under Encrypted backup.": "यह एन्क्रिप्टेड BridgeAAC बैकअप है। इसे सेटिंग्स में एन्क्रिप्टेड बैकअप के अंदर खोलें।",

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStarterVocabulary } from '../src/data/starter';
 import { createRecoveryCode, isSecureBackup, normalizeRecoveryCode, openBackup, sealBackup } from '../src/io/secureBackup';
 import type { Vocabulary } from '../src/model';
+import { PBKDF2_ITERATIONS } from '../src/store/secure';
 
 const CODE = createRecoveryCode();
 
@@ -52,10 +53,10 @@ describe('sealed file', () => {
     const sealed = await sealBackup(new Uint8Array(4), CODE);
     const text = new TextDecoder('latin1').decode(sealed);
     for (const iter of ['999999', '000001']) {
-      const bytes = Uint8Array.from(text.replace('"iter":310000', `"iter":${iter}`), (c) => c.charCodeAt(0));
+      const bytes = Uint8Array.from(text.replace(`"iter":${PBKDF2_ITERATIONS}`, `"iter":${iter}`), (c) => c.charCodeAt(0));
       await expect(openBackup(bytes, CODE)).rejects.toBeInstanceOf(Error);
     }
-    const weak = Uint8Array.from(text.replace('"iter":310000', '"iter":  1000'), (c) => c.charCodeAt(0));
+    const weak = Uint8Array.from(text.replace(`"iter":${PBKDF2_ITERATIONS}`, '"iter":  1000'), (c) => c.charCodeAt(0));
     const t0 = performance.now();
     await expect(openBackup(weak, CODE)).rejects.toMatchObject({ reason: 'format' });
     expect(performance.now() - t0).toBeLessThan(50);

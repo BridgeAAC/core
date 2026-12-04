@@ -1,7 +1,7 @@
 {
   "name": "bridgeaac",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "type": "module",
   "homepage": "https://bridgeaac.org",
   "main": "electron/main.cjs",

@@ -1,4 +1,5 @@
 import { t } from '../i18n/t';
+import { randomUuid } from '../store/secure';
 import { gunzipSync, inflateSync, unzipSync, unzlibSync } from 'fflate';
 
 const MAX_ZIP_ENTRIES = 50_000;
@@ -24,9 +25,7 @@ export function safeUnzip(
 }
 
 export function newId(): string {
-  const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
-  if (c?.randomUUID) return c.randomUUID();
-  return 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  return randomUuid();
 }
 
 export function tick(): Promise<void> {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.2 (December 2026)
+
+### Security
+
+- The PIN lock and the caregiver notes passcode keep their lockout after the app is closed or reloaded. Before, reloading reset the count. Lockouts now grow to 15 minutes.
+- PINs, caregiver notes and encrypted backups use 600,000 rounds of PBKDF2-SHA256, the current OWASP recommendation (was 310,000). Existing PINs and notes are upgraded the next time they're unlocked; older backups still open.
+- An old-style PIN could be unlocked by typing its stored fingerprint instead of the PIN. Fixed, and all PIN checks now take the same time whether they're right or wrong.
+- Every ID is made with the secure random generator. Fixes code scanning alert #22.
+- **Desktop:** the app has the same Content Security Policy and security headers as the website, every window is sandboxed, embedded web views are blocked, and the spellchecker no longer downloads dictionaries from Google.
+
+### Fixed
+
+- "Too many tries" and "That's not the passcode" in caregiver notes were shown in English on every board. They're translated now.
+
 ## 1.1.1 (December 2026)
 
 BridgeAAC is free forever, with no paywalls, ads or paid version. A separate, paid service for school districts, BridgeAAC Cloud, is in development. It never takes anything away from the free app.

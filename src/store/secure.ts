@@ -1,5 +1,5 @@
 import { t } from '../i18n/t';
-export const PBKDF2_ITERATIONS = 310_000;
+export const PBKDF2_ITERATIONS = 600_000;
 const HASH_PREFIX = 'pbkdf2-sha256';
 
 function subtle(): SubtleCrypto | undefined {
@@ -13,6 +13,26 @@ function subtle(): SubtleCrypto | undefined {
 function randomBytes(n: number): Uint8Array {
   const out = new Uint8Array(n);
   crypto.getRandomValues(out);
+  return out;
+}
+
+export function randomUuid(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const b = randomBytes(16);
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+export function randomToken(length = 12): string {
+  const alphabet = '0123456789abcdefghijklmnopqrstuvwxyz';
+  let out = '';
+  while (out.length < length) {
+    for (const x of randomBytes(length * 2)) {
+      if (x < 252 && out.length < length) out += alphabet[x % 36];
+    }
+  }
   return out;
 }
 
@@ -54,6 +74,12 @@ export function isHashedSecret(stored: string | undefined | null): boolean {
   return typeof stored === 'string' && stored.startsWith(HASH_PREFIX + '$');
 }
 
+export function secretNeedsRehash(stored: string | undefined | null): boolean {
+  if (!stored) return false;
+  if (!isHashedSecret(stored)) return true;
+  return Number(stored.split('$')[1]) < PBKDF2_ITERATIONS;
+}
+
 export async function hashSecret(secret: string): Promise<string> {
   if (!secret) return '';
   const salt = randomBytes(16);
@@ -88,10 +114,13 @@ export async function verifySecret(entered: string, stored: string | undefined |
   }
   if (/^[0-9a-f]{64}$/.test(stored)) {
     try {
-      if ((await legacySha256Hex(entered)) === stored) return true;
-    } catch {}
+      const actual = await legacySha256Hex(entered);
+      return constantTimeEqual(new TextEncoder().encode(actual), new TextEncoder().encode(stored));
+    } catch {
+      return false;
+    }
   }
-  return entered === stored;
+  return constantTimeEqual(new TextEncoder().encode(entered), new TextEncoder().encode(stored));
 }
 
 export interface EncryptedEnvelope {
@@ -176,24 +205,54 @@ export async function decryptJsonWithPasscode<T>(
   }
 }
 
-const failedAttempts = new Map<string, { count: number; until: number }>();
+interface Attempts {
+  count: number;
+  until: number;
+}
+
+const failedAttempts = new Map<string, Attempts>();
+const ATTEMPTS_PREFIX = 'bridgeaac.attempts.';
+
+function readAttempts(key: string): Attempts | undefined {
+  const held = failedAttempts.get(key);
+  if (held) return held;
+  try {
+    const raw = JSON.parse(localStorage.getItem(ATTEMPTS_PREFIX + key) ?? 'null') as Partial<Attempts> | null;
+    if (raw && Number.isFinite(raw.count) && Number.isFinite(raw.until)) {
+      const f = { count: Number(raw.count), until: Number(raw.until) };
+      failedAttempts.set(key, f);
+      return f;
+    }
+  } catch {}
+  return undefined;
+}
+
+function writeAttempts(key: string, f: Attempts | undefined): void {
+  if (f) failedAttempts.set(key, f);
+  else failedAttempts.delete(key);
+  try {
+    if (f) localStorage.setItem(ATTEMPTS_PREFIX + key, JSON.stringify(f));
+    else localStorage.removeItem(ATTEMPTS_PREFIX + key);
+  } catch {}
+}
 
 export function lockoutSeconds(key: string): number {
-  const f = failedAttempts.get(key);
-  if (!f || f.until <= Date.now()) return 0;
-  return Math.ceil((f.until - Date.now()) / 1000);
+  const f = readAttempts(key);
+  if (!f) return 0;
+  const left = Math.min(f.until, Date.now() + 3_600_000) - Date.now();
+  return left > 0 ? Math.ceil(left / 1000) : 0;
 }
 
 export function recordFailedAttempt(key: string): number {
-  const f = failedAttempts.get(key) ?? { count: 0, until: 0 };
+  const f = { ...(readAttempts(key) ?? { count: 0, until: 0 }) };
   f.count++;
   if (f.count >= 5) {
-    f.until = Date.now() + Math.min(300, 30 * 2 ** (f.count - 5)) * 1000;
+    f.until = Date.now() + Math.min(900, 30 * 2 ** (f.count - 5)) * 1000;
   }
-  failedAttempts.set(key, f);
+  writeAttempts(key, f);
   return lockoutSeconds(key);
 }
 
 export function clearFailedAttempts(key: string): void {
-  failedAttempts.delete(key);
+  writeAttempts(key, undefined);
 }
