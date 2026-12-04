@@ -160,13 +160,32 @@ jobs:
           grep -E "versionCode|versionName" android/app/build.gradle
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
+      - name: Cache Gradle downloads
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle', 'android/gradle/wrapper/gradle-wrapper.properties', 'package-lock.json') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Build Android APK & Google Play App Bundle (AAB) with Gradle
         working-directory: android
         run: |
           chmod +x gradlew
+          gradle_retry() {
+            for attempt in 1 2 3; do
+              ./gradlew "$@" && return 0
+              [ "$attempt" -lt 3 ] || return 1
+              echo "::warning::Gradle failed (attempt $attempt). Retrying in $((attempt * 90)) seconds, in case Maven Central is rate limiting."
+              sleep $((attempt * 90))
+            done
+          }
+          gradle_retry --no-daemon help
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
-            ./gradlew assembleRelease bundleRelease --no-daemon \
+            gradle_retry assembleRelease bundleRelease --no-daemon \
               -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
               -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
               -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
@@ -176,7 +195,7 @@ jobs:
             cp app/build/outputs/bundle/release/app-release.aab ../BridgeAAC-android.aab
           else
             echo "::warning::No Android signing key secrets set, so this is a debug APK and no Google Play bundle was made."
-            ./gradlew assembleDebug --no-daemon
+            gradle_retry assembleDebug --no-daemon
             cp app/build/outputs/apk/debug/app-debug.apk ../BridgeAAC-android.apk
           fi
 
