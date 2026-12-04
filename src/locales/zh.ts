@@ -1,4 +1,7 @@
 const d: Record<string, string> = {
+ "Warm US English female neural voice.": "温暖的美式英语女声神经语音。",
+ "Italian female neural voice.": "意大利语女声神经语音。",
+ "No longer offered for download because of its license. It keeps working on this device.": "由于许可证原因已不再提供下载。它在此设备上仍可继续使用。",
  " [download below first]": " [请先在下方下载]",
  " [offline neural — ready]": " [离线神经语音 — 已就绪]",
  " [offline]": " [离线]",

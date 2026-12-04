@@ -1,4 +1,7 @@
 const d: Record<string, string> = {
+ "Warm US English female neural voice.": "Voce neurale femminile calda in inglese americano.",
+ "Italian female neural voice.": "Voce neurale femminile in italiano.",
+ "No longer offered for download because of its license. It keeps working on this device.": "Non è più disponibile per il download a causa della licenza. Continua a funzionare su questo dispositivo.",
  " [download below first]": " [prima scaricala qui sotto]",
  " [offline neural — ready]": " [neurale offline — pronta]",
  " [offline]": " [offline]",

@@ -448,7 +448,7 @@ export function SettingsModal() {
                   {t("These run on the device and work offline once downloaded.")}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {NEURAL_OFFLINE_MODELS.map((m) => {
+                  {NEURAL_OFFLINE_MODELS.filter((m) => !m.retired || storedModels.includes(m.modelId)).map((m) => {
                     const isInstalled = storedModels.includes(m.modelId);
                     const isSelected = s.voiceURI === m.voiceURI;
                     const isDownloading = downloadingModel?.id === m.modelId;
@@ -479,6 +479,11 @@ export function SettingsModal() {
                           <div class="hint" style={{ margin: 0, fontSize: '0.78rem' }}>
                             {t(m.description)}
                           </div>
+                          {m.retired && (
+                            <div class="hint" style={{ margin: 0, fontSize: '0.78rem' }}>
+                              {t("No longer offered for download because of its license. It keeps working on this device.")}
+                            </div>
+                          )}
                         </div>
                         <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                           {isDownloading ? (

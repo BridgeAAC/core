@@ -114,13 +114,13 @@ function fallbackUrlsFor(url) {
       customMirror = (localStorage.getItem("bridgeaac.voice_mirror_url") || "").trim();
     }
   } catch {}
-  if (customMirror) {
-    const cleanMirror = customMirror.replace(/\\/+$/, "");
+  const mirrors = [customMirror, "https://voices.bridgeaac.org"].filter(Boolean);
+  for (const mirror of [...new Set(mirrors.map((m) => m.replace(/\\/+$/, "")))]) {
     if (url.includes("huggingface.co/diffusionstudio/piper-voices/resolve/main/")) {
       const rel = url.split("piper-voices/resolve/main/")[1];
-      if (rel) urls.push(\`\${cleanMirror}/\${rel}\`);
+      if (rel) urls.push(\`\${mirror}/\${rel}\`);
     }
-    urls.push(\`\${cleanMirror}/\${fileName}\`);
+    urls.push(\`\${mirror}/\${fileName}\`);
   }
   urls.push(url);
   const httpsProto = ["https", "://"].join("");
@@ -674,4 +674,21 @@ export {
 `;
       fs.writeFileSync(vitsPath, prefix + replacement, 'utf8');
     }
+} catch {}
+
+try {
+  const vitsPath = 'node_modules/@diffusionstudio/vits-web/dist/vits-web.js';
+  let code = fs.readFileSync(vitsPath, 'utf8');
+  const extraVoices = {
+    'it_IT-paola-medium': 'it/it_IT/paola/medium/it_IT-paola-medium.onnx',
+  };
+  const anchor = '"it_IT-riccardo-x_low":';
+  let changed = false;
+  for (const [id, path] of Object.entries(extraVoices)) {
+    if (!code.includes(`"${id}":`) && code.includes(anchor)) {
+      code = code.replace(anchor, `"${id}": "${path}",\n  ${anchor}`);
+      changed = true;
+    }
+  }
+  if (changed) fs.writeFileSync(vitsPath, code, 'utf8');
 } catch {}

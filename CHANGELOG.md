@@ -10,9 +10,19 @@
 - Every ID is made with the secure random generator. Fixes code scanning alert #22.
 - **Desktop:** the app has the same Content Security Policy and security headers as the website, every window is sandboxed, embedded web views are blocked, and the spellchecker no longer downloads dictionaries from Google.
 
+### Voices
+
+- Every natural voice offered for download now has a license that allows any use. New voices: "LJ" and "kristin" (US English, female, public domain), "joe" (US English, male, CC0) and "paola" (Italian, female, CC0).
+- The "amy", "hfc female", "hfc male", "riccardo", "kareem" and "huayan" voices are no longer offered, because their licenses are non-commercial or unclear. If one is already on your device, it keeps working. Arabic and Chinese use your device's voices.
+- Voices now download from BridgeAAC's own server, `voices.bridgeaac.org`, so a tablet doesn't need to contact a third party. Hugging Face and public CDNs are used only if it can't be reached. Every file on the server is pinned to an exact checksum.
+
 ### Fixed
 
 - "Too many tries" and "That's not the passcode" in caregiver notes were shown in English on every board. They're translated now.
+
+### Legal
+
+- New [Terms of Use](https://bridgeaac.org/terms), trademark guidelines, third-party notices and contribution guidelines, including how AI-assisted contributions are accepted.
 
 ## 1.1.1 (December 2026)
 

@@ -35,29 +35,30 @@ export interface NeuralOfflineModelInfo {
   lang: string;
   sizeLabel: string;
   description: string;
+  retired?: boolean;
 }
 
 export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
   {
-    modelId: 'en_US-amy-low',
-    voiceURI: 'bridge:piper-en_US-amy-low',
-    name: 'Amy (US English Female)',
-    lang: 'en-US',
-    sizeLabel: '18 MB',
-    description: 'Compact US English neural voice for tablets and phones.',
-  },
-  {
-    modelId: 'en_US-hfc_female-medium',
-    voiceURI: 'bridge:piper-en_US-hfc_female-medium',
-    name: 'HFC Female (US English)',
+    modelId: 'en_US-ljspeech-medium',
+    voiceURI: 'bridge:piper-en_US-ljspeech-medium',
+    name: 'LJ (US English Female)',
     lang: 'en-US',
     sizeLabel: '60 MB',
     description: 'Full-quality US English female neural voice.',
   },
   {
-    modelId: 'en_US-hfc_male-medium',
-    voiceURI: 'bridge:piper-en_US-hfc_male-medium',
-    name: 'HFC Male (US English)',
+    modelId: 'en_US-kristin-medium',
+    voiceURI: 'bridge:piper-en_US-kristin-medium',
+    name: 'Kristin (US English Female)',
+    lang: 'en-US',
+    sizeLabel: '60 MB',
+    description: 'Warm US English female neural voice.',
+  },
+  {
+    modelId: 'en_US-joe-medium',
+    voiceURI: 'bridge:piper-en_US-joe-medium',
+    name: 'Joe (US English Male)',
     lang: 'en-US',
     sizeLabel: '60 MB',
     description: 'Full-quality US English male neural voice.',
@@ -111,12 +112,48 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     description: 'Brazilian Portuguese neural voice.',
   },
   {
+    modelId: 'it_IT-paola-medium',
+    voiceURI: 'bridge:piper-it_IT-paola-medium',
+    name: 'Paola (Italiano)',
+    lang: 'it-IT',
+    sizeLabel: '60 MB',
+    description: 'Italian female neural voice.',
+  },
+  {
+    modelId: 'en_US-amy-low',
+    voiceURI: 'bridge:piper-en_US-amy-low',
+    name: 'Amy (US English Female)',
+    lang: 'en-US',
+    sizeLabel: '18 MB',
+    description: 'Compact US English neural voice for tablets and phones.',
+    retired: true,
+  },
+  {
+    modelId: 'en_US-hfc_female-medium',
+    voiceURI: 'bridge:piper-en_US-hfc_female-medium',
+    name: 'HFC Female (US English)',
+    lang: 'en-US',
+    sizeLabel: '60 MB',
+    description: 'Full-quality US English female neural voice.',
+    retired: true,
+  },
+  {
+    modelId: 'en_US-hfc_male-medium',
+    voiceURI: 'bridge:piper-en_US-hfc_male-medium',
+    name: 'HFC Male (US English)',
+    lang: 'en-US',
+    sizeLabel: '60 MB',
+    description: 'Full-quality US English male neural voice.',
+    retired: true,
+  },
+  {
     modelId: 'it_IT-riccardo-x_low',
     voiceURI: 'bridge:piper-it_IT-riccardo-x_low',
     name: 'Riccardo (Italiano)',
     lang: 'it-IT',
     sizeLabel: '18 MB',
     description: 'Compact Italian neural voice.',
+    retired: true,
   },
   {
     modelId: 'ar_JO-kareem-medium',
@@ -125,6 +162,7 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     lang: 'ar-JO',
     sizeLabel: '60 MB',
     description: 'Arabic male neural voice.',
+    retired: true,
   },
   {
     modelId: 'zh_CN-huayan-medium',
@@ -133,6 +171,7 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     lang: 'zh-CN',
     sizeLabel: '60 MB',
     description: 'Mandarin Chinese female neural voice.',
+    retired: true,
   },
 ];
 
@@ -151,7 +190,7 @@ export const BUILTIN_VOICES: VoiceInfo[] = [
     local: false,
     default: false,
   },
-  ...NEURAL_OFFLINE_MODELS.map((m) => ({
+  ...NEURAL_OFFLINE_MODELS.filter((m) => !m.retired).map((m) => ({
     uri: m.voiceURI,
     name: `Piper Neural: ${m.name}`,
     lang: m.lang,
