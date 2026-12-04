@@ -4,7 +4,7 @@
 
 It's still being built and isn't available to buy yet. If your district is interested, has questions, or wants to help shape it, email me at **[hello@kashcotton.com](mailto:hello@kashcotton.com)**.
 
-This page is also at [bridgeaac.org/districts](https://bridgeaac.org/districts).
+This page is also at [bridgeaac.org/districts](https://bridgeaac.org/districts). **For the full details, see the [district section of the wiki](https://github.com/BridgeAAC/core/wiki/BridgeAAC-for-School-Districts)**: how it works, tablet setup, the dashboard, roles, privacy, security, licensing, IT requirements, the roadmap and an FAQ.
 
 ---
 
@@ -29,7 +29,7 @@ Families, teachers, therapists and schools can all use the free app without Brid
 ## What BridgeAAC Cloud does
 
 - **Edit boards from anywhere.** SLPs and teachers edit a student's boards in a web browser, and the changes sync to the tablet. Edits made on the tablet sync back.
-- **Pair tablets in seconds.** Staff show a pairing QR code in the dashboard, and the tablet scans it from **Settings → School district**. District admins can also enroll tablets in bulk through their device management (MDM) system.
+- **Pair tablets in seconds.** Staff show a pairing QR code in the dashboard, and the tablet scans it from **Settings → School district**. Bulk enrollment through device management (MDM) is planned.
 - **See every tablet at a glance.** The dashboard shows each tablet's battery, last check-in, app version, and whether its voice is ready to work offline, so staff can fix problems before class.
 - **Lock boards.** An SLP can lock a board so a classroom can't change it by accident.
 - **Undo mistakes.** Every published board keeps its history, so staff can preview an earlier version and restore it.

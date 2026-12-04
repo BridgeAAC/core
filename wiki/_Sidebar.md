@@ -24,7 +24,18 @@
 - [Caregiver & Classroom Guide](Caregiver-and-Classroom-Guide)
 
 #### For School Districts
-- [BridgeAAC for School Districts](BridgeAAC-for-School-Districts)
+- [Overview](BridgeAAC-for-School-Districts)
+- [How It Works](District-How-It-Works)
+- [Tablet Setup](District-Tablet-Setup)
+- [Dashboard Guide](District-Dashboard-Guide)
+- [Staff Sign-In & Roles](District-Staff-Sign-In-and-Roles)
+- [Privacy & Student Data](District-Privacy-and-Student-Data)
+- [Security](District-Security)
+- [Pictures & Voices Licensing](District-Pictures-and-Voices-Licensing)
+- [IT & Network Guide](District-IT-and-Network-Guide)
+- [Status & Roadmap](District-Status-and-Roadmap)
+- [District FAQ](District-FAQ)
+- Contact: [hello@kashcotton.com](mailto:hello@kashcotton.com)
 
 #### Compliance, Privacy & Architecture
 - [Privacy, HIPAA & Security](Privacy-HIPAA-and-Security)
