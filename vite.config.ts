@@ -1,9 +1,17 @@
 import { defineConfig } from 'vitest/config';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const base = process.env.BASE_PATH ?? './';
+const root = fileURLToPath(new URL('.', import.meta.url));
+const siteDir = resolve(root, 'site');
+const publicDir = resolve(root, 'public');
+const webOut = resolve(root, 'dist');
+const sharedIcons = ['icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const appVersion: string = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;
 
 function bridgeTtsPlugin(): Plugin {
@@ -54,23 +62,45 @@ function bridgeTtsPlugin(): Plugin {
     }
   };
 
-  const staticPages = (req: any, _res: any, next: () => void) => {
+  const sitePages: Record<string, string> = {
+    '/home': 'index.html',
+    '/home/': 'index.html',
+    '/go.js': 'go.js',
+    '/site.css': 'site.css',
+    '/try': 'try/index.html',
+    '/try/': 'try/index.html',
+    '/try/try.js': 'try/try.js',
+    '/about': 'about/index.html',
+    '/about/': 'about/index.html',
+    '/privacy': 'privacy.html',
+    '/privacy/': 'privacy.html',
+    '/privacy.html': 'privacy.html',
+    '/terms': 'terms.html',
+    '/terms/': 'terms.html',
+    '/terms.html': 'terms.html',
+    '/districts': 'districts.html',
+    '/districts/': 'districts.html',
+    '/districts.html': 'districts.html',
+    '/og-image.jpg': 'og-image.jpg',
+  };
+  const types: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', jpg: 'image/jpeg', obf: 'application/json' };
+
+  const staticPages = (req: any, res: any, next: () => void) => {
     const raw: string = req.url ?? '';
     const qIdx = raw.indexOf('?');
     const pathname = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
-    const query = qIdx >= 0 ? raw.slice(qIdx) : '';
-    if (pathname === '/try' || pathname === '/try/') {
-      req.url = '/try/index.html' + query;
-    } else if (pathname === '/about' || pathname === '/about/') {
-      req.url = '/about/index.html' + query;
-    } else if (pathname === '/privacy' || pathname === '/privacy/') {
-      req.url = '/privacy.html' + query;
-    } else if (pathname === '/terms' || pathname === '/terms/') {
-      req.url = '/terms.html' + query;
-    } else if (pathname === '/districts' || pathname === '/districts/') {
-      req.url = '/districts.html' + query;
+    const file = sitePages[pathname] ?? (/^\/(images|samples)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
+    if (!file) {
+      next();
+      return;
     }
-    next();
+    const full = resolve(siteDir, file);
+    if (!existsSync(full)) {
+      next();
+      return;
+    }
+    res.setHeader('Content-Type', types[file.split('.').pop() ?? ''] ?? 'application/octet-stream');
+    res.end(readFileSync(full));
   };
 
   return {
@@ -92,8 +122,23 @@ function bridgeTtsPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
-  base: process.env.BASE_PATH ?? (mode === 'native' ? './' : '/'),
+function sitePlugin(): Plugin {
+  return {
+    name: 'bridge-site',
+    apply: 'build',
+    buildStart() {
+      rmSync(webOut, { recursive: true, force: true });
+      mkdirSync(webOut, { recursive: true });
+      cpSync(siteDir, webOut, { recursive: true });
+      for (const f of sharedIcons) cpSync(resolve(publicDir, f), resolve(webOut, f));
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const native = mode === 'native';
+  return {
+  base,
   define: {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion),
     'import.meta.env.VITE_GITHUB_REPO': JSON.stringify(
@@ -101,11 +146,28 @@ export default defineConfig(({ mode }) => ({
     ),
   },
   plugins: [
+    ...(native ? [] : [sitePlugin()]),
     bridgeTtsPlugin(),
     preact(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'CNAME'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      ...(native
+        ? {}
+        : {
+            filename: '../sw.js',
+            includeAssets: [],
+            includeManifestIcons: false,
+            scope: '/',
+            integration: {
+              beforeBuildServiceWorker(options: any) {
+                const extra = options.workbox.additionalManifestEntries ?? [];
+                options.workbox.additionalManifestEntries = extra.map((e: any) =>
+                  typeof e === 'string' ? `app/${e}` : { ...e, url: `app/${e.url}` },
+                );
+              },
+            },
+          }),
       manifest: {
         id: '/',
         name: 'BridgeAAC',
@@ -118,7 +180,7 @@ export default defineConfig(({ mode }) => ({
         display_override: ['window-controls-overlay', 'standalone'],
         orientation: 'any',
         start_url: './',
-        scope: './',
+        scope: native ? './' : '/',
         categories: ['education', 'medical', 'utilities', 'accessibility'],
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -143,11 +205,21 @@ export default defineConfig(({ mode }) => ({
         ],
       } as any,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,wasm,woff2,json}'],
+        ...(native
+          ? {
+              globPatterns: ['**/*.{js,css,html,svg,png,wasm,woff2,json}'],
+              navigateFallback: 'index.html',
+              navigateFallbackDenylist: [/^\/api\//, /\.[a-zA-Z0-9]+$/],
+            }
+          : {
+              globDirectory: webOut,
+              globPatterns: ['app/**/*.{js,css,html,svg,png,wasm,woff2,json}', 'index.html', 'go.js', 'site.css', 'icon.svg', 'apple-touch-icon.png'],
+              dontCacheBustURLsMatching: /^app\/assets\//,
+              navigateFallback: 'app/index.html',
+              navigateFallbackAllowlist: [/^\/app(\/|$)/],
+              navigateFallbackDenylist: [/\.[a-zA-Z0-9]+$/],
+            }),
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
-        navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/about/, /^\/try/, /^\/privacy\/?$/, /^\/terms\/?$/, /^\/districts\/?$/, /\.[a-zA-Z0-9]+$/],
-        globIgnores: ['about/**', 'try/**', 'images/**', 'og-image.jpg', '404.html', '.well-known/**'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => /(^|\.)arasaac\.org$/.test(url.hostname),
@@ -162,10 +234,17 @@ export default defineConfig(({ mode }) => ({
       },
     }),
   ],
-  build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 2500 },
+  build: {
+    target: 'es2022',
+    sourcemap: false,
+    chunkSizeWarningLimit: 2500,
+    outDir: native ? 'dist' : 'dist/app',
+    emptyOutDir: true,
+  },
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.ts'],
     testTimeout: 30000,
   },
-}));
+  };
+});

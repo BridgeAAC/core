@@ -18,6 +18,11 @@
 - The "amy", "hfc female", "hfc male", "riccardo", "kareem" and "huayan" voices stay in the free app for personal use. Their licenses are non-commercial or unclear, so they're turned off on devices that join a school district. If one of them was selected, the device switches to its default voice.
 - Voices now download from BridgeAAC's own server, `voices.bridgeaac.org`, so a tablet doesn't need to contact a third party. Hugging Face and public CDNs are used only if it can't be reached. Every file on the server is pinned to an exact checksum.
 
+### Website
+
+- bridgeaac.org is now a website about BridgeAAC, and the web app moved to **[bridgeaac.org/app](https://bridgeaac.org/app/)**.
+- Nothing changes for people who already use it. Opening bridgeaac.org on a device you've used BridgeAAC on, or from your home screen, goes straight to the app, with all your boards, voices and settings. It still works offline.
+
 ### iPhone and iPad
 
 - The offline speech engine now ships inside the app. Only voice data is ever downloaded, never code.

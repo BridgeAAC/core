@@ -31,7 +31,7 @@ You do **not** need to purchase an expensive app from the App Store. BridgeAAC r
 
 ### Step 1: Add to Home Screen in Safari
 1. Open **Safari** on your iPad or iPhone.
-2. Navigate to **[https://bridgeaac.org](https://bridgeaac.org)**.
+2. Navigate to **[https://bridgeaac.org/app](https://bridgeaac.org/app/)**.
 3. Tap the **Share** icon (a square with an upward arrow) in the Safari toolbar.
 4. Scroll down and tap **Add to Home Screen**.
 5. Tap **Add** in the top-right corner.
@@ -61,7 +61,7 @@ You have two choices on Android: the high-performance Progressive Web App or the
 
 ### Method A: Install via Chrome (PWA)
 1. Open **Google Chrome** on your Android device.
-2. Navigate to **[https://bridgeaac.org](https://bridgeaac.org)**.
+2. Navigate to **[https://bridgeaac.org/app](https://bridgeaac.org/app/)**.
 3. Tap the three-dot menu icon in the top right.
 4. Tap **Install app** (or **Add to Home screen**).
 5. Confirm by tapping **Install**.
