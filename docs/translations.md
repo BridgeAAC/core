@@ -4,7 +4,7 @@ BridgeAAC's interface ships in English, Spanish, French, German, Portuguese, Ita
 
 ## Help translate
 
-Translations are managed on Hosted Weblate. Sign in, pick a language (or start a new one), and translate. Weblate sends the work back to this repository as a pull request, and a maintainer reviews it before it ships.
+Translations are managed on [Hosted Weblate](https://hosted.weblate.org/projects/bridgeaac/app-interface/). Sign in, pick a language (or start a new one), and translate. Weblate sends the work back to this repository as a pull request, and a maintainer reviews it before it ships.
 
 These words end up on screen and in the app's spoken output for people who rely on it to communicate, so please translate meaning, not word for word, and keep `{0}`, `{1}` and similar placeholders exactly as they are.
 

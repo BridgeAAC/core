@@ -104,7 +104,7 @@ BridgeAAC has 10 starter vocabularies (11 pages each: Home, Questions, Social, P
 
 \* Personal use only. These voices are turned off on school district devices because of their licenses; those devices use the other voices or the device's own voices.
 
-**Help translate the menus into your language.** Anyone can add a language or fix a translation on Weblate, with no coding. A new language shows up in the app once 80% of it is done. See [docs/translations.md](docs/translations.md).
+**Help translate the menus into your language.** Anyone can add a language or fix a translation on [Weblate](https://hosted.weblate.org/projects/bridgeaac/app-interface/), with no coding. A new language shows up in the app once 80% of it is done. See [docs/translations.md](docs/translations.md).
 
 ---
 

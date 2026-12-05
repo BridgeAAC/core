@@ -61,3 +61,27 @@ Bilingual AAC users often switch between home language and school language:
 2. Under **Starter Vocabularies**, tap the desired language (e.g., *Spanish*).
 3. The board, UI menus, and keyboards instantly update to the chosen language.
 4. You can keep multiple customized boards in your library (e.g., *Home Spanish Board* and *School English Board*) and toggle between them in two taps.
+
+---
+
+## 5. Help Translate BridgeAAC
+
+Anyone can help translate BridgeAAC's menus and buttons into their language, with no coding and nothing to install. Translations are managed on Weblate:
+
+**[hosted.weblate.org/projects/bridgeaac](https://hosted.weblate.org/projects/bridgeaac/)**
+
+1. Open the link and sign in (a free Weblate account, or sign in with GitHub).
+2. Pick a language to improve, or start a new one.
+3. Translate as many or as few strings as you like. Even a handful helps.
+
+How it works:
+
+- **Every change is reviewed** before it goes into the app.
+- **A new language appears in the app** once at least 80% of it is translated. Anything not translated yet shows in English.
+- **Right-to-left languages** such as Arabic, Hebrew, Persian and Urdu switch the layout direction automatically.
+- **Keep placeholders as they are.** Text like `{0}` or `{1}` is filled in by the app, so leave it in your translation.
+
+These words are what people tap and hear when they communicate, so please translate the meaning in natural, everyday language rather than word for word.
+
+Weblate covers the app's menus, buttons and messages. Starter vocabulary words, the Phrases soundboard and voices are handled separately; if you'd like to help with those, open an issue on [GitHub](https://github.com/BridgeAAC/core/issues).
+
