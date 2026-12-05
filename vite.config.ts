@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import { readFileSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
@@ -14,6 +14,31 @@ const publicDir = resolve(root, 'public');
 const webOut = resolve(root, 'dist');
 const sharedIcons = ['icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const appVersion: string = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;
+
+function localeCoveragePlugin(): Plugin {
+  const id = 'virtual:locale-coverage';
+  const resolvedId = `\0${id}`;
+  const dir = resolve(root, 'src/locales');
+  return {
+    name: 'bridge-locale-coverage',
+    resolveId(source) {
+      return source === id ? resolvedId : undefined;
+    },
+    load(loadId) {
+      if (loadId !== resolvedId) return undefined;
+      const template = Object.keys(JSON.parse(readFileSync(resolve(dir, 'en.json'), 'utf8')));
+      const out: Record<string, number> = {};
+      for (const name of readdirSync(dir)) {
+        if (!name.endsWith('.json') || name === 'en.json') continue;
+        this.addWatchFile(resolve(dir, name));
+        const dict = JSON.parse(readFileSync(resolve(dir, name), 'utf8')) as Record<string, unknown>;
+        const done = template.filter((k) => typeof dict[k] === 'string' && dict[k] !== '').length;
+        out[name.slice(0, -'.json'.length)] = template.length ? Math.floor((done / template.length) * 1000) / 1000 : 0;
+      }
+      return `export default ${JSON.stringify(out)};`;
+    },
+  };
+}
 
 function bridgeTtsPlugin(): Plugin {
   const handler = async (req: any, res: any, next: () => void) => {
@@ -171,6 +196,7 @@ export default defineConfig(({ mode }) => {
   },
   plugins: [
     ...(native ? [] : [sitePlugin()]),
+    localeCoveragePlugin(),
     bridgeTtsPlugin(),
     preact(),
     VitePWA({

@@ -31,7 +31,8 @@
     "wiki:sync": "node scripts/sync-wiki.mjs",
     "brand:assets": "node scripts/generate-brand-assets.mjs",
     "social:assets": "npm run build:app && node scripts/generate-social-assets.mjs",
-    "i18n:check": "node scripts/i18n-catalog.mjs"
+    "i18n:check": "node scripts/i18n-catalog.mjs",
+    "i18n:extract": "node scripts/i18n-catalog.mjs --write"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "8.0.2",

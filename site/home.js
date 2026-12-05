@@ -122,7 +122,8 @@
       var card = track.querySelector('.news-card');
       var gap = parseFloat(window.getComputedStyle(track).columnGap) || 20;
       var amount = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
-      track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: dir * amount, behavior: reduce ? 'auto' : 'smooth' });
     };
     var sync = function () {
       var max = track.scrollWidth - track.clientWidth - 2;

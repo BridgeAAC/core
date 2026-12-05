@@ -1,6 +1,6 @@
 # BridgeAAC
 
-### Augmentative & Alternative Communication for Everyone.
+## Augmentative & Alternative Communication for Everyone.
 
 ![BridgeAAC Overview](images/feature-graphic.png)
 

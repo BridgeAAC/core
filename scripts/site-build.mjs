@@ -127,15 +127,48 @@ function describe(md) {
   return text.length > 158 ? `${text.slice(0, 155).replace(/\s+\S*$/, '')}...` : text;
 }
 
+function plainText(html) {
+  return html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function labelBlocks(html) {
+  let heading = '';
+  const seen = new Map();
+  const unique = (label) => {
+    const n = (seen.get(label) ?? 0) + 1;
+    seen.set(label, n);
+    const full = n > 1 ? `${label}, ${n}` : label;
+    return full.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  };
+  return html
+    .replace(/<h([1-6])[^>]*>[\s\S]*?<\/h\1>|<table>|<pre>/g, (m) => {
+      if (m.startsWith('<h')) {
+        heading = plainText(m);
+        seen.clear();
+        return m;
+      }
+      const suffix = heading ? `: ${heading}` : '';
+      if (m === '<table>') return `<div class="table-wrap" role="region" tabindex="0" aria-label="${unique(`Table${suffix}`)}"><table>`;
+      return `<pre tabindex="0" role="region" aria-label="${unique(`Code or diagram${suffix}`)}">`;
+    })
+    .replace(/<\/table>/g, '</table></div>')
+    .replace(/<th><\/th>/g, '<th><span class="visually-hidden">Item</span></th>');
+}
+
 export function renderWikiPage(name) {
   const pages = wikiPages();
   if (!pages.includes(name)) return null;
   const md = readFileSync(resolve(wikiDir, `${name}.md`), 'utf8');
   const sidebarMd = existsSync(resolve(wikiDir, '_Sidebar.md')) ? readFileSync(resolve(wikiDir, '_Sidebar.md'), 'utf8') : '';
-  const body = makeMarked(pages)
-    .parse(convertAlerts(md))
-    .replace(/<table>/g, '<div class="table-wrap"><table>')
-    .replace(/<\/table>/g, '</table></div>');
+  const body = labelBlocks(makeMarked(pages).parse(convertAlerts(md)));
   const sidebar = sidebarMd
     ? makeMarked(pages)
         .parse(sidebarMd.replace(/^---\s*$/gm, '').replace(/^###\s+.*$/m, ''))
@@ -181,10 +214,7 @@ export function renderDoc(route) {
       }
     },
   });
-  const body = marked
-    .parse(convertAlerts(md))
-    .replace(/<table>/g, '<div class="table-wrap"><table>')
-    .replace(/<\/table>/g, '</table></div>');
+  const body = labelBlocks(marked.parse(convertAlerts(md)));
   const title = pageTitle(md, 'Network');
   const template = readFileSync(resolve(partialsDir, 'doc.html'), 'utf8');
   const fill = {

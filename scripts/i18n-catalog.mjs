@@ -33,6 +33,11 @@ for (const f of files) {
       }
     },
     VariableDeclarator(p) {
+      if (f === path.join('src', 'i18n.ts') && p.node.id.name === 'UI_TRANSLATIONS') {
+        const en = p.node.init.properties.find((prop) => prop.key?.name === 'en');
+        for (const prop of en?.value.properties ?? []) if (prop.value.type === 'StringLiteral') keys.add(prop.value.value);
+        return;
+      }
       if (!content || !(p.node.id.name in content)) return;
       const fields = content[p.node.id.name];
       const init = p.node.init;
@@ -57,15 +62,18 @@ for (const f of files) {
 }
 
 const list = [...keys].filter((k) => /\p{L}/u.test(k)).sort();
+const localeDir = path.join('src', 'locales');
 if (process.argv.includes('--json')) console.log(JSON.stringify(list, null, 1));
-else {
-  const langs = ['es', 'fr', 'de', 'pt', 'it', 'ar', 'zh', 'hi', 'tl'];
+else if (process.argv.includes('--write')) {
+  const out = Object.fromEntries(list.map((k) => [k, k]));
+  fs.writeFileSync(path.join(localeDir, 'en.json'), JSON.stringify(out, null, 2) + '\n');
+  console.log(`Wrote ${list.length} strings to src/locales/en.json`);
+} else {
   console.log(`${list.length} strings`);
-  for (const l of langs) {
-    const file = `src/locales/${l}.ts`;
-    const text = fs.readFileSync(file, 'utf8');
-    const dict = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1) || '{}');
-    const missing = list.filter((k) => dict[k] === undefined);
-    console.log(`${l}: ${missing.length} missing`);
+  const files = fs.readdirSync(localeDir).filter((n) => n.endsWith('.json') && n !== 'en.json').sort();
+  for (const name of files) {
+    const dict = JSON.parse(fs.readFileSync(path.join(localeDir, name), 'utf8'));
+    const done = list.filter((k) => typeof dict[k] === 'string' && dict[k] !== '').length;
+    console.log(`${name.replace(/\.json$/, '')}: ${Math.floor((done / list.length) * 100)}% (${list.length - done} missing)`);
   }
 }

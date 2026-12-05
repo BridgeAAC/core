@@ -91,27 +91,44 @@ describe('phrases soundboard', () => {
 });
 
 describe('interface translations', () => {
-  it('every t("...") string in the app has a translation in every language', async () => {
+  const read = async (file: string) => {
     const fs = await import('node:fs');
-    const path = await import('node:path');
-    const walk = (d: string): string[] =>
-      fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-    const keys = new Set<string>();
-    for (const f of walk('src').filter((f) => /\.tsx?$/.test(f) && !f.includes('locales'))) {
-      const src = fs.readFileSync(f, 'utf8');
-      for (const m of src.matchAll(/\bt\(\s*("(?:[^"\\]|\\.)*")/g)) keys.add(JSON.parse(m[1]));
-      for (const m of src.matchAll(/\bt\(\s*'((?:[^'\\]|\\.)*)'/g)) keys.add(m[1].replace(/\\'/g, "'"));
-    }
-    expect(keys.size).toBeGreaterThan(600);
-    for (const lang of ['es', 'fr', 'de', 'pt', 'it', 'ar', 'zh', 'hi', 'tl']) {
-      const dict = (await import(`../src/locales/${lang}.ts`)).default as Record<string, string>;
-      const missing = [...keys].filter((k) => /\p{L}/u.test(k) && dict[k] === undefined);
-      expect(missing, lang).toEqual([]);
-      for (const k of keys) {
-        if (dict[k] === undefined) continue;
-        const ph = (s: string) => (s.match(/\{\d+\}/g) ?? []).sort().join();
-        expect(ph(dict[k]), `${lang}: ${k}`).toBe(ph(k));
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
+  };
+  const placeholders = (s: string) => (s.match(/\{\d+\}/g) ?? []).sort().join();
+
+  it('en.json lists exactly the strings the app translates (run npm run i18n:extract after adding text)', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const catalog = JSON.parse(execFileSync(process.execPath, ['scripts/i18n-catalog.mjs', '--json'], { encoding: 'utf8' })) as string[];
+    const en = await read('src/locales/en.json');
+    expect(catalog.length).toBeGreaterThan(600);
+    expect(Object.keys(en).sort()).toEqual([...catalog].sort());
+    for (const k of catalog) expect(en[k], k).toBe(k);
+  });
+
+  it('every language file is valid and keeps the {0} placeholders', async () => {
+    const fs = await import('node:fs');
+    const en = await read('src/locales/en.json');
+    const files = fs.readdirSync('src/locales').filter((n) => n.endsWith('.json') && n !== 'en.json');
+    expect(files.length).toBeGreaterThanOrEqual(9);
+    for (const name of files) {
+      const dict = await read(`src/locales/${name}`);
+      for (const [k, v] of Object.entries(dict)) {
+        expect(typeof v, `${name}: ${k}`).toBe('string');
+        if (v === '' || en[k] === undefined) continue;
+        expect(placeholders(v as string), `${name}: ${k}`).toBe(placeholders(k));
       }
     }
+  });
+
+  it('only shows a community language once it is mostly translated', async () => {
+    const { MIN_COVERAGE, availableLocales, localeCoverage, matchLocale, textDirection } = await import('../src/i18n/t');
+    for (const code of availableLocales()) expect(localeCoverage(code)).toBeGreaterThanOrEqual(MIN_COVERAGE);
+    expect(matchLocale('es-MX')).toBe('es');
+    expect(matchLocale('fil-PH')).toBe('tl');
+    expect(matchLocale('xx-YY')).toBe('en');
+    expect(textDirection('ar')).toBe('rtl');
+    expect(textDirection('he')).toBe('rtl');
+    expect(textDirection('ja')).toBe('ltr');
   });
 });

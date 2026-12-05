@@ -1,4 +1,4 @@
-import { t } from '../i18n/t';
+import { availableLocales, languageLabel, t } from '../i18n/t';
 import { useEffect, useState } from 'preact/hooks';
 import {
   resetSettings,
@@ -31,7 +31,7 @@ import {
 import { schoolDevice } from '../schoolDevice';
 import { resetAllLocalData, ttsCacheClear, ttsCacheCount } from '../store/db';
 import { commit, panel, speakText, toast, vocab } from '../state';
-import { getLanguageInfo, normalizeLangCode, SUPPORTED_LANGUAGES, type LangCode } from '../i18n';
+import { getLanguageInfo, isBuiltInLanguage, normalizeLangCode, SUPPORTED_LANGUAGES, type LangCode } from '../i18n';
 import { translateVocabulary } from '../data/multilingual';
 
 const BOARD_LANGUAGE_CHANGED: Record<LangCode, string> = {
@@ -974,6 +974,14 @@ export function SettingsModal() {
                     {SUPPORTED_LANGUAGES.map((l) => (
                       <option key={l.code} value={l.code}>
                         {l.nativeName} ({l.englishName})
+                      </option>
+                    ))}
+                    {[
+                      ...availableLocales().filter((c) => !isBuiltInLanguage(c)),
+                      ...(s.uiLanguage && s.uiLanguage !== 'auto' && !isBuiltInLanguage(s.uiLanguage) && !availableLocales().includes(s.uiLanguage) ? [s.uiLanguage] : []),
+                    ].map((code) => (
+                      <option key={code} value={code}>
+                        {languageLabel(code)}
                       </option>
                     ))}
                   </select>

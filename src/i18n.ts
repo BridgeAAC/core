@@ -1,4 +1,5 @@
 import { settings } from './settings';
+import { t, uiLang } from './i18n/t';
 
 export type LangCode = 'en' | 'es' | 'fr' | 'de' | 'pt' | 'it' | 'ar' | 'zh' | 'hi' | 'tl';
 
@@ -315,7 +316,17 @@ const UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
   },
 };
 
+export function isBuiltInLanguage(code: string): boolean {
+  return SUPPORTED_LANGUAGES.some((l) => l.code === code);
+}
+
 export function ui(lang?: LangCode | string | null): UiStrings {
   const code = lang ? normalizeLangCode(lang) : resolveActiveLang();
-  return UI_TRANSLATIONS[code] ?? UI_TRANSLATIONS.en;
+  if (code !== 'en') return UI_TRANSLATIONS[code] ?? UI_TRANSLATIONS.en;
+  const iface = uiLang();
+  if (iface === 'en' || isBuiltInLanguage(iface)) return UI_TRANSLATIONS.en;
+  const en = UI_TRANSLATIONS.en;
+  const out = {} as UiStrings;
+  for (const key of Object.keys(en) as (keyof UiStrings)[]) out[key] = t(en[key]);
+  return out;
 }

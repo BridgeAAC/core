@@ -1,4 +1,4 @@
-import { t } from '../i18n/t';
+import { bcp47, t, textDirection, uiLang } from '../i18n/t';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   boot,
@@ -28,7 +28,7 @@ import {
   secretNeedsRehash,
   verifySecret,
 } from '../store/secure';
-import { getLanguageInfo, resolveActiveLang } from '../i18n';
+import { getLanguageInfo, isBuiltInLanguage, resolveActiveLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Board } from './Board';
 import { KeyboardModal } from './KeyboardModal';
@@ -172,8 +172,10 @@ const FONT_STACKS: Record<string, string> = {
 export function App() {
   const s = settings.value;
   const theme = s.theme;
-  const lang = resolveActiveLang(vocab.value?.locale);
-  const dir = getLanguageInfo(lang).dir;
+  const iface = uiLang();
+  const community = iface !== 'en' && !isBuiltInLanguage(iface);
+  const lang = community ? bcp47(iface) : resolveActiveLang(vocab.value?.locale);
+  const dir = community ? textDirection(iface) : getLanguageInfo(lang).dir;
 
   useEffect(() => {
     void boot().then(() => whenIdle(() => void preloadViews()));

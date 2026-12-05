@@ -104,6 +104,8 @@ BridgeAAC has 10 starter vocabularies (11 pages each: Home, Questions, Social, P
 
 \* Personal use only. These voices are turned off on school district devices because of their licenses; those devices use the other voices or the device's own voices.
 
+**Help translate the menus into your language.** Anyone can add a language or fix a translation on Weblate, with no coding. A new language shows up in the app once 80% of it is done. See [docs/translations.md](docs/translations.md).
+
 ---
 
 ## Privacy and security
@@ -154,7 +156,8 @@ npm install
 npm run dev         # local dev server
 npm run typecheck   # TypeScript check
 npm test            # Vitest suite
-npm run i18n:check  # every menu string translated in all 9 languages
+npm run i18n:check  # how complete each interface language is
+npm run i18n:extract # update src/locales/en.json after adding t() text
 npm run build       # website into dist/, with the app in dist/app/
 npm run build:app   # app only, into dist/ (used by the iOS, Android and desktop builds)
 ```

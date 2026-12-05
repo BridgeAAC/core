@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="/go.js"></script>
+<title>Accessibility · BridgeAAC</title>
+<meta name="description" content="How accessible the BridgeAAC website is, what we tested, what is still open, and how to tell us about a problem." />
+<link rel="canonical" href="https://bridgeaac.org/accessibility/" />
+<meta property="og:site_name" content="BridgeAAC" />
+<meta property="og:title" content="Accessibility · BridgeAAC" />
+<meta property="og:description" content="How accessible the BridgeAAC website is, what we tested, and what is still open." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://bridgeaac.org/accessibility/" />
+<meta property="og:image" content="https://bridgeaac.org/og-image.jpg" />
+<!-- site:head -->
+</head>
+<body class="page">
+<!-- site:header accessibility -->
+<main id="main" tabindex="-1">
+  <div class="wrap narrow page-head">
+    <h1>Accessibility</h1>
+    <p class="updated">Last updated December 5, 2026</p>
+  </div>
+  <div class="wrap narrow page-body">
+    <div class="prose">
+<p>BridgeAAC's website is for everyone, including people who use a screen reader, a keyboard or switch, a magnifier, a high-contrast setting, or who find long text hard to read.</p>
+
+<h2>What we aim for</h2>
+<p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. Meeting these guidelines is not a legal certification, and we don't claim one.</p>
+
+<h2>What is built in</h2>
+<ul>
+<li><strong>The Reader.</strong> The "Aa Reader" button, at the bottom right of every page, opens options for text size (up to 150%), relaxed line spacing, high contrast, and read aloud. Read aloud uses the voices your browser or device already has. Your choices are saved only on this device.</li>
+<li><strong>Keyboard.</strong> You can skip straight to the content, move through the page with the keyboard, and see where you are. Focus outlines are visible.</li>
+<li><strong>Your settings.</strong> The site follows your dark mode and reduced-motion settings.</li>
+<li><strong>Narrow screens and zoom.</strong> Pages fit a 320-pixel-wide screen without sideways scrolling. Wide tables and code blocks scroll sideways on their own, and you can focus them with the keyboard to scroll.</li>
+<li><strong>Clear structure.</strong> Headings follow in order, links say where they go, and tables and diagrams have labels that screen readers announce.</li>
+</ul>
+
+<h2>How we checked</h2>
+<ul>
+<li>Automated checks with axe-core, a widely used accessibility testing engine, on every page of the website, at desktop and phone widths, in light and dark mode. The current site has no violations found by those checks.</li>
+<li>Keyboard checks of the Reader panel, including opening it, changing settings, closing it with Escape, and returning focus.</li>
+<li>Checks that pages fit a 320-pixel-wide screen.</li>
+<li>Testing was done in Chromium, the engine behind Chrome and Edge.</li>
+</ul>
+
+<h2>What is not done yet</h2>
+<ul>
+<li>We haven't tested every page with a screen reader such as VoiceOver, TalkBack or NVDA yet. We will, and we'll update this page when we do.</li>
+<li>We haven't tested in Safari, Firefox or on every phone and tablet yet.</li>
+<li>Read aloud depends on the voices installed on your device. If none are available, the Reader says so.</li>
+<li>Automated checks can't judge everything, so some problems may remain.</li>
+</ul>
+
+<h2>The app</h2>
+<p>This page covers the website at bridgeaac.org. The app has its own settings, which this page doesn't describe.</p>
+
+<h2>Tell us about a problem</h2>
+<p>If something is hard to use, email <a href="mailto:hello@kashcotton.com">hello@kashcotton.com</a>. Tell us which page, what you tried, your device and browser, and what happened. We'll reply, and we'll fix what we can.</p>
+    </div>
+  </div>
+</main>
+<!-- site:footer -->
+</body>
+</html>
