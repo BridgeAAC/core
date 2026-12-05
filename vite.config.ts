@@ -191,7 +191,7 @@ export default defineConfig(({ mode }) => {
         name: 'BridgeAAC',
         short_name: 'BridgeAAC',
         description:
-          'Free AAC app that turns taps into speech. Works offline, with natural voices, 600+ symbols, and .ce and Open Board import.',
+          'Free AAC app that turns taps into speech. Works offline, with natural voices, 770+ symbols, and .ce and Open Board import.',
         theme_color: '#1d4ed8',
         background_color: '#f4f6fb',
         display: 'standalone',
