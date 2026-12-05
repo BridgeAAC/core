@@ -32,6 +32,7 @@ BridgeAAC is a free AAC (augmentative and alternative communication) app. The us
 ## Operating Context
 
 - The web app runs at bridgeaac.org; on the `website` branch the marketing site is at `/` and the app moves to `/app/`. Visitors who already use the app are sent to `/app/` by `site/go.js`.
+- Help center at `/help/`: built from the repo's `wiki/` folder by `scripts/site-build.mjs`; the same folder is pushed to the GitHub wiki by `.github/workflows/wiki-sync.yml`. Edit `wiki/`, never the GitHub wiki web editor.
 - Native apps: iPad/iPhone (App Store review in progress), Android (Google Play testing, APK), Windows/Mac/Linux desktop, Chromebook via Chrome install.
 - Families and schools often find it while searching for a free AAC app; SLPs evaluate it against established systems.
 

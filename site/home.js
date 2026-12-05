@@ -113,36 +113,4 @@
 
     render();
   }
-
-  var tabs = document.querySelectorAll('[data-tab]');
-  if (tabs.length && 'IntersectionObserver' in window) {
-    var byId = {};
-    for (var t = 0; t < tabs.length; t++) byId[tabs[t].getAttribute('href').slice(1)] = tabs[t];
-    var setCurrent = function (id) {
-      for (var k in byId) {
-        if (k === id) byId[k].setAttribute('aria-current', 'true');
-        else byId[k].removeAttribute('aria-current');
-      }
-    };
-    var seen = {};
-    var io = new IntersectionObserver(
-      function (entries) {
-        for (var i = 0; i < entries.length; i++) seen[entries[i].target.id] = entries[i].isIntersecting ? entries[i].intersectionRatio : 0;
-        var best = null;
-        var bestRatio = 0;
-        for (var id in seen) {
-          if (seen[id] > bestRatio) {
-            best = id;
-            bestRatio = seen[id];
-          }
-        }
-        if (best) setCurrent(best);
-      },
-      { threshold: [0, 0.15, 0.3, 0.5, 0.75], rootMargin: '-15% 0px -35% 0px' },
-    );
-    for (var id in byId) {
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
-    }
-  }
 })();

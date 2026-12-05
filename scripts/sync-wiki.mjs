@@ -4,16 +4,16 @@ import { execFileSync } from 'node:child_process';
 
 const wikiSource = path.resolve('wiki');
 const targetArg = process.argv[2] || process.env.WIKI_DIR;
-const wikiGitUrl = 'https://github.com/BridgeAAC/core.wiki.git';
+const wikiGitUrl = process.env.WIKI_GIT_URL || 'https://github.com/BridgeAAC/core.wiki.git';
 
 let targetDir = targetArg ? path.resolve(targetArg) : path.resolve('.wiki_repo');
 
 if (!fs.existsSync(targetDir)) {
-  console.log(`Cloning ${wikiGitUrl} into ${targetDir}...`);
+  console.log(`Cloning the wiki into ${targetDir}...`);
   try {
     execFileSync('git', ['clone', wikiGitUrl, targetDir], { stdio: 'inherit' });
   } catch (err) {
-    console.error(`Could not clone ${wikiGitUrl}. Make sure the wiki is enabled on GitHub.`);
+    console.error('Could not clone the wiki. Make sure the wiki is enabled on GitHub.');
     process.exit(1);
   }
 } else {
@@ -63,6 +63,7 @@ try {
     console.log('Successfully updated GitHub Wiki!');
   }
 } catch (err) {
+  process.exitCode = 1;
   console.log('Note: To push manually:');
   console.log(`  cd "${targetDir}"`);
   console.log('  git add -A');

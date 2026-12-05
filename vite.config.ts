@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { buildSite, fillPage, renderWikiPage, wikiNameForPath } from './scripts/site-build.mjs';
 
 const base = process.env.BASE_PATH ?? './';
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -83,13 +84,29 @@ function bridgeTtsPlugin(): Plugin {
     '/districts/': 'districts.html',
     '/districts.html': 'districts.html',
     '/og-image.jpg': 'og-image.jpg',
+    '/404': '404.html',
   };
-  const types: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', jpg: 'image/jpeg', obf: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
+  const types: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', jpg: 'image/jpeg', png: 'image/png', obf: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
 
   const staticPages = (req: any, res: any, next: () => void) => {
     const raw: string = req.url ?? '';
     const qIdx = raw.indexOf('?');
     const pathname = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
+    const wikiName = wikiNameForPath(pathname);
+    if (wikiName) {
+      res.setHeader('Content-Type', types.html);
+      res.end(renderWikiPage(wikiName));
+      return;
+    }
+    const wikiImage = pathname.match(/^\/help\/images\/([\w.-]+)$/);
+    if (wikiImage) {
+      const img = resolve(root, 'wiki', 'images', wikiImage[1]);
+      if (existsSync(img)) {
+        res.setHeader('Content-Type', types[img.split('.').pop() ?? ''] ?? 'application/octet-stream');
+        res.end(readFileSync(img));
+        return;
+      }
+    }
     const file = sitePages[pathname] ?? (/^\/(images|samples|symbols|fonts)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
     if (!file) {
       next();
@@ -101,7 +118,7 @@ function bridgeTtsPlugin(): Plugin {
       return;
     }
     res.setHeader('Content-Type', types[file.split('.').pop() ?? ''] ?? 'application/octet-stream');
-    res.end(readFileSync(full));
+    res.end(file.endsWith('.html') ? fillPage(readFileSync(full, 'utf8')) : readFileSync(full));
   };
 
   return {
@@ -130,7 +147,7 @@ function sitePlugin(): Plugin {
     buildStart() {
       rmSync(webOut, { recursive: true, force: true });
       mkdirSync(webOut, { recursive: true });
-      cpSync(siteDir, webOut, { recursive: true });
+      buildSite(webOut);
       for (const f of sharedIcons) cpSync(resolve(publicDir, f), resolve(webOut, f));
     },
   };
