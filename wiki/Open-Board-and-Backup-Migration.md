@@ -39,7 +39,7 @@ To migrate your personal or student vocabulary from an existing iPad:
 
 ## 3. Importing into BridgeAAC
 
-1. Open BridgeAAC on your device ([bridgeaac.org/app](https://bridgeaac.org/app/), native app, or desktop installer).
+1. Open BridgeAAC on your device ([bridgeaac.org](https://bridgeaac.org), native app, or desktop installer).
 2. Tap the **Vocab** icon in the navigation bar.
 3. Click or tap **Import File**.
 4. Select your `.ce`, `.c4v`, `.wf`, `.obz`, or `.obf` file from your file picker.

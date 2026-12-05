@@ -104,11 +104,8 @@ npm run typecheck
 # Run Vitest test suite
 npm test
 
-# Build the website into dist/, with the app in dist/app/
+# Build production bundle for web
 npm run build
-
-# Build the app alone into dist/, for the iOS, Android and desktop apps
-npm run build:app
 ```
 
 ---
@@ -164,6 +161,5 @@ swift build
 
 ## 8. Deployment & CI/CD
 
-- **Cloudflare Pages**: The website [bridgeaac.org](https://bridgeaac.org) and the web app at [bridgeaac.org/app](https://bridgeaac.org/app/) are deployed through Cloudflare Pages.
-- **Website and app on one address**: the website lives in `site/` and the app is built into `/app/`. They share one origin, so boards, voices and settings saved before the move are still there. One service worker at `/sw.js` covers both, so the app keeps working offline. When someone opens bridgeaac.org on a device where they've used BridgeAAC, or from a home screen icon, `site/go.js` takes them straight to the app. `bridgeaac.org/?home` always shows the website.
+- **Cloudflare Pages**: The live site [bridgeaac.org](https://bridgeaac.org) is deployed directly via Cloudflare Pages with automatic edge SSL and global CDN distribution.
 - **GitHub Actions**: Automated workflows in `.github/workflows/` run linting, unit tests, and production builds on every pull request.

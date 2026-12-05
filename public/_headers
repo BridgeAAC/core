@@ -16,15 +16,6 @@
 /index.html
   Content-Type: text/html; charset=utf-8
 
-/app/
-  Content-Type: text/html; charset=utf-8
-
-/app/index.html
-  Content-Type: text/html; charset=utf-8
-
-/go.js
-  Cache-Control: no-cache
-
 /about/
   Content-Type: text/html; charset=utf-8
 

@@ -10,9 +10,9 @@ District tablets run the free BridgeAAC app:
 
 | Platform | How to install |
 |---|---|
-| iPad and iPhone | App Store version in progress. For now, add [bridgeaac.org/app](https://bridgeaac.org/app/) to the Home Screen from Safari. |
-| Android | Google Play version in testing, or the APK from [GitHub Releases](https://github.com/BridgeAAC/core/releases). Or install from [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome. |
-| Chromebook | Open [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome and install it. |
+| iPad and iPhone | App Store version in progress. For now, add [bridgeaac.org](https://bridgeaac.org) to the Home Screen from Safari. |
+| Android | Google Play version in testing, or the APK from [GitHub Releases](https://github.com/BridgeAAC/core/releases). Or install from [bridgeaac.org](https://bridgeaac.org) in Chrome. |
+| Chromebook | Open [bridgeaac.org](https://bridgeaac.org) in Chrome and install it. |
 | Windows, Mac, Linux | Installers from [GitHub Releases](https://github.com/BridgeAAC/core/releases). |
 
 See [Installation Guide](Getting-Started).
@@ -31,7 +31,7 @@ Allow these through your web filter and firewall:
 
 | Address | Used for | Who needs it |
 |---|---|---|
-| `bridgeaac.org` | The website, the web app (at `/app/`) and app updates | Tablets using the web app |
+| `bridgeaac.org` | The web app and app updates | Tablets using the web app |
 | `voices.bridgeaac.org` | Natural voice downloads | Tablets |
 | `huggingface.co`, `raw.githubusercontent.com`, `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `unpkg.com` | Backup sources for voice downloads | Tablets, if the voice server can't be reached |
 | Your district's BridgeAAC Cloud server address | Pairing, sync and check-ins | Tablets and staff computers |

@@ -125,13 +125,13 @@ Found a security problem? Please follow **[SECURITY.md](SECURITY.md)** instead o
 
 ### iPad & iPhone
 The App Store version is in the works. In the meantime, you can install it right now for free:
-1. Open **[bridgeaac.org/app](https://bridgeaac.org/app/)** in **Safari**.
+1. Open **[bridgeaac.org](https://bridgeaac.org)** in **Safari**.
 2. Tap **Share** and choose **Add to Home Screen**.
 3. Open **BridgeAAC** from your Home Screen — it runs full-screen and works offline.
 4. *(Optional)* Tap **Install** in the top bar and hit **Save Voices Offline** to cache audio for your board, or turn on **Guided Access** in iPadOS Settings to keep the screen locked to BridgeAAC.
 
 ### Android
-- **Chrome:** Open **[bridgeaac.org/app](https://bridgeaac.org/app/)** in Chrome and tap **Install app** from the menu.
+- **Chrome:** Open **[bridgeaac.org](https://bridgeaac.org)** in Chrome and tap **Install app** from the menu.
 - **APK:** Grab `BridgeAAC-android.apk` from [GitHub Releases](https://github.com/BridgeAAC/core/releases), or build it yourself with `npm run android:init && npm run android:build`.
 
 ### Windows, macOS & Linux
@@ -155,15 +155,13 @@ npm run dev         # local dev server
 npm run typecheck   # TypeScript check
 npm test            # Vitest suite
 npm run i18n:check  # every menu string translated in all 9 languages
-npm run build       # website into dist/, with the app in dist/app/
-npm run build:app   # app only, into dist/ (used by the iOS, Android and desktop builds)
+npm run build       # production PWA build into dist/
 ```
 
 ### Project layout
 
 | Folder | What's in it |
 | :--- | :--- |
-| `site/` | The bridgeaac.org website: home page, about, downloads, districts, privacy and terms. `go.js` sends people who already use the app from bridgeaac.org to bridgeaac.org/app |
 | `src/` | The app: Preact UI (`ui/`), speech, scanning and prediction (`engine/`), local storage and encryption (`store/`), board import and export (`io/`), school district sync (`sync/`) and translations (`locales/`) |
 | `tests/` | Vitest tests |
 | `electron/` | Windows, macOS and Linux desktop app |
