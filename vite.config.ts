@@ -66,6 +66,7 @@ function bridgeTtsPlugin(): Plugin {
     '/home': 'index.html',
     '/home/': 'index.html',
     '/go.js': 'go.js',
+    '/home.js': 'home.js',
     '/site.css': 'site.css',
     '/try': 'try/index.html',
     '/try/': 'try/index.html',
@@ -83,13 +84,13 @@ function bridgeTtsPlugin(): Plugin {
     '/districts.html': 'districts.html',
     '/og-image.jpg': 'og-image.jpg',
   };
-  const types: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', jpg: 'image/jpeg', obf: 'application/json' };
+  const types: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', jpg: 'image/jpeg', obf: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
 
   const staticPages = (req: any, res: any, next: () => void) => {
     const raw: string = req.url ?? '';
     const qIdx = raw.indexOf('?');
     const pathname = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
-    const file = sitePages[pathname] ?? (/^\/(images|samples)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
+    const file = sitePages[pathname] ?? (/^\/(images|samples|symbols|fonts)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
     if (!file) {
       next();
       return;
@@ -213,7 +214,7 @@ export default defineConfig(({ mode }) => {
             }
           : {
               globDirectory: webOut,
-              globPatterns: ['app/**/*.{js,css,html,svg,png,wasm,woff2,json}', 'index.html', 'go.js', 'site.css', 'icon.svg', 'apple-touch-icon.png'],
+              globPatterns: ['app/**/*.{js,css,html,svg,png,wasm,woff2,json}', 'index.html', 'go.js', 'home.js', 'site.css', 'fonts/*.woff2', 'symbols/*.svg', 'images/*.jpg', 'icon.svg', 'apple-touch-icon.png'],
               dontCacheBustURLsMatching: /^app\/assets\//,
               navigateFallback: 'app/index.html',
               navigateFallbackAllowlist: [/^\/app(\/|$)/],
