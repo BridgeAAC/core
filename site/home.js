@@ -113,4 +113,26 @@
 
     render();
   }
+
+  var track = document.querySelector('[data-news-track]');
+  if (track) {
+    var prev = document.querySelector('[data-news-prev]');
+    var next = document.querySelector('[data-news-next]');
+    var step = function (dir) {
+      var card = track.querySelector('.news-card');
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 20;
+      var amount = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+    };
+    var sync = function () {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    track.addEventListener('scroll', sync);
+    window.addEventListener('resize', sync);
+    sync();
+  }
 })();
