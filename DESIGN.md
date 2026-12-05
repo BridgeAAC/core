@@ -719,12 +719,21 @@ The signature component: a real picture board that speaks in the browser.
 - **Feature, pledge, step and device cards:** Surface White, 1px hairline, 16px corners. Padding is 26px for features and pledges, 28px for steps and 24px for devices (22px for all on phones). Inside is a Title heading and Body / Card text. They have no shadow and no hover.
 - **Icon tile:** a 56px square in a word-type tint with a 2px edge and 12px corners, holding a 38px BridgeAAC symbol. It leads feature and pledge cards. Device cards use a bare 44px symbol instead.
 - **Step number:** a 40px Deep Navy circle with an 800 1.1rem white numeral.
-- **Maker tile:** a 96px people-tint square (80px on phones) with a 2px people edge and 16px corners, holding the family symbol.
+- **Maker tile:** a 120px people-tint square (88px on phones) with a 2px people edge and 20px corners, holding the family symbol. It leads the story section.
+- **Story:** the README's "Why I built this", in the maker's own first person: Kash is 15 and built it for his 16-year-old sister, who uses an iPad as her AAC device. The quote is 1.25rem Heading Ink with no quote marks, rule or italics, followed by a Dim Slate signature line.
+- **Vocabulary note:** a Mist panel (Surface White on Mist sections) with 1px hairline, 16px corners and 26px 28px padding below the feature grid, carrying the BridgeWords explanation and its research caveat.
+- **Fact cards:** six privacy cards in a 3, 2, 1 column grid, each with a Title heading led by a 20px Speech Green check circle and Body / Card text.
+- **Language cards:** ten cards in a 5, 3, 2 column grid. The native name is 700 1.15rem Heading Ink, with the English name below in 0.95rem Dim Slate. Arabic carries `dir="rtl"`.
+- **Pledges, four:** the pledge grid at 4, 2, 1 columns for families, SLPs and teachers, districts and developers.
 
 ### Screenshot showcase
 - A screenshot frame (Surface White, 1px hairline, 16px corners, clipped, panel shadow) beside a Title / Showcase heading, a paragraph and a check list. Each check is an 18px Speech Green circle with a white tick. Rows alternate sides on desktop and stack below 1080px.
 
+### Screenshot tour
+- A wide board screenshot beside a narrow iPhone screenshot (stacked on phones, with the phone capped at 240px), then a 3, 2, 1 column grid of screenshot cards with a Title heading and Dim Slate caption. Every image is a real app screenshot from `docs/images`, resized to JPEG in `site/images/tour` (outside the offline precache).
+
 ### Questions
+- A tip callout with the support and maker emails sits above the rows.
 - Native `details` rows between 1px hairlines. Each summary is 700 1.12rem Heading Ink with a 24px Dim Slate chevron that turns 180 degrees when open, over 0.25s. Both the WebKit and standard markers are hidden.
 
 ### Support section

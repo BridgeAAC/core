@@ -27,7 +27,7 @@ BridgeAAC is a free AAC (augmentative and alternative communication) app. The us
 - Works fully offline, including natural neural voices that run on the device.
 - Private: no accounts, analytics or trackers. Every network address the app can contact is listed publicly in `docs/network.md`, enforced by a test.
 - Open source (MIT) on GitHub.
-- Made by Kash Cotton, a student developer, with a parent (Darcy Cotton) as legal operator. An independent project, not a company.
+- Made by Kash Cotton, a 15-year-old developer, for his 16-year-old sister who uses an iPad as her AAC device (the README's "Why I built this", approved for the site), with a parent (Darcy Cotton) as legal operator. An independent project, not a company.
 
 ## Operating Context
 
@@ -39,7 +39,7 @@ BridgeAAC is a free AAC (augmentative and alternative communication) app. The us
 ## Capabilities and Constraints
 
 - BridgeWords core vocabulary in 42, 60, 84 and 108 buttons, modified Fitzgerald Key colors, word endings, keyboard with offline word prediction, Find a Word guide, hidden buttons, 60-step undo.
-- 600+ original symbols, optional ARASAAC pictograms, own photos and recordings.
+- 770+ original symbols, optional ARASAAC pictograms, own photos and recordings.
 - Imports `.ce`, `.c4v`, `.wf` backups and Open Board (`.obf`, `.obz`); exports `.ce` and Open Board (`.obz`).
 - Switch scanning, dwell, hold time and repeat filters.
 - Visual planner with rewards, mood check-ins, calm mode, About me, caregiver notes, PIN lock, encrypted backups.

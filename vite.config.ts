@@ -107,7 +107,7 @@ function bridgeTtsPlugin(): Plugin {
         return;
       }
     }
-    const file = sitePages[pathname] ?? (/^\/(images|samples|symbols|fonts)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
+    const file = sitePages[pathname] ?? (/^\/(images|images\/tour|samples|symbols|fonts)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
     if (!file) {
       next();
       return;
