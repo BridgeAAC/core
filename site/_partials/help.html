@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="/go.js"></script>
+<title>{{title}}</title>
+<meta name="description" content="{{description}}" />
+<meta name="referrer" content="no-referrer" />
+<link rel="canonical" href="{{canonical}}" />
+<meta property="og:site_name" content="BridgeAAC" />
+<meta property="og:title" content="{{title}}" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="{{canonical}}" />
+<meta property="og:image" content="https://bridgeaac.org/og-image.jpg" />
+<!-- site:head -->
+</head>
+<body class="page">
+<!-- site:header help -->
+<main id="main" class="help">
+  <div class="wrap help-in">
+    <details class="help-topics">
+      <summary>All help topics</summary>
+      <nav aria-label="Help topics">
+        <p class="side-home"><a href="/help/">Help home</a></p>
+{{sidebar}}
+      </nav>
+    </details>
+    <aside class="help-side" aria-label="Help topics">
+      <nav aria-label="Help topics">
+        <p class="side-home"><a href="/help/">Help home</a></p>
+{{sidebar}}
+      </nav>
+    </aside>
+    <article class="prose">
+{{body}}
+      <p class="help-source">This guide is also on the <a href="{{github}}">BridgeAAC GitHub wiki</a>. Spot a mistake? <a href="{{source}}">Suggest a change on GitHub</a> or email <a href="mailto:hello@kashcotton.com">hello@kashcotton.com</a>.</p>
+    </article>
+  </div>
+</main>
+<!-- site:footer -->
+</body>
+</html>

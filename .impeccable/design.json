@@ -1,0 +1,1619 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T03:47:45+00:00",
+  "title": "Design System: BridgeAAC website",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "bg-alt": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#f5f7fb",
+        "oklch": "oklch(97.6% 0.006 264.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#414244",
+          "#606164",
+          "#818286",
+          "#a4a5a8",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Heading Ink",
+        "canonical": "#101a33",
+        "oklch": "oklch(22.3% 0.051 266.0)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252d",
+          "#3b4252",
+          "#566179",
+          "#7482a1",
+          "#9aa5be",
+          "#c1c9db",
+          "#eaeff9"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body Slate",
+        "canonical": "#3b4560",
+        "oklch": "oklch(39.3% 0.048 268.5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252d",
+          "#3c4251",
+          "#586177",
+          "#76829f",
+          "#9ba5bd",
+          "#c2c9da",
+          "#eaeef9"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim Slate",
+        "canonical": "#5a6480",
+        "oklch": "oklch(50.6% 0.046 269.4)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252d",
+          "#3c4250",
+          "#596177",
+          "#77829f",
+          "#9ca5bc",
+          "#c3c9da",
+          "#ebeef8"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e2e6ef",
+        "oklch": "oklch(92.5% 0.013 266.7)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5e6167",
+          "#7f828a",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#edeef1"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#cdd3e0",
+        "oklch": "oklch(86.6% 0.019 266.0)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#3f4248",
+          "#5d616a",
+          "#7d828e",
+          "#a1a5ae",
+          "#c6c9d0",
+          "#edeef2"
+        ]
+      },
+      "link": {
+        "role": "neutral",
+        "displayName": "Link Blue",
+        "canonical": "#1f4fbf",
+        "oklch": "oklch(46.8% 0.184 263.4)",
+        "tonalRamp": [
+          "#060b17",
+          "#152442",
+          "#243f78",
+          "#345cb2",
+          "#477bed",
+          "#77a3fc",
+          "#b0cafb",
+          "#e7effe"
+        ]
+      },
+      "btn": {
+        "role": "primary",
+        "displayName": "Deep Navy",
+        "canonical": "#1b2747",
+        "oklch": "oklch(28.0% 0.061 266.9)",
+        "tonalRamp": [
+          "#090b0f",
+          "#21252f",
+          "#3a4255",
+          "#55617d",
+          "#7282a7",
+          "#98a5c3",
+          "#c0c9df",
+          "#e9eefb"
+        ]
+      },
+      "btn-hover": {
+        "role": "primary",
+        "displayName": "Navy Lift",
+        "canonical": "#2a3a66",
+        "oklch": "oklch(35.8% 0.079 267.3)",
+        "tonalRamp": [
+          "#090b10",
+          "#1f2532",
+          "#37415a",
+          "#516085",
+          "#6d81b2",
+          "#94a4cc",
+          "#bdc9e5",
+          "#e8eefe"
+        ]
+      },
+      "btn-ink": {
+        "role": "primary",
+        "displayName": "Button White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "btn-light-hover": {
+        "role": "neutral",
+        "displayName": "Light Button Hover",
+        "canonical": "#e9edf7",
+        "oklch": "oklch(94.6% 0.014 268.5)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5e6168",
+          "#7f828b",
+          "#a2a5ac",
+          "#c7c9ce",
+          "#edeef1"
+        ]
+      },
+      "strip": {
+        "role": "neutral",
+        "displayName": "Strip Gray",
+        "canonical": "#f1f3f8",
+        "oklch": "oklch(96.4% 0.007 268.5)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414244",
+          "#606164",
+          "#808287",
+          "#a3a5a8",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "card-ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#1c2333",
+        "oklch": "oklch(25.7% 0.032 266.0)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3d424c",
+          "#5a6170",
+          "#798296",
+          "#9ea5b5",
+          "#c4c9d5",
+          "#ebeef5"
+        ]
+      },
+      "speak": {
+        "role": "secondary",
+        "displayName": "Speech Green",
+        "canonical": "#2e7d32",
+        "oklch": "oklch(52.3% 0.135 144.2)",
+        "tonalRamp": [
+          "#060d06",
+          "#172b17",
+          "#274c27",
+          "#377038",
+          "#4a964c",
+          "#7db67c",
+          "#aed6ac",
+          "#dff6de"
+        ]
+      },
+      "speak-hover": {
+        "role": "secondary",
+        "displayName": "Deep Speech Green",
+        "canonical": "#276b2b",
+        "oklch": "oklch(46.9% 0.119 144.4)",
+        "tonalRamp": [
+          "#070d07",
+          "#192a19",
+          "#2a4b2b",
+          "#3d6f3e",
+          "#529454",
+          "#82b481",
+          "#b1d4b0",
+          "#e1f5e0"
+        ]
+      },
+      "footer": {
+        "role": "neutral",
+        "displayName": "Footer Navy",
+        "canonical": "#111a33",
+        "oklch": "oklch(22.4% 0.051 267.3)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252d",
+          "#3b4251",
+          "#576178",
+          "#7582a1",
+          "#9aa5be",
+          "#c1c9db",
+          "#eaeef9"
+        ]
+      },
+      "footer-ink": {
+        "role": "neutral",
+        "displayName": "Footer Ink",
+        "canonical": "#f1f4fb",
+        "oklch": "oklch(96.7% 0.010 267.4)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#5f6166",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#edeef0"
+        ]
+      },
+      "footer-dim": {
+        "role": "neutral",
+        "displayName": "Footer Dim",
+        "canonical": "#b6bfd6",
+        "oklch": "oklch(80.5% 0.034 268.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252b",
+          "#3e424c",
+          "#5b6171",
+          "#7a8297",
+          "#9ea5b6",
+          "#c4c9d5",
+          "#ebeef6"
+        ]
+      },
+      "footer-line": {
+        "role": "neutral",
+        "displayName": "Footer Seam",
+        "canonical": "#26314f",
+        "oklch": "oklch(31.8% 0.056 267.9)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#21252e",
+          "#3b4253",
+          "#56617b",
+          "#7482a4",
+          "#99a5c0",
+          "#c1c9dd",
+          "#e9eefa"
+        ]
+      },
+      "footer-link": {
+        "role": "neutral",
+        "displayName": "Footer Link",
+        "canonical": "#c8d6ff",
+        "oklch": "oklch(87.9% 0.059 270.3)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#21252f",
+          "#3b4154",
+          "#57607c",
+          "#7581a6",
+          "#9aa4c2",
+          "#c1c9de",
+          "#eaeefb"
+        ]
+      },
+      "footer-focus": {
+        "role": "neutral",
+        "displayName": "Focus Yellow",
+        "canonical": "#ffe873",
+        "oklch": "oklch(92.7% 0.139 98.4)",
+        "tonalRamp": [
+          "#0d0b03",
+          "#2b2508",
+          "#4d4201",
+          "#706104",
+          "#95821d",
+          "#b6a653",
+          "#d5ca93",
+          "#f5efd0"
+        ]
+      },
+      "kofi": {
+        "role": "secondary",
+        "displayName": "Ko-fi Red",
+        "canonical": "#c4352b",
+        "oklch": "oklch(54.6% 0.181 28.6)",
+        "tonalRamp": [
+          "#150705",
+          "#3d1814",
+          "#6e2821",
+          "#a3382e",
+          "#d94c3f",
+          "#ef8173",
+          "#feb4a9",
+          "#fee9e6"
+        ]
+      },
+      "kofi-hover": {
+        "role": "secondary",
+        "displayName": "Deep Ko-fi Red",
+        "canonical": "#a62c23",
+        "oklch": "oklch(48.3% 0.160 28.7)",
+        "tonalRamp": [
+          "#140706",
+          "#3b1a16",
+          "#692c25",
+          "#9c4035",
+          "#d05648",
+          "#e78679",
+          "#fcb5aa",
+          "#ffe9e5"
+        ]
+      },
+      "outline-light-edge": {
+        "role": "neutral",
+        "displayName": "Outline Light Edge",
+        "canonical": "rgba(255, 255, 255, 0.45)"
+      },
+      "pill-ink": {
+        "role": "neutral",
+        "displayName": "Pill Ink",
+        "canonical": "#1d3f75",
+        "oklch": "oklch(37.3% 0.101 259.3)",
+        "tonalRamp": [
+          "#080b12",
+          "#1b2535",
+          "#304260",
+          "#46628e",
+          "#5e83be",
+          "#89a6d5",
+          "#b5cbed",
+          "#e5efff"
+        ]
+      },
+      "callout-link": {
+        "role": "neutral",
+        "displayName": "Callout Link",
+        "canonical": "#163f9e",
+        "oklch": "oklch(40.4% 0.161 263.3)",
+        "tonalRamp": [
+          "#060b15",
+          "#17243f",
+          "#284071",
+          "#3a5ea8",
+          "#4e7de0",
+          "#7da4f2",
+          "#afcafd",
+          "#e7effe"
+        ]
+      },
+      "callout-code": {
+        "role": "neutral",
+        "displayName": "Callout Code Wash",
+        "canonical": "rgba(255, 255, 255, 0.6)"
+      },
+      "callout-code-edge": {
+        "role": "neutral",
+        "displayName": "Callout Code Edge",
+        "canonical": "rgba(16, 26, 51, 0.15)"
+      },
+      "notice-ink": {
+        "role": "neutral",
+        "displayName": "Notice Brown",
+        "canonical": "#3b3210",
+        "oklch": "oklch(31.9% 0.052 94.4)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28251c",
+          "#474231",
+          "#696147",
+          "#8c825f",
+          "#ada58a",
+          "#cfc9b6",
+          "#f2efe3"
+        ]
+      },
+      "notice-strong": {
+        "role": "neutral",
+        "displayName": "Notice Umber",
+        "canonical": "#241d05",
+        "oklch": "oklch(23.3% 0.040 93.2)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#27251e",
+          "#464235",
+          "#67614d",
+          "#8a8268",
+          "#aba590",
+          "#cec9ba",
+          "#f1eee6"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success Green",
+        "canonical": "#1b6b1f",
+        "oklch": "oklch(46.4% 0.134 143.7)",
+        "tonalRamp": [
+          "#060d06",
+          "#172b17",
+          "#274c27",
+          "#387038",
+          "#4c964b",
+          "#7eb67c",
+          "#aed6ac",
+          "#dff6de"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#150705",
+          "#3d1814",
+          "#6d2921",
+          "#a2392f",
+          "#d74d40",
+          "#ee8273",
+          "#fdb4a9",
+          "#fee9e6"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Page White (dark)",
+        "canonical": "#0e1424",
+        "oklch": "oklch(19.4% 0.034 267.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252b",
+          "#3e424c",
+          "#5b6171",
+          "#798297",
+          "#9ea5b6",
+          "#c4c9d5",
+          "#ebeef6"
+        ]
+      },
+      "dark-bg-alt": {
+        "role": "neutral",
+        "displayName": "Mist (dark)",
+        "canonical": "#131b30",
+        "oklch": "oklch(22.6% 0.043 267.2)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252c",
+          "#3c424f",
+          "#596175",
+          "#77829c",
+          "#9ca5ba",
+          "#c2c9d8",
+          "#ebeef7"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Surface White (dark)",
+        "canonical": "#182139",
+        "oklch": "oklch(25.2% 0.047 267.4)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252d",
+          "#3c4250",
+          "#586177",
+          "#76829f",
+          "#9ba5bc",
+          "#c2c9da",
+          "#eaeef8"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Heading Ink (dark)",
+        "canonical": "#eef1f8",
+        "oklch": "oklch(95.8% 0.010 267.4)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#5f6166",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#edeef0"
+        ]
+      },
+      "dark-body": {
+        "role": "neutral",
+        "displayName": "Body Slate (dark)",
+        "canonical": "#c6cde0",
+        "oklch": "oklch(84.9% 0.027 269.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3f424a",
+          "#5c616e",
+          "#7c8293",
+          "#a0a5b3",
+          "#c5c9d3",
+          "#eceef4"
+        ]
+      },
+      "dark-dim": {
+        "role": "neutral",
+        "displayName": "Dim Slate (dark)",
+        "canonical": "#9ba4bc",
+        "oklch": "oklch(71.9% 0.036 269.2)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252b",
+          "#3d424d",
+          "#5a6172",
+          "#798299",
+          "#9ea5b7",
+          "#c4c9d6",
+          "#ebeef6"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#27324d",
+        "oklch": "oklch(32.0% 0.051 266.6)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252d",
+          "#3b4251",
+          "#576178",
+          "#7582a1",
+          "#9aa5be",
+          "#c1c9db",
+          "#eaeef9"
+        ]
+      },
+      "dark-line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (dark)",
+        "canonical": "#36446a",
+        "oklch": "oklch(39.3% 0.067 267.9)",
+        "tonalRamp": [
+          "#090b10",
+          "#202530",
+          "#394156",
+          "#546080",
+          "#7181ab",
+          "#97a5c6",
+          "#bfc9e1",
+          "#e8eefd"
+        ]
+      },
+      "dark-link": {
+        "role": "neutral",
+        "displayName": "Link Blue (dark)",
+        "canonical": "#a9c1ff",
+        "oklch": "oklch(81.5% 0.092 268.0)",
+        "tonalRamp": [
+          "#090b11",
+          "#1f2534",
+          "#36415e",
+          "#4f608b",
+          "#6b80b9",
+          "#92a4d2",
+          "#bbc9ea",
+          "#e8eeff"
+        ]
+      },
+      "dark-strip": {
+        "role": "neutral",
+        "displayName": "Strip Gray (dark)",
+        "canonical": "#0f1628",
+        "oklch": "oklch(20.3% 0.038 266.9)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252b",
+          "#3d424e",
+          "#5a6173",
+          "#788299",
+          "#9da5b8",
+          "#c3c9d7",
+          "#ebeef6"
+        ]
+      },
+      "dark-footer": {
+        "role": "neutral",
+        "displayName": "Footer Navy (dark)",
+        "canonical": "#0a0f1d",
+        "oklch": "oklch(17.1% 0.030 268.2)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3e424b",
+          "#5b616f",
+          "#7b8295",
+          "#9fa5b4",
+          "#c5c9d4",
+          "#eceef5"
+        ]
+      },
+      "dark-pill": {
+        "role": "neutral",
+        "displayName": "Pill (dark)",
+        "canonical": "#1d2b4a",
+        "oklch": "oklch(29.3% 0.060 264.6)",
+        "tonalRamp": [
+          "#090b0f",
+          "#20252f",
+          "#394254",
+          "#54617d",
+          "#7182a6",
+          "#97a5c2",
+          "#bfc9df",
+          "#e8effb"
+        ]
+      },
+      "dark-pill-ink": {
+        "role": "neutral",
+        "displayName": "Pill Ink (dark)",
+        "canonical": "#c9dbff",
+        "oklch": "oklch(89.0% 0.053 264.3)",
+        "tonalRamp": [
+          "#090b0f",
+          "#21252e",
+          "#3a4252",
+          "#55617a",
+          "#7282a3",
+          "#98a5bf",
+          "#c0c9dc",
+          "#e9effa"
+        ]
+      },
+      "dark-notice": {
+        "role": "neutral",
+        "displayName": "Notice (dark)",
+        "canonical": "#2b2610",
+        "oklch": "oklch(26.8% 0.037 96.8)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#27251f",
+          "#454236",
+          "#66624f",
+          "#88836a",
+          "#aaa592",
+          "#ccc9bb",
+          "#f0efe6"
+        ]
+      },
+      "dark-notice-edge": {
+        "role": "neutral",
+        "displayName": "Notice Edge (dark)",
+        "canonical": "#6b5a12",
+        "oklch": "oklch(47.1% 0.089 94.8)",
+        "tonalRamp": [
+          "#0d0b05",
+          "#292514",
+          "#4a4222",
+          "#6e6130",
+          "#938241",
+          "#b2a574",
+          "#d3c9a7",
+          "#f4efdb"
+        ]
+      },
+      "dark-notice-ink": {
+        "role": "neutral",
+        "displayName": "Notice Brown (dark)",
+        "canonical": "#f3e7b5",
+        "oklch": "oklch(92.5% 0.066 96.2)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#282519",
+          "#48422b",
+          "#6a613f",
+          "#8e8355",
+          "#aea582",
+          "#d0cab0",
+          "#f2efe0"
+        ]
+      },
+      "dark-notice-strong": {
+        "role": "neutral",
+        "displayName": "Notice Umber (dark)",
+        "canonical": "#fff6cf",
+        "oklch": "oklch(97.0% 0.051 96.5)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#27251c",
+          "#464231",
+          "#686247",
+          "#8b8360",
+          "#aca58a",
+          "#cecab6",
+          "#f1efe3"
+        ]
+      },
+      "dark-success": {
+        "role": "neutral",
+        "displayName": "Success Green (dark)",
+        "canonical": "#7fd483",
+        "oklch": "oklch(79.6% 0.140 145.1)",
+        "tonalRamp": [
+          "#060e06",
+          "#162b17",
+          "#244d27",
+          "#337137",
+          "#44974b",
+          "#79b77b",
+          "#acd7ac",
+          "#def7de"
+        ]
+      },
+      "dark-error": {
+        "role": "neutral",
+        "displayName": "Error Red (dark)",
+        "canonical": "#ff8a80",
+        "oklch": "oklch(75.9% 0.144 26.1)",
+        "tonalRamp": [
+          "#130807",
+          "#391b19",
+          "#662f2b",
+          "#97443e",
+          "#c95b54",
+          "#e18a81",
+          "#f7b7af",
+          "#fee9e6"
+        ]
+      },
+      "people": {
+        "role": "tertiary",
+        "displayName": "Pronoun Yellow Fill",
+        "canonical": "#f6d34a",
+        "oklch": "oklch(87.3% 0.154 94.4)",
+        "tonalRamp": [
+          "#0e0b02",
+          "#2d2403",
+          "#4f4108",
+          "#736011",
+          "#998016",
+          "#bda445",
+          "#dac98c",
+          "#f8efcc"
+        ]
+      },
+      "people-edge": {
+        "role": "tertiary",
+        "displayName": "Pronoun Yellow Edge",
+        "canonical": "#c99a00",
+        "oklch": "oklch(71.1% 0.145 86.6)",
+        "tonalRamp": [
+          "#0f0a03",
+          "#2f2305",
+          "#533f05",
+          "#795d0c",
+          "#a27c0c",
+          "#c3a04d",
+          "#dfc68f",
+          "#fbedce"
+        ]
+      },
+      "people-tint": {
+        "role": "tertiary",
+        "displayName": "Pronoun Yellow Tint",
+        "canonical": "#fcf0c1",
+        "oklch": "oklch(95.3% 0.062 95.4)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#28251a",
+          "#48422d",
+          "#6a6141",
+          "#8d8258",
+          "#aea584",
+          "#cfc9b2",
+          "#f2efe1"
+        ]
+      },
+      "action": {
+        "role": "tertiary",
+        "displayName": "Verb Green Fill",
+        "canonical": "#8fd18a",
+        "oklch": "oklch(79.9% 0.119 142.7)",
+        "tonalRamp": [
+          "#070d07",
+          "#192a18",
+          "#2c4b2a",
+          "#3f6f3c",
+          "#559451",
+          "#84b480",
+          "#b2d4af",
+          "#e1f5df"
+        ]
+      },
+      "action-edge": {
+        "role": "tertiary",
+        "displayName": "Verb Green Edge",
+        "canonical": "#3c8f37",
+        "oklch": "oklch(57.9% 0.148 142.4)",
+        "tonalRamp": [
+          "#060e06",
+          "#162b14",
+          "#254d22",
+          "#347130",
+          "#469841",
+          "#7bb775",
+          "#acd7a8",
+          "#def7db"
+        ]
+      },
+      "action-tint": {
+        "role": "tertiary",
+        "displayName": "Verb Green Tint",
+        "canonical": "#d9efd7",
+        "oklch": "oklch(92.9% 0.040 142.9)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#212721",
+          "#3b453a",
+          "#576656",
+          "#758973",
+          "#9baa99",
+          "#c2cdc1",
+          "#eaf1e9"
+        ]
+      },
+      "thing": {
+        "role": "tertiary",
+        "displayName": "Noun Orange Fill",
+        "canonical": "#f7b067",
+        "oklch": "oklch(81.0% 0.122 65.3)",
+        "tonalRamp": [
+          "#110a04",
+          "#32210f",
+          "#5b3a16",
+          "#86541b",
+          "#b37125",
+          "#cd9965",
+          "#e7c19d",
+          "#ffebd7"
+        ]
+      },
+      "thing-edge": {
+        "role": "tertiary",
+        "displayName": "Noun Orange Edge",
+        "canonical": "#d26f12",
+        "oklch": "oklch(64.3% 0.154 55.1)",
+        "tonalRamp": [
+          "#130803",
+          "#381e0a",
+          "#64340b",
+          "#944b02",
+          "#c0681b",
+          "#dd905a",
+          "#f3bc96",
+          "#feeadd"
+        ]
+      },
+      "thing-tint": {
+        "role": "tertiary",
+        "displayName": "Noun Orange Tint",
+        "canonical": "#fce4cb",
+        "oklch": "oklch(93.2% 0.042 68.4)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a241e",
+          "#4b4035",
+          "#6e5e4d",
+          "#937e68",
+          "#b3a290",
+          "#d3c7ba",
+          "#f4ede6"
+        ]
+      },
+      "describe": {
+        "role": "tertiary",
+        "displayName": "Describing Blue Fill",
+        "canonical": "#9fc4ee",
+        "oklch": "oklch(80.8% 0.072 251.9)",
+        "tonalRamp": [
+          "#080b10",
+          "#1d2630",
+          "#324457",
+          "#4a6381",
+          "#6385ac",
+          "#8da8c7",
+          "#b8cbe2",
+          "#e4f0fd"
+        ]
+      },
+      "describe-edge": {
+        "role": "tertiary",
+        "displayName": "Describing Blue Edge",
+        "canonical": "#3b78c4",
+        "oklch": "oklch(56.9% 0.134 255.2)",
+        "tonalRamp": [
+          "#060b14",
+          "#16263a",
+          "#254369",
+          "#35629c",
+          "#4784cf",
+          "#79a8e4",
+          "#abccf7",
+          "#e5f0fe"
+        ]
+      },
+      "describe-tint": {
+        "role": "tertiary",
+        "displayName": "Describing Blue Tint",
+        "canonical": "#deebf9",
+        "oklch": "oklch(93.5% 0.024 250.1)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222529",
+          "#3d4349",
+          "#5a626c",
+          "#788490",
+          "#9da6b0",
+          "#c3cad1",
+          "#ebeff3"
+        ]
+      },
+      "social": {
+        "role": "tertiary",
+        "displayName": "Social Pink Fill",
+        "canonical": "#f5a9cb",
+        "oklch": "oklch(81.7% 0.099 351.1)",
+        "tonalRamp": [
+          "#10090c",
+          "#311e27",
+          "#583645",
+          "#834e67",
+          "#ae6989",
+          "#ca92ab",
+          "#e5bccd",
+          "#fee7f1"
+        ]
+      },
+      "social-edge": {
+        "role": "tertiary",
+        "displayName": "Social Pink Edge",
+        "canonical": "#c84d89",
+        "oklch": "oklch(60.1% 0.168 353.0)",
+        "tonalRamp": [
+          "#13070c",
+          "#391927",
+          "#662a46",
+          "#973b68",
+          "#c9508b",
+          "#e282ac",
+          "#f8b2ce",
+          "#ffe7f0"
+        ]
+      },
+      "social-tint": {
+        "role": "tertiary",
+        "displayName": "Social Pink Tint",
+        "canonical": "#fce2ed",
+        "oklch": "oklch(93.7% 0.032 350.2)",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#292326",
+          "#4a3e43",
+          "#6d5c63",
+          "#927b85",
+          "#b29fa7",
+          "#d2c5ca",
+          "#f4ecef"
+        ]
+      },
+      "stop": {
+        "role": "tertiary",
+        "displayName": "Stop Red Fill",
+        "canonical": "#f19a92",
+        "oklch": "oklch(77.2% 0.106 25.5)",
+        "tonalRamp": [
+          "#110908",
+          "#341e1c",
+          "#5e3532",
+          "#8a4d48",
+          "#b96862",
+          "#d3928b",
+          "#ecbcb7",
+          "#ffe9e6"
+        ]
+      },
+      "stop-edge": {
+        "role": "tertiary",
+        "displayName": "Stop Red Edge",
+        "canonical": "#c4352b",
+        "oklch": "oklch(54.6% 0.181 28.6)",
+        "tonalRamp": [
+          "#150705",
+          "#3d1814",
+          "#6e2821",
+          "#a3382e",
+          "#d94c3f",
+          "#ef8173",
+          "#feb4a9",
+          "#fee9e6"
+        ]
+      },
+      "stop-tint": {
+        "role": "tertiary",
+        "displayName": "Stop Red Tint",
+        "canonical": "#faddda",
+        "oklch": "oklch(92.1% 0.032 24.8)",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#2a2322",
+          "#4b3e3d",
+          "#6f5c5a",
+          "#957b79",
+          "#b49f9d",
+          "#d4c5c4",
+          "#f5eceb"
+        ]
+      },
+      "question": {
+        "role": "tertiary",
+        "displayName": "Question Purple Fill",
+        "canonical": "#c7b3f1",
+        "oklch": "oklch(80.5% 0.089 299.2)",
+        "tonalRamp": [
+          "#0c0a10",
+          "#272231",
+          "#463c59",
+          "#675883",
+          "#8a76b0",
+          "#ab9cca",
+          "#cdc3e4",
+          "#f1ebfe"
+        ]
+      },
+      "question-edge": {
+        "role": "tertiary",
+        "displayName": "Question Purple Edge",
+        "canonical": "#7a55cf",
+        "oklch": "oklch(55.1% 0.180 293.6)",
+        "tonalRamp": [
+          "#0c0915",
+          "#271f3f",
+          "#463572",
+          "#674da9",
+          "#8a67e1",
+          "#aa93f2",
+          "#cbbffe",
+          "#efecff"
+        ]
+      },
+      "question-tint": {
+        "role": "tertiary",
+        "displayName": "Question Purple Tint",
+        "canonical": "#ece5fa",
+        "oklch": "oklch(93.4% 0.029 301.0)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#262429",
+          "#434049",
+          "#635e6c",
+          "#857f91",
+          "#a7a2b1",
+          "#cbc7d2",
+          "#efedf4"
+        ]
+      },
+      "folder": {
+        "role": "tertiary",
+        "displayName": "Folder Teal Fill",
+        "canonical": "#8fd8cd",
+        "oklch": "oklch(83.1% 0.075 184.0)",
+        "tonalRamp": [
+          "#060d0c",
+          "#172926",
+          "#274944",
+          "#376c65",
+          "#4a9187",
+          "#7db1a9",
+          "#aed2cc",
+          "#dff4f0"
+        ]
+      },
+      "folder-edge": {
+        "role": "tertiary",
+        "displayName": "Folder Teal Edge",
+        "canonical": "#2a9488",
+        "oklch": "oklch(60.5% 0.095 184.0)",
+        "tonalRamp": [
+          "#050d0c",
+          "#122a27",
+          "#1b4b45",
+          "#226f66",
+          "#2e9489",
+          "#6fb4aa",
+          "#a5d4cd",
+          "#daf5f0"
+        ]
+      },
+      "folder-tint": {
+        "role": "tertiary",
+        "displayName": "Folder Teal Tint",
+        "canonical": "#d9f2ee",
+        "oklch": "oklch(94.2% 0.027 185.2)",
+        "tonalRamp": [
+          "#090c0b",
+          "#202626",
+          "#394543",
+          "#546563",
+          "#718884",
+          "#98a9a7",
+          "#c0ccca",
+          "#e9f0ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single hero h1; 2.75rem fallback before clamp()."
+      },
+      "display-fallback": {
+        "displayName": "Display Fallback",
+        "purpose": "h1 size before clamp() for older browsers."
+      },
+      "headline-fallback": {
+        "displayName": "Headline Fallback",
+        "purpose": "h2 size before clamp() for older browsers."
+      },
+      "body-phone": {
+        "displayName": "Body / Phone",
+        "purpose": "Body text at 720px and below."
+      },
+      "label-card-phone": {
+        "displayName": "Label / Card Phone",
+        "purpose": "Word card labels at 720px and below."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One h2 per section and the footer call to action; 2rem fallback."
+      },
+      "title-showcase": {
+        "displayName": "Title / Showcase",
+        "purpose": "Headings beside screenshots."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and step h3; 1rem for footer column heads."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One line under a headline, max 46ch; 1.15rem on phones."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 65ch; 1.0625rem on phones."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Subpage h1 in the page head."
+      },
+      "page-title-fallback": {
+        "displayName": "Page Title Fallback",
+        "purpose": "Before clamp() for older browsers."
+      },
+      "prose-title": {
+        "displayName": "Prose Title",
+        "purpose": "h1 inside a prose article."
+      },
+      "prose-title-fallback": {
+        "displayName": "Prose Title Fallback",
+        "purpose": "Before clamp() for older browsers."
+      },
+      "box-figure": {
+        "displayName": "Box Figure",
+        "purpose": "One large figure line inside a box."
+      },
+      "title-prose": {
+        "displayName": "Title / Prose",
+        "purpose": "Prose h3 and the support card heading."
+      },
+      "title-minor": {
+        "displayName": "Title / Minor",
+        "purpose": "Prose h4 to h6."
+      },
+      "label-side": {
+        "displayName": "Label / Side",
+        "purpose": "Help sidebar group titles, bold, sentence case."
+      },
+      "label-callout": {
+        "displayName": "Label / Callout",
+        "purpose": "Callout titles."
+      },
+      "label-pill": {
+        "displayName": "Label / Pill",
+        "purpose": "Status pills."
+      },
+      "body-small": {
+        "displayName": "Body / Small",
+        "purpose": "Tables, help sidebar, download notes, form status."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inline code in prose, system monospace."
+      },
+      "code-block": {
+        "displayName": "Code Block",
+        "purpose": "Code blocks in prose."
+      },
+      "body-card": {
+        "displayName": "Body / Card",
+        "purpose": "Text inside feature, pledge and step cards."
+      },
+      "label-button": {
+        "displayName": "Label / Button",
+        "purpose": "Buttons; 1rem on small buttons and tools."
+      },
+      "label-nav": {
+        "displayName": "Label / Nav",
+        "purpose": "Top bar links and hero facts."
+      },
+      "label-card": {
+        "displayName": "Label / Card",
+        "purpose": "Word cards; 0.9rem on phones."
+      },
+      "label-chip": {
+        "displayName": "Label / Chip",
+        "purpose": "Sentence strip chips, ellipsized."
+      },
+      "fine": {
+        "displayName": "Fine",
+        "purpose": "Footer disclaimer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "0 1px 2px rgba(16, 26, 51, 0.06), 0 12px 32px -12px rgba(16, 26, 51, 0.18)",
+        "purpose": "Demo panel, screenshot frames and the open phone menu only."
+      },
+      {
+        "name": "panel-dark",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6)",
+        "purpose": "The panel shadow in dark mode."
+      },
+      {
+        "name": "card-edge",
+        "value": "0 2px 0 var(--edge)",
+        "purpose": "Word card at rest; collapses to 0 0 0 when picked."
+      },
+      {
+        "name": "selected-tab",
+        "value": "0 1px 2px rgba(16, 26, 51, 0.1), 0 0 0 1px var(--line)",
+        "purpose": "Selected device tab on the download page."
+      },
+      {
+        "name": "speaking-ring",
+        "value": "0 0 0 3px rgba(60, 143, 55, 0.25)",
+        "purpose": "Sentence strip while speaking."
+      },
+      {
+        "name": "chip-ring",
+        "value": "0 0 0 3px var(--edge)",
+        "purpose": "The chip being spoken."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "ease",
+        "purpose": "Standard easing for every transition."
+      },
+      {
+        "name": "ease-land",
+        "value": "ease-out",
+        "purpose": "Chip landing keyframe."
+      },
+      {
+        "name": "card",
+        "value": "0.15s",
+        "purpose": "Word card hover lift and press."
+      },
+      {
+        "name": "control",
+        "value": "0.2s",
+        "purpose": "Button color and border; chip opacity, lift and ring."
+      },
+      {
+        "name": "chevron",
+        "value": "0.25s",
+        "purpose": "FAQ chevron rotation."
+      },
+      {
+        "name": "strip",
+        "value": "0.3s",
+        "purpose": "Strip speaking border and ring; chip land from 8px above."
+      },
+      {
+        "name": "picked-hold",
+        "value": "320ms",
+        "purpose": "How long a tapped card stays picked."
+      },
+      {
+        "name": "speak-step",
+        "value": "420ms",
+        "purpose": "Interval between chips lighting while speaking."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation none; transition none; scroll-behavior auto",
+        "purpose": "prefers-reduced-motion: reduce. States change instantly."
+      },
+      {
+        "name": "scroll",
+        "value": "smooth anchors only under no-preference",
+        "purpose": "Nothing animates on scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1080px",
+        "purpose": "Phone menu replaces nav; help sidebar becomes collapsible topics; hero, showcase and support stack."
+      },
+      {
+        "name": "phone",
+        "value": "720px",
+        "purpose": "Single-column grids, wrapped strip, full-width hero buttons."
+      },
+      {
+        "name": "small",
+        "value": "380px",
+        "purpose": "Three-column board, smaller brand, one footer column."
+      },
+      {
+        "name": "print",
+        "value": "print",
+        "purpose": "Hide top bar, demo, strip, call-to-action band, help sidebar and footer columns."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one navy action per section.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Open BridgeAAC</a>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid transparent;font:700 1.1rem/1.2 inherit;text-decoration:none;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease;}.ds-btn-primary{background:var(--btn);color:var(--btn-ink);}.ds-btn-primary:hover{background:var(--btn-hover);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline button for the second action.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Get it on your device</a>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid transparent;font:700 1.1rem/1.2 inherit;text-decoration:none;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease;}.ds-btn-secondary{background:transparent;color:var(--ink);border-color:var(--line-strong);}.ds-btn-secondary:hover{border-color:var(--ink);}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Sticky white bar: brand, section links, small primary button.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mark\"></span>BridgeAAC</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Features</a><a href=\"#\">Voices</a><a href=\"#\">Devices</a><a href=\"#\">Questions</a></nav><a class=\"ds-small\" href=\"#\">Open the app</a></header>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-top{display:flex;align-items:center;min-height:68px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line);}.ds-brand{display:flex;align-items:center;color:var(--ink);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none;margin-right:24px;}.ds-mark{width:36px;height:36px;border-radius:9px;margin-right:10px;background:var(--btn);}.ds-nav{display:flex;margin-left:auto;margin-right:20px;}.ds-nav a{color:var(--body);font-weight:600;font-size:1rem;text-decoration:none;padding:8px 12px;border-radius:8px;}.ds-nav a:hover,.ds-nav a[aria-current=\"true\"]{color:var(--ink);background:var(--bg-alt);}.ds-small{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:10px;background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:1rem;text-decoration:none;transition:background-color .2s ease;}.ds-small:hover{background:var(--btn-hover);}"
+    },
+    {
+      "name": "Demo Panel",
+      "kind": "custom",
+      "refersTo": "demo-panel",
+      "description": "The talking board: sentence strip with chips, Speak and Clear, and word cards (resting, picked).",
+      "html": "<div class=\"ds-demo\"><p class=\"ds-label\">Try it: tap the pictures, then press Speak.</p><div class=\"ds-strip\" data-state=\"speaking\"><ol class=\"ds-chips\"><li class=\"ds-chip ds-t-people\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>I</span></li><li class=\"ds-chip ds-t-action is-speaking\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>want</span></li><li class=\"ds-chip ds-t-stop is-newest\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><path d=\"M17 6h14l10 10v14L31 42H17L7 30V16z\" fill=\"#c4352b\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>stop</span></li></ol><div class=\"ds-tools\"><button class=\"ds-tool ds-speak\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12\" fill=\"none\"/></svg>Speak</button><button class=\"ds-tool ds-clear\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" fill=\"none\"/></svg>Clear</button></div></div><div class=\"ds-board\"><button class=\"ds-card ds-t-people\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>I</span></button><button class=\"ds-card ds-t-action\" type=\"button\" data-state=\"picked\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>want</span></button><button class=\"ds-card ds-t-describe\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>more</span></button><button class=\"ds-card ds-t-stop\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path d=\"M17 6h14l10 10v14L31 42H17L7 30V16z\" fill=\"#c4352b\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>stop</span></button></div></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-t-people{--edge:var(--people-edge);--tint:var(--people-tint);}.ds-t-action{--edge:var(--action-edge);--tint:var(--action-tint);}.ds-t-thing{--edge:var(--thing-edge);--tint:var(--thing-tint);}.ds-t-describe{--edge:var(--describe-edge);--tint:var(--describe-tint);}.ds-t-social{--edge:var(--social-edge);--tint:var(--social-tint);}.ds-t-stop{--edge:var(--stop-edge);--tint:var(--stop-tint);}.ds-t-question{--edge:var(--question-edge);--tint:var(--question-tint);}.ds-t-folder{--edge:var(--folder-edge);--tint:var(--folder-tint);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-demo{max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);}.ds-label{margin:0 0 12px;font-size:.98rem;font-weight:600;color:var(--dim);}.ds-strip{display:flex;align-items:stretch;min-height:84px;margin-bottom:16px;padding:8px;background:var(--strip);border:1px solid var(--line);border-radius:14px;transition:border-color .3s ease,box-shadow .3s ease;}.ds-strip[data-state=\"speaking\"]{border-color:var(--action-edge);box-shadow:0 0 0 3px rgba(60,143,55,.25);}.ds-chips{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:2px;list-style:none;}.ds-chip{display:flex;flex-direction:column;align-items:center;width:64px;margin:3px;padding:5px 3px 4px;background:var(--tint);border:2px solid var(--edge);border-radius:10px;color:var(--card-ink);font-weight:700;font-size:.85rem;line-height:1.15;opacity:.8;transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease;}.ds-chip svg{margin-bottom:2px;}.ds-chip.is-newest{opacity:1;}.ds-chip.is-speaking{opacity:1;transform:translateY(-3px);box-shadow:0 0 0 3px var(--edge);}.ds-tools{flex:none;display:flex;flex-direction:column;justify-content:center;margin-left:8px;}.ds-tool{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:104px;padding:0 14px;border-radius:10px;border:2px solid transparent;font:700 1rem/1 inherit;cursor:pointer;}.ds-tool+.ds-tool{margin-top:6px;}.ds-tool svg{width:20px;height:20px;margin-right:8px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:currentColor;}.ds-tool svg path[fill=\"none\"]{fill:none;}.ds-speak{background:var(--speak);color:#fff;}.ds-speak:hover{background:var(--speak-hover);}.ds-clear{background:var(--surface);color:var(--ink);border-color:var(--line-strong);}.ds-clear svg{fill:none;}.ds-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}.ds-card{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;padding:8px 4px 6px;background:var(--tint);border:2px solid var(--edge);border-radius:var(--radius);color:var(--card-ink);font:700 1rem/1.1 inherit;cursor:pointer;box-shadow:0 2px 0 var(--edge);transition:transform .15s ease,box-shadow .15s ease;}.ds-card svg{width:60%;height:auto;margin-bottom:4px;}.ds-card:hover{transform:translateY(-1px);}.ds-card:active,.ds-card[data-state=\"picked\"]{transform:translateY(2px);box-shadow:0 0 0 var(--edge);}"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "feature-card",
+      "description": "Flat white card with a word-type icon tile, title and short text.",
+      "html": "<div class=\"ds-bg\"><div class=\"ds-feature\"><span class=\"ds-icon ds-t-action\"><svg viewBox=\"0 0 48 48\" width=\"38\" height=\"38\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg></span><h3>Offline voices</h3><p>Natural-sounding voices run on the device, so speech keeps working with no signal.</p></div></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-t-people{--edge:var(--people-edge);--tint:var(--people-tint);}.ds-t-action{--edge:var(--action-edge);--tint:var(--action-tint);}.ds-t-thing{--edge:var(--thing-edge);--tint:var(--thing-tint);}.ds-t-describe{--edge:var(--describe-edge);--tint:var(--describe-tint);}.ds-t-social{--edge:var(--social-edge);--tint:var(--social-tint);}.ds-t-stop{--edge:var(--stop-edge);--tint:var(--stop-tint);}.ds-t-question{--edge:var(--question-edge);--tint:var(--question-tint);}.ds-t-folder{--edge:var(--folder-edge);--tint:var(--folder-tint);} .ds-bg{background:var(--bg-alt);padding:24px;}.ds-feature{max-width:340px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;}.ds-icon{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-bottom:16px;background:var(--tint);border:2px solid var(--edge);border-radius:12px;}.ds-feature h3{margin:0 0 6px;color:var(--ink);font-size:1.15rem;line-height:1.3;}.ds-feature p{margin:0;font-size:1.02rem;line-height:1.6;}"
+    },
+    {
+      "name": "Screenshot Showcase",
+      "kind": "card",
+      "refersTo": "screenshot",
+      "description": "Lifted screenshot frame beside a title and green check list.",
+      "html": "<div class=\"ds-show\"><figure class=\"ds-shot\"><span class=\"ds-img\"></span></figure><div><h3>Natural voices, on the device</h3><ul class=\"ds-ticks\"><li>Natural voices in several languages</li><li>The device voices work too</li></ul></div></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-show{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;}.ds-shot{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);background:var(--surface);}.ds-img{display:block;aspect-ratio:1180/820;background:linear-gradient(#eef1f6,#dfe4ee);}.ds-show h3{margin:0 0 12px;color:var(--ink);font-size:1.6rem;letter-spacing:-.015em;line-height:1.3;}.ds-ticks{list-style:none;margin:18px 0 0;padding:0;}.ds-ticks li{position:relative;padding-left:30px;margin-top:10px;}.ds-ticks li::before{content:\"\";position:absolute;left:0;top:.3em;width:18px;height:18px;border-radius:50%;background:var(--speak) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/12px 12px no-repeat;}"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq",
+      "description": "Native details row with a rotating chevron between hairlines.",
+      "html": "<div class=\"ds-faq\"><details open><summary>Is BridgeAAC really free?</summary><p>Yes. No ads, no subscriptions and no in-app purchases, ever.</p></details><details><summary>Does it work without internet?</summary><p>Yes.</p></details></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-faq{border-top:1px solid var(--line);max-width:640px;}.ds-faq details{border-bottom:1px solid var(--line);}.ds-faq summary{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:700;font-size:1.12rem;color:var(--ink);cursor:pointer;list-style:none;}.ds-faq summary::-webkit-details-marker{display:none;}.ds-faq summary::after{content:\"\";flex:none;width:24px;height:24px;margin-left:16px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%235a6480' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/24px 24px no-repeat;transition:transform .25s ease;}.ds-faq details[open] summary::after{transform:rotate(180deg);}.ds-faq p{margin:0;padding:0 0 20px;}"
+    },
+    {
+      "name": "Footer",
+      "kind": "nav",
+      "refersTo": "footer",
+      "description": "Footer Navy call-to-action band with the light button, then the shared footer link columns and fine print.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-cta\"><h2>Start talking today.</h2><p>Free, private and ready in seconds.</p><a class=\"ds-light\" href=\"#\">Open BridgeAAC</a></div><div class=\"ds-cols\"><div><h3>BridgeAAC</h3><ul><li><a href=\"#\">Open the app</a></li><li><a href=\"#\">Download</a></li></ul></div><div><h3>Trust</h3><ul><li><a href=\"#\">Privacy</a></li><li><a href=\"#\">Terms</a></li></ul></div></div><p class=\"ds-fine\">BridgeAAC is free, open-source software.</p></footer>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-footer{background:var(--footer);color:var(--footer-dim);padding:56px 32px 32px;}.ds-footer h2,.ds-footer h3{color:var(--footer-ink);}.ds-footer a{color:#c8d6ff;}.ds-footer a:focus-visible{outline:3px solid #ffe873;outline-offset:3px;}.ds-cta{text-align:center;padding-bottom:40px;border-bottom:1px solid var(--footer-line);}.ds-cta h2{margin:0 0 14px;font-weight:800;font-size:2.2rem;letter-spacing:-.02em;line-height:1.12;}.ds-cta p{margin:0 0 20px;font-size:1.25rem;}.ds-footer .ds-light{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:12px;background:#fff;color:#101a33;font-weight:700;font-size:1.1rem;text-decoration:none;transition:background-color .2s ease;}.ds-footer .ds-light:hover{background:#e9edf7;}.ds-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-top:32px;}.ds-cols h3{font-size:1rem;margin:0 0 10px;}.ds-cols ul{list-style:none;margin:0;padding:0;}.ds-cols li+li{margin-top:8px;}.ds-cols a{text-decoration:none;}.ds-cols a:hover{text-decoration:underline;}.ds-fine{margin:32px 0 0;font-size:.95rem;}"
+    },
+    {
+      "name": "Ko-fi Button",
+      "kind": "button",
+      "refersTo": "button-kofi",
+      "description": "The one donation button: Ko-fi red with a heart on a white tile.",
+      "html": "<a class=\"ds-btn ds-kofi\" href=\"#\"><span class=\"ds-heart\"><svg viewBox=\"0 0 48 48\" width=\"28\" height=\"28\" aria-hidden=\"true\"><path d=\"M24 40C10 30 6 22 10 15a8 8 0 0 1 14-1 8 8 0 0 1 14 1c4 7 0 15-14 25z\" fill=\"#c4352b\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg></span>Support on Ko-fi</a>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid transparent;font:700 1.1rem/1.2 inherit;text-decoration:none;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease;}.ds-kofi{background:var(--kofi);color:#fff;padding-left:18px;}.ds-kofi:hover{background:var(--kofi-hover);}.ds-heart{display:flex;width:28px;height:28px;margin-right:10px;padding:3px;background:#fff;border-radius:8px;}.ds-heart svg{width:100%;height:100%;}"
+    },
+    {
+      "name": "Phone Menu",
+      "kind": "nav",
+      "refersTo": "menu-panel",
+      "description": "No-JS details menu shown at 1080px and below.",
+      "html": "<div class=\"ds-menu-bed\"><details class=\"ds-menu\" open><summary><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>Menu</summary><nav class=\"ds-menu-panel\"><a href=\"#\">Features</a><a href=\"#\" aria-current=\"page\">Help and guides</a><a href=\"#\">Download</a><a class=\"ds-menu-btn\" href=\"#\">Open the app</a></nav></details></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-menu-bed{min-height:300px;display:flex;justify-content:flex-end;padding:12px;}.ds-menu{position:relative;}.ds-menu summary{display:flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line-strong);border-radius:10px;color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;list-style:none;}.ds-menu summary::-webkit-details-marker{display:none;}.ds-menu[open] summary{border-color:var(--ink);}.ds-menu summary svg{width:20px;height:20px;margin-right:8px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none;}.ds-menu-panel{position:absolute;right:0;top:54px;width:260px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);}.ds-menu-panel a{display:block;padding:12px 14px;border-radius:10px;color:var(--ink);font-weight:600;text-decoration:none;}.ds-menu-panel a:hover,.ds-menu-panel a[aria-current=\"page\"]{background:var(--bg-alt);}.ds-menu-panel .ds-menu-btn{display:flex;justify-content:center;margin-top:6px;min-height:52px;align-items:center;border-radius:12px;background:var(--btn);color:var(--btn-ink);font-weight:700;}.ds-menu-panel .ds-menu-btn:hover{background:var(--btn-hover);}"
+    },
+    {
+      "name": "Callouts",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "Prose callouts tinted by meaning, with a 1px edge and no side stripe.",
+      "html": "<div class=\"ds-prose\"><p class=\"ds-callout\"><span class=\"ds-ct\">Note</span>Boards stay on the device.</p><p class=\"ds-callout ds-tip\"><span class=\"ds-ct\">Tip</span>Install it for offline use.</p><p class=\"ds-callout ds-important\"><span class=\"ds-ct\">Important</span>An SLP should lead the choice.</p><p class=\"ds-callout ds-warning\"><span class=\"ds-ct\">Warning</span>Back up before importing.</p><p class=\"ds-callout ds-caution\"><span class=\"ds-ct\">Caution</span>Resetting deletes boards. <code>Settings</code></p></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-prose{max-width:560px;}.ds-callout{margin:0 0 20px;padding:16px 20px;border:1px solid var(--describe-edge);border-radius:12px;background:var(--describe-tint);color:var(--card-ink);}.ds-ct{display:block;margin:0 0 6px;font-weight:800;font-size:.95rem;letter-spacing:.01em;}.ds-tip{border-color:var(--action-edge);background:var(--action-tint);}.ds-important{border-color:var(--question-edge);background:var(--question-tint);}.ds-warning{border-color:var(--thing-edge);background:var(--thing-tint);}.ds-caution{border-color:var(--stop-edge);background:var(--stop-tint);}.ds-callout code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,\"Liberation Mono\",monospace;font-size:.9em;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.6);border:1px solid rgba(16,26,51,.15);}"
+    },
+    {
+      "name": "Prose Table and Code",
+      "kind": "custom",
+      "refersTo": "table-wrap",
+      "description": "Hairline-framed scrolling table, inline code and a code block.",
+      "html": "<div class=\"ds-prose\"><p class=\"ds-pill\">In development</p><div class=\"ds-table\"><table><tr><th>Data</th><th>Where it lives</th></tr><tr><td>Boards</td><td>On the device</td></tr><tr><td>Voices</td><td>Downloaded once</td></tr></table></div><p>Open <code>bridgeaac.org/app</code> to start.</p><pre><code>npm run site:build</code></pre></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-prose{max-width:560px;color:var(--body);line-height:1.6;}.ds-pill{display:inline-block;margin:0 0 16px;padding:4px 12px;border-radius:999px;background:var(--describe-tint);color:var(--pill-ink);font-weight:700;font-size:.9rem;}.ds-table{margin:0 0 20px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;}.ds-table table{width:100%;border-collapse:collapse;font-size:.98rem;}.ds-table th,.ds-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);}.ds-table th{background:var(--bg-alt);color:var(--ink);font-weight:700;}.ds-table tr:last-child td{border-bottom:0;}.ds-prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,\"Liberation Mono\",monospace;font-size:.9em;padding:2px 6px;border-radius:6px;background:var(--bg-alt);border:1px solid var(--line);}.ds-prose pre{margin:0 0 20px;padding:16px 18px;overflow-x:auto;background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;line-height:1.45;}.ds-prose pre code{padding:0;border:0;background:none;font-size:.85rem;}"
+    },
+    {
+      "name": "Help Sidebar",
+      "kind": "nav",
+      "refersTo": "help-sidebar",
+      "description": "Sticky desktop help navigation with bold group titles and a current page.",
+      "html": "<aside class=\"ds-side\"><p class=\"ds-home\"><a href=\"#\">Help home</a></p><p class=\"ds-st\">Getting started</p><ul><li><a href=\"#\" aria-current=\"page\">First steps</a></li><li><a href=\"#\">Choosing a board</a></li></ul><p class=\"ds-st\">Voices</p><ul><li><a href=\"#\">Offline voices</a></li></ul></aside>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-side{width:260px;font-size:.98rem;}.ds-side ul{list-style:none;margin:0 0 18px;padding:0;}.ds-side p{margin:0 0 8px;}.ds-home{margin-bottom:14px;font-weight:700;}.ds-st{font-size:.95rem;letter-spacing:0;color:var(--ink);padding:0 10px;margin:0 0 6px;}.ds-side li a,.ds-home a{display:block;padding:6px 10px;border-radius:8px;color:var(--body);text-decoration:none;}.ds-side li a:hover,.ds-home a:hover{background:var(--bg-alt);color:var(--ink);}.ds-side a[aria-current=\"page\"]{background:var(--bg-alt);color:var(--ink);font-weight:700;}"
+    },
+    {
+      "name": "Device Tabs and Steps",
+      "kind": "custom",
+      "refersTo": "device-tabs",
+      "description": "Download page tab tray (JS only), numbered step list and beta notice.",
+      "html": "<div class=\"ds-dl\"><div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">iPad &amp; iPhone</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Android</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Computer</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Web</button></div><div class=\"ds-notice\"><strong>Google needs 12 testers.</strong> Stay opted in for 14 days.</div><ol class=\"ds-steps\"><li><span class=\"ds-num\">1</span><div><h3>Get TestFlight</h3><p>Install it from the App Store.</p></div></li></ol></div>",
+      "css": ":host{--kofi:#c4352b;--kofi-hover:#a62c23;--pill-ink:#1d3f75;--callout-link:#163f9e;--notice-ink:#3b3210;--success:#1b6b1f;--error:#b3261e;--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-dl{max-width:620px;}.ds-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 24px;padding:6px;background:var(--bg-alt);border:1px solid var(--line);border-radius:14px;}.ds-tab{min-height:48px;padding:8px;border:0;border-radius:10px;background:transparent;color:var(--body);font:700 1rem/1.2 inherit;cursor:pointer;}.ds-tab:hover{color:var(--ink);}.ds-tab[aria-selected=\"true\"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(16,26,51,.1),0 0 0 1px var(--line);}.ds-notice{margin:0 0 24px;padding:16px 20px;background:var(--people-tint);border:1px solid var(--people-edge);border-radius:12px;color:var(--notice-ink);}.ds-notice strong{color:#241d05;}.ds-steps{list-style:none;margin:0;padding:0;}.ds-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;}.ds-num{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-weight:800;}.ds-steps h3{margin:6px 0 6px;color:var(--ink);font-size:1.15rem;}.ds-steps p{margin:0;font-size:1.02rem;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Open Front Door",
+    "overview": "bridgeaac.org is a clear, conventional product site that anyone can walk into. A family on an old phone, an SLP on a school Chromebook and a district reviewer on a desktop all get the same calm white page. There is a plain sticky top bar, one strong headline, and a working picture board they can tap right away. The site earns trust through clarity and through the real thing: BridgeAAC's own symbols, real app screenshots, and a board that actually speaks in the browser.\n\nThe look is professional and quiet. Sections alternate between white and a pale blue-gray, and content sits in a centered 1200px column. Cards are white with a 1px hairline border. A single navy carries the primary action, and green marks speech and confirmation. The only other color is the modified Fitzgerald Key word-type system, which appears in the demo board and the small icon tiles. It comes from the app itself: the categories and hues match `WORD_CLASS` in `src/data/palette.ts`, including the app's purple questions and teal folders extension, and the symbols in `site/symbols/` are the app's own. The site's fill, edge and tint values are retuned for the web page rather than copied. The app's own UI in `src/` is outside this document.\n\nThe same system runs every page. Shared partials in `site/_partials` (the head, the header with its phone menu, the footer, and the help-page template) are injected into each page at build time by `scripts/site-build.mjs`, so every page gets the same top bar, footer and stylesheet. Subpages (about, download, privacy, terms, districts, 404) use a page head and a prose column. The help center adds a topic sidebar.\n\nThe site has to work everywhere. It ships with fallbacks for older browsers, prefixed sticky and keyframes, safe-area padding, a full dark mode, reduced motion and a print stylesheet. Decoration never costs legibility or compatibility.",
+    "keyCharacteristics": [
+      "White and pale blue-gray sections alternate in a 1200px centered column.",
+      "One navy primary button, one green Speak action, and Fitzgerald word-type color only where it means a word type.",
+      "White cards with 1px hairline borders and 16px corners, and almost no shadow.",
+      "Atkinson Hyperlegible Next for every word on the page.",
+      "A real, tappable picture board in the hero, built from the app's own symbols.",
+      "Short, plain motion that turns off completely with reduced motion.",
+      "One header, footer and prose system shared by every page through build-time partials.",
+      "Works on every browser and device: fallbacks, safe areas, dark mode, print."
+    ],
+    "rules": [
+      {
+        "name": "The One Navy Rule",
+        "body": "The navy button is the only primary action style. A section has at most one primary button, and other actions are secondary outline buttons or text links.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word-Type Meaning Rule",
+        "body": "Fitzgerald colors mark word types and nothing else. Every tinted card or tile declares a type, which sets its tint and its edge together. Red means stop, purple means question and teal means folder or navigation, as in the app. Prose callouts use the tints by meaning: describe blue for notes, action green for tips, question purple for important points, thing orange for warnings and stop red for cautions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Constant Cards Rule",
+        "body": "Word-type tints, edges and Board Ink are the same in light and dark mode. Only the page around them changes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Separate Status Rule",
+        "body": "Form errors and successes use their own Error Red and Success Green, only as bold text on the status line. Ko-fi Red appears only on the Ko-fi button. Neither replaces a word-type color.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Atkinson Hyperlegible Next sets every glyph except code. The system monospace stack is used only for inline code and code blocks in prose. There is no second display face and no uppercase text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Alternating Band Rule",
+        "body": "Homepage sections alternate Page White and Mist, starting with a white hero. Never put two Mist sections next to each other. The only other band is the Footer Navy call-to-action band, which sits directly above the footer and reads as part of it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Few Lifts Rule",
+        "body": "Only the demo panel, screenshots and the open phone menu use the panel shadow. Feature, step, device, pledge, support, box and download cards stay flat with a hairline border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate Page White and Mist section bands in the 1200px wrap, with one h2 per section.",
+      "Do change the header, footer or page head through `site/_partials` so every page stays in sync.",
+      "Do use native `details` for anything collapsible (FAQ, phone menu, help topics) so it works without JavaScript.",
+      "Do use the navy primary button once per section and secondary outline buttons or text links for everything else.",
+      "Do give every tinted card, chip or icon tile a word type and draw it with that type's tint and 2px edge.",
+      "Do keep content cards flat: Surface White, 1px hairline, 16px corners, no shadow.",
+      "Do use only BridgeAAC's own symbols from the app and real app screenshots as pictures.",
+      "Do set all type in Atkinson Hyperlegible Next, and set every tappable label in 700 or heavier.",
+      "Do ship compatible CSS: `grid-gap` with `gap`, margin-spaced flex rows, prefixed sticky and keyframes, safe-area padding and fallbacks for `aspect-ratio` and `clamp()`.",
+      "Do keep motion at 0.3s or shorter and remove it entirely under reduced motion."
+    ],
+    "donts": [
+      "Don't add kickers or eyebrow labels above headings; each section opens on its h2.",
+      "Don't use emoji or icon fonts as icons; pictures are BridgeAAC symbols, and the only drawn glyphs are the inline speaker, cross, check and chevron SVGs.",
+      "Don't use word-type colors as decoration or brand accents. Errors use Error Red text, never a word-type red.",
+      "Don't give callouts, notices or cards a colored side stripe.",
+      "Don't add shadows to content cards; only the demo panel, screenshots and the open phone menu lift.",
+      "Don't introduce textures, dot patterns, rotated objects or skeuomorphic props.",
+      "Don't animate anything on scroll, or add parallax, reveal-on-scroll or looping motion.",
+      "Don't introduce a second typeface, uppercase text, or a color outside the neutral, navy, speech green, word-type, support and status families."
+    ]
+  }
+}

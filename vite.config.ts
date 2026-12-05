@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { buildSite, fillPage, renderWikiPage, wikiNameForPath } from './scripts/site-build.mjs';
 
 const base = process.env.BASE_PATH ?? './';
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -66,6 +67,7 @@ function bridgeTtsPlugin(): Plugin {
     '/home': 'index.html',
     '/home/': 'index.html',
     '/go.js': 'go.js',
+    '/home.js': 'home.js',
     '/site.css': 'site.css',
     '/try': 'try/index.html',
     '/try/': 'try/index.html',
@@ -82,14 +84,30 @@ function bridgeTtsPlugin(): Plugin {
     '/districts/': 'districts.html',
     '/districts.html': 'districts.html',
     '/og-image.jpg': 'og-image.jpg',
+    '/404': '404.html',
   };
-  const types: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', jpg: 'image/jpeg', obf: 'application/json' };
+  const types: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', jpg: 'image/jpeg', png: 'image/png', obf: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
 
   const staticPages = (req: any, res: any, next: () => void) => {
     const raw: string = req.url ?? '';
     const qIdx = raw.indexOf('?');
     const pathname = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
-    const file = sitePages[pathname] ?? (/^\/(images|samples)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
+    const wikiName = wikiNameForPath(pathname);
+    if (wikiName) {
+      res.setHeader('Content-Type', types.html);
+      res.end(renderWikiPage(wikiName));
+      return;
+    }
+    const wikiImage = pathname.match(/^\/help\/images\/([\w.-]+)$/);
+    if (wikiImage) {
+      const img = resolve(root, 'wiki', 'images', wikiImage[1]);
+      if (existsSync(img)) {
+        res.setHeader('Content-Type', types[img.split('.').pop() ?? ''] ?? 'application/octet-stream');
+        res.end(readFileSync(img));
+        return;
+      }
+    }
+    const file = sitePages[pathname] ?? (/^\/(images|images\/tour|samples|symbols|fonts)\/[\w.-]+$/.test(pathname) ? pathname.slice(1) : undefined);
     if (!file) {
       next();
       return;
@@ -100,7 +118,7 @@ function bridgeTtsPlugin(): Plugin {
       return;
     }
     res.setHeader('Content-Type', types[file.split('.').pop() ?? ''] ?? 'application/octet-stream');
-    res.end(readFileSync(full));
+    res.end(file.endsWith('.html') ? fillPage(readFileSync(full, 'utf8')) : readFileSync(full));
   };
 
   return {
@@ -129,7 +147,7 @@ function sitePlugin(): Plugin {
     buildStart() {
       rmSync(webOut, { recursive: true, force: true });
       mkdirSync(webOut, { recursive: true });
-      cpSync(siteDir, webOut, { recursive: true });
+      buildSite(webOut);
       for (const f of sharedIcons) cpSync(resolve(publicDir, f), resolve(webOut, f));
     },
   };
@@ -173,7 +191,7 @@ export default defineConfig(({ mode }) => {
         name: 'BridgeAAC',
         short_name: 'BridgeAAC',
         description:
-          'Free AAC app that turns taps into speech. Works offline, with natural voices, 600+ symbols, and .ce and Open Board import.',
+          'Free AAC app that turns taps into speech. Works offline, with natural voices, 770+ symbols, and .ce and Open Board import.',
         theme_color: '#1d4ed8',
         background_color: '#f4f6fb',
         display: 'standalone',
@@ -213,7 +231,7 @@ export default defineConfig(({ mode }) => {
             }
           : {
               globDirectory: webOut,
-              globPatterns: ['app/**/*.{js,css,html,svg,png,wasm,woff2,json}', 'index.html', 'go.js', 'site.css', 'icon.svg', 'apple-touch-icon.png'],
+              globPatterns: ['app/**/*.{js,css,html,svg,png,wasm,woff2,json}', 'index.html', 'go.js', 'home.js', 'site.css', 'fonts/*.woff2', 'symbols/*.svg', 'images/*.jpg', 'icon.svg', 'apple-touch-icon.png'],
               dontCacheBustURLsMatching: /^app\/assets\//,
               navigateFallback: 'app/index.html',
               navigateFallbackAllowlist: [/^\/app(\/|$)/],
