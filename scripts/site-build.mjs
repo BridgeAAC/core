@@ -47,6 +47,7 @@ function rewriteHref(href, pages) {
     if (match) return pageHref(match) + (gh[2] || '');
     return href;
   }
+  if (/^https?:\/\/github\.com\/bridgeaac\/core\/blob\/main\/docs\/network\.md(#.*)?$/i.test(href)) return '/network/' + (href.split('#')[1] ? `#${href.split('#')[1]}` : '');
   const site = href.match(/^https?:\/\/(?:www\.)?bridgeaac\.org(\/.*)?$/i);
   if (site) return site[1] || '/';
   if (/^[a-z]+:/i.test(href) || href.startsWith('/')) return href;
@@ -159,6 +160,44 @@ export function renderWikiPage(name) {
   return fillPage(template.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k] ?? ''));
 }
 
+const repoBlob = 'https://github.com/BridgeAAC/core/blob/main';
+const docPages = { '/network/': { file: 'docs/network.md', nav: 'network' } };
+
+export function docForPath(pathname) {
+  const key = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return docPages[key] ? key : null;
+}
+
+export function renderDoc(route) {
+  const doc = docPages[route];
+  if (!doc) return null;
+  const file = resolve(root, doc.file);
+  const md = readFileSync(file, 'utf8');
+  const marked = makeMarked([]);
+  marked.use({
+    walkTokens(token) {
+      if (token.type === 'link' && token.href && !/^([a-z]+:|\/|#)/i.test(token.href)) {
+        token.href = new URL(token.href, `${repoBlob}/${doc.file}`).href;
+      }
+    },
+  });
+  const body = marked
+    .parse(convertAlerts(md))
+    .replace(/<table>/g, '<div class="table-wrap"><table>')
+    .replace(/<\/table>/g, '</table></div>');
+  const title = pageTitle(md, 'Network');
+  const template = readFileSync(resolve(partialsDir, 'doc.html'), 'utf8');
+  const fill = {
+    title: escapeHtml(`${title} · BridgeAAC`),
+    description: escapeHtml(describe(md)),
+    canonical: `https://bridgeaac.org${route}`,
+    nav: doc.nav,
+    body,
+    source: `${repoBlob}/${doc.file}`,
+  };
+  return fillPage(template.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k] ?? ''));
+}
+
 export function wikiNameForPath(pathname) {
   const m = pathname.match(/^\/help(?:\/([\w-]+))?\/?$/);
   if (!m) return null;
@@ -190,12 +229,18 @@ export function buildSite(outDir) {
     mkdirSync(dir, { recursive: true });
     writeFileSync(resolve(dir, 'index.html'), renderWikiPage(name));
   }
+  for (const route of Object.keys(docPages)) {
+    const dir = resolve(outDir, route.slice(1));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(resolve(dir, 'index.html'), renderDoc(route));
+  }
   const sitemap = resolve(outDir, 'sitemap.xml');
   if (existsSync(sitemap)) {
     const urls = pages
       .map((name) => `  <url><loc>https://bridgeaac.org${pageHref(name)}</loc><priority>${name === 'Home' ? '0.8' : '0.5'}</priority></url>`)
       .join('\n');
-    writeFileSync(sitemap, readFileSync(sitemap, 'utf8').replace('</urlset>', `${urls}\n</urlset>`));
+    const docUrls = Object.keys(docPages).map((r) => `  <url><loc>https://bridgeaac.org${r}</loc><priority>0.5</priority></url>`).join('\n');
+    writeFileSync(sitemap, readFileSync(sitemap, 'utf8').replace('</urlset>', `${urls}\n${docUrls}\n</urlset>`));
   }
   if (existsSync(resolve(wikiDir, 'images'))) cpSync(resolve(wikiDir, 'images'), resolve(outDir, 'help', 'images'), { recursive: true });
   return pages.length;

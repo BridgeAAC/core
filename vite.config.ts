@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { buildSite, fillPage, renderWikiPage, wikiNameForPath } from './scripts/site-build.mjs';
+import { buildSite, docForPath, fillPage, renderDoc, renderWikiPage, wikiNameForPath } from './scripts/site-build.mjs';
 
 const base = process.env.BASE_PATH ?? './';
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -92,6 +92,12 @@ function bridgeTtsPlugin(): Plugin {
     const raw: string = req.url ?? '';
     const qIdx = raw.indexOf('?');
     const pathname = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
+    const docRoute = docForPath(pathname);
+    if (docRoute) {
+      res.setHeader('Content-Type', types.html);
+      res.end(renderDoc(docRoute));
+      return;
+    }
     const wikiName = wikiNameForPath(pathname);
     if (wikiName) {
       res.setHeader('Content-Type', types.html);

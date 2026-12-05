@@ -646,3 +646,4 @@ p.callout { padding-bottom: 16px; }
 .prose .faq details p { margin: 0; }
 @media (max-width: 720px) { .prose .features, .pair { grid-template-columns: minmax(0, 1fr); } }
 .lang-native[dir="rtl"] { -ms-flex-item-align: start; align-self: flex-start; }
+.doc-page { padding-top: 56px; }

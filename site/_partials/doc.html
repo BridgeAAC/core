@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="/go.js"></script>
+<title>{{title}}</title>
+<meta name="description" content="{{description}}" />
+<meta name="referrer" content="no-referrer" />
+<link rel="canonical" href="{{canonical}}" />
+<meta property="og:site_name" content="BridgeAAC" />
+<meta property="og:title" content="{{title}}" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="{{canonical}}" />
+<meta property="og:image" content="https://bridgeaac.org/og-image.jpg" />
+<!-- site:head -->
+</head>
+<body class="page">
+<!-- site:header {{nav}} -->
+<main id="main">
+  <div class="wrap narrow page-body doc-page">
+    <article class="prose">
+{{body}}
+      <p class="help-source">This page is built from <a href="{{source}}">docs/network.md</a> in the open-source code, the same file the automated test checks, so the two can't drift apart.</p>
+    </article>
+  </div>
+</main>
+<!-- site:footer -->
+</body>
+</html>

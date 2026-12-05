@@ -7,3 +7,5 @@ export declare function wikiPages(): string[];
 export declare function renderWikiPage(name: string): string | null;
 export declare function wikiNameForPath(pathname: string): string | null;
 export declare function buildSite(outDir: string): number;
+export declare function docForPath(pathname: string): string | null;
+export declare function renderDoc(route: string): string | null;
