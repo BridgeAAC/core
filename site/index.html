@@ -5,7 +5,8 @@
 <script src="/go.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="referrer" content="no-referrer" />
-<meta name="theme-color" content="#1b2747" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1424" media="(prefers-color-scheme: dark)" />
 <title>BridgeAAC: Free AAC App That Works Offline</title>
 <meta name="description" content="BridgeAAC is a free AAC app that turns taps into speech. Works offline on iPad, iPhone, Android, Chromebook and computers. No accounts, no ads, open source." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -68,206 +69,240 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="desk">
-  <header class="cover">
-    <a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="40" />BridgeAAC</a>
-    <a class="cover-link" href="/app/">Open the app</a>
-  </header>
-
-  <div class="binder">
-    <nav class="tabs" aria-label="Pages">
-      <a data-tab href="#home" data-type="people">Home</a>
-      <a data-tab href="#features" data-type="action">What it does</a>
-      <a data-tab href="#voices" data-type="describe">Voices</a>
-      <a data-tab href="#start" data-type="thing">Get started</a>
-      <a data-tab href="#devices" data-type="folder">Devices</a>
-      <a data-tab href="#trust" data-type="social">Who makes it</a>
-      <a data-tab href="#questions" data-type="question">Questions</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36" />BridgeAAC</a>
+    <nav class="nav" aria-label="Sections">
+      <a data-tab href="#features">Features</a>
+      <a data-tab href="#voices">Voices</a>
+      <a data-tab href="#devices">Devices</a>
+      <a data-tab href="#trust">About</a>
+      <a data-tab href="#questions">Questions</a>
     </nav>
+    <a class="btn btn-primary btn-small" href="/app/">Open the app</a>
+  </div>
+</header>
 
-    <main id="main">
-      <section class="sheet hero" id="home" aria-labelledby="home-title">
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="home-title">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1 id="home-title">Everyone deserves a voice.</h1>
+        <p class="lead">BridgeAAC is a free app that turns taps into speech, for children and adults who can't rely on speaking. It works offline, with no accounts and no ads, ever.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/app/">Open BridgeAAC</a>
+          <a class="btn btn-secondary" href="/try/">Get it on your device</a>
+        </div>
+        <ul class="facts">
+          <li>Free forever</li>
+          <li>Works offline</li>
+          <li>No account needed</li>
+          <li>Open source</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <p class="demo-label" id="demo-label">Try it: tap the pictures, then press Speak.</p>
         <div class="strip" data-strip>
           <ol class="chips" aria-label="Your message"></ol>
-          <p class="strip-empty" data-empty>Tap a picture to start a sentence.</p>
+          <p class="strip-empty" data-empty>Your sentence appears here.</p>
           <div class="strip-tools">
-            <button class="tool speak" type="button" data-speak><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none"/></svg>Speak</button>
-            <button class="tool clear" type="button" data-clear><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none"/></svg>Clear</button>
+            <button class="tool speak" type="button" data-speak><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none"/></svg>Speak</button>
+            <button class="tool clear" type="button" data-clear><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none"/></svg>Clear</button>
           </div>
           <p class="visually-hidden" aria-live="polite" data-status></p>
         </div>
-
-        <div class="hero-body">
-          <div class="hero-copy">
-            <h1 id="home-title">Everyone deserves a voice.</h1>
-            <p class="lead">BridgeAAC is a free app that turns taps into speech, for children and adults who can't rely on speaking. It works offline, with no accounts and no ads, ever.</p>
-            <div class="actions">
-              <a class="card card-action" href="/app/"><img src="/symbols/go.svg" alt="" width="64" height="64" /><span>Open BridgeAAC<small>Free, right in your browser</small></span></a>
-              <a class="text-link" href="/try/">Get it on your device</a>
-            </div>
-          </div>
-          <div class="hero-side">
-          <div class="board" role="group" aria-label="Try it: tap pictures to build a sentence">
-            <button class="card" type="button" data-card data-word="I" data-type="people"><img src="/symbols/I.svg" alt="" width="72" height="72" /><span>I</span></button>
-            <button class="card" type="button" data-card data-word="you" data-type="people"><img src="/symbols/you.svg" alt="" width="72" height="72" /><span>you</span></button>
-            <button class="card" type="button" data-card data-word="want" data-type="action"><img src="/symbols/want.svg" alt="" width="72" height="72" /><span>want</span></button>
-            <button class="card" type="button" data-card data-word="like" data-type="action"><img src="/symbols/like.svg" alt="" width="72" height="72" /><span>like</span></button>
-            <button class="card" type="button" data-card data-word="go" data-type="action"><img src="/symbols/go.svg" alt="" width="72" height="72" /><span>go</span></button>
-            <button class="card" type="button" data-card data-word="help" data-type="action"><img src="/symbols/help.svg" alt="" width="72" height="72" /><span>help</span></button>
-            <button class="card" type="button" data-card data-word="eat" data-type="action"><img src="/symbols/eat.svg" alt="" width="72" height="72" /><span>eat</span></button>
-            <button class="card" type="button" data-card data-word="drink" data-type="action"><img src="/symbols/drink.svg" alt="" width="72" height="72" /><span>drink</span></button>
-            <button class="card" type="button" data-card data-word="play" data-type="action"><img src="/symbols/play.svg" alt="" width="72" height="72" /><span>play</span></button>
-            <button class="card" type="button" data-card data-word="more" data-type="describe"><img src="/symbols/more.svg" alt="" width="72" height="72" /><span>more</span></button>
-            <button class="card" type="button" data-card data-word="stop" data-type="stop"><img src="/symbols/stop.svg" alt="" width="72" height="72" /><span>stop</span></button>
-            <button class="card" type="button" data-card data-word="finished" data-type="stop"><img src="/symbols/finished.svg" alt="" width="72" height="72" /><span>finished</span></button>
-          </div>
-            <aside class="sticky-note" aria-label="For people who already use BridgeAAC">
-              <p><strong>Already use BridgeAAC?</strong> The app moved to <a href="/app/">bridgeaac.org/app</a>. Your boards, voices and settings are all still there.</p>
-            </aside>
-          </div>
+        <div class="board" role="group" aria-label="Try it: tap pictures to build a sentence">
+          <button class="card" type="button" data-card data-word="I" data-type="people"><img src="/symbols/I.svg" alt="" width="72" height="72" /><span>I</span></button>
+          <button class="card" type="button" data-card data-word="you" data-type="people"><img src="/symbols/you.svg" alt="" width="72" height="72" /><span>you</span></button>
+          <button class="card" type="button" data-card data-word="want" data-type="action"><img src="/symbols/want.svg" alt="" width="72" height="72" /><span>want</span></button>
+          <button class="card" type="button" data-card data-word="like" data-type="action"><img src="/symbols/like.svg" alt="" width="72" height="72" /><span>like</span></button>
+          <button class="card" type="button" data-card data-word="go" data-type="action"><img src="/symbols/go.svg" alt="" width="72" height="72" /><span>go</span></button>
+          <button class="card" type="button" data-card data-word="help" data-type="action"><img src="/symbols/help.svg" alt="" width="72" height="72" /><span>help</span></button>
+          <button class="card" type="button" data-card data-word="eat" data-type="action"><img src="/symbols/eat.svg" alt="" width="72" height="72" /><span>eat</span></button>
+          <button class="card" type="button" data-card data-word="drink" data-type="action"><img src="/symbols/drink.svg" alt="" width="72" height="72" /><span>drink</span></button>
+          <button class="card" type="button" data-card data-word="play" data-type="action"><img src="/symbols/play.svg" alt="" width="72" height="72" /><span>play</span></button>
+          <button class="card" type="button" data-card data-word="more" data-type="describe"><img src="/symbols/more.svg" alt="" width="72" height="72" /><span>more</span></button>
+          <button class="card" type="button" data-card data-word="stop" data-type="stop"><img src="/symbols/stop.svg" alt="" width="72" height="72" /><span>stop</span></button>
+          <button class="card" type="button" data-card data-word="finished" data-type="stop"><img src="/symbols/finished.svg" alt="" width="72" height="72" /><span>finished</span></button>
         </div>
-      </section>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="moved"><strong>Already use BridgeAAC?</strong> The app moved to <a href="/app/">bridgeaac.org/app</a>. Your boards, voices and settings are all still there.</p>
+    </div>
+  </section>
 
-      <section class="sheet" id="features" aria-labelledby="features-title">
+  <section class="section alt" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
         <h2 id="features-title">Everything you need to talk. Free.</h2>
         <p class="lead">Most AAC apps cost hundreds of dollars. BridgeAAC is free for everyone, with nothing locked behind a paywall.</p>
-        <ul class="book-grid">
-          <li class="entry">
-            <div class="label-card" data-type="action"><img src="/symbols/say.svg" alt="" width="72" height="72" /><h3>Speak</h3></div>
-            <p>Build a sentence from picture buttons and hear it right away, with word prediction and a message bar.</p>
+      </div>
+      <ul class="features">
+          <li>
+            <span class="icon" data-type="action"><img src="/symbols/say.svg" alt="" width="40" height="40" /></span>
+            <h3>Speak right away</h3>
+            <p>Build a sentence from picture buttons and hear it instantly, with word prediction and a message bar.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="action"><img src="/symbols/listen.svg" alt="" width="72" height="72" /><h3>Offline voices</h3></div>
+          <li>
+            <span class="icon" data-type="action"><img src="/symbols/listen.svg" alt="" width="40" height="40" /></span>
+            <h3>Offline voices</h3>
             <p>Natural-sounding voices run on the device, so speech keeps working on a plane, at school or with no signal.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="describe"><img src="/symbols/happy.svg" alt="" width="72" height="72" /><h3>600+ symbols</h3></div>
+          <li>
+            <span class="icon" data-type="describe"><img src="/symbols/happy.svg" alt="" width="40" height="40" /></span>
+            <h3>600+ symbols</h3>
             <p>Clear pictures for core words, people, food, feelings, places and actions, plus your own photos.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="describe"><img src="/symbols/more.svg" alt="" width="72" height="72" /><h3>Grow</h3></div>
+          <li>
+            <span class="icon" data-type="describe"><img src="/symbols/more.svg" alt="" width="40" height="40" /></span>
+            <h3>Grows with you</h3>
             <p>Start with 42, 60, 84 or 108 buttons of core vocabulary, then change any button, page or color.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="thing"><img src="/symbols/open.svg" alt="" width="72" height="72" /><h3>Import</h3></div>
+          <li>
+            <span class="icon" data-type="thing"><img src="/symbols/open.svg" alt="" width="40" height="40" /></span>
+            <h3>Import and export</h3>
             <p>Open .ce and Open Board (.obf, .obz) files from other AAC apps, and export them to share with your team.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="action"><img src="/symbols/help.svg" alt="" width="72" height="72" /><h3>Access</h3></div>
+          <li>
+            <span class="icon" data-type="action"><img src="/symbols/help.svg" alt="" width="40" height="40" /></span>
+            <h3>Access options</h3>
             <p>Switch scanning, dwell, hold time and repeat filters for people with motor access needs.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="social"><img src="/symbols/hello.svg" alt="" width="72" height="72" /><h3>10 languages</h3></div>
+          <li>
+            <span class="icon" data-type="social"><img src="/symbols/hello.svg" alt="" width="40" height="40" /></span>
+            <h3>10 languages</h3>
             <p>English, Spanish, French, German, Portuguese, Italian, Arabic, Chinese, Hindi and Tagalog.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="thing"><img src="/symbols/schedule.svg" alt="" width="72" height="72" /><h3>Planner</h3></div>
+          <li>
+            <span class="icon" data-type="thing"><img src="/symbols/schedule.svg" alt="" width="40" height="40" /></span>
+            <h3>Visual planner</h3>
             <p>Visual schedules with rewards, mood check-ins and a calm mode for hard moments.</p>
           </li>
-          <li class="entry">
-            <div class="label-card" data-type="stop"><img src="/symbols/stop.svg" alt="" width="72" height="72" /><h3>PIN lock</h3></div>
+          <li>
+            <span class="icon" data-type="stop"><img src="/symbols/stop.svg" alt="" width="40" height="40" /></span>
+            <h3>PIN lock</h3>
             <p>Lock editing and settings so boards stay the way the team set them up.</p>
           </li>
-        </ul>
-      </section>
+      </ul>
+    </div>
+  </section>
 
-      <section class="sheet" id="voices" aria-labelledby="voices-title">
+  <section class="section" id="voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="section-head">
         <h2 id="voices-title">Voices that sound like people, and more than a board.</h2>
-        <div class="picture-pages">
-          <figure class="picture-card" data-type="describe">
-            <span class="photo"><img src="/images/voices.jpg" width="1180" height="820" alt="BridgeAAC voice settings with natural voices to download" loading="lazy" /></span>
-            <figcaption>
-              <h3>Voices</h3>
-              <p>Choose a natural voice and download it once. After that it speaks on the device, with no internet and nothing sent anywhere.</p>
-              <ul class="ticks">
-                <li>Natural voices in several languages</li>
-                <li>The device's built-in voices work too</li>
-                <li>Record your own sounds and messages for any button</li>
-              </ul>
-            </figcaption>
-          </figure>
-          <figure class="picture-card" data-type="thing">
-            <span class="photo"><img src="/images/planner.jpg" width="1180" height="820" alt="BridgeAAC visual planner with picture tasks" loading="lazy" /></span>
-            <figcaption>
-              <h3>Planner</h3>
-              <p>A visual planner with rewards helps with routines. Mood check-ins, an About me page and caregiver notes keep everyone on the same page.</p>
-              <ul class="ticks">
-                <li>Find a Word shows the path to any word, step by step</li>
-                <li>Hide buttons and show them as vocabulary grows</li>
-                <li>Encrypted backups you keep yourself</li>
-              </ul>
-            </figcaption>
-          </figure>
+      </div>
+      <div class="showcase">
+        <figure class="shot"><img src="/images/voices.jpg" width="1180" height="820" alt="BridgeAAC voice settings with natural voices to download" loading="lazy" /></figure>
+        <div class="showcase-text">
+          <h3>Natural voices, on the device</h3>
+          <p>Choose a natural voice and download it once. After that it speaks on the device, with no internet and nothing sent anywhere.</p>
+          <ul class="ticks">
+            <li>Natural voices in several languages</li>
+            <li>The device's built-in voices work too</li>
+            <li>Record your own sounds and messages for any button</li>
+          </ul>
         </div>
-      </section>
+      </div>
+      <div class="showcase flip">
+        <figure class="shot"><img src="/images/planner.jpg" width="1180" height="820" alt="BridgeAAC visual planner with picture tasks" loading="lazy" /></figure>
+        <div class="showcase-text">
+          <h3>A planner for the whole day</h3>
+          <p>A visual planner with rewards helps with routines. Mood check-ins, an About me page and caregiver notes keep everyone on the same page.</p>
+          <ul class="ticks">
+            <li>Find a Word shows the path to any word, step by step</li>
+            <li>Hide buttons and show them as vocabulary grows</li>
+            <li>Encrypted backups you keep yourself</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <section class="sheet" id="start" aria-labelledby="start-title">
+  <section class="section alt" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
         <h2 id="start-title">Talking in under a minute.</h2>
-        <ol class="schedule">
-          <li><span class="mini" data-type="action"><img src="/symbols/open.svg" alt="" width="56" height="56" /></span><h3>First, open BridgeAAC</h3><p>Open <a href="/app/">bridgeaac.org/app</a>, or get the app for your device. No account, no sign-up.</p></li>
-          <li><span class="mini" data-type="thing"><img src="/symbols/tablet.svg" alt="" width="56" height="56" /></span><h3>Then pick a board size</h3><p>Choose how many buttons fit on a page. You can change it any time.</p></li>
-          <li><span class="mini" data-type="action"><img src="/symbols/say.svg" alt="" width="56" height="56" /></span><h3>Then tap and talk</h3><p>Tap words to build a message, then tap the message to speak it.</p></li>
-        </ol>
-      </section>
+      </div>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">1</span><h3>Open BridgeAAC</h3><p>Open <a href="/app/">bridgeaac.org/app</a>, or get the app for your device. No account, no sign-up.</p></li>
+        <li><span class="num" aria-hidden="true">2</span><h3>Pick a board size</h3><p>Choose how many buttons fit on a page. You can change it any time.</p></li>
+        <li><span class="num" aria-hidden="true">3</span><h3>Tap and talk</h3><p>Tap words to build a message, then tap the message to speak it.</p></li>
+      </ol>
+    </div>
+  </section>
 
-      <section class="sheet" id="devices" aria-labelledby="devices-title">
+  <section class="section" id="devices" aria-labelledby="devices-title">
+    <div class="wrap">
+      <div class="section-head">
         <h2 id="devices-title">Works on the devices you already have.</h2>
         <p class="lead">Install it once and it opens full screen, like any other app.</p>
-        <ul class="devices">
-          <li><img src="/symbols/tablet.svg" alt="" width="48" height="48" /><div><h3>iPad and iPhone</h3><p>Add to Home Screen from Safari. App Store version coming soon.</p></div></li>
-          <li><img src="/symbols/phone.svg" alt="" width="48" height="48" /><div><h3>Android</h3><p>Install from Chrome, or download the app.</p></div></li>
-          <li><img src="/symbols/school.svg" alt="" width="48" height="48" /><div><h3>Chromebook</h3><p>Install from Chrome.</p></div></li>
-          <li><img src="/symbols/computer.svg" alt="" width="48" height="48" /><div><h3>Windows, Mac and Linux</h3><p>Desktop app, or install from Chrome or Edge.</p></div></li>
-        </ul>
-        <a class="text-link" href="/try/">See every download</a>
-      </section>
+      </div>
+      <ul class="devices">
+        <li><img src="/symbols/tablet.svg" alt="" width="44" height="44" /><h3>iPad and iPhone</h3><p>Add to Home Screen from Safari. App Store version coming soon.</p></li>
+        <li><img src="/symbols/phone.svg" alt="" width="44" height="44" /><h3>Android</h3><p>Install from Chrome, or download the app.</p></li>
+        <li><img src="/symbols/school.svg" alt="" width="44" height="44" /><h3>Chromebook</h3><p>Install from Chrome.</p></li>
+        <li><img src="/symbols/computer.svg" alt="" width="44" height="44" /><h3>Windows, Mac and Linux</h3><p>Desktop app, or install from Chrome or Edge.</p></li>
+      </ul>
+      <p class="more"><a class="text-link" href="/try/">See every download</a></p>
+    </div>
+  </section>
 
-      <section class="sheet" id="trust" aria-labelledby="trust-title">
-        <div class="about-me">
-          <img src="/symbols/family.svg" alt="" width="120" height="120" />
-          <div>
-            <h2 id="trust-title">Made by a student, in the open.</h2>
-            <p>BridgeAAC is made by Kash Cotton, a student developer, with help from family. It's an independent project, not a company, and every line of code is public on <a href="https://github.com/BridgeAAC/core">GitHub</a> under the MIT license.</p>
-          </div>
+  <section class="section alt" id="trust" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div class="about">
+        <img src="/symbols/family.svg" alt="" width="96" height="96" />
+        <div>
+          <h2 id="trust-title">Made by a student, in the open.</h2>
+          <p class="lead">BridgeAAC is made by Kash Cotton, a student developer, with help from family. It's an independent project, not a company, and every line of code is public on <a href="https://github.com/BridgeAAC/core">GitHub</a> under the MIT license.</p>
         </div>
-        <ul class="book-grid three">
-          <li class="entry">
-            <div class="label-card" data-type="folder"><img src="/symbols/home.svg" alt="" width="72" height="72" /><h3>Private</h3></div>
-            <p>No accounts, ads, analytics or trackers. Boards, messages and notes never leave the device unless you choose to share them. Every address the app can contact is <a href="https://github.com/BridgeAAC/core/blob/main/docs/network.md">listed in public</a>. <a href="/privacy">Privacy policy</a></p>
-          </li>
-          <li class="entry">
-            <div class="label-card" data-type="people"><img src="/symbols/teacher.svg" alt="" width="72" height="72" /><h3>For SLPs</h3></div>
-            <p>Core vocabulary first, words grouped by part of speech, modified Fitzgerald Key colors and tools for modeling. It's new and hasn't been studied in published research, so an SLP should lead the choice. <a href="https://github.com/BridgeAAC/core/wiki/Vocabulary-Design-and-Clinical-Foundations">How the vocabulary is designed</a></p>
-          </li>
-          <li class="entry">
-            <div class="label-card" data-type="thing"><img src="/symbols/school.svg" alt="" width="72" height="72" /><h3>For schools</h3></div>
-            <p>A separate service for districts is in development, and it never takes anything away from the free app. <a href="/districts">Learn more</a></p>
-          </li>
-        </ul>
-      </section>
+      </div>
+      <ul class="pledges">
+        <li>
+          <span class="icon" data-type="folder"><img src="/symbols/home.svg" alt="" width="40" height="40" /></span>
+          <h3>Private</h3>
+          <p>No accounts, ads, analytics or trackers. Boards, messages and notes never leave the device unless you choose to share them. Every address the app can contact is <a href="https://github.com/BridgeAAC/core/blob/main/docs/network.md">listed in public</a>. <a href="/privacy">Privacy policy</a></p>
+        </li>
+        <li>
+          <span class="icon" data-type="people"><img src="/symbols/teacher.svg" alt="" width="40" height="40" /></span>
+          <h3>For SLPs</h3>
+          <p>Core vocabulary first, words grouped by part of speech, modified Fitzgerald Key colors and tools for modeling. It's new and hasn't been studied in published research, so an SLP should lead the choice. <a href="https://github.com/BridgeAAC/core/wiki/Vocabulary-Design-and-Clinical-Foundations">How the vocabulary is designed</a></p>
+        </li>
+        <li>
+          <span class="icon" data-type="thing"><img src="/symbols/school.svg" alt="" width="40" height="40" /></span>
+          <h3>For schools</h3>
+          <p>A separate service for districts is in development, and it never takes anything away from the free app. <a href="/districts">Learn more</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-      <section class="sheet" id="questions" aria-labelledby="questions-title">
-        <h2 id="questions-title">Questions</h2>
-        <div class="faq">
-          <details><summary>Is BridgeAAC really free?</summary><p>Yes. No ads, no subscriptions and no in-app purchases, ever. Donations help, but they're never required.</p></details>
-          <details><summary>Does it work without internet?</summary><p>Yes. Once it's opened or installed, BridgeAAC works offline, including its natural voices.</p></details>
-          <details><summary>I used BridgeAAC at bridgeaac.org before. Where is it?</summary><p>The app is now at <a href="/app/">bridgeaac.org/app</a>, and everything you made is still there. If you open bridgeaac.org on a device you've used BridgeAAC on, it takes you straight to the app. The app on your home screen works the same as before.</p></details>
-          <details><summary>Can I bring boards from another AAC app?</summary><p>BridgeAAC opens .ce backups and Open Board (.obf, .obz) files, and it can export to them too. Only import boards you have the right to use.</p></details>
-          <details><summary>Is it a replacement for a speech-language pathologist?</summary><p>No. BridgeAAC is communication software, not a medical device. Choosing an AAC system should be led by a speech-language pathologist or AAC team.</p></details>
-          <details><summary>Why does this page talk?</summary><p>The picture cards at the top use your browser's own voice, so you can try the idea in a second. The app has its own natural voices that work offline.</p></details>
-        </div>
-        <a class="text-link" href="/about/">More questions and answers</a>
-      </section>
-    </main>
-  </div>
+  <section class="section" id="questions" aria-labelledby="questions-title">
+    <div class="wrap narrow">
+      <h2 id="questions-title">Questions</h2>
+      <div class="faq">
+        <details><summary>Is BridgeAAC really free?</summary><p>Yes. No ads, no subscriptions and no in-app purchases, ever. Donations help, but they're never required.</p></details>
+        <details><summary>Does it work without internet?</summary><p>Yes. Once it's opened or installed, BridgeAAC works offline, including its natural voices.</p></details>
+        <details><summary>I used BridgeAAC at bridgeaac.org before. Where is it?</summary><p>The app is now at <a href="/app/">bridgeaac.org/app</a>, and everything you made is still there. If you open bridgeaac.org on a device you've used BridgeAAC on, it takes you straight to the app. The app on your home screen works the same as before.</p></details>
+        <details><summary>Can I bring boards from another AAC app?</summary><p>BridgeAAC opens .ce backups and Open Board (.obf, .obz) files, and it can export to them too. Only import boards you have the right to use.</p></details>
+        <details><summary>Is it a replacement for a speech-language pathologist?</summary><p>No. BridgeAAC is communication software, not a medical device. Choosing an AAC system should be led by a speech-language pathologist or AAC team.</p></details>
+        <details><summary>Why does this page talk?</summary><p>The picture cards at the top use your browser's own voice, so you can try the idea in a second. The app has its own natural voices that work offline.</p></details>
+      </div>
+      <p class="more"><a class="text-link" href="/about/">More questions and answers</a></p>
+    </div>
+  </section>
+</main>
 
-  <footer class="back-cover">
-    <div class="close">
+<footer class="footer">
+  <div class="wrap">
+    <div class="cta">
       <h2>Start talking today.</h2>
       <p>Free, private and ready in seconds.</p>
       <div class="actions">
-        <a class="card card-action" href="/app/"><img src="/symbols/go.svg" alt="" width="64" height="64" /><span>Open BridgeAAC<small>Free, right in your browser</small></span></a>
-        <a class="text-link" href="https://ko-fi.com/kashcotton" rel="noopener">Support the project on Ko-fi</a>
+        <a class="btn btn-light" href="/app/">Open BridgeAAC</a>
+        <a class="footer-link" href="https://ko-fi.com/kashcotton" rel="noopener">Support the project on Ko-fi</a>
       </div>
     </div>
     <div class="cols">
@@ -277,7 +312,7 @@
       <div><h3>Contact</h3><ul><li><a href="mailto:hello@kashcotton.com">hello@kashcotton.com</a></li><li><a href="https://github.com/BridgeAAC/core">Source code</a></li><li><a href="https://ko-fi.com/kashcotton" rel="noopener">Ko-fi</a></li></ul></div>
     </div>
     <p class="fine">BridgeAAC is free, open-source software. It isn't a medical device and doesn't replace a speech-language pathologist.</p>
-  </footer>
-</div>
+  </div>
+</footer>
 </body>
 </html>

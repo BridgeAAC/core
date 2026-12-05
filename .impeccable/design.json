@@ -1,327 +1,135 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T02:52:59+00:00",
+  "generatedAt": "2026-12-05T03:09:35+00:00",
   "title": "Design System: BridgeAAC website",
   "extensions": {
     "colorMeta": {
-      "desk": {
-        "role": "secondary",
-        "displayName": "Binder Navy",
-        "canonical": "#1b2747",
-        "oklch": "oklch(28.0% 0.061 266.9)",
-        "tonalRamp": [
-          "#090b0f",
-          "#21252f",
-          "#3a4255",
-          "#55617d",
-          "#7282a7",
-          "#98a5c3",
-          "#c0c9df",
-          "#e9eefb"
-        ]
-      },
-      "desk-deep": {
-        "role": "secondary",
-        "displayName": "Back Cover Navy",
-        "canonical": "#131c35",
-        "oklch": "oklch(23.2% 0.050 267.5)",
-        "tonalRamp": [
-          "#0a0b0e",
-          "#21252d",
-          "#3b4251",
-          "#576178",
-          "#7582a1",
-          "#9aa5be",
-          "#c1c9db",
-          "#eaeef9"
-        ]
-      },
-      "desk-ink": {
-        "role": "secondary",
-        "displayName": "Cover Ink",
-        "canonical": "#e9edf7",
-        "oklch": "oklch(94.6% 0.014 268.5)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#242527",
-          "#404246",
-          "#5e6168",
-          "#7f828b",
-          "#a2a5ac",
-          "#c7c9ce",
-          "#edeef1"
-        ]
-      },
-      "desk-dim": {
-        "role": "secondary",
-        "displayName": "Cover Dim",
-        "canonical": "#b8c2dc",
-        "oklch": "oklch(81.5% 0.038 268.8)",
-        "tonalRamp": [
-          "#0a0b0e",
-          "#22252b",
-          "#3d424e",
-          "#5a6173",
-          "#79829a",
-          "#9da5b8",
-          "#c4c9d7",
-          "#ebeef6"
-        ]
-      },
-      "desk-border": {
-        "role": "secondary",
-        "displayName": "Cover Seam",
-        "canonical": "#4a5a85",
-        "oklch": "oklch(47.3% 0.073 268.0)",
-        "tonalRamp": [
-          "#090b10",
-          "#202531",
-          "#394158",
-          "#536082",
-          "#7081ae",
-          "#96a4c9",
-          "#bec9e3",
-          "#e8eefe"
-        ]
-      },
-      "desk-rule": {
-        "role": "secondary",
-        "displayName": "Cover Seam Rule",
-        "canonical": "#26314f",
-        "oklch": "oklch(31.8% 0.056 267.9)",
-        "tonalRamp": [
-          "#0a0b0f",
-          "#21252e",
-          "#3b4253",
-          "#56617b",
-          "#7482a4",
-          "#99a5c0",
-          "#c1c9dd",
-          "#e9eefa"
-        ]
-      },
-      "desk-link": {
-        "role": "secondary",
-        "displayName": "Cover Link",
-        "canonical": "#c8d6ff",
-        "oklch": "oklch(87.9% 0.059 270.3)",
-        "tonalRamp": [
-          "#0a0b0f",
-          "#21252f",
-          "#3b4154",
-          "#57607c",
-          "#7581a6",
-          "#9aa4c2",
-          "#c1c9de",
-          "#eaeefb"
-        ]
-      },
-      "desk-dark": {
-        "role": "secondary",
-        "displayName": "Binder Navy (dark)",
-        "canonical": "#0f1628",
-        "oklch": "oklch(20.3% 0.038 266.9)",
-        "tonalRamp": [
-          "#0a0b0e",
-          "#22252b",
-          "#3d424e",
-          "#5a6173",
-          "#788299",
-          "#9da5b8",
-          "#c3c9d7",
-          "#ebeef6"
-        ]
-      },
-      "desk-deep-dark": {
-        "role": "secondary",
-        "displayName": "Back Cover Navy (dark)",
-        "canonical": "#0a0f1d",
-        "oklch": "oklch(17.1% 0.030 268.2)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#23252a",
-          "#3e424b",
-          "#5b616f",
-          "#7b8295",
-          "#9fa5b4",
-          "#c5c9d4",
-          "#eceef5"
-        ]
-      },
-      "sheet": {
+      "bg": {
         "role": "neutral",
-        "displayName": "Laminate White",
-        "canonical": "#fbfaf5",
-        "oklch": "oklch(98.4% 0.007 97.3)",
+        "displayName": "Page White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
         "tonalRamp": [
           "#0b0b0b",
-          "#252524",
-          "#424240",
-          "#62615e",
-          "#83827e",
-          "#a6a5a1",
-          "#cac9c7",
-          "#efeeed"
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
-      "sheet-edge": {
+      "bg-alt": {
         "role": "neutral",
-        "displayName": "Laminate Edge",
-        "canonical": "#e7e3d6",
-        "oklch": "oklch(91.5% 0.018 92.7)",
+        "displayName": "Mist",
+        "canonical": "#f5f7fb",
+        "oklch": "oklch(97.6% 0.006 264.5)",
         "tonalRamp": [
-          "#0b0b0a",
-          "#262522",
-          "#44423c",
-          "#646158",
-          "#868277",
-          "#a8a59c",
-          "#cbc9c2",
-          "#f0eeea"
+          "#0b0b0b",
+          "#252526",
+          "#414244",
+          "#606164",
+          "#818286",
+          "#a4a5a8",
+          "#c8c9cb",
+          "#eeeef0"
         ]
       },
-      "sheet-dark": {
+      "surface": {
         "role": "neutral",
-        "displayName": "Laminate White (dark)",
-        "canonical": "#ecebe4",
-        "oklch": "oklch(93.9% 0.009 100.0)",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
         "tonalRamp": [
-          "#0b0b0a",
-          "#252523",
-          "#42423f",
-          "#62615d",
-          "#83827c",
-          "#a6a5a0",
-          "#cac9c6",
-          "#efeeec"
-        ]
-      },
-      "sheet-edge-dark": {
-        "role": "neutral",
-        "displayName": "Laminate Edge (dark)",
-        "canonical": "#d4d1c4",
-        "oklch": "oklch(85.9% 0.018 96.1)",
-        "tonalRamp": [
-          "#0b0b0a",
-          "#262522",
-          "#43423c",
-          "#636158",
-          "#858277",
-          "#a7a59c",
-          "#cbc9c2",
-          "#efeeea"
-        ]
-      },
-      "ring-rim": {
-        "role": "neutral",
-        "displayName": "Ring Rim",
-        "canonical": "#b9b3a2",
-        "oklch": "oklch(76.7% 0.025 90.8)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#262521",
-          "#45423a",
-          "#656155",
-          "#888272",
-          "#a9a598",
-          "#ccc9c0",
-          "#f0eee9"
-        ]
-      },
-      "ring-lip": {
-        "role": "neutral",
-        "displayName": "Ring Lip",
-        "canonical": "#d8d3c4",
-        "oklch": "oklch(86.7% 0.021 91.6)",
-        "tonalRamp": [
-          "#0c0b0a",
-          "#262521",
-          "#44423b",
-          "#656157",
-          "#878275",
-          "#a8a59a",
-          "#ccc9c1",
-          "#f0eeea"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Book Ink",
-        "canonical": "#1c2333",
-        "oklch": "oklch(25.7% 0.032 266.0)",
+        "displayName": "Heading Ink",
+        "canonical": "#101a33",
+        "oklch": "oklch(22.3% 0.051 266.0)",
         "tonalRamp": [
-          "#0a0b0d",
-          "#23252a",
-          "#3d424c",
-          "#5a6170",
-          "#798296",
-          "#9ea5b5",
-          "#c4c9d5",
-          "#ebeef5"
+          "#0a0b0e",
+          "#21252d",
+          "#3b4252",
+          "#566179",
+          "#7482a1",
+          "#9aa5be",
+          "#c1c9db",
+          "#eaeff9"
         ]
       },
       "body": {
         "role": "neutral",
         "displayName": "Body Slate",
-        "canonical": "#3a4255",
-        "oklch": "oklch(38.0% 0.034 267.0)",
+        "canonical": "#3b4560",
+        "oklch": "oklch(39.3% 0.048 268.5)",
         "tonalRamp": [
-          "#0a0b0d",
-          "#23252b",
-          "#3d424c",
-          "#5a6171",
-          "#798297",
-          "#9ea5b6",
-          "#c4c9d5",
-          "#ebeef6"
+          "#0a0b0e",
+          "#22252d",
+          "#3c4251",
+          "#586177",
+          "#76829f",
+          "#9ba5bd",
+          "#c2c9da",
+          "#eaeef9"
         ]
       },
       "dim": {
         "role": "neutral",
         "displayName": "Dim Slate",
-        "canonical": "#5b6375",
-        "oklch": "oklch(49.9% 0.030 266.3)",
+        "canonical": "#5a6480",
+        "oklch": "oklch(50.6% 0.046 269.4)",
         "tonalRamp": [
-          "#0a0b0d",
-          "#23252a",
-          "#3e424b",
-          "#5b616f",
-          "#7a8295",
-          "#9ea5b4",
-          "#c4c9d4",
-          "#eceef5"
+          "#0a0b0e",
+          "#22252d",
+          "#3c4250",
+          "#596177",
+          "#77829f",
+          "#9ca5bc",
+          "#c3c9da",
+          "#ebeef8"
         ]
       },
-      "rule": {
+      "line": {
         "role": "neutral",
-        "displayName": "Sheet Rule",
-        "canonical": "#e3dfd2",
-        "oklch": "oklch(90.3% 0.018 92.7)",
+        "displayName": "Hairline",
+        "canonical": "#e2e6ef",
+        "oklch": "oklch(92.5% 0.013 266.7)",
         "tonalRamp": [
-          "#0b0b0a",
-          "#262522",
-          "#44423c",
-          "#646158",
-          "#868277",
-          "#a8a59c",
-          "#cbc9c2",
-          "#f0eeea"
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5e6167",
+          "#7f828a",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#edeef1"
         ]
       },
-      "rule-dark": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Sheet Rule (dark)",
-        "canonical": "#d6d2c4",
-        "oklch": "oklch(86.3% 0.019 93.7)",
+        "displayName": "Strong Hairline",
+        "canonical": "#cdd3e0",
+        "oklch": "oklch(86.6% 0.019 266.0)",
         "tonalRamp": [
-          "#0b0b0a",
-          "#262522",
-          "#44423c",
-          "#646158",
-          "#868276",
-          "#a8a59b",
-          "#cbc9c2",
-          "#f0eeea"
+          "#0b0b0c",
+          "#242528",
+          "#3f4248",
+          "#5d616a",
+          "#7d828e",
+          "#a1a5ae",
+          "#c6c9d0",
+          "#edeef2"
         ]
       },
       "link": {
@@ -340,9 +148,41 @@
           "#e7effe"
         ]
       },
-      "strip": {
-        "role": "neutral",
-        "displayName": "Strip White",
+      "btn": {
+        "role": "primary",
+        "displayName": "Deep Navy",
+        "canonical": "#1b2747",
+        "oklch": "oklch(28.0% 0.061 266.9)",
+        "tonalRamp": [
+          "#090b0f",
+          "#21252f",
+          "#3a4255",
+          "#55617d",
+          "#7282a7",
+          "#98a5c3",
+          "#c0c9df",
+          "#e9eefb"
+        ]
+      },
+      "btn-hover": {
+        "role": "primary",
+        "displayName": "Navy Lift",
+        "canonical": "#2a3a66",
+        "oklch": "oklch(35.8% 0.079 267.3)",
+        "tonalRamp": [
+          "#090b10",
+          "#1f2532",
+          "#37415a",
+          "#516085",
+          "#6d81b2",
+          "#94a4cc",
+          "#bdc9e5",
+          "#e8eefe"
+        ]
+      },
+      "btn-ink": {
+        "role": "primary",
+        "displayName": "Button White",
         "canonical": "#ffffff",
         "oklch": "oklch(100.0% 0.000 89.9)",
         "tonalRamp": [
@@ -356,41 +196,361 @@
           "#eeeeee"
         ]
       },
-      "strip-edge": {
+      "btn-light-hover": {
         "role": "neutral",
-        "displayName": "Strip Edge",
-        "canonical": "#d9d4c3",
-        "oklch": "oklch(86.9% 0.024 93.4)",
+        "displayName": "Light Button Hover",
+        "canonical": "#e9edf7",
+        "oklch": "oklch(94.6% 0.014 268.5)",
         "tonalRamp": [
-          "#0c0b09",
-          "#262521",
-          "#44423a",
-          "#656156",
-          "#878273",
-          "#a9a599",
-          "#ccc9c0",
-          "#f0eee9"
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5e6168",
+          "#7f828b",
+          "#a2a5ac",
+          "#c7c9ce",
+          "#edeef1"
         ]
       },
-      "clear-edge": {
+      "strip": {
         "role": "neutral",
-        "displayName": "Clear Edge",
-        "canonical": "#c9c4b4",
-        "oklch": "oklch(82.0% 0.023 92.5)",
+        "displayName": "Strip Gray",
+        "canonical": "#f1f3f8",
+        "oklch": "oklch(96.4% 0.007 268.5)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#262521",
-          "#44423b",
-          "#656156",
-          "#878274",
-          "#a9a599",
-          "#ccc9c1",
-          "#f0eee9"
+          "#0b0b0c",
+          "#242526",
+          "#414244",
+          "#606164",
+          "#808287",
+          "#a3a5a8",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "card-ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#1c2333",
+        "oklch": "oklch(25.7% 0.032 266.0)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3d424c",
+          "#5a6170",
+          "#798296",
+          "#9ea5b5",
+          "#c4c9d5",
+          "#ebeef5"
+        ]
+      },
+      "speak": {
+        "role": "secondary",
+        "displayName": "Speech Green",
+        "canonical": "#2e7d32",
+        "oklch": "oklch(52.3% 0.135 144.2)",
+        "tonalRamp": [
+          "#060d06",
+          "#172b17",
+          "#274c27",
+          "#377038",
+          "#4a964c",
+          "#7db67c",
+          "#aed6ac",
+          "#dff6de"
+        ]
+      },
+      "speak-hover": {
+        "role": "secondary",
+        "displayName": "Deep Speech Green",
+        "canonical": "#276b2b",
+        "oklch": "oklch(46.9% 0.119 144.4)",
+        "tonalRamp": [
+          "#070d07",
+          "#192a19",
+          "#2a4b2b",
+          "#3d6f3e",
+          "#529454",
+          "#82b481",
+          "#b1d4b0",
+          "#e1f5e0"
+        ]
+      },
+      "footer": {
+        "role": "neutral",
+        "displayName": "Footer Navy",
+        "canonical": "#111a33",
+        "oklch": "oklch(22.4% 0.051 267.3)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252d",
+          "#3b4251",
+          "#576178",
+          "#7582a1",
+          "#9aa5be",
+          "#c1c9db",
+          "#eaeef9"
+        ]
+      },
+      "footer-ink": {
+        "role": "neutral",
+        "displayName": "Footer Ink",
+        "canonical": "#f1f4fb",
+        "oklch": "oklch(96.7% 0.010 267.4)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#5f6166",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#edeef0"
+        ]
+      },
+      "footer-dim": {
+        "role": "neutral",
+        "displayName": "Footer Dim",
+        "canonical": "#b6bfd6",
+        "oklch": "oklch(80.5% 0.034 268.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252b",
+          "#3e424c",
+          "#5b6171",
+          "#7a8297",
+          "#9ea5b6",
+          "#c4c9d5",
+          "#ebeef6"
+        ]
+      },
+      "footer-line": {
+        "role": "neutral",
+        "displayName": "Footer Seam",
+        "canonical": "#26314f",
+        "oklch": "oklch(31.8% 0.056 267.9)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#21252e",
+          "#3b4253",
+          "#56617b",
+          "#7482a4",
+          "#99a5c0",
+          "#c1c9dd",
+          "#e9eefa"
+        ]
+      },
+      "footer-link": {
+        "role": "neutral",
+        "displayName": "Footer Link",
+        "canonical": "#c8d6ff",
+        "oklch": "oklch(87.9% 0.059 270.3)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#21252f",
+          "#3b4154",
+          "#57607c",
+          "#7581a6",
+          "#9aa4c2",
+          "#c1c9de",
+          "#eaeefb"
+        ]
+      },
+      "footer-focus": {
+        "role": "neutral",
+        "displayName": "Focus Yellow",
+        "canonical": "#ffe873",
+        "oklch": "oklch(92.7% 0.139 98.4)",
+        "tonalRamp": [
+          "#0d0b03",
+          "#2b2508",
+          "#4d4201",
+          "#706104",
+          "#95821d",
+          "#b6a653",
+          "#d5ca93",
+          "#f5efd0"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Page White (dark)",
+        "canonical": "#0e1424",
+        "oklch": "oklch(19.4% 0.034 267.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252b",
+          "#3e424c",
+          "#5b6171",
+          "#798297",
+          "#9ea5b6",
+          "#c4c9d5",
+          "#ebeef6"
+        ]
+      },
+      "dark-bg-alt": {
+        "role": "neutral",
+        "displayName": "Mist (dark)",
+        "canonical": "#131b30",
+        "oklch": "oklch(22.6% 0.043 267.2)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252c",
+          "#3c424f",
+          "#596175",
+          "#77829c",
+          "#9ca5ba",
+          "#c2c9d8",
+          "#ebeef7"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Surface White (dark)",
+        "canonical": "#182139",
+        "oklch": "oklch(25.2% 0.047 267.4)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252d",
+          "#3c4250",
+          "#586177",
+          "#76829f",
+          "#9ba5bc",
+          "#c2c9da",
+          "#eaeef8"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Heading Ink (dark)",
+        "canonical": "#eef1f8",
+        "oklch": "oklch(95.8% 0.010 267.4)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#5f6166",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#edeef0"
+        ]
+      },
+      "dark-body": {
+        "role": "neutral",
+        "displayName": "Body Slate (dark)",
+        "canonical": "#c6cde0",
+        "oklch": "oklch(84.9% 0.027 269.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3f424a",
+          "#5c616e",
+          "#7c8293",
+          "#a0a5b3",
+          "#c5c9d3",
+          "#eceef4"
+        ]
+      },
+      "dark-dim": {
+        "role": "neutral",
+        "displayName": "Dim Slate (dark)",
+        "canonical": "#9ba4bc",
+        "oklch": "oklch(71.9% 0.036 269.2)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252b",
+          "#3d424d",
+          "#5a6172",
+          "#798299",
+          "#9ea5b7",
+          "#c4c9d6",
+          "#ebeef6"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#27324d",
+        "oklch": "oklch(32.0% 0.051 266.6)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252d",
+          "#3b4251",
+          "#576178",
+          "#7582a1",
+          "#9aa5be",
+          "#c1c9db",
+          "#eaeef9"
+        ]
+      },
+      "dark-line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (dark)",
+        "canonical": "#36446a",
+        "oklch": "oklch(39.3% 0.067 267.9)",
+        "tonalRamp": [
+          "#090b10",
+          "#202530",
+          "#394156",
+          "#546080",
+          "#7181ab",
+          "#97a5c6",
+          "#bfc9e1",
+          "#e8eefd"
+        ]
+      },
+      "dark-link": {
+        "role": "neutral",
+        "displayName": "Link Blue (dark)",
+        "canonical": "#a9c1ff",
+        "oklch": "oklch(81.5% 0.092 268.0)",
+        "tonalRamp": [
+          "#090b11",
+          "#1f2534",
+          "#36415e",
+          "#4f608b",
+          "#6b80b9",
+          "#92a4d2",
+          "#bbc9ea",
+          "#e8eeff"
+        ]
+      },
+      "dark-strip": {
+        "role": "neutral",
+        "displayName": "Strip Gray (dark)",
+        "canonical": "#0f1628",
+        "oklch": "oklch(20.3% 0.038 266.9)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252b",
+          "#3d424e",
+          "#5a6173",
+          "#788299",
+          "#9da5b8",
+          "#c3c9d7",
+          "#ebeef6"
+        ]
+      },
+      "dark-footer": {
+        "role": "neutral",
+        "displayName": "Footer Navy (dark)",
+        "canonical": "#0a0f1d",
+        "oklch": "oklch(17.1% 0.030 268.2)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3e424b",
+          "#5b616f",
+          "#7b8295",
+          "#9fa5b4",
+          "#c5c9d4",
+          "#eceef5"
         ]
       },
       "people": {
-        "role": "primary",
-        "displayName": "Pronoun Yellow",
+        "role": "tertiary",
+        "displayName": "Pronoun Yellow Fill",
         "canonical": "#f6d34a",
         "oklch": "oklch(87.3% 0.154 94.4)",
         "tonalRamp": [
@@ -405,8 +565,8 @@
         ]
       },
       "people-edge": {
-        "role": "primary",
-        "displayName": "Mustard Edge",
+        "role": "tertiary",
+        "displayName": "Pronoun Yellow Edge",
         "canonical": "#c99a00",
         "oklch": "oklch(71.1% 0.145 86.6)",
         "tonalRamp": [
@@ -420,9 +580,25 @@
           "#fbedce"
         ]
       },
+      "people-tint": {
+        "role": "tertiary",
+        "displayName": "Pronoun Yellow Tint",
+        "canonical": "#fcf0c1",
+        "oklch": "oklch(95.3% 0.062 95.4)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#28251a",
+          "#48422d",
+          "#6a6141",
+          "#8d8258",
+          "#aea584",
+          "#cfc9b2",
+          "#f2efe1"
+        ]
+      },
       "action": {
-        "role": "primary",
-        "displayName": "Verb Green",
+        "role": "tertiary",
+        "displayName": "Verb Green Fill",
         "canonical": "#8fd18a",
         "oklch": "oklch(79.9% 0.119 142.7)",
         "tonalRamp": [
@@ -437,8 +613,8 @@
         ]
       },
       "action-edge": {
-        "role": "primary",
-        "displayName": "Leaf Edge",
+        "role": "tertiary",
+        "displayName": "Verb Green Edge",
         "canonical": "#3c8f37",
         "oklch": "oklch(57.9% 0.148 142.4)",
         "tonalRamp": [
@@ -452,25 +628,25 @@
           "#def7db"
         ]
       },
-      "action-ink": {
-        "role": "primary",
-        "displayName": "Verb Ink",
-        "canonical": "#1f3d1c",
-        "oklch": "oklch(32.7% 0.067 142.0)",
+      "action-tint": {
+        "role": "tertiary",
+        "displayName": "Verb Green Tint",
+        "canonical": "#d9efd7",
+        "oklch": "oklch(92.9% 0.040 142.9)",
         "tonalRamp": [
-          "#090c08",
-          "#1f281e",
-          "#374735",
-          "#50694d",
-          "#6c8d68",
-          "#94ae90",
-          "#bdcfba",
-          "#e7f2e6"
+          "#0a0c0a",
+          "#212721",
+          "#3b453a",
+          "#576656",
+          "#758973",
+          "#9baa99",
+          "#c2cdc1",
+          "#eaf1e9"
         ]
       },
       "thing": {
-        "role": "primary",
-        "displayName": "Noun Orange",
+        "role": "tertiary",
+        "displayName": "Noun Orange Fill",
         "canonical": "#f7b067",
         "oklch": "oklch(81.0% 0.122 65.3)",
         "tonalRamp": [
@@ -485,8 +661,8 @@
         ]
       },
       "thing-edge": {
-        "role": "primary",
-        "displayName": "Burnt Edge",
+        "role": "tertiary",
+        "displayName": "Noun Orange Edge",
         "canonical": "#d26f12",
         "oklch": "oklch(64.3% 0.154 55.1)",
         "tonalRamp": [
@@ -500,9 +676,25 @@
           "#feeadd"
         ]
       },
+      "thing-tint": {
+        "role": "tertiary",
+        "displayName": "Noun Orange Tint",
+        "canonical": "#fce4cb",
+        "oklch": "oklch(93.2% 0.042 68.4)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a241e",
+          "#4b4035",
+          "#6e5e4d",
+          "#937e68",
+          "#b3a290",
+          "#d3c7ba",
+          "#f4ede6"
+        ]
+      },
       "describe": {
-        "role": "primary",
-        "displayName": "Describing Blue",
+        "role": "tertiary",
+        "displayName": "Describing Blue Fill",
         "canonical": "#9fc4ee",
         "oklch": "oklch(80.8% 0.072 251.9)",
         "tonalRamp": [
@@ -517,8 +709,8 @@
         ]
       },
       "describe-edge": {
-        "role": "primary",
-        "displayName": "Cobalt Edge",
+        "role": "tertiary",
+        "displayName": "Describing Blue Edge",
         "canonical": "#3b78c4",
         "oklch": "oklch(56.9% 0.134 255.2)",
         "tonalRamp": [
@@ -532,9 +724,25 @@
           "#e5f0fe"
         ]
       },
+      "describe-tint": {
+        "role": "tertiary",
+        "displayName": "Describing Blue Tint",
+        "canonical": "#deebf9",
+        "oklch": "oklch(93.5% 0.024 250.1)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222529",
+          "#3d4349",
+          "#5a626c",
+          "#788490",
+          "#9da6b0",
+          "#c3cad1",
+          "#ebeff3"
+        ]
+      },
       "social": {
-        "role": "primary",
-        "displayName": "Social Pink",
+        "role": "tertiary",
+        "displayName": "Social Pink Fill",
         "canonical": "#f5a9cb",
         "oklch": "oklch(81.7% 0.099 351.1)",
         "tonalRamp": [
@@ -549,8 +757,8 @@
         ]
       },
       "social-edge": {
-        "role": "primary",
-        "displayName": "Magenta Edge",
+        "role": "tertiary",
+        "displayName": "Social Pink Edge",
         "canonical": "#c84d89",
         "oklch": "oklch(60.1% 0.168 353.0)",
         "tonalRamp": [
@@ -564,9 +772,25 @@
           "#ffe7f0"
         ]
       },
+      "social-tint": {
+        "role": "tertiary",
+        "displayName": "Social Pink Tint",
+        "canonical": "#fce2ed",
+        "oklch": "oklch(93.7% 0.032 350.2)",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#292326",
+          "#4a3e43",
+          "#6d5c63",
+          "#927b85",
+          "#b29fa7",
+          "#d2c5ca",
+          "#f4ecef"
+        ]
+      },
       "stop": {
-        "role": "primary",
-        "displayName": "Stop Red",
+        "role": "tertiary",
+        "displayName": "Stop Red Fill",
         "canonical": "#f19a92",
         "oklch": "oklch(77.2% 0.106 25.5)",
         "tonalRamp": [
@@ -581,8 +805,8 @@
         ]
       },
       "stop-edge": {
-        "role": "primary",
-        "displayName": "Brick Edge",
+        "role": "tertiary",
+        "displayName": "Stop Red Edge",
         "canonical": "#c4352b",
         "oklch": "oklch(54.6% 0.181 28.6)",
         "tonalRamp": [
@@ -596,9 +820,25 @@
           "#fee9e6"
         ]
       },
+      "stop-tint": {
+        "role": "tertiary",
+        "displayName": "Stop Red Tint",
+        "canonical": "#faddda",
+        "oklch": "oklch(92.1% 0.032 24.8)",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#2a2322",
+          "#4b3e3d",
+          "#6f5c5a",
+          "#957b79",
+          "#b49f9d",
+          "#d4c5c4",
+          "#f5eceb"
+        ]
+      },
       "question": {
-        "role": "primary",
-        "displayName": "Question Purple",
+        "role": "tertiary",
+        "displayName": "Question Purple Fill",
         "canonical": "#c7b3f1",
         "oklch": "oklch(80.5% 0.089 299.2)",
         "tonalRamp": [
@@ -613,8 +853,8 @@
         ]
       },
       "question-edge": {
-        "role": "primary",
-        "displayName": "Violet Edge",
+        "role": "tertiary",
+        "displayName": "Question Purple Edge",
         "canonical": "#7a55cf",
         "oklch": "oklch(55.1% 0.180 293.6)",
         "tonalRamp": [
@@ -628,9 +868,25 @@
           "#efecff"
         ]
       },
+      "question-tint": {
+        "role": "tertiary",
+        "displayName": "Question Purple Tint",
+        "canonical": "#ece5fa",
+        "oklch": "oklch(93.4% 0.029 301.0)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#262429",
+          "#434049",
+          "#635e6c",
+          "#857f91",
+          "#a7a2b1",
+          "#cbc7d2",
+          "#efedf4"
+        ]
+      },
       "folder": {
-        "role": "primary",
-        "displayName": "Folder Teal",
+        "role": "tertiary",
+        "displayName": "Folder Teal Fill",
         "canonical": "#8fd8cd",
         "oklch": "oklch(83.1% 0.075 184.0)",
         "tonalRamp": [
@@ -645,8 +901,8 @@
         ]
       },
       "folder-edge": {
-        "role": "primary",
-        "displayName": "Deep Teal Edge",
+        "role": "tertiary",
+        "displayName": "Folder Teal Edge",
         "canonical": "#2a9488",
         "oklch": "oklch(60.5% 0.095 184.0)",
         "tonalRamp": [
@@ -660,121 +916,9 @@
           "#daf5f0"
         ]
       },
-      "people-tint": {
-        "role": "primary",
-        "displayName": "Pronoun Yellow Card Tint (34%)",
-        "canonical": "#fcf0c1",
-        "oklch": "oklch(95.3% 0.062 95.4)",
-        "tonalRamp": [
-          "#0c0b07",
-          "#28251a",
-          "#48422d",
-          "#6a6141",
-          "#8d8258",
-          "#aea584",
-          "#cfc9b2",
-          "#f2efe1"
-        ]
-      },
-      "action-tint": {
-        "role": "primary",
-        "displayName": "Verb Green Card Tint (34%)",
-        "canonical": "#d9efd7",
-        "oklch": "oklch(92.9% 0.040 142.9)",
-        "tonalRamp": [
-          "#0a0c0a",
-          "#212721",
-          "#3b453a",
-          "#576656",
-          "#758973",
-          "#9baa99",
-          "#c2cdc1",
-          "#eaf1e9"
-        ]
-      },
-      "thing-tint": {
-        "role": "primary",
-        "displayName": "Noun Orange Card Tint (34%)",
-        "canonical": "#fce4cb",
-        "oklch": "oklch(93.2% 0.042 68.4)",
-        "tonalRamp": [
-          "#0d0b08",
-          "#2a241e",
-          "#4b4035",
-          "#6e5e4d",
-          "#937e68",
-          "#b3a290",
-          "#d3c7ba",
-          "#f4ede6"
-        ]
-      },
-      "describe-tint": {
-        "role": "primary",
-        "displayName": "Describing Blue Card Tint (34%)",
-        "canonical": "#deebf9",
-        "oklch": "oklch(93.5% 0.024 250.1)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#222529",
-          "#3d4349",
-          "#5a626c",
-          "#788490",
-          "#9da6b0",
-          "#c3cad1",
-          "#ebeff3"
-        ]
-      },
-      "social-tint": {
-        "role": "primary",
-        "displayName": "Social Pink Card Tint (34%)",
-        "canonical": "#fce2ed",
-        "oklch": "oklch(93.7% 0.032 350.2)",
-        "tonalRamp": [
-          "#0d0a0b",
-          "#292326",
-          "#4a3e43",
-          "#6d5c63",
-          "#927b85",
-          "#b29fa7",
-          "#d2c5ca",
-          "#f4ecef"
-        ]
-      },
-      "stop-tint": {
-        "role": "primary",
-        "displayName": "Stop Red Card Tint (34%)",
-        "canonical": "#faddda",
-        "oklch": "oklch(92.1% 0.032 24.8)",
-        "tonalRamp": [
-          "#0d0a0a",
-          "#2a2322",
-          "#4b3e3d",
-          "#6f5c5a",
-          "#957b79",
-          "#b49f9d",
-          "#d4c5c4",
-          "#f5eceb"
-        ]
-      },
-      "question-tint": {
-        "role": "primary",
-        "displayName": "Question Purple Card Tint (34%)",
-        "canonical": "#ece5fa",
-        "oklch": "oklch(93.4% 0.029 301.0)",
-        "tonalRamp": [
-          "#0b0b0d",
-          "#262429",
-          "#434049",
-          "#635e6c",
-          "#857f91",
-          "#a7a2b1",
-          "#cbc7d2",
-          "#efedf4"
-        ]
-      },
       "folder-tint": {
-        "role": "primary",
-        "displayName": "Folder Teal Card Tint (34%)",
+        "role": "tertiary",
+        "displayName": "Folder Teal Tint",
         "canonical": "#d9f2ee",
         "oklch": "oklch(94.2% 0.027 185.2)",
         "tonalRamp": [
@@ -787,401 +931,131 @@
           "#c0ccca",
           "#e9f0ef"
         ]
-      },
-      "describe-frame": {
-        "role": "primary",
-        "displayName": "Describing Blue Frame Tint (30%)",
-        "canonical": "#e2edfa",
-        "oklch": "oklch(94.2% 0.021 252.5)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#232528",
-          "#3e4248",
-          "#5b626b",
-          "#7a838f",
-          "#9ea6af",
-          "#c4cad0",
-          "#ebeff3"
-        ]
-      },
-      "thing-frame": {
-        "role": "primary",
-        "displayName": "Noun Orange Frame Tint (30%)",
-        "canonical": "#fde7d1",
-        "oklch": "oklch(94.0% 0.038 67.3)",
-        "tonalRamp": [
-          "#0d0b09",
-          "#29241f",
-          "#4a4036",
-          "#6d5e4f",
-          "#927e6b",
-          "#b2a292",
-          "#d2c7bc",
-          "#f4ede7"
-        ]
-      },
-      "question-toggle": {
-        "role": "primary",
-        "displayName": "Question Purple Toggle Tint (40%)",
-        "canonical": "#e9e1f9",
-        "oklch": "oklch(92.3% 0.033 300.9)",
-        "tonalRamp": [
-          "#0b0b0d",
-          "#26242a",
-          "#43404b",
-          "#635e6e",
-          "#857e93",
-          "#a7a2b3",
-          "#cbc7d3",
-          "#efedf4"
-        ]
-      },
-      "people-speaking": {
-        "role": "primary",
-        "displayName": "Pronoun Yellow Speaking Tint (45%)",
-        "canonical": "#fbebae",
-        "oklch": "oklch(93.9% 0.080 95.2)",
-        "tonalRamp": [
-          "#0d0b06",
-          "#292516",
-          "#494226",
-          "#6c6136",
-          "#918249",
-          "#b1a57a",
-          "#d1c9ab",
-          "#f3efdd"
-        ]
-      },
-      "action-speaking": {
-        "role": "primary",
-        "displayName": "Verb Green Speaking Tint (45%)",
-        "canonical": "#cdeaca",
-        "oklch": "oklch(90.7% 0.053 142.6)",
-        "tonalRamp": [
-          "#090c09",
-          "#202720",
-          "#394638",
-          "#546852",
-          "#718b6e",
-          "#97ac95",
-          "#bfcebe",
-          "#e9f1e8"
-        ]
-      },
-      "describe-speaking": {
-        "role": "primary",
-        "displayName": "Describing Blue Speaking Tint (45%)",
-        "canonical": "#d4e4f7",
-        "oklch": "oklch(91.3% 0.031 252.7)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#22252a",
-          "#3c434b",
-          "#58626f",
-          "#768495",
-          "#9ba6b4",
-          "#c2cad4",
-          "#eaeff5"
-        ]
-      },
-      "stop-speaking": {
-        "role": "primary",
-        "displayName": "Stop Red Speaking Tint (45%)",
-        "canonical": "#f9d2ce",
-        "oklch": "oklch(89.6% 0.044 24.9)",
-        "tonalRamp": [
-          "#0e0a0a",
-          "#2c2221",
-          "#4e3d3b",
-          "#745a57",
-          "#9b7975",
-          "#b99d9b",
-          "#d8c4c1",
-          "#f7ebea"
-        ]
-      },
-      "velcro": {
-        "role": "tertiary",
-        "displayName": "Velcro Charcoal",
-        "canonical": "#2b2f38",
-        "oklch": "oklch(30.5% 0.017 266.4)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#242528",
-          "#404247",
-          "#5e6169",
-          "#7e828d",
-          "#a1a5ad",
-          "#c6c9cf",
-          "#edeef2"
-        ]
-      },
-      "velcro-strip": {
-        "role": "tertiary",
-        "displayName": "Velcro Strip Gray",
-        "canonical": "#4a4f5b",
-        "oklch": "oklch(42.8% 0.021 267.5)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#232528",
-          "#3f4248",
-          "#5d616b",
-          "#7d828f",
-          "#a1a5af",
-          "#c6c9d1",
-          "#eceef3"
-        ]
-      },
-      "velcro-hook": {
-        "role": "tertiary",
-        "displayName": "Velcro Hook",
-        "canonical": "#3a3f4a",
-        "oklch": "oklch(36.7% 0.020 266.0)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#232528",
-          "#3f4248",
-          "#5d616b",
-          "#7d828f",
-          "#a0a5af",
-          "#c6c9d0",
-          "#eceef3"
-        ]
-      },
-      "velcro-text": {
-        "role": "tertiary",
-        "displayName": "Velcro Fog",
-        "canonical": "#e6e8ee",
-        "oklch": "oklch(93.1% 0.008 271.3)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#242526",
-          "#414244",
-          "#606165",
-          "#808287",
-          "#a3a5a9",
-          "#c8c9cc",
-          "#eeeef0"
-        ]
-      },
-      "note": {
-        "role": "tertiary",
-        "displayName": "Sticky Yellow",
-        "canonical": "#ffe873",
-        "oklch": "oklch(92.7% 0.139 98.4)",
-        "tonalRamp": [
-          "#0d0b03",
-          "#2b2508",
-          "#4d4201",
-          "#706104",
-          "#95821d",
-          "#b6a653",
-          "#d5ca93",
-          "#f5efd0"
-        ]
-      },
-      "note-dark": {
-        "role": "tertiary",
-        "displayName": "Sticky Yellow (dark)",
-        "canonical": "#f2db62",
-        "oklch": "oklch(88.8% 0.142 98.6)",
-        "tonalRamp": [
-          "#0d0b03",
-          "#2b2507",
-          "#4d4200",
-          "#6f6113",
-          "#958318",
-          "#b6a651",
-          "#d5ca92",
-          "#f5f0cf"
-        ]
-      },
-      "note-ink": {
-        "role": "tertiary",
-        "displayName": "Note Brown",
-        "canonical": "#3b3210",
-        "oklch": "oklch(31.9% 0.052 94.4)",
-        "tonalRamp": [
-          "#0c0b08",
-          "#28251c",
-          "#474231",
-          "#696147",
-          "#8c825f",
-          "#ada58a",
-          "#cfc9b6",
-          "#f2efe3"
-        ]
-      },
-      "note-strong": {
-        "role": "tertiary",
-        "displayName": "Note Umber",
-        "canonical": "#241d05",
-        "oklch": "oklch(23.3% 0.040 93.2)",
-        "tonalRamp": [
-          "#0c0b08",
-          "#27251e",
-          "#464235",
-          "#67614d",
-          "#8a8268",
-          "#aba590",
-          "#cec9ba",
-          "#f1eee6"
-        ]
-      },
-      "note-link": {
-        "role": "tertiary",
-        "displayName": "Note Navy",
-        "canonical": "#23409a",
-        "oklch": "oklch(40.8% 0.151 266.1)",
-        "tonalRamp": [
-          "#070b15",
-          "#1a243d",
-          "#2d406f",
-          "#415da4",
-          "#587ddb",
-          "#83a3ed",
-          "#b1c9fe",
-          "#e7efff"
-        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The single h1 on the first sheet."
+        "purpose": "The single hero h1; 2.75rem fallback before clamp()."
+      },
+      "display-fallback": {
+        "displayName": "Display Fallback",
+        "purpose": "h1 size before clamp() for older browsers."
+      },
+      "headline-fallback": {
+        "displayName": "Headline Fallback",
+        "purpose": "h2 size before clamp() for older browsers."
+      },
+      "body-phone": {
+        "displayName": "Body / Phone",
+        "purpose": "Body text at 720px and below."
+      },
+      "label-card-phone": {
+        "displayName": "Label / Card Phone",
+        "purpose": "Word card labels at 720px and below."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "One h2 per sheet and on the back cover."
+        "purpose": "One h2 per section and the footer call to action; 2rem fallback."
       },
-      "title-picture": {
-        "displayName": "Title / Picture",
-        "purpose": "Picture card captions."
-      },
-      "title-word": {
-        "displayName": "Title / Word",
-        "purpose": "The big word on a page card face."
+      "title-showcase": {
+        "displayName": "Title / Showcase",
+        "purpose": "Headings beside screenshots."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "h3 inside sheets."
+        "purpose": "Card and step h3; 1rem for footer column heads."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "One line of offer under a heading, max 44ch."
+        "purpose": "One line under a headline, max 46ch; 1.15rem on phones."
       },
       "body": {
         "displayName": "Body",
         "purpose": "Running text, max 65ch; 1.0625rem on phones."
       },
-      "label-action": {
-        "displayName": "Label / Action",
-        "purpose": "The Open BridgeAAC action card."
+      "body-card": {
+        "displayName": "Body / Card",
+        "purpose": "Text inside feature, pledge and step cards."
+      },
+      "label-button": {
+        "displayName": "Label / Button",
+        "purpose": "Buttons; 1rem on small buttons and tools."
+      },
+      "label-nav": {
+        "displayName": "Label / Nav",
+        "purpose": "Top bar links and hero facts."
       },
       "label-card": {
         "displayName": "Label / Card",
-        "purpose": "Word cards on the board."
-      },
-      "label-tab": {
-        "displayName": "Label / Tab",
-        "purpose": "Divider tabs, strip tools, cover link."
+        "purpose": "Word cards; 0.9rem on phones."
       },
       "label-chip": {
         "displayName": "Label / Chip",
-        "purpose": "Chips on the sentence strip."
+        "purpose": "Sentence strip chips, ellipsized."
       },
       "fine": {
         "displayName": "Fine",
-        "purpose": "Back cover disclaimer."
+        "purpose": "Footer disclaimer."
       }
     },
     "shadows": [
       {
-        "name": "sheet",
-        "value": "0 1px 0 #e7e3d6, 0 14px 30px -12px rgba(3, 8, 22, 0.55)",
-        "purpose": "Every laminated sheet on the desk."
+        "name": "panel",
+        "value": "0 1px 2px rgba(16, 26, 51, 0.06), 0 12px 32px -12px rgba(16, 26, 51, 0.18)",
+        "purpose": "Demo panel and screenshot frames only."
       },
       {
-        "name": "strip",
-        "value": "0 10px 24px -10px rgba(3, 8, 22, 0.45)",
-        "purpose": "The sentence strip lifted over the sheet."
+        "name": "panel-dark",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6)",
+        "purpose": "The panel shadow in dark mode."
       },
       {
-        "name": "strip-speaking",
-        "value": "0 0 0 4px rgba(60, 143, 55, 0.25), 0 10px 24px -10px rgba(3, 8, 22, 0.45)",
-        "purpose": "The strip while it speaks; border turns Leaf Edge."
+        "name": "card-edge",
+        "value": "0 2px 0 var(--edge)",
+        "purpose": "Word card at rest; collapses to 0 0 0 when picked."
       },
       {
-        "name": "card-ledge",
-        "value": "0 5px 0 -1px color-mix(in srgb, var(--edge) 45%, transparent), 0 8px 14px -8px rgba(3, 8, 22, 0.45)",
-        "purpose": "Word and action cards at rest; page-card faces use a 0.35 drop."
+        "name": "speaking-ring",
+        "value": "0 0 0 3px rgba(60, 143, 55, 0.25)",
+        "purpose": "Sentence strip while speaking."
       },
       {
-        "name": "card-pressed",
-        "value": "0 1px 0 0 color-mix(in srgb, var(--edge) 45%, transparent), 0 2px 4px -2px rgba(3, 8, 22, 0.4)",
-        "purpose": "A card pressed into the velcro (picked)."
-      },
-      {
-        "name": "tab",
-        "value": "0 2px 6px rgba(5, 10, 25, 0.35)",
-        "purpose": "Divider tabs."
-      },
-      {
-        "name": "photo",
-        "value": "0 10px 20px -12px rgba(3, 8, 22, 0.4)",
-        "purpose": "Picture card frames."
-      },
-      {
-        "name": "note",
-        "value": "0 12px 18px -12px rgba(3, 8, 22, 0.55)",
-        "purpose": "The sticky note."
-      },
-      {
-        "name": "chip-newest",
-        "value": "0 4px 10px -4px rgba(3, 8, 22, 0.6)",
-        "purpose": "The newest chip on the strip."
-      },
-      {
-        "name": "glare",
-        "value": "linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.55) 46%, rgba(255, 255, 255, 0.08) 52%, transparent 60%) with mix-blend-mode: soft-light",
-        "purpose": "One diagonal laminate glare per sheet, drawn over content."
+        "name": "chip-ring",
+        "value": "0 0 0 3px var(--edge)",
+        "purpose": "The chip being spoken."
       }
     ],
     "motion": [
       {
         "name": "ease",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Exponential ease-out for every transition: velcro press and settle."
+        "value": "ease",
+        "purpose": "Standard easing for every transition."
       },
       {
-        "name": "press",
-        "value": "0.12s",
-        "purpose": "Card pressing into the velcro (picked)."
-      },
-      {
-        "name": "chip-lift",
-        "value": "0.25s",
-        "purpose": "A chip rising 4px while it is spoken."
+        "name": "ease-land",
+        "value": "ease-out",
+        "purpose": "Chip landing keyframe."
       },
       {
         "name": "card",
-        "value": "0.35s",
-        "purpose": "Card hover lift and release; FAQ plus rotation."
+        "value": "0.15s",
+        "purpose": "Word card hover lift and press."
+      },
+      {
+        "name": "control",
+        "value": "0.2s",
+        "purpose": "Button color and border; chip opacity, lift and ring."
+      },
+      {
+        "name": "chevron",
+        "value": "0.25s",
+        "purpose": "FAQ chevron rotation."
       },
       {
         "name": "strip",
-        "value": "0.4s",
-        "purpose": "Strip speaking ring; chip fade and desaturate."
-      },
-      {
-        "name": "tab",
-        "value": "0.45s",
-        "purpose": "Tab slide and saturation."
-      },
-      {
-        "name": "chip-land",
-        "value": "0.5s",
-        "purpose": "Chip lands on the strip from 14px above at scale 1.08."
+        "value": "0.3s",
+        "purpose": "Strip speaking border and ring; chip land from 8px above."
       },
       {
         "name": "picked-hold",
@@ -1195,203 +1069,174 @@
       },
       {
         "name": "reduced-motion",
-        "value": "animation-duration and transition-duration 0.01ms; scroll-behavior auto",
-        "purpose": "prefers-reduced-motion: reduce. States still change, instantly."
+        "value": "animation none; transition none; scroll-behavior auto",
+        "purpose": "prefers-reduced-motion: reduce. States change instantly."
       },
       {
         "name": "scroll",
-        "value": "none",
-        "purpose": "Nothing animates on scroll; only the current tab slides out."
+        "value": "smooth anchors only under no-preference",
+        "purpose": "Nothing animates on scroll."
       }
     ],
     "breakpoints": [
       {
-        "name": "book-grid",
-        "value": "1100px",
-        "purpose": "Page-card grids to two columns; trust grid to one."
-      },
-      {
-        "name": "tabs-row",
-        "value": "980px",
-        "purpose": "Tab rail becomes a sticky row above sheets; hero and picture pages stack."
+        "name": "tablet",
+        "value": "1080px",
+        "purpose": "Nav links hide; hero and showcase stack; grids to two columns."
       },
       {
         "name": "phone",
         "value": "720px",
-        "purpose": "Phone sheet padding, wrapped strip, single-column grids, cover link hidden."
+        "purpose": "Single-column grids, wrapped strip, full-width hero buttons."
+      },
+      {
+        "name": "small",
+        "value": "380px",
+        "purpose": "Three-column board, smaller brand, one footer column."
+      },
+      {
+        "name": "print",
+        "value": "print",
+        "purpose": "Hide top bar, demo and footer call to action."
       }
     ]
   },
   "components": [
     {
-      "name": "Sheet",
-      "kind": "card",
-      "refersTo": "sheet",
-      "description": "The laminated page: ring holes down the left, one diagonal glare, one heading.",
-      "html": "<div class=\"ds-desk\"><section class=\"ds-sheet\"><h2>Talking in under a minute.</h2><p>Install it once and it opens full screen, like any other app.</p></section></div>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-desk{background:var(--desk);padding:28px;}.ds-sheet{position:relative;background:var(--sheet);color:var(--body);border-radius:18px;padding:48px 48px 48px 96px;min-height:300px;box-shadow:0 1px 0 var(--sheet-edge),0 14px 30px -12px rgba(3,8,22,.55);isolation:isolate;}.ds-sheet h2{color:var(--ink);font-weight:800;font-size:2.4rem;line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;}.ds-sheet::before{content:\"\";position:absolute;left:30px;top:0;bottom:0;width:26px;background:radial-gradient(circle at 13px 50%,var(--desk) 9px,#b9b3a2 10.5px,#d8d3c4 12px,transparent 13px) 0 50px/26px 26px no-repeat,radial-gradient(circle at 13px 50%,var(--desk) 9px,#b9b3a2 10.5px,#d8d3c4 12px,transparent 13px) 0 140px/26px 26px no-repeat,radial-gradient(circle at 13px 50%,var(--desk) 9px,#b9b3a2 10.5px,#d8d3c4 12px,transparent 13px) 0 230px/26px 26px no-repeat;}.ds-sheet::after{content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,transparent 38%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.08) 52%,transparent 60%);mix-blend-mode:soft-light;z-index:2;}"
-    },
-    {
-      "name": "Divider Tabs",
-      "kind": "nav",
-      "refersTo": "tab",
-      "description": "Fitzgerald-colored tabs sticking out of the book edge; the current tab stands clear.",
-      "html": "<div class=\"ds-rail\"><nav class=\"ds-tabs\" aria-label=\"Pages\"><a href=\"#\" class=\"ds-t-people\" aria-current=\"true\">Home</a><a href=\"#\" class=\"ds-t-action\">What it does</a><a href=\"#\" class=\"ds-t-describe\">Voices</a><a href=\"#\" class=\"ds-t-thing\">Get started</a><a href=\"#\" class=\"ds-t-folder\">Devices</a><a href=\"#\" class=\"ds-t-social\">Who makes it</a><a href=\"#\" class=\"ds-t-question\">Questions</a></nav></div>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-t-people{--fill:var(--people);--edge:var(--people-edge);}.ds-t-action{--fill:var(--action);--edge:var(--action-edge);}.ds-t-thing{--fill:var(--thing);--edge:var(--thing-edge);}.ds-t-describe{--fill:var(--describe);--edge:var(--describe-edge);}.ds-t-social{--fill:var(--social);--edge:var(--social-edge);}.ds-t-stop{--fill:var(--stop);--edge:var(--stop-edge);}.ds-t-question{--fill:var(--question);--edge:var(--question-edge);}.ds-t-folder{--fill:var(--folder);--edge:var(--folder-edge);} .ds-rail{background:var(--desk);padding:20px 0;display:flex;}.ds-rail::before{content:\"\";width:24px;background:var(--sheet);border-radius:0 18px 18px 0;}.ds-tabs{display:flex;flex-direction:column;gap:6px;width:168px;margin-left:-6px;}.ds-tabs a{display:block;padding:13px 16px 13px 22px;border-radius:0 12px 12px 0;color:var(--ink);font-weight:700;font-size:1rem;text-decoration:none;background:var(--fill);box-shadow:0 2px 6px rgba(5,10,25,.35);transform:translateX(-10px);filter:saturate(.7) brightness(.9);transition:transform .45s var(--ease),filter .45s var(--ease);}.ds-tabs a:hover{transform:translateX(-4px);filter:none;}.ds-tabs a[aria-current=\"true\"]{transform:translateX(0);filter:none;}.ds-tabs a:focus-visible{outline:3px solid #ffe873;outline-offset:3px;}"
-    },
-    {
-      "name": "Sentence Strip",
-      "kind": "custom",
-      "refersTo": "strip",
-      "description": "The velcro sentence strip with chips (older dimmed, newest boldest, one lit while speaking) and Speak and Clear tools.",
-      "html": "<div class=\"ds-strip\" data-state=\"speaking\"><ol class=\"ds-chips\"><li class=\"ds-chip ds-t-people\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>I</span></li><li class=\"ds-chip ds-t-action is-speaking\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>want</span></li><li class=\"ds-chip ds-t-stop is-newest\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path d=\"M17 6h14l10 10v14L31 42H17L7 30V16z\" fill=\"#c4352b\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>stop</span></li></ol><div class=\"ds-tools\"><button class=\"ds-tool ds-speak\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12\" fill=\"none\"/></svg>Speak</button><button class=\"ds-tool ds-clear\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" fill=\"none\"/></svg>Clear</button></div></div>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-t-people{--fill:var(--people);--edge:var(--people-edge);}.ds-t-action{--fill:var(--action);--edge:var(--action-edge);}.ds-t-thing{--fill:var(--thing);--edge:var(--thing-edge);}.ds-t-describe{--fill:var(--describe);--edge:var(--describe-edge);}.ds-t-social{--fill:var(--social);--edge:var(--social-edge);}.ds-t-stop{--fill:var(--stop);--edge:var(--stop-edge);}.ds-t-question{--fill:var(--question);--edge:var(--question-edge);}.ds-t-folder{--fill:var(--folder);--edge:var(--folder-edge);} .ds-strip{display:flex;align-items:center;gap:14px;min-height:104px;padding:12px 14px 12px 22px;background:#fff;border:2px solid #d9d4c3;border-radius:16px;box-shadow:0 10px 24px -10px rgba(3,8,22,.45);transition:box-shadow .4s var(--ease),border-color .4s var(--ease);}.ds-strip[data-state=\"speaking\"]{border-color:var(--action-edge);box-shadow:0 0 0 4px rgba(60,143,55,.25),0 10px 24px -10px rgba(3,8,22,.45);}.ds-chips{flex:1;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:8px 10px;list-style:none;min-height:76px;align-items:center;border-radius:10px;background:radial-gradient(circle,#3a3f4a 1.1px,transparent 1.6px) 0 0/6px 6px,#4a4f5b;}.ds-chip{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:6px 4px 5px;background:#fff;border:3px solid var(--edge);border-radius:10px;color:var(--ink);font-weight:700;font-size:.9rem;line-height:1.1;opacity:.72;filter:saturate(.6);transition:transform .25s var(--ease),opacity .4s var(--ease),filter .4s var(--ease);}.ds-chip.is-newest{opacity:1;filter:none;box-shadow:0 4px 10px -4px rgba(3,8,22,.6);}.ds-chip.is-speaking{opacity:1;filter:none;transform:translateY(-4px);background:color-mix(in srgb,var(--fill) 45%,#fff);box-shadow:0 0 0 3px var(--edge);}.ds-tools{display:flex;flex-direction:column;gap:8px;}.ds-tool{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--edge);background:var(--fill);color:var(--ink);font:700 1rem/1 inherit;cursor:pointer;}.ds-tool svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:currentColor;}.ds-tool svg path[fill=\"none\"]{fill:none;}.ds-speak{--fill:var(--action);--edge:var(--action-edge);}.ds-clear{--fill:#fff;--edge:#c9c4b4;}.ds-tool:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-1px);}.ds-tool:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}.ds-tool:disabled{opacity:.45;cursor:not-allowed;}"
-    },
-    {
-      "name": "Word Card",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "card-word",
-      "description": "A core-word card on velcro: symbol, bold word, word-type edge. Resting with a ledge; picked presses 4px into the velcro.",
-      "html": "<div class=\"ds-board\"><button class=\"ds-card ds-t-people\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>I</span></button><button class=\"ds-card ds-t-action\" type=\"button\" data-state=\"picked\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>want</span></button><button class=\"ds-card ds-t-describe\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>more</span></button><button class=\"ds-card ds-t-stop\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path d=\"M17 6h14l10 10v14L31 42H17L7 30V16z\" fill=\"#c4352b\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>stop</span></button></div>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-t-people{--fill:var(--people);--edge:var(--people-edge);}.ds-t-action{--fill:var(--action);--edge:var(--action-edge);}.ds-t-thing{--fill:var(--thing);--edge:var(--thing-edge);}.ds-t-describe{--fill:var(--describe);--edge:var(--describe-edge);}.ds-t-social{--fill:var(--social);--edge:var(--social-edge);}.ds-t-stop{--fill:var(--stop);--edge:var(--stop-edge);}.ds-t-question{--fill:var(--question);--edge:var(--question-edge);}.ds-t-folder{--fill:var(--folder);--edge:var(--folder-edge);} .ds-board{display:grid;grid-template-columns:repeat(4,96px);gap:12px;padding:8px;}.ds-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1;padding:10px 6px 8px;background:color-mix(in srgb,var(--fill) 34%,#fff);border:3px solid var(--edge);border-radius:var(--radius);color:var(--ink);font:700 1.05rem/1.1 inherit;cursor:pointer;box-shadow:0 5px 0 -1px color-mix(in srgb,var(--edge) 45%,transparent),0 8px 14px -8px rgba(3,8,22,.45);transition:transform .35s var(--ease),box-shadow .35s var(--ease);}.ds-card svg{width:66%;height:auto;}.ds-card:hover{transform:translateY(-2px);}.ds-card:active,.ds-card[data-state=\"picked\"]{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 0 color-mix(in srgb,var(--edge) 45%,transparent),0 2px 4px -2px rgba(3,8,22,.4);transition-duration:.12s;}.ds-card:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}"
+      "refersTo": "button-primary",
+      "description": "The one navy action per section.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Open BridgeAAC</a>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid transparent;font:700 1.1rem/1.2 inherit;text-decoration:none;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease;}.ds-btn-primary{background:var(--btn);color:var(--btn-ink);}.ds-btn-primary:hover{background:var(--btn-hover);}"
     },
     {
-      "name": "Action Card",
+      "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "card-action",
-      "description": "Open BridgeAAC: the largest card on the page, a horizontal label grid on a full green fill.",
-      "html": "<a class=\"ds-card-action\" href=\"#\"><svg viewBox=\"0 0 48 48\" width=\"58\" height=\"58\" aria-hidden=\"true\"><path d=\"M8 24h26M26 14l10 10-10 10\" fill=\"none\" stroke=\"#c4352b\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Open BridgeAAC<small>Free, right in your browser</small></span></a>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-card-action{display:inline-flex;align-items:center;gap:14px;padding:14px 26px 14px 16px;background:var(--action);border:3px solid var(--action-edge);border-radius:var(--radius);color:var(--ink);font-weight:700;font-size:1.35rem;line-height:1.1;text-decoration:none;box-shadow:0 5px 0 -1px color-mix(in srgb,var(--action-edge) 45%,transparent),0 8px 14px -8px rgba(3,8,22,.45);transition:transform .35s var(--ease),box-shadow .35s var(--ease);}.ds-card-action span{display:flex;flex-direction:column;gap:2px;}.ds-card-action small{font-size:.95rem;font-weight:600;color:#1f3d1c;}.ds-card-action:hover{transform:translateY(-2px);}.ds-card-action:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 0 color-mix(in srgb,var(--action-edge) 45%,transparent),0 2px 4px -2px rgba(3,8,22,.4);transition-duration:.12s;}.ds-card-action:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}"
+      "refersTo": "button-secondary",
+      "description": "Outline button for the second action.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Get it on your device</a>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid transparent;font:700 1.1rem/1.2 inherit;text-decoration:none;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease;}.ds-btn-secondary{background:transparent;color:var(--ink);border-color:var(--line-strong);}.ds-btn-secondary:hover{border-color:var(--ink);}"
     },
     {
-      "name": "Page Card",
-      "kind": "card",
-      "refersTo": "page-card-face",
-      "description": "A page of the book: a label-grid face with one big word, then a title and one paragraph.",
-      "html": "<div class=\"ds-page-card ds-t-action\"><span class=\"ds-face\"><svg viewBox=\"0 0 48 48\" width=\"64\" height=\"64\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span class=\"ds-word\">listen</span></span><h3>Natural voices, offline</h3><p>Natural-sounding voices run on the device, so speech keeps working with no signal.</p></div>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-t-people{--fill:var(--people);--edge:var(--people-edge);}.ds-t-action{--fill:var(--action);--edge:var(--action-edge);}.ds-t-thing{--fill:var(--thing);--edge:var(--thing-edge);}.ds-t-describe{--fill:var(--describe);--edge:var(--describe-edge);}.ds-t-social{--fill:var(--social);--edge:var(--social-edge);}.ds-t-stop{--fill:var(--stop);--edge:var(--stop-edge);}.ds-t-question{--fill:var(--question);--edge:var(--question-edge);}.ds-t-folder{--fill:var(--folder);--edge:var(--folder-edge);} .ds-page-card{display:grid;gap:6px;max-width:320px;background:var(--sheet);padding:16px;color:var(--body);}.ds-face{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:10px 18px 10px 10px;background:color-mix(in srgb,var(--fill) 34%,#fff);border:3px solid var(--edge);border-radius:var(--radius);box-shadow:0 5px 0 -1px color-mix(in srgb,var(--edge) 45%,transparent),0 8px 14px -8px rgba(3,8,22,.35);}.ds-word{font-weight:800;font-size:1.45rem;color:var(--ink);letter-spacing:-.01em;}.ds-page-card h3{margin:0;color:var(--ink);font-size:1.2rem;font-weight:700;line-height:1.25;}.ds-page-card p{margin:0;font-size:1.02rem;line-height:1.6;}"
-    },
-    {
-      "name": "Picture Card",
-      "kind": "card",
-      "refersTo": "picture-card-photo",
-      "description": "A real screenshot mounted in a 30% frame tint and held by two velcro tabs.",
-      "html": "<figure class=\"ds-picture ds-t-describe\"><span class=\"ds-photo\"><span class=\"ds-shot\"></span></span><figcaption><h3>Voices</h3><ul class=\"ds-ticks\"><li>Natural voices in several languages</li><li>The device voices work too</li></ul></figcaption></figure>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-t-people{--fill:var(--people);--edge:var(--people-edge);}.ds-t-action{--fill:var(--action);--edge:var(--action-edge);}.ds-t-thing{--fill:var(--thing);--edge:var(--thing-edge);}.ds-t-describe{--fill:var(--describe);--edge:var(--describe-edge);}.ds-t-social{--fill:var(--social);--edge:var(--social-edge);}.ds-t-stop{--fill:var(--stop);--edge:var(--stop-edge);}.ds-t-question{--fill:var(--question);--edge:var(--question-edge);}.ds-t-folder{--fill:var(--folder);--edge:var(--folder-edge);} .ds-picture{margin:0;display:grid;gap:18px;max-width:360px;background:var(--sheet);padding:24px 16px 16px;color:var(--body);}.ds-photo{display:block;position:relative;padding:10px;background:color-mix(in srgb,var(--fill) 30%,#fff);border:3px solid var(--edge);border-radius:16px;box-shadow:0 10px 20px -12px rgba(3,8,22,.4);}.ds-photo::before,.ds-photo::after{content:\"\";position:absolute;top:-10px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#3a3f4a 1px,transparent 1.6px) 0 0/4px 4px,var(--velcro);}.ds-photo::before{left:28px;}.ds-photo::after{right:28px;}.ds-shot{display:block;aspect-ratio:1180/820;border-radius:8px;background:linear-gradient(#eef1f6,#dfe4ee);}.ds-picture h3{margin:0 0 6px;color:var(--ink);font-size:1.6rem;letter-spacing:-.015em;}.ds-ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px;}.ds-ticks li{display:flex;gap:12px;align-items:baseline;}.ds-ticks li::before{content:\"\";flex:none;width:12px;height:12px;border-radius:3px;background:var(--action);border:2px solid var(--action-edge);transform:translateY(1px);}"
-    },
-    {
-      "name": "Sticky Note",
-      "kind": "custom",
-      "refersTo": "sticky-note",
-      "description": "The one yellow note, turned -1.6deg, for one real notice.",
-      "html": "<div class=\"ds-note-bed\"><aside class=\"ds-note\"><p><strong>Already use BridgeAAC?</strong> The app moved to <a href=\"#\">bridgeaac.org/app</a>. Your boards are all still there.</p></aside></div>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-note-bed{background:var(--sheet);padding:28px;}.ds-note{max-width:400px;padding:22px 24px 18px;background:var(--note);color:#3b3210;transform:rotate(-1.6deg);box-shadow:0 12px 18px -12px rgba(3,8,22,.55);border-radius:2px 2px 14px 2px;}.ds-note p{margin:0;line-height:1.6;}.ds-note strong{color:#241d05;}.ds-note a{color:#23409a;text-decoration-thickness:2px;text-underline-offset:.2em;}.ds-note a:hover{text-decoration-thickness:3px;}"
-    },
-    {
-      "name": "Visual Schedule",
-      "kind": "custom",
-      "refersTo": "schedule",
-      "description": "First/then steps on a velcro tray, each led by a mini card.",
-      "html": "<ol class=\"ds-schedule\"><li><span class=\"ds-mini ds-t-action\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path d=\"M8 24h26M26 14l10 10-10 10\" fill=\"none\" stroke=\"#c4352b\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><h3>First, open BridgeAAC</h3><p>No account, no sign-up.</p></li><li><span class=\"ds-mini ds-t-thing\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg></span><h3>Then pick a board size</h3><p>Change it any time.</p></li><li><span class=\"ds-mini ds-t-action\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg></span><h3>Then tap and talk</h3><p>Tap words, then speak.</p></li></ol>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-t-people{--fill:var(--people);--edge:var(--people-edge);}.ds-t-action{--fill:var(--action);--edge:var(--action-edge);}.ds-t-thing{--fill:var(--thing);--edge:var(--thing-edge);}.ds-t-describe{--fill:var(--describe);--edge:var(--describe-edge);}.ds-t-social{--fill:var(--social);--edge:var(--social-edge);}.ds-t-stop{--fill:var(--stop);--edge:var(--stop-edge);}.ds-t-question{--fill:var(--question);--edge:var(--question-edge);}.ds-t-folder{--fill:var(--folder);--edge:var(--folder-edge);} .ds-schedule{list-style:none;margin:0;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:radial-gradient(circle,#3a3f4a 1.1px,transparent 1.6px) 0 0/6px 6px,#4a4f5b;border-radius:16px;}.ds-schedule li{background:#fff;border-radius:12px;padding:20px 20px 18px;display:grid;justify-items:start;align-content:start;color:var(--body);}.ds-schedule h3{margin:14px 0 6px;color:var(--ink);font-size:1.2rem;line-height:1.25;}.ds-schedule p{margin:0;font-size:1.02rem;}.ds-mini{display:grid;place-items:center;width:76px;height:76px;background:color-mix(in srgb,var(--fill) 34%,#fff);border:3px solid var(--edge);border-radius:12px;}.ds-mini svg{width:52px;height:52px;}"
-    },
-    {
-      "name": "Back Cover",
+      "name": "Top Bar",
       "kind": "nav",
-      "refersTo": "back-cover",
-      "description": "The deep navy back cover: centered close, link columns, fine print.",
-      "html": "<footer class=\"ds-back\"><div class=\"ds-close\"><h2>Start talking today.</h2><p>Free, private and ready in seconds.</p><a class=\"ds-yellow\" href=\"#\">Support the project on Ko-fi</a></div><div class=\"ds-cols\"><div><h3>BridgeAAC</h3><ul><li><a href=\"#\">Open the app</a></li><li><a href=\"#\">Download</a></li></ul></div><div><h3>Trust</h3><ul><li><a href=\"#\">Privacy</a></li><li><a href=\"#\">Terms</a></li></ul></div></div><p class=\"ds-fine\">BridgeAAC is free, open-source software.</p></footer>",
-      "css": ":host{--desk:#1b2747;--desk-deep:#131c35;--desk-ink:#e9edf7;--desk-dim:#b8c2dc;--sheet:#fbfaf5;--sheet-edge:#e7e3d6;--ink:#1c2333;--body:#3a4255;--rule:#e3dfd2;--link:#1f4fbf;--focus:#1f4fbf;--people:#f6d34a;--people-edge:#c99a00;--action:#8fd18a;--action-edge:#3c8f37;--thing:#f7b067;--thing-edge:#d26f12;--describe:#9fc4ee;--describe-edge:#3b78c4;--social:#f5a9cb;--social-edge:#c84d89;--stop:#f19a92;--stop-edge:#c4352b;--question:#c7b3f1;--question-edge:#7a55cf;--folder:#8fd8cd;--folder-edge:#2a9488;--velcro:#2b2f38;--note:#ffe873;--ease:cubic-bezier(0.16,1,0.3,1);--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;} .ds-back{padding:56px 40px 32px;background:var(--desk-deep);color:var(--desk-dim);}.ds-back h2,.ds-back h3{color:var(--desk-ink);}.ds-close{text-align:center;display:grid;justify-items:center;padding-bottom:40px;border-bottom:2px solid #26314f;}.ds-close h2{margin:0 0 14px;font-weight:800;font-size:2.4rem;letter-spacing:-.025em;line-height:1.05;}.ds-close p{font-size:1.25rem;margin:0 0 12px;}.ds-yellow{color:#ffe873;font-weight:700;font-size:1.1rem;text-decoration-thickness:2px;text-underline-offset:.2em;}.ds-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-top:32px;}.ds-cols h3{font-size:1rem;margin:0 0 10px;}.ds-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;}.ds-cols a{color:#c8d6ff;text-decoration:none;}.ds-cols a:hover{text-decoration:underline;}.ds-back a:focus-visible{outline:3px solid #ffe873;outline-offset:3px;border-radius:8px;}.ds-fine{margin:28px 0 0;font-size:.95rem;}"
+      "refersTo": "top-bar",
+      "description": "Sticky white bar: brand, section links, small primary button.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mark\"></span>BridgeAAC</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Features</a><a href=\"#\">Voices</a><a href=\"#\">Devices</a><a href=\"#\">Questions</a></nav><a class=\"ds-small\" href=\"#\">Open the app</a></header>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-top{display:flex;align-items:center;min-height:68px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line);}.ds-brand{display:flex;align-items:center;color:var(--ink);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none;margin-right:24px;}.ds-mark{width:36px;height:36px;border-radius:9px;margin-right:10px;background:var(--btn);}.ds-nav{display:flex;margin-left:auto;margin-right:20px;}.ds-nav a{color:var(--body);font-weight:600;font-size:1rem;text-decoration:none;padding:8px 12px;border-radius:8px;}.ds-nav a:hover,.ds-nav a[aria-current=\"true\"]{color:var(--ink);background:var(--bg-alt);}.ds-small{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:10px;background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:1rem;text-decoration:none;transition:background-color .2s ease;}.ds-small:hover{background:var(--btn-hover);}"
+    },
+    {
+      "name": "Demo Panel",
+      "kind": "custom",
+      "refersTo": "demo-panel",
+      "description": "The talking board: sentence strip with chips, Speak and Clear, and word cards (resting, picked).",
+      "html": "<div class=\"ds-demo\"><p class=\"ds-label\">Try it: tap the pictures, then press Speak.</p><div class=\"ds-strip\" data-state=\"speaking\"><ol class=\"ds-chips\"><li class=\"ds-chip ds-t-people\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>I</span></li><li class=\"ds-chip ds-t-action is-speaking\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>want</span></li><li class=\"ds-chip ds-t-stop is-newest\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><path d=\"M17 6h14l10 10v14L31 42H17L7 30V16z\" fill=\"#c4352b\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>stop</span></li></ol><div class=\"ds-tools\"><button class=\"ds-tool ds-speak\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12\" fill=\"none\"/></svg>Speak</button><button class=\"ds-tool ds-clear\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" fill=\"none\"/></svg>Clear</button></div></div><div class=\"ds-board\"><button class=\"ds-card ds-t-people\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>I</span></button><button class=\"ds-card ds-t-action\" type=\"button\" data-state=\"picked\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>want</span></button><button class=\"ds-card ds-t-describe\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>more</span></button><button class=\"ds-card ds-t-stop\" type=\"button\"><svg viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path d=\"M17 6h14l10 10v14L31 42H17L7 30V16z\" fill=\"#c4352b\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg><span>stop</span></button></div></div>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-t-people{--edge:var(--people-edge);--tint:var(--people-tint);}.ds-t-action{--edge:var(--action-edge);--tint:var(--action-tint);}.ds-t-thing{--edge:var(--thing-edge);--tint:var(--thing-tint);}.ds-t-describe{--edge:var(--describe-edge);--tint:var(--describe-tint);}.ds-t-social{--edge:var(--social-edge);--tint:var(--social-tint);}.ds-t-stop{--edge:var(--stop-edge);--tint:var(--stop-tint);}.ds-t-question{--edge:var(--question-edge);--tint:var(--question-tint);}.ds-t-folder{--edge:var(--folder-edge);--tint:var(--folder-tint);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-demo{max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);}.ds-label{margin:0 0 12px;font-size:.98rem;font-weight:600;color:var(--dim);}.ds-strip{display:flex;align-items:stretch;min-height:84px;margin-bottom:16px;padding:8px;background:var(--strip);border:1px solid var(--line);border-radius:14px;transition:border-color .3s ease,box-shadow .3s ease;}.ds-strip[data-state=\"speaking\"]{border-color:var(--action-edge);box-shadow:0 0 0 3px rgba(60,143,55,.25);}.ds-chips{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:2px;list-style:none;}.ds-chip{display:flex;flex-direction:column;align-items:center;width:64px;margin:3px;padding:5px 3px 4px;background:var(--tint);border:2px solid var(--edge);border-radius:10px;color:var(--card-ink);font-weight:700;font-size:.85rem;line-height:1.15;opacity:.8;transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease;}.ds-chip svg{margin-bottom:2px;}.ds-chip.is-newest{opacity:1;}.ds-chip.is-speaking{opacity:1;transform:translateY(-3px);box-shadow:0 0 0 3px var(--edge);}.ds-tools{flex:none;display:flex;flex-direction:column;justify-content:center;margin-left:8px;}.ds-tool{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:104px;padding:0 14px;border-radius:10px;border:2px solid transparent;font:700 1rem/1 inherit;cursor:pointer;}.ds-tool+.ds-tool{margin-top:6px;}.ds-tool svg{width:20px;height:20px;margin-right:8px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:currentColor;}.ds-tool svg path[fill=\"none\"]{fill:none;}.ds-speak{background:var(--speak);color:#fff;}.ds-speak:hover{background:var(--speak-hover);}.ds-clear{background:var(--surface);color:var(--ink);border-color:var(--line-strong);}.ds-clear svg{fill:none;}.ds-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}.ds-card{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;padding:8px 4px 6px;background:var(--tint);border:2px solid var(--edge);border-radius:var(--radius);color:var(--card-ink);font:700 1rem/1.1 inherit;cursor:pointer;box-shadow:0 2px 0 var(--edge);transition:transform .15s ease,box-shadow .15s ease;}.ds-card svg{width:60%;height:auto;margin-bottom:4px;}.ds-card:hover{transform:translateY(-1px);}.ds-card:active,.ds-card[data-state=\"picked\"]{transform:translateY(2px);box-shadow:0 0 0 var(--edge);}"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "feature-card",
+      "description": "Flat white card with a word-type icon tile, title and short text.",
+      "html": "<div class=\"ds-bg\"><div class=\"ds-feature\"><span class=\"ds-icon ds-t-action\"><svg viewBox=\"0 0 48 48\" width=\"38\" height=\"38\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#f2c9a0\" stroke=\"#1c2333\" stroke-width=\"2\"/><path d=\"M12 42v-8a12 12 0 0 1 24 0v8z\" fill=\"#3c8f37\" stroke=\"#1c2333\" stroke-width=\"2\"/></svg></span><h3>Offline voices</h3><p>Natural-sounding voices run on the device, so speech keeps working with no signal.</p></div></div>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-t-people{--edge:var(--people-edge);--tint:var(--people-tint);}.ds-t-action{--edge:var(--action-edge);--tint:var(--action-tint);}.ds-t-thing{--edge:var(--thing-edge);--tint:var(--thing-tint);}.ds-t-describe{--edge:var(--describe-edge);--tint:var(--describe-tint);}.ds-t-social{--edge:var(--social-edge);--tint:var(--social-tint);}.ds-t-stop{--edge:var(--stop-edge);--tint:var(--stop-tint);}.ds-t-question{--edge:var(--question-edge);--tint:var(--question-tint);}.ds-t-folder{--edge:var(--folder-edge);--tint:var(--folder-tint);} .ds-bg{background:var(--bg-alt);padding:24px;}.ds-feature{max-width:340px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;}.ds-icon{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-bottom:16px;background:var(--tint);border:2px solid var(--edge);border-radius:12px;}.ds-feature h3{margin:0 0 6px;color:var(--ink);font-size:1.15rem;line-height:1.3;}.ds-feature p{margin:0;font-size:1.02rem;line-height:1.6;}"
+    },
+    {
+      "name": "Step Card",
+      "kind": "card",
+      "refersTo": "step-card",
+      "description": "Numbered getting-started step with a navy number circle.",
+      "html": "<div class=\"ds-bg\"><div class=\"ds-step\"><span class=\"ds-num\" aria-hidden=\"true\">1</span><h3>Open BridgeAAC</h3><p>No account, no sign-up.</p></div></div>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-bg{background:var(--bg-alt);padding:24px;}.ds-step{max-width:320px;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;}.ds-num{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:16px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-weight:800;font-size:1.1rem;}.ds-step h3{margin:0 0 6px;color:var(--ink);font-size:1.15rem;}.ds-step p{margin:0;font-size:1.02rem;}"
+    },
+    {
+      "name": "Screenshot Showcase",
+      "kind": "card",
+      "refersTo": "screenshot",
+      "description": "Lifted screenshot frame beside a title and green check list.",
+      "html": "<div class=\"ds-show\"><figure class=\"ds-shot\"><span class=\"ds-img\"></span></figure><div><h3>Natural voices, on the device</h3><ul class=\"ds-ticks\"><li>Natural voices in several languages</li><li>The device voices work too</li></ul></div></div>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-show{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;}.ds-shot{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);background:var(--surface);}.ds-img{display:block;aspect-ratio:1180/820;background:linear-gradient(#eef1f6,#dfe4ee);}.ds-show h3{margin:0 0 12px;color:var(--ink);font-size:1.6rem;letter-spacing:-.015em;line-height:1.3;}.ds-ticks{list-style:none;margin:18px 0 0;padding:0;}.ds-ticks li{position:relative;padding-left:30px;margin-top:10px;}.ds-ticks li::before{content:\"\";position:absolute;left:0;top:.3em;width:18px;height:18px;border-radius:50%;background:var(--speak) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/12px 12px no-repeat;}"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq",
+      "description": "Native details row with a rotating chevron between hairlines.",
+      "html": "<div class=\"ds-faq\"><details open><summary>Is BridgeAAC really free?</summary><p>Yes. No ads, no subscriptions and no in-app purchases, ever.</p></details><details><summary>Does it work without internet?</summary><p>Yes.</p></details></div>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-focus:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;} .ds-faq{border-top:1px solid var(--line);max-width:640px;}.ds-faq details{border-bottom:1px solid var(--line);}.ds-faq summary{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:700;font-size:1.12rem;color:var(--ink);cursor:pointer;list-style:none;}.ds-faq summary::-webkit-details-marker{display:none;}.ds-faq summary::after{content:\"\";flex:none;width:24px;height:24px;margin-left:16px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%235a6480' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/24px 24px no-repeat;transition:transform .25s ease;}.ds-faq details[open] summary::after{transform:rotate(180deg);}.ds-faq p{margin:0;padding:0 0 20px;}"
+    },
+    {
+      "name": "Footer",
+      "kind": "nav",
+      "refersTo": "footer",
+      "description": "Dark navy footer: centered call to action with the light button, link columns, fine print.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-cta\"><h2>Start talking today.</h2><p>Free, private and ready in seconds.</p><a class=\"ds-light\" href=\"#\">Open BridgeAAC</a></div><div class=\"ds-cols\"><div><h3>BridgeAAC</h3><ul><li><a href=\"#\">Open the app</a></li><li><a href=\"#\">Download</a></li></ul></div><div><h3>Trust</h3><ul><li><a href=\"#\">Privacy</a></li><li><a href=\"#\">Terms</a></li></ul></div></div><p class=\"ds-fine\">BridgeAAC is free, open-source software.</p></footer>",
+      "css": ":host{--bg:#ffffff;--bg-alt:#f5f7fb;--surface:#ffffff;--ink:#101a33;--body:#3b4560;--dim:#5a6480;--line:#e2e6ef;--line-strong:#cdd3e0;--link:#1f4fbf;--focus:#1f4fbf;--btn:#1b2747;--btn-hover:#2a3a66;--btn-ink:#ffffff;--strip:#f1f3f8;--card-ink:#1c2333;--footer:#111a33;--footer-ink:#f1f4fb;--footer-dim:#b6bfd6;--footer-line:#26314f;--shadow:0 1px 2px rgba(16,26,51,.06),0 12px 32px -12px rgba(16,26,51,.18);--people-edge:#c99a00;--people-tint:#fcf0c1;--action-edge:#3c8f37;--action-tint:#d9efd7;--thing-edge:#d26f12;--thing-tint:#fce4cb;--describe-edge:#3b78c4;--describe-tint:#deebf9;--social-edge:#c84d89;--social-tint:#fce2ed;--stop-edge:#c4352b;--stop-tint:#faddda;--question-edge:#7a55cf;--question-tint:#ece5fa;--folder-edge:#2a9488;--folder-tint:#d9f2ee;--speak:#2e7d32;--speak-hover:#276b2b;--radius:14px;font-family:\"Atkinson Hyperlegible Next\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--body);} .ds-footer{background:var(--footer);color:var(--footer-dim);padding:56px 32px 32px;}.ds-footer h2,.ds-footer h3{color:var(--footer-ink);}.ds-footer a{color:#c8d6ff;}.ds-footer a:focus-visible{outline:3px solid #ffe873;outline-offset:3px;}.ds-cta{text-align:center;padding-bottom:40px;border-bottom:1px solid var(--footer-line);}.ds-cta h2{margin:0 0 14px;font-weight:800;font-size:2.2rem;letter-spacing:-.02em;line-height:1.12;}.ds-cta p{margin:0 0 20px;font-size:1.25rem;}.ds-footer .ds-light{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:12px;background:#fff;color:#101a33;font-weight:700;font-size:1.1rem;text-decoration:none;transition:background-color .2s ease;}.ds-footer .ds-light:hover{background:#e9edf7;}.ds-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-top:32px;}.ds-cols h3{font-size:1rem;margin:0 0 10px;}.ds-cols ul{list-style:none;margin:0;padding:0;}.ds-cols li+li{margin-top:8px;}.ds-cols a{text-decoration:none;}.ds-cols a:hover{text-decoration:underline;}.ds-fine{margin:32px 0 0;font-size:.95rem;}"
     }
   ],
   "narrative": {
-    "northStar": "The Communication Book That Talks",
-    "overview": "bridgeaac.org is built as the laminated core-word communication book that families, SLPs and classrooms already keep on the table. Every section is a warm white laminated sheet punched with three ring holes down its left edge and lit by one soft diagonal glare. The sheets lie on a deep navy binder cover, which is the page background and returns at the bottom as the back cover. Colored divider tabs stick out of the right edge and work as the main menu. A velcro sentence strip runs across the top of the first sheet. The picture cards on it really speak: tapping one presses it into the velcro, a copy lands on the strip, and the browser says the word.\n\nThe world is warm, tactile and plainly physical, but never cute. Its color comes only from the modified Fitzgerald Key word-type system that AAC users already read, and from the yellow sticky note. Its pictures are only BridgeAAC's own symbols (the `site/symbols/` SVGs come straight from the app's symbol set) and real app screenshots. The site's Fitzgerald fills and edges are tuned siblings of the app's `WORD_CLASS` palette in `src/data/palette.ts`. The categories and hues match the app, including its purple questions and teal folders extension. The values are retuned so the fills hold on the sheet, the edges read as borders, and ink text passes AA on both. The app's own UI in `src/` is outside this document.\n\nThe world rejects the app-landing template: no split hero with a device screenshot above rows of identical feature cards. Density is generous. Sheets are large and calm, with a single strong h1 or h2 each, and every interactive or labeled object uses one label grid: picture, word, word-type color edge.",
+    "northStar": "The Open Front Door",
+    "overview": "bridgeaac.org is a clear, conventional product site that anyone can walk into. A family on an old phone, an SLP on a school Chromebook and a district reviewer on a desktop all get the same calm white page. There is a plain sticky top bar, one strong headline, and a working picture board they can tap right away. The site earns trust through clarity and through the real thing: BridgeAAC's own symbols, real app screenshots, and a board that actually speaks in the browser.\n\nThe look is professional and quiet. Sections alternate between white and a pale blue-gray, and content sits in a centered 1200px column. Cards are white with a 1px hairline border. A single navy carries the primary action, and green marks speech and confirmation. The only other color is the modified Fitzgerald Key word-type system, which appears in the demo board and the small icon tiles. It comes from the app itself: the categories and hues match `WORD_CLASS` in `src/data/palette.ts`, including the app's purple questions and teal folders extension, and the symbols in `site/symbols/` are the app's own. The site's fill, edge and tint values are retuned for the web page rather than copied. The app's own UI in `src/` is outside this document.\n\nThe site has to work everywhere. It ships with fallbacks for older browsers, prefixed sticky and keyframes, safe-area padding, a full dark mode, reduced motion and a print stylesheet. Decoration never costs legibility or compatibility.",
     "keyCharacteristics": [
-      "Navy desk, warm laminated sheets, three ring holes, one diagonal glare per sheet.",
-      "Fitzgerald word-type color is the only accent system: pale fill plus strong edge, always paired.",
-      "One label grid for every card: symbol, word, color edge.",
-      "Three card states: resting, picked, speaking.",
-      "Only the sentence strip breaks a sheet's margin.",
+      "White and pale blue-gray sections alternate in a 1200px centered column.",
+      "One navy primary button, one green Speak action, and Fitzgerald word-type color only where it means a word type.",
+      "White cards with 1px hairline borders and 16px corners, and almost no shadow.",
       "Atkinson Hyperlegible Next for every word on the page.",
-      "Velcro press-and-settle motion with exponential ease-out, and nothing animates on scroll."
+      "A real, tappable picture board in the hero, built from the app's own symbols.",
+      "Short, plain motion that turns off completely with reduced motion.",
+      "Works on every browser and device: fallbacks, safe areas, dark mode, print."
     ],
     "rules": [
       {
-        "name": "The Paired Color Rule",
-        "body": "A Fitzgerald fill never appears without its edge, and a hue is never chosen for looks. Every tinted object declares a word type, and the type sets both the fill and the edge.",
+        "name": "The One Navy Rule",
+        "body": "The navy button is the only primary action style. A section has at most one primary button, and other actions are secondary outline buttons or text links.",
         "section": "colors"
       },
       {
-        "name": "The Tint Ladder Rule",
-        "body": "Word-type backgrounds come only from the 34, 30, 40, 45 and 100 percent steps over white. The 34% card tint is the default for anything a person can tap or read as a card.",
+        "name": "The Word-Type Meaning Rule",
+        "body": "Fitzgerald colors mark word types and nothing else. Every tinted card or tile declares a type, which sets its tint and its edge together. Red means stop, purple means question and teal means folder or navigation, as in the app.",
         "section": "colors"
       },
       {
-        "name": "The Part-of-Speech Rule",
-        "body": "Red means stop or finished, never error. Purple means question and teal means folder or navigation. These meanings come from the app and cannot be repurposed on the site.",
-        "section": "colors"
-      },
-      {
-        "name": "The Material, Not Inversion Rule",
-        "body": "Dark mode darkens the desk and dims the laminate. It never flips the sheet to dark or the ink to light.",
+        "name": "The Constant Cards Rule",
+        "body": "Word-type tints, edges and Board Ink are the same in light and dark mode. Only the page around them changes.",
         "section": "colors"
       },
       {
         "name": "The One Family Rule",
-        "body": "Atkinson Hyperlegible Next sets every glyph on the site. No second display face and no monospace.",
+        "body": "Atkinson Hyperlegible Next sets every glyph. There is no second display face, no monospace and no uppercase labels.",
         "section": "typography"
       },
       {
-        "name": "The Printed Label Rule",
-        "body": "Any word a person can tap is set bold (700 or 800) in Book Ink, never in body weight and never uppercase.",
-        "section": "typography"
-      },
-      {
-        "name": "The Margin Rule",
-        "body": "Only the sentence strip breaks a sheet's margin. It pulls out with negative margins (-74px top, -40px right, -132px left on desktop; -50px, -14px and -58px on phones) so it covers the ring gutter and overhangs the sheet. Everything else inside a sheet stays inside the padding. Tabs live outside the sheet, so this rule does not apply to them.",
+        "name": "The Alternating Band Rule",
+        "body": "Sections alternate Page White and Mist, starting with a white hero. Never put two Mist sections next to each other, and never add a third background color.",
         "section": "layout"
       },
       {
-        "name": "The One Sentence Rule",
-        "body": "The strip holds at most 8 chips. A new card pushes out the oldest, so the strip always reads as one sentence.",
-        "section": "layout"
-      },
-      {
-        "name": "The Velcro Ledge Rule",
-        "body": "A tappable card shows its thickness with a solid ledge in its own edge color. Pressing it removes the ledge. Nothing else on the page gets a colored ledge.",
+        "name": "The Two Lifts Rule",
+        "body": "Only the demo panel and screenshots use the panel shadow. Feature, step, device and pledge cards stay flat with a hairline border.",
         "section": "elevation"
-      },
-      {
-        "name": "The One Glare Rule",
-        "body": "Each sheet gets exactly one diagonal glare, drawn above its content with soft-light blending. Glare is never added to cards, the strip or the back cover.",
-        "section": "elevation"
-      },
-      {
-        "name": "The One Crooked Note Rule",
-        "body": "The sticky note is the only rotated object in the world. Cards, sheets and tabs stay square to the page.",
-        "section": "shapes"
       }
     ],
     "dos": [
-      "Do give every tinted object a word type and draw it with both its fill and its edge (cards at the 34% card tint with a 3px edge).",
-      "Do build every card from the one label grid: BridgeAAC symbol, bold word, word-type color edge.",
-      "Do keep the three card states (resting with a ledge, picked pressed 4px into the velcro, speaking lit on the strip) and no others.",
-      "Do keep the ring holes, the 104px binding gutter and one diagonal glare on every sheet.",
+      "Do alternate Page White and Mist section bands in the 1200px wrap, with one h2 per section.",
+      "Do use the navy primary button once per section and secondary outline buttons or text links for everything else.",
+      "Do give every tinted card, chip or icon tile a word type and draw it with that type's tint and 2px edge.",
+      "Do keep content cards flat: Surface White, 1px hairline, 16px corners, no shadow.",
       "Do use only BridgeAAC's own symbols from the app and real app screenshots as pictures.",
-      "Do set all type in Atkinson Hyperlegible Next, with taps labeled in 700 or 800 Book Ink.",
-      "Do move with the exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`) as velcro press and settle, and honor reduced motion by cutting durations to 0.01ms.",
-      "Do keep dark mode material: a darker desk and dimmer laminate, with the same ink and Fitzgerald pairs."
+      "Do set all type in Atkinson Hyperlegible Next, and set every tappable label in 700 or heavier.",
+      "Do ship compatible CSS: `grid-gap` with `gap`, margin-spaced flex rows, prefixed sticky and keyframes, safe-area padding and fallbacks for `aspect-ratio` and `clamp()`.",
+      "Do keep motion at 0.3s or shorter and remove it entirely under reduced motion."
     ],
     "donts": [
-      "Don't let anything except the sentence strip break a sheet's margin.",
-      "Don't add kickers or eyebrow labels above headings; each sheet opens on its heading.",
-      "Don't use emoji or icon-font glyphs as icons; pictures are BridgeAAC symbols, and the only drawn glyphs are the stroked Speak, Clear and plus SVGs.",
-      "Don't use red for errors or warnings, or reuse purple or teal for anything but questions and folders.",
-      "Don't build a split hero with a device screenshot over rows of identical feature cards.",
+      "Don't add kickers or eyebrow labels above headings; each section opens on its h2.",
+      "Don't use emoji or icon fonts as icons; pictures are BridgeAAC symbols, and the only drawn glyphs are the inline speaker, cross, check and chevron SVGs.",
+      "Don't use word-type colors as decoration or brand accents, and don't use red for errors.",
+      "Don't add shadows to content cards; only the demo panel and screenshots lift.",
+      "Don't introduce textures, dot patterns, rotated objects or skeuomorphic props.",
       "Don't animate anything on scroll, or add parallax, reveal-on-scroll or looping motion.",
-      "Don't rotate anything except the one sticky note, and don't put more than one sticky note on a page.",
-      "Don't introduce a second typeface, uppercase labels or a color outside the word-type, desk, laminate, velcro and note families."
+      "Don't introduce a second typeface, uppercase labels or a color outside the neutral, navy, speech green and word-type families."
     ]
   }
 }
