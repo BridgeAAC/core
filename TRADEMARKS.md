@@ -2,7 +2,7 @@
 
 Last updated December 4, 2026
 
-"BridgeAAC" and the BridgeAAC logo are trademarks of [[OPERATOR NAME]]. A U.S. trademark application is being prepared. Until a registration is granted, the marks are shown with ™, not ®.
+"BridgeAAC" and the BridgeAAC logo are trademarks of Darcy Cotton. A U.S. trademark application is being prepared. Until a registration is granted, the marks are shown with ™, not ®.
 
 ## The code and the name are licensed differently
 

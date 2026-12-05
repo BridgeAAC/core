@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script src="/go.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>About BridgeAAC: Free, Offline AAC App for Any Device</title>
 <meta name="description" content="BridgeAAC is a free, open-source AAC app. Tap pictures to build sentences and hear them spoken. Works offline on iPad, iPhone, Android, Chromebook and computers, and imports .ce and Open Board files." />
@@ -23,7 +24,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "Is BridgeAAC free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. BridgeAAC is free, with no ads, no subscriptions and no in-app purchases. Donations are welcome but never required." } },
     { "@type": "Question", "name": "Does BridgeAAC work without internet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Once it is installed, BridgeAAC works offline, including its natural voices, which run on the device." } },
-    { "@type": "Question", "name": "How do I install BridgeAAC on an iPad or iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Open bridgeaac.org in Safari, tap the Share button, then tap Add to Home Screen and Add. BridgeAAC is not in the App Store yet." } },
+    { "@type": "Question", "name": "How do I install BridgeAAC on an iPad or iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Open bridgeaac.org/app in Safari, tap the Share button, then tap Add to Home Screen and Add. BridgeAAC is not in the App Store yet." } },
     { "@type": "Question", "name": "Can I bring boards from another AAC app?", "acceptedAnswer": { "@type": "Answer", "text": "BridgeAAC imports .ce files and Open Board (.obf and .obz) files, and it can export to them too." } },
     { "@type": "Question", "name": "Is the BridgeWords vocabulary research-based?", "acceptedAnswer": { "@type": "Answer", "text": "BridgeWords follows established AAC practices: core vocabulary on the home page, words grouped by part of speech, modified Fitzgerald Key colors, grammar endings and tools for aided language modeling. It is new and has not been studied in published research, so an SLP should lead the choice of system." } },
     { "@type": "Question", "name": "How can I check that BridgeAAC is private?", "acceptedAnswer": { "@type": "Answer", "text": "Every address the app can contact is listed in docs/network.md in the open-source code, and an automated test keeps that list complete. After the first load, tapping and speaking make no network requests, so the app keeps working in airplane mode." } },
@@ -61,12 +62,12 @@
 <body>
 <header>
   <a class="brand" href="/"><img src="/icon.svg" alt="" width="34" height="34" />BridgeAAC</a>
-  <a class="btn" href="/">Open BridgeAAC</a>
+  <a class="btn" href="/app/">Open BridgeAAC</a>
 </header>
 <main>
   <h1>BridgeAAC: a free AAC app that works offline</h1>
   <p class="lead">BridgeAAC helps people who can't rely on speech say what they want to say. Tap pictures to build a sentence and BridgeAAC speaks it out loud. It's free, it runs on the devices families already have, and it keeps working without internet.</p>
-  <p><a class="btn" href="/">Start using BridgeAAC</a></p>
+  <p><a class="btn" href="/app/">Start using BridgeAAC</a></p>
   <img class="shot" src="/images/board.jpg" width="1180" height="820" alt="BridgeAAC communication board with core words like I, want, go and help" />
 
   <h2>What BridgeAAC does</h2>
@@ -89,18 +90,18 @@
   <h2>How to install BridgeAAC</h2>
   <h3>iPad and iPhone</h3>
   <ol>
-    <li>Open Safari and go to <a href="/">bridgeaac.org</a>.</li>
+    <li>Open Safari and go to <a href="/app/">bridgeaac.org/app</a>.</li>
     <li>Tap the Share button.</li>
     <li>Scroll down and tap Add to Home Screen, then Add.</li>
   </ol>
   <p>BridgeAAC isn't in the App Store yet. Installing from Safari gives you the same app today.</p>
   <h3>Android and Chromebook</h3>
   <ol>
-    <li>Open <a href="/">bridgeaac.org</a> in Chrome.</li>
+    <li>Open <a href="/app/">bridgeaac.org/app</a> in Chrome.</li>
     <li>Tap Install in the app, or choose Install app from the Chrome menu.</li>
   </ol>
   <h3>Windows, Mac and Linux</h3>
-  <p>Open <a href="/">bridgeaac.org</a> in Chrome or Edge and choose Install, or download the desktop app from <a href="https://github.com/BridgeAAC/core/releases">GitHub releases</a>.</p>
+  <p>Open <a href="/app/">bridgeaac.org/app</a> in Chrome or Edge and choose Install, or download the desktop app from <a href="https://github.com/BridgeAAC/core/releases">GitHub releases</a>.</p>
 
   <h2>How the vocabulary is designed</h2>
   <p>BridgeWords, the built-in vocabulary, puts high-frequency core words on the home page, groups them by part of speech, and colors them with the modified Fitzgerald Key. It comes in 42, 60, 84 and 108 buttons per page, with word endings for grammar, a keyboard with word prediction, and a Find a Word guide that highlights each button step by step so partners can model language.</p>
@@ -116,7 +117,7 @@
   <h2>Questions</h2>
   <details><summary>Is BridgeAAC free?</summary><p>Yes. No ads, no subscriptions and no in-app purchases. Donations are welcome but never required.</p></details>
   <details><summary>Does it work without internet?</summary><p>Yes. Once it's installed, BridgeAAC works offline, including its natural voices.</p></details>
-  <details><summary>How do I install it on an iPad or iPhone?</summary><p>Open bridgeaac.org in Safari, tap Share, then Add to Home Screen and Add.</p></details>
+  <details><summary>How do I install it on an iPad or iPhone?</summary><p>Open bridgeaac.org/app in Safari, tap Share, then Add to Home Screen and Add.</p></details>
   <details><summary>Can I bring boards from another AAC app?</summary><p>BridgeAAC imports .ce files and Open Board (.obf and .obz) files, and it can export to them too.</p></details>
   <details><summary>Is the BridgeWords vocabulary research-based?</summary><p>BridgeWords follows established AAC practices: core vocabulary on the home page, words grouped by part of speech, modified Fitzgerald Key colors, grammar endings and tools for aided language modeling. It's new and hasn't been studied in published research, so a speech-language pathologist should lead the choice of system.</p></details>
   <details><summary>How can I check that BridgeAAC is private?</summary><p>Every address the app can contact is listed in <a href="https://github.com/BridgeAAC/core/blob/main/docs/network.md">docs/network.md</a>, and an automated test keeps that list complete. Load the app once, turn on airplane mode, and it keeps working.</p></details>
@@ -125,7 +126,7 @@
 </main>
 <footer>
   <nav>
-    <a href="/">Open BridgeAAC</a>
+    <a href="/app/">Open BridgeAAC</a>
     <a href="/districts">For school districts</a>
     <a href="/privacy">Privacy</a>
     <a href="https://github.com/BridgeAAC/core">Source code</a>

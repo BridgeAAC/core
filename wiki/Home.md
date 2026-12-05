@@ -106,5 +106,6 @@ If you are an autism parent, caregiver, special education teacher, or therapist 
 BridgeAAC is developed openly under the MIT License by the community at [**bridgeaac/core**](https://github.com/bridgeaac/core).
 
 - **Core Codebase**: [github.com/bridgeaac/core](https://github.com/bridgeaac/core)
-- **Official Web App**: [bridgeaac.org](https://bridgeaac.org)
+- **Official Web App**: [bridgeaac.org/app](https://bridgeaac.org/app/)
+- **Website**: [bridgeaac.org](https://bridgeaac.org)
 - **Releases & Installers**: [github.com/bridgeaac/core/releases](https://github.com/bridgeaac/core/releases)

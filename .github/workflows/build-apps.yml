@@ -52,7 +52,7 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
-          npm run build
+          npm run build:app
           npx electron-builder --${{ matrix.platform }} --config electron-builder.json --publish never
 
       - name: Build, Sign & Notarize macOS App
@@ -65,7 +65,7 @@ jobs:
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
         run: |
-          npm run build
+          npm run build:app
           if [ -n "$MAC_CERT_P12_BASE64" ]; then
             echo "$MAC_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/devid.p12"
             export CSC_LINK="$RUNNER_TEMP/devid.p12"
@@ -147,7 +147,7 @@ jobs:
 
       - name: Build Web Bundle & Sync Capacitor Android
         run: |
-          npm run build
+          npm run build:app
           if [ ! -d android ]; then
             npx cap add android
           fi

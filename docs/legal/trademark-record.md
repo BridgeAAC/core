@@ -6,8 +6,8 @@ A dated record of how the BridgeAAC name and logo have been used, for the tradem
 
 | | |
 |---|---|
-| Owner of the marks | [[OPERATOR NAME]], an individual |
-| Applicant on the application | [[APPLICANT NAME]] |
+| Owner of the marks | Darcy Cotton, an individual |
+| Applicant on the application | Darcy Cotton |
 | Contact | support@bridgeaac.org |
 
 If the owner is under 18, read "Who files" below first.
