@@ -101,4 +101,4 @@ BridgeAAC gives you total freedom and data ownership over your communication boa
 - **Pre-2012 Archives**: Archives created before 2012 may use a legacy proprietary database structure rather than standard SQLite 3. Re-saving or duplicating the vocabulary in a modern version of your AAC software will update the underlying database to standard SQLite before exporting.
 
 ### Missing Proprietary Symbols
-- If certain buttons display text without symbols after importing a `.ce` file, this occurs because commercial symbol libraries (such as SymbolStix®) are protected by third-party copyrights and are not bundled inside exported `.ce` archives. You can easily add free symbols or custom photos using BridgeAAC's built-in **Button Editor** and the open ARASAAC library.
+- If certain buttons display text without symbols after importing a `.ce` file, this occurs because commercial symbol libraries (such as SymbolStix®) are protected by third-party copyrights and are not bundled inside exported `.ce` archives. You can easily add free symbols or custom photos using BridgeAAC's built-in **Button Editor**.

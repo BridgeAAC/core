@@ -270,17 +270,6 @@ export default defineConfig(({ mode }) => {
               navigateFallbackDenylist: [/\.[a-zA-Z0-9]+$/],
             }),
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => /(^|\.)arasaac\.org$/.test(url.hostname),
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'arasaac',
-              expiration: { maxEntries: 4000, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
     }),
   ],

@@ -1267,11 +1267,7 @@ export function SettingsModal() {
                 </div>
               </div>
               <p class="hint" style={{ marginTop: '14px' }}>
-                {t("Picture credits: BridgeAAC symbols are original and MIT licensed. Pictograms marked ARASAAC are by Sergio Palao, owned by the Government of Aragón (Spain), from")}{' '}
-                <a href="https://arasaac.org" target="_blank" rel="noopener noreferrer">
-                  {t("arasaac.org")}
-                </a>
-                {t(", licensed under CC BY-NC-SA 4.0.")}
+                {t("Picture credits: BridgeAAC symbols are original and MIT licensed. Emoji pictures come from the font on your device.")}
               </p>
             </div>
           )}
@@ -1313,9 +1309,9 @@ export function SettingsModal() {
 
               {!storeApp && <DistrictSection />}
 
+              {!storeApp && (
               <div class="section-box">
                 <strong>{t("Online features")}</strong>
-                {!storeApp && (
                 <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginTop: '8px' }}>
                   <input
                     type="checkbox"
@@ -1329,27 +1325,15 @@ export function SettingsModal() {
                     <strong>{t("Online speech")}</strong>{t(". What's spoken goes to Google's text-to-speech service.")}
                   </span>
                 </label>
-                )}
-                <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginTop: '8px' }}>
-                  <input
-                    type="checkbox"
-                    checked={s.onlineSymbolSearch}
-                    onChange={(e) =>
-                      updateSettings({
-                        onlineSymbolSearch: (e.target as HTMLInputElement).checked,
-                      })
-                    }
-                  />
-                  <span class="hint">
-                    <strong>{t("Symbol search")}</strong>{t(". Search words, and button labels when you use Add ARASAAC pictures, go to ARASAAC (api.arasaac.org).")}
-                  </span>
-                </label>
               </div>
+              )}
 
               <div class="section-box">
                 <strong>{t("Your data")}</strong>
                 <p class="hint" style={{ margin: '4px 0 8px', lineHeight: 1.5 }}>
-                  {t("No accounts, no analytics, no tracking. Boards, photos, moods, planner tasks and notes stay on this device unless you export them. The app only goes online to update itself, download voices you pick, and fetch ARASAAC pictures by number, plus the two features above if you turn them on.")}
+                  {storeApp
+                    ? t("No accounts, no analytics, no tracking. Boards, photos, moods, planner tasks and notes stay on this device unless you export them. The app only goes online to update itself and download voices you pick.")
+                    : t("No accounts, no analytics, no tracking. Boards, photos, moods, planner tasks and notes stay on this device unless you export them. The app only goes online to update itself and download voices you pick, plus online speech if you turn it on.")}
                 </p>
                 <div class="inline-row" style={{ gap: '8px', flexWrap: 'wrap' }}>
                   <a

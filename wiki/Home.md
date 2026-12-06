@@ -63,7 +63,7 @@ Explore the complete system documentation:
 | **[File Interoperability & Migration](Open-Board-and-Backup-Migration)** | Importing `.ce`, `.c4v`, `.wf`, `.obf`, and `.obz` files with full round-trip layout and symbol fidelity. | SLPs, Therapists, Parents |
 | **[Offline Speech & Neural Voices](Speech-and-Offline-Audio)** | The four-tier speech engine, Piper neural ONNX models, audio caching, and pronunciation overrides. | All Users, Caregivers |
 | **[Motor Access & Switch Scanning](Motor-Access-and-Switch-Scanning)** | Touch timing filters (hold/repeat debounce), pointer dwell for eye-gaze, and 1/2-switch scanning. | OTs, Assistive Tech Specialists |
-| **[Grid Editor & Customization](Grid-Editor-and-Customization)** | Built-in symbols, visual button editor, optional ARASAAC symbol search, personal photo uploads, page creation, and Word Finder. | SLPs, Teachers, Parents |
+| **[Grid Editor & Customization](Grid-Editor-and-Customization)** | Built-in symbols with offline search, visual button editor, personal photo uploads, page creation, and Word Finder. | SLPs, Teachers, Parents |
 | **[Life & Learning Hub](Life-and-Learning-Hub)** | Daily Planner, Mood Tracker, Sentence Builder & Emotion Match games, "About Me" passport, and Notes. | Caregivers, Teachers, Users |
 | **[Settings & Configuration](Settings-and-Configuration)** | Complete guide to voices, touch timing, switch scanning, visual ergonomic styling, and PIN locks. | All Users |
 | **[Caregiver & Classroom Guide](Caregiver-and-Classroom-Guide)** | Practical AAC modeling (Aided Language Stimulation), Guided Access locking, PIN protection, and backups. | Parents, Teachers, Aides |

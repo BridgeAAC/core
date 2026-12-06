@@ -2,6 +2,13 @@
 
 ## 1.1.2 (December 2026)
 
+### Pictures
+
+- **ARASAAC is no longer part of BridgeAAC.** ARASAAC pictograms are licensed for non-commercial use only. The "ARASAAC Core 50" starting board, online ARASAAC symbol search and "Add ARASAAC pictures" are gone, and the app no longer contacts `arasaac.org`.
+- Boards that already had ARASAAC pictures get the matching BridgeAAC symbol the next time they're opened. Buttons with no match show their label badge, and you can pick a new picture in the Button Editor. A board named "ARASAAC Core 50" is renamed "Core 50". On district tablets the change syncs like any other edit.
+- ARASAAC pictures saved on the device are deleted.
+- New **Symbols** tab in the Button Editor. It searches BridgeAAC's own symbols on the device, starting from the button's label, so nothing is sent anywhere. The "Symbol search" switch in Settings → Privacy is gone, since there's nothing left to turn on.
+
 ### Security
 
 - The PIN lock and the caregiver notes passcode keep their lockout after the app is closed or reloaded. Before, reloading reset the count. Lockouts now grow to 15 minutes.

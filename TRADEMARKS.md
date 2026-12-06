@@ -30,7 +30,7 @@ BridgeAAC's source code is open source under the [MIT License](LICENSE). The MIT
 
 ## Other people's marks
 
-BridgeAAC isn't affiliated with or endorsed by PRC-Saltillo, Inman Innovations, n2y, Tobii Dynavox, Apple, Google or ARASAAC. Their names appear only to describe file compatibility or credit their work. See [DISCLAIMER.md](DISCLAIMER.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+BridgeAAC isn't affiliated with or endorsed by PRC-Saltillo, Inman Innovations, n2y, Tobii Dynavox, Apple or Google. Their names appear only to describe file compatibility or credit their work. See [DISCLAIMER.md](DISCLAIMER.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Contact
 

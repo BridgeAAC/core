@@ -43,7 +43,6 @@ The tablet downloads its boards and shows **This tablet is managed by** your dis
 | Pictures added to buttons | Only on this tablet | Uploaded to the district, with location data removed |
 | Speech, messages, "About me", notes | Only on this tablet | **Still only on this tablet** |
 | Voices | All voices | Only voices licensed for school use. See [Pictures and Voices Licensing](District-Pictures-and-Voices-Licensing) |
-| ARASAAC symbol search | Available if turned on | Existing ARASAAC pictures still show on the tablet |
 | Settings | Protected by the PIN | Protected by the PIN |
 
 The **School district** section in Settings always shows what's shared, the tablet's name, the server, the last check-in, when boards last updated, and how many changes are waiting to upload. Staff can tap **Sync boards now** to sync right away.

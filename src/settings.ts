@@ -52,7 +52,6 @@ export interface Settings {
   uiLanguage: string;
   pin: string;
   onlineSpeech: boolean;
-  onlineSymbolSearch: boolean;
   useDeviceKeyboard?: boolean;
   onboarded: boolean;
 }
@@ -102,7 +101,6 @@ export const DEFAULT_SETTINGS: Settings = {
   uiLanguage: 'auto',
   pin: '',
   onlineSpeech: false,
-  onlineSymbolSearch: false,
   onboarded: false,
 };
 
@@ -163,7 +161,7 @@ const CHOICES: Partial<Record<keyof Settings, readonly string[]>> = {
 };
 
 const NEVER_IMPORTED = new Set<keyof Settings>(['pin', 'onboarded']);
-const OFF_ONLY = new Set<keyof Settings>(['onlineSpeech', 'onlineSymbolSearch']);
+const OFF_ONLY = new Set<keyof Settings>(['onlineSpeech']);
 const COLOR = /^#[0-9a-f]{3,8}$/i;
 
 export function sanitizeImportedSettings(input: unknown): Partial<Settings> {

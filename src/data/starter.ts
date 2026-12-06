@@ -4,7 +4,6 @@ import { resolveIconForButton } from './icons';
 import { symbolIdForWord } from './symbols';
 import { normalizeLangCode } from '../i18n';
 import { translateVocabularyToLocale } from './multilingual';
-import { getArasaacIdForWord } from './arasaac';
 import { randomToken } from '../store/secure';
 
 type Kind = keyof typeof WORD_CLASS;
@@ -70,119 +69,7 @@ function folder(label: string, emoji: string, go: string): Item {
   return { l: label, e: emoji, k: 'folder', go };
 }
 
-function ara(label: string, id: number, kind: Kind, message?: string): Item {
-  return { l: label, img: `arasaac:${id}`, k: kind, m: message };
-}
-
-function araFolder(label: string, id: number, go: string): Item {
-  return { l: label, img: `arasaac:${id}`, k: 'folder', go };
-}
-
-const ARASAAC_NUMBER_IDS = [
-  2626, 2627, 2628, 2629, 2630, 2631, 2632, 2633, 2634, 2635, 7025, 29260, 29262, 29264, 29266, 29268, 29270, 29272, 29274, 29276, 29550,
-];
-
-const ARASAAC_SUBPAGE_OVERRIDES: Record<string, number | string> = {
-  ...Object.fromEntries(ARASAAC_NUMBER_IDS.map((id, n) => [String(n), id])),
-  'how much': 7073,
-  'how many': 24731,
-  'what time': 'time',
-  'what is that': 'what',
-  'where is': 'where',
-  "you're welcome": 6936,
-  'maybe': 7180,
-  "i don't know": 7180,
-  'my turn': 7158,
-  'your turn': 7158,
-  'nice to meet you': 8484,
-  "i'm fine": 13630,
-  'i love you': 11519,
-  'congratulations': 13018,
-  'i agree': 37861,
-  'helper': 2476,
-  'everybody': 36081,
-  'aunt': 30271,
-  'uncle': 30255,
-  'cousin': 30340,
-  'neighbor': 37228,
-  'driver': 3019,
-  'coffee': 24479,
-  'tea': 29802,
-  'soda': 4732,
-  'smoothie': 'juice',
-  'lonely': 7253,
-  'frustrated': 'angry',
-  'upset': 'sad',
-  'dizzy': 2464,
-  'headache': 28651,
-  'stomach ache': 28766,
-  'need bathroom': 15810,
-  'need medicine': 8163,
-  'need a break': 'need',
-  'need help': 'help',
-  'living room': 6211,
-  "doctor's office": 9918,
-  "friend's house": 'friend',
-  'soon': 'later',
-  'always': 17322,
-  'never': 5527,
-  'week': 37732,
-  'again': 37163,
-  'first': 37753,
-  'what time is it?': 'time',
-  "today's date": 'today',
-  '30': 29298,
-  '40': 29320,
-  '50': 29342,
-  '60': 29364,
-  '70': 29388,
-  '80': 29410,
-  '90': 29430,
-  '100': 29256,
-  'colors': 'color',
-  'i need help': 'help',
-  'i need a break': 'need',
-  'bathroom': 15810,
-  "i'm hungry": 4962,
-  "i'm thirsty": 4963,
-  "i don't feel well": 'sick',
-  "i'm in pain": 2367,
-  'emergency': 38082,
-  'please wait': 'wait',
-  'say it again': 37163,
-  'slow down': 4676,
-  "i don't understand": 7180,
-  'my device': 2793,
-  'my name is…': 2617,
-  'thank you': 8129,
-  "i'm done": 28429,
-  'yes please': 5583,
-  'no thank you': 5525,
-  'look at me': 'look',
-  'come here': 'come',
-  'turn it up': 6218,
-  'turn it down': 5916,
-  'good job': 35875,
-};
-
-function toArasaacPage(page: Page): Page {
-  if (page.id === 'home' || page.id === 'colors') return page;
-  return {
-    ...page,
-    buttons: page.buttons.map((b) => {
-      if (b.image?.startsWith('arasaac:')) return b;
-      const key = b.label.trim().toLowerCase();
-      const override = ARASAAC_SUBPAGE_OVERRIDES[key];
-      const id =
-        typeof override === 'number'
-          ? override
-          : getArasaacIdForWord(typeof override === 'string' ? override : b.label);
-      return id ? { ...b, image: `arasaac:${id}` } : b;
-    }),
-  };
-}
-
-export type PageSetSize = 42 | 50 | 60 | 84 | 108;
+export type PageSetSize = 42 | 60 | 84 | 108;
 
 export interface PageSetInfo {
   size: PageSetSize;
@@ -191,8 +78,6 @@ export interface PageSetInfo {
   rows: number;
   cols: number;
   description: string;
-  category: 'bridgewords' | 'arasaac';
-  badge?: string;
 }
 
 export const PAGE_SETS: PageSetInfo[] = [
@@ -203,7 +88,6 @@ export const PAGE_SETS: PageSetInfo[] = [
     rows: 6,
     cols: 7,
     description: 'Bigger buttons and fewer choices. A good place to start.',
-    category: 'bridgewords',
   },
   {
     size: 60,
@@ -212,7 +96,6 @@ export const PAGE_SETS: PageSetInfo[] = [
     rows: 6,
     cols: 10,
     description: 'The everyday set. Room to grow without crowding the screen.',
-    category: 'bridgewords',
   },
   {
     size: 84,
@@ -221,7 +104,6 @@ export const PAGE_SETS: PageSetInfo[] = [
     rows: 7,
     cols: 12,
     description: 'More words on the home page for confident communicators.',
-    category: 'bridgewords',
   },
   {
     size: 108,
@@ -230,25 +112,10 @@ export const PAGE_SETS: PageSetInfo[] = [
     rows: 9,
     cols: 12,
     description: 'The most words per page. Best on larger tablets.',
-    category: 'bridgewords',
-  },
-  {
-    size: 50,
-    name: 'ARASAAC Core 50',
-    grid: '5×10',
-    rows: 5,
-    cols: 10,
-    description: 'Every button uses an ARASAAC picture, color-coded by word type.',
-    category: 'arasaac',
-    badge: 'ARASAAC',
   },
 ];
 
-const CORE_WORD: Partial<Record<string, string>> = { es: 'Núcleo', fr: 'Base', de: 'Kern', pt: 'Núcleo', it: 'Base', ar: 'الأساسية', zh: '核心', hi: 'मूल', tl: 'Core' };
-
-export function starterName(size: PageSetSize, locale = 'en'): string {
-  const lang = normalizeLangCode(locale);
-  if (size === 50) return `ARASAAC ${CORE_WORD[lang] ?? 'Core'} 50`;
+export function starterName(size: PageSetSize, _locale = 'en'): string {
   return `BridgeWords ${size}`;
 }
 
@@ -260,71 +127,7 @@ export function createStarterVocabulary(
 
   let home: Page;
 
-  if (size === 50) {
-    home = grid(
-      'home',
-      'Home',
-      10,
-      'misc',
-      [
-        ara('I', 2617, 'pronoun'),
-        ara('you', 2608, 'pronoun'),
-        ara('he', 6480, 'pronoun'),
-        ara('she', 7028, 'pronoun'),
-        ara('it', 31670, 'pronoun'),
-        ara('we', 7185, 'pronoun'),
-        ara('they', 7032, 'pronoun'),
-        ara('who', 10276, 'question'),
-        ara('what', 22620, 'question'),
-        ara('where', 7764, 'question'),
-
-        ara('want', 5441, 'verb'),
-        ara('go', 2432, 'verb'),
-        ara('like', 2418, 'verb'),
-        ara('have', 7271, 'verb'),
-        ara('see', 28673, 'verb'),
-        ara('help', 4570, 'verb'),
-        ara('stop', 8289, 'negation'),
-        ara('eat', 2349, 'verb'),
-        ara('play', 2439, 'verb'),
-        ara('need', 37160, 'verb'),
-
-        ara('make', 32751, 'verb'),
-        ara('do', 11749, 'verb'),
-        ara('look', 2474, 'verb'),
-        ara('come', 11708, 'verb'),
-        ara('open', 24825, 'verb'),
-        ara('close', 6875, 'verb'),
-        ara('put', 32757, 'verb'),
-        ara('give', 28431, 'verb'),
-        ara('turn', 6006, 'verb'),
-        ara('say', 9692, 'verb'),
-
-        ara('more', 5508, 'descriptor'),
-        ara('finished', 28429, 'descriptor'),
-        ara('good', 5397, 'descriptor'),
-        ara('bad', 5504, 'descriptor'),
-        ara('big', 4658, 'descriptor'),
-        ara('little', 4716, 'descriptor'),
-        ara('in', 7034, 'preposition'),
-        ara('on', 7814, 'preposition'),
-        ara('yes', 5583, 'social'),
-        ara('no', 5525, 'negation'),
-
-        araFolder('Questions', 7217, 'questions'),
-        araFolder('Social', 2255, 'social'),
-        araFolder('People', 7116, 'people'),
-        araFolder('Food', 4610, 'food'),
-        araFolder('Feelings', 11476, 'feelings'),
-        araFolder('Places', 32598, 'places'),
-        araFolder('Time', 22631, 'time'),
-        araFolder('Numbers', 2879, 'numbers'),
-        araFolder('Quick Chat', 3345, 'quick'),
-        { l: 'Keyboard', img: 'arasaac:2793', k: 'control', a: [{ type: 'keyboard' }] },
-      ],
-      { rows: 5 },
-    );
-  } else if (size === 42) {
+  if (size === 42) {
     home = grid(
       'home',
       'Home',
@@ -554,16 +357,13 @@ export function createStarterVocabulary(
     locale: 'en',
     source: { kind: 'builtin', importedAt: now },
     homePageId: 'home',
-    pages: (size === 50
-      ? [home, questions, social, people, food, feelings, places, time, numbers, colors, quick].map(toArasaacPage)
-      : [home, questions, social, people, food, feelings, places, time, numbers, colors, quick]),
+    pages: [home, questions, social, people, food, feelings, places, time, numbers, colors, quick],
     createdAt: now,
     updatedAt: now,
     schema: 1,
   };
   const vocab = translateVocabularyToLocale(baseVocab, lang);
   vocab.name = starterName(size, lang);
-  if (size === 50) vocab.description = pageSet.description;
   return { vocab, assets: [] };
 }
 

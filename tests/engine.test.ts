@@ -29,8 +29,8 @@ import { resolveIconForButton } from '../src/data/icons';
 import { SUPPORTED_LANGUAGES } from '../src/i18n';
 import { firstFreeCell, newButton, occupancy, saveButton, searchButtons } from '../src/edit';
 import { vocab as vocabSignal } from '../src/state';
-import { arasaacUrl, collectArasaacIds } from '../src/store/assets';
-import { repairLegacyArasaacPictures } from '../src/data/arasaac-legacy';
+import { replaceRetiredPictures, isRetiredPicture } from '../src/data/retired-pictures';
+import { searchSymbols } from '../src/data/icons';
 
 describe('message engine', () => {
   it('inserts text with automatic spacing and capitalization', () => {
@@ -601,8 +601,8 @@ describe('starter vocabulary & edit operations', () => {
     expect(resolveIconForButton('水')).toBe(resolveIconForButton('water'));
   });
 
-  it('generates core page sets including BridgeWords and strict ARASAAC', () => {
-    expect(PAGE_SETS.length).toBe(5);
+  it('generates the BridgeWords page sets with only built-in pictures', () => {
+    expect(PAGE_SETS.map((p) => p.size)).toEqual([42, 60, 84, 108]);
     for (const info of PAGE_SETS) {
       const { vocab } = createStarterVocabulary('en', info.size);
       expect(vocab.name).toBe(info.name);
@@ -612,43 +612,51 @@ describe('starter vocabulary & edit operations', () => {
       expect(home!.rows).toBe(info.rows);
       expect(home!.cols).toBe(info.cols);
       expect(home!.buttons.length).toBe(info.size);
+      for (const p of vocab.pages) {
+        for (const b of p.buttons) {
+          expect(isRetiredPicture(b.image)).toBe(false);
+          expect(b.image ?? '').not.toMatch(/^(url|https?):/);
+        }
+      }
     }
+  });
 
-    const { vocab: arasaacVocab } = createStarterVocabulary('en', 50);
-    const arasaacHome = arasaacVocab.pages.find((p) => p.id === 'home')!;
-    const arasaacButtons = arasaacHome.buttons.filter((b) => b.image?.startsWith('arasaac:'));
-    expect(arasaacButtons.length).toBe(50);
+  it('never resolves a label to an outside picture service', () => {
+    for (const word of ['I', 'want', 'what', 'Keyboard', 'zebra crossing', 'trampoline', 'helicopter', 'ماء', '水']) {
+      const ref = resolveIconForButton(word) ?? '';
+      expect(ref).not.toMatch(/^(arasaac|url):/);
+    }
+  });
 
-    const collectedIds = collectArasaacIds(arasaacVocab);
-    expect(collectedIds.length).toBeGreaterThanOrEqual(50);
-    expect(collectedIds).toContain('2793');
+  it('swaps saved ARASAAC pictures for built-in ones', () => {
+    const v = createStarterVocabulary('en', 60).vocab;
+    v.name = 'ARASAAC Core 50';
+    v.description = 'Every button uses an ARASAAC picture, color-coded by word type.';
+    const home = v.pages.find((p) => p.id === 'home')!;
+    const want = home.buttons.find((b) => b.label === 'want')!;
+    const builtIn = want.image;
+    want.image = 'arasaac:5441';
+    const other = home.buttons.find((b) => b.label !== 'want')!;
+    other.image = 'url:https://static.arasaac.org/pictograms/2617/2617_300.png';
+    other.variants = { 1: { label: 'zzqx', image: 'arasaac:9999' } };
+    expect(replaceRetiredPictures(v)).toBe(true);
+    expect(want.image).toBe(builtIn);
+    expect(isRetiredPicture(other.image)).toBe(false);
+    expect(isRetiredPicture(other.variants[1].image)).toBe(false);
+    expect(v.name).toBe('Core 50');
+    expect(v.description).toBeUndefined();
+    expect(replaceRetiredPictures(v)).toBe(false);
+    expect(isRetiredPicture('url:https://example.org/arasaac.png')).toBe(false);
+  });
 
-    const missingSubpageArt = arasaacVocab.pages
-      .filter((p) => p.id !== 'home' && p.id !== 'colors')
-      .flatMap((p) => p.buttons.filter((b) => !b.image?.startsWith('arasaac:')).map((b) => `${p.id}:${b.label}`));
-    expect(missingSubpageArt).toEqual([]);
-
-    const bridgeSubpageArt = createStarterVocabulary('en', 60).vocab.pages
-      .find((p) => p.id === 'questions')!
-      .buttons.filter((b) => b.image?.startsWith('arasaac:'));
-    expect(bridgeSubpageArt.length).toBe(0);
-    const byLabel = Object.fromEntries(arasaacHome.buttons.map((btn) => [btn.label, btn.image]));
-    expect(byLabel.I).toBe('arasaac:2617');
-    expect(byLabel.want).toBe('arasaac:5441');
-    expect(byLabel.what).toBe('arasaac:22620');
-    expect(byLabel.Keyboard).toBe('arasaac:2793');
-
-    const legacy = createStarterVocabulary('en', 50).vocab;
-    const legacyHome = legacy.pages.find((p) => p.id === 'home')!;
-    legacyHome.buttons.find((btn) => btn.label === 'I')!.image = 'arasaac:6009';
-    legacyHome.buttons.find((btn) => btn.label === 'want')!.image = 'arasaac:2451';
-    legacyHome.buttons.find((btn) => btn.label === 'you')!.image = 'arasaac:9999';
-    expect(repairLegacyArasaacPictures(legacy)).toBe(true);
-    expect(legacyHome.buttons.find((btn) => btn.label === 'I')!.image).toBe('arasaac:2617');
-    expect(legacyHome.buttons.find((btn) => btn.label === 'want')!.image).toBe('arasaac:5441');
-    expect(legacyHome.buttons.find((btn) => btn.label === 'you')!.image).toBe('arasaac:9999');
-    expect(repairLegacyArasaacPictures(legacy)).toBe(false);
-    expect(arasaacUrl(2495)).toBe('https://static.arasaac.org/pictograms/2495/2495_300.png');
-    expect(arasaacUrl('2495', 500)).toBe('https://static.arasaac.org/pictograms/2495/2495_500.png');
+  it('searches the built-in symbols offline', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    expect(searchSymbols('dog')[0]).toBe('dog');
+    expect(searchSymbols('happ').length).toBeGreaterThan(0);
+    expect(searchSymbols('agua')).toContain('water');
+    expect(searchSymbols('Wasser')).toContain('water');
+    expect(searchSymbols('')).toEqual([]);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
   });
 });

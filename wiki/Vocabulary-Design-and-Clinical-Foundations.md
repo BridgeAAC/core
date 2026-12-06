@@ -38,7 +38,7 @@ Teams that use a different color scheme can switch to pastel, vivid or monochrom
 
 ### Sizes that grow with the communicator
 
-BridgeWords comes in **42, 60, 84 and 108** buttons per page. Smaller grids have larger targets and fewer choices. Larger grids put more words on the home page, so fewer taps are needed. An **ARASAAC Core 50** board, with every button using an ARASAAC picture, is also included.
+BridgeWords comes in **42, 60, 84 and 108** buttons per page. Smaller grids have larger targets and fewer choices. Larger grids put more words on the home page, so fewer taps are needed.
 
 ### Grammar
 

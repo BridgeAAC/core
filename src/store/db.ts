@@ -1,5 +1,5 @@
 import type { AssetBlob, Vocabulary } from '../model';
-import { repairLegacyArasaacPictures } from '../data/arasaac-legacy';
+import { replaceRetiredPictures } from '../data/retired-pictures';
 
 const DB_NAME = 'bridgeaac';
 const DB_VERSION = 2;
@@ -183,17 +183,22 @@ export async function listVocabs(): Promise<VocabSummary[]> {
 
 export async function loadVocab(id: string): Promise<Vocabulary | undefined> {
   const held = memVocabs.get(id);
-  if (held) return held;
+  if (held) {
+    replaceRetiredPictures(held);
+    return held;
+  }
   try {
     const v = await withDb(
       (db) => wrap(db.transaction('vocabs').objectStore('vocabs').get(id) as IDBRequest<Vocabulary | undefined>),
     );
     if (v) {
-      if (repairLegacyArasaacPictures(v)) void saveVocab(v);
+      if (replaceRetiredPictures(v)) void saveVocab(v);
       return v;
     }
   } catch {}
-  return readMirrors().find((v) => v.id === id);
+  const mirrored = readMirrors().find((v) => v.id === id);
+  if (mirrored && replaceRetiredPictures(mirrored)) void saveVocab(mirrored);
+  return mirrored;
 }
 
 export async function saveVocab(v: Vocabulary): Promise<boolean> {
@@ -229,6 +234,21 @@ export async function deleteVocab(id: string): Promise<void> {
       await done;
     });
   } catch {}
+}
+
+export async function purgeRetiredPictureCache(): Promise<void> {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('arasaac_word_')) localStorage.removeItem(k);
+      }
+    }
+  } catch {}
+  try {
+    if (typeof caches !== 'undefined') await caches.delete('arasaac');
+  } catch {}
+  await deleteVocab('__arasaac__');
 }
 
 export async function putAssets(assets: AssetBlob[]): Promise<boolean> {

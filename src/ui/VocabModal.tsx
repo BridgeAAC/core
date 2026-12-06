@@ -25,8 +25,6 @@ import { exportCe } from '../io/ce';
 import { embedBuiltInPictures } from '../io/embed';
 import { SUPPORTED_LANGUAGES, type LangCode } from '../i18n';
 import type { ImportResult } from '../model';
-import { enrichVocabularyWithArasaac, type EnrichProgress } from '../data/arasaac';
-import { settings, updateSettings } from '../settings';
 import { saveFile } from '../io/save';
 
 function downloadBytes(filename: string, bytes: Uint8Array, mime = 'application/octet-stream') {
@@ -43,8 +41,6 @@ export function VocabModal() {
   const [progressMsg, setProgressMsg] = useState('');
   const [lastImport, setLastImport] = useState<ImportResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [enriching, setEnriching] = useState(false);
-  const [enrichProgress, setEnrichProgress] = useState<EnrichProgress | null>(null);
 
   const [newVocabName, setNewVocabName] = useState('');
   const [newRows, setNewRows] = useState(6);
@@ -99,46 +95,6 @@ export function VocabModal() {
       }
     } catch (e) {
       toast(t("Couldn't export {0}.{1}: {2}", safeName, format, e instanceof Error ? e.message : String(e)), 'error');
-    }
-  }
-
-  async function handleEnrich(id: string) {
-    if (!settings.value.onlineSymbolSearch) {
-      toast(
-        t("This looks up your button labels on ARASAAC (api.arasaac.org). Turn on symbol search to use it."),
-        'info',
-        {
-          label: t('Turn on'),
-          run: () => {
-            updateSettings({ onlineSymbolSearch: true });
-            void handleEnrich(id);
-          },
-        },
-        9000,
-      );
-      return;
-    }
-    const v = id === active?.id ? active : await loadVocab(id);
-    if (!v) return;
-    setEnriching(true);
-    setEnrichProgress({ total: 0, processed: 0, matched: 0 });
-    try {
-      const res = await enrichVocabularyWithArasaac(v, (p) => {
-        setEnrichProgress(p);
-      });
-      await refreshVocabList();
-      if (id === active?.id) {
-        await openVocab(id);
-      }
-      toast(
-        t("Added pictures to {0} buttons", res.newlyMatched.toLocaleString()),
-        'success',
-      );
-    } catch (e) {
-      toast(e instanceof Error ? e.message : String(e), 'error');
-    } finally {
-      setEnriching(false);
-      setEnrichProgress(null);
     }
   }
 
@@ -219,23 +175,6 @@ export function VocabModal() {
             </div>
           )}
 
-          {enriching && enrichProgress && (
-            <div class="progress-card" role="status">
-              <div class="progress-bar-track">
-                <div
-                  class="progress-bar-fill"
-                  style={{
-                    width: `${enrichProgress.total > 0 ? Math.round((enrichProgress.processed / enrichProgress.total) * 100) : 0}%`,
-                  }}
-                />
-              </div>
-              <div class="progress-text">
-                {t("Matching ARASAAC symbols: {0} /", enrichProgress.processed.toLocaleString())}{' '}
-                {t("{0} ({1} found)", enrichProgress.total.toLocaleString(), enrichProgress.matched.toLocaleString())}
-              </div>
-            </div>
-          )}
-
           {errorMsg && (
             <div class="alert-box error" role="alert">
               <strong>{t("Import Error:")}</strong> {errorMsg}
@@ -258,14 +197,6 @@ export function VocabModal() {
               <div style={{ marginTop: '8px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <button type="button" class="btn primary" onClick={close}>
                   {t("Open Board")}
-                </button>
-                <button
-                  type="button"
-                  class="btn secondary"
-                  disabled={enriching}
-                  onClick={() => void handleEnrich(lastImport.vocab.id)}
-                >
-                  {enriching ? t("Adding pictures…") : t("Add ARASAAC pictures")}
                 </button>
               </div>
             </div>
@@ -295,7 +226,7 @@ export function VocabModal() {
                   onClick={() => {
                     panel.value = 'pageset';
                   }}
-                  title={t("BridgeWords 42, 60, 84 or 108, or ARASAAC Core")}
+                  title={t("BridgeWords 42, 60, 84 or 108")}
                 >
                   {t("Choose starting board")}
                 </button>
@@ -345,15 +276,6 @@ export function VocabModal() {
                           {t("Open")}
                         </button>
                       )}
-                      <button
-                        type="button"
-                        class="sm-btn"
-                        disabled={enriching}
-                        onClick={() => void handleEnrich(item.id)}
-                        title={t("Find ARASAAC pictures for buttons that don't have one (uses the internet)")}
-                      >
-                        {t("Add pictures")}
-                      </button>
                       <button
                         type="button"
                         class="sm-btn"

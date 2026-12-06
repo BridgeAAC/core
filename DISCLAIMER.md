@@ -35,11 +35,10 @@ Any reference within the Software, documentation, source code, or file filters t
 ### Independent Status & Disclaimers of Affiliation
 - **WordPower™** is a registered trademark of Inman Innovations, Inc.
 - **SymbolStix®** is a registered trademark of n2y LLC.
-- **ARASAAC** pictograms are produced and owned by the Government of Aragon and licensed under Creative Commons (CC BY-NC-SA 4.0).
 - **Apple®**, **iPad®**, **iPhone®**, and **iOS®** are registered trademarks of Apple Inc.
 - **BridgeAAC is an independent open-source project and is NOT affiliated with, sponsored by, authorized by, licensed by, or endorsed by PRC-Saltillo, Prentke Romich Company, Inman Innovations, Inc., n2y LLC, Tobii Dynavox, or Apple Inc.**
 - BridgeAAC does **not** bundle, distribute, sell, or copy proprietary commercial vocabularies (such as WordPower™ or commercial symbol sets like SymbolStix® or Mayer-Johnson PCS®). 
-- All starter grids provided with BridgeAAC are independently authored or utilize open-source and open-access symbol libraries (such as ARASAAC and open emoji standards).
+- All starter grids provided with BridgeAAC are independently authored or use BridgeAAC's own original, MIT-licensed symbols and the emoji font on your device.
 
 ---
 

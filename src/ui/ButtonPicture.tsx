@@ -2,7 +2,6 @@ import { useEffect, useState } from 'preact/hooks';
 import type { ImageRef } from '../model';
 import {
   assetsVersion,
-  loadArasaacUrl,
   loadAssetUrl,
   resolveImageSync,
 } from '../store/assets';
@@ -68,11 +67,6 @@ export function ButtonPicture({ image, alt = '' }: { image?: ImageRef; alt?: str
       const assetId = image.slice(4);
       void loadAssetUrl(assetId).then((url) => {
         if (!cancelled) setAsyncUrl(url);
-      });
-    } else if (image.startsWith('arasaac:')) {
-      const id = image.slice(8);
-      void loadArasaacUrl(id).then((url) => {
-        if (!cancelled && url) setAsyncUrl(url);
       });
     } else {
       setAsyncUrl(undefined);

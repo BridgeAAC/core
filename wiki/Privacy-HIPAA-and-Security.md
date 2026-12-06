@@ -22,12 +22,10 @@ They leave the device only when you export a file yourself (`.bridge`, `.obz`, `
 | Feature | Default | What is sent | Sent to |
 | :--- | :---: | :--- | :--- |
 | **Online Natural voices** ("Online Natural (US/UK English)") | **Off** | The text being spoken | Google's text-to-speech service, directly or through the bridgeaac.org `/api/tts` proxy |
-| **Online symbol search** (button editor search and "Auto-Enrich with ARASAAC") | **Off** | Your search words, or the labels of buttons that have no picture | `api.arasaac.org` |
-| ARASAAC pictogram images | On | A numeric pictogram ID only (no text) | `static.arasaac.org` |
 | Piper neural voice downloads | Only when you tap Download | The name of the voice model | The voice CDN, or the custom mirror you configure |
 | Loading or updating the web app | On (web/PWA) | Standard web requests for the app's files | The bridgeaac.org web host |
 
-Both online features that send text are **off by default** and can be switched on or off in **Settings → Privacy → Online features**. Online speech is also in **Settings → Speech**. When online speech is off, the Online Natural voices are disabled, and any existing selection of one is spoken by an on-device voice instead.
+Online speech is **off by default** and can be switched on or off in **Settings → Privacy → Online features** or **Settings → Speech**. Symbol search in the Button Editor runs on the device and sends nothing. When online speech is off, the Online Natural voices are disabled, and any existing selection of one is spoken by an on-device voice instead.
 
 Like any website, the web host can see standard request information such as IP addresses when the app is loaded. To avoid this, install the desktop or iOS app, or use the installed PWA offline.
 

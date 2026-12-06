@@ -1,6 +1,6 @@
 # Grid Editor & Customization Guide
 
-BridgeAAC includes an intuitive on-device grid editor. Therapists, educators, and parents can customize every button, add personal family photos, change vocabulary grids, search open-source ARASAAC symbols, and manage page hierarchies directly on the device.
+BridgeAAC includes an intuitive on-device grid editor. Therapists, educators, and parents can customize every button, add personal family photos, change vocabulary grids, search the built-in symbols, and manage page hierarchies directly on the device.
 
 ![Grid and Customization](images/02-calm-sensory-mode.png)
 
@@ -60,12 +60,10 @@ BridgeAAC ships with more than 600 original symbols for core words, people, food
 
 If a button shows the wrong picture, open it in the Button Editor and choose a different symbol, emoji or photo.
 
-### Method 1: ARASAAC Open-Source Symbol Search
-1. In the Button Editor, tap **Search Symbols**.
-   - Symbol search is an **online, opt-in feature**. The first time, tap **Turn on symbol search**. Your search words are sent to the ARASAAC API (`api.arasaac.org`). You can turn it off again in **Settings → Privacy → Online features**.
-2. Type any keyword (e.g., `drink`, `swing`, `school`, `dog`).
-3. Select from over 10,000 standardized, high-contrast ARASAAC pictograms. This is an optional extra on top of the built-in symbols.
-4. The symbol is saved locally in IndexedDB and works completely offline.
+### Method 1: Symbol Search
+1. In the Button Editor, open the **Symbols** tab. It starts with symbols that match the button's label.
+2. Type any word (e.g., `drink`, `swing`, `school`, `dog`). Words in the app's other languages work for the starter vocabulary too.
+3. Tap a symbol to use it. Search runs on the device, so nothing is sent anywhere and it works offline.
 
 ### Method 2: Custom Photo Upload
 For personal nouns (family members, pets, specific toys, classroom aides):

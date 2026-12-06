@@ -23,7 +23,7 @@ The key is PBKDF2-SHA256 of the recovery code with a new 16-byte salt and 310,00
 
 Boards, pictures, recordings, saved phrases, history, learned words, planner, stars, moods, custom soundboard, About me, caregiver notes (still locked by their own passcode if one is set) and settings.
 
-Left out: the PIN, the recovery code, district boards and credentials, downloaded voices, and cached ARASAAC pictures and speech, which download again.
+Left out: the PIN, the recovery code, district boards and credentials, downloaded voices, and cached speech, which downloads again.
 
 Each backup is decrypted and read back before it's handed to the person.
 

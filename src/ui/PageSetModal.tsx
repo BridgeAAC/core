@@ -1,12 +1,10 @@
-import { t } from '../i18n/t';
 import { useState } from 'preact/hooks';
 import { installStarter, openVocab, panel, toast, vocab } from '../state';
 import { updateSettings } from '../settings';
-import { PAGE_SETS, type PageSetSize } from '../data/starter';
+import { PAGE_SETS, starterName, type PageSetSize } from '../data/starter';
 import { SUPPORTED_LANGUAGES, type LangCode, normalizeLangCode, resolveActiveLang } from '../i18n';
 import { settings } from '../settings';
 import { PAGESET_STRINGS } from './pageset-i18n';
-import { starterName } from '../data/starter';
 
 interface PageSetModalProps {
   isOnboarding?: boolean;
@@ -22,14 +20,8 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
   );
   const uiPref = settings.value.uiLanguage;
   const ps = PAGESET_STRINGS[uiPref && uiPref !== 'auto' ? normalizeLangCode(uiPref) : selectedLocale];
-  const [filter, setFilter] = useState<'all' | 'bridgewords' | 'arasaac'>('all');
   const [installing, setInstalling] = useState(false);
 
-  const filteredSets = PAGE_SETS.filter((p) => {
-    if (filter === 'bridgewords') return p.category === 'bridgewords';
-    if (filter === 'arasaac') return p.category === 'arasaac';
-    return true;
-  });
 
   function handleBack() {
     if (isOnboarding) {
@@ -72,36 +64,6 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
         </div>
 
         <div class="pageset-toolbar">
-          <div class="pageset-segmented" role="tablist" aria-label={t("Page set category")}>
-            <button
-              type="button"
-              class={`pageset-seg-btn ${filter === 'all' ? 'active' : ''}`}
-              onClick={() => setFilter('all')}
-              role="tab"
-              aria-selected={filter === 'all'}
-            >
-              {ps.all}
-            </button>
-            <button
-              type="button"
-              class={`pageset-seg-btn ${filter === 'bridgewords' ? 'active' : ''}`}
-              onClick={() => setFilter('bridgewords')}
-              role="tab"
-              aria-selected={filter === 'bridgewords'}
-            >
-              {t("BridgeWords")}
-            </button>
-            <button
-              type="button"
-              class={`pageset-seg-btn ${filter === 'arasaac' ? 'active' : ''}`}
-              onClick={() => setFilter('arasaac')}
-              role="tab"
-              aria-selected={filter === 'arasaac'}
-            >
-              {ps.strict}
-            </button>
-          </div>
-
           <label class="pageset-lang-label">
             <span>{ps.language}</span>
             <select
@@ -119,14 +81,13 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
         </div>
 
         <div class="pageset-grid">
-          {filteredSets.map((p) => {
+          {PAGE_SETS.map((p) => {
             const isSelected = selectedSize === p.size;
-            const isFeatured = filter === 'all' && p.category === 'arasaac';
             return (
               <button
                 key={p.size}
                 type="button"
-                class={`pageset-card ${isSelected ? 'selected' : ''} ${isFeatured ? 'featured' : ''}`}
+                class={`pageset-card ${isSelected ? 'selected' : ''}`}
                 onClick={() => {
                   if (isSelected) {
                     void handleNext();
@@ -140,8 +101,8 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
                   <h2 class="pageset-card-title">{starterName(p.size, selectedLocale)}</h2>
                   <p class="pageset-card-desc">{ps.desc[p.size]}</p>
                 </div>
-                <div class={`pageset-badge ${p.badge ? 'is-arasaac' : ''}`}>
-                  {p.badge ? `${p.grid} • ${p.badge}` : p.grid}
+                <div class="pageset-badge">
+                  {p.grid}
                 </div>
               </button>
             );

@@ -17,7 +17,6 @@ BridgeAAC is a free augmentative and alternative communication (AAC) app. It giv
 3. EXTERNAL SERVICES
 The app has no login, payment, analytics, advertising or AI services. Speech is made on the device by Apple's AVSpeechSynthesizer or by the bundled offline Piper engine. The app only goes online for:
 - Natural voice downloads, only when the user taps Download: voice model data files from BridgeAAC's server (voices.bridgeaac.org), with Hugging Face, jsDelivr and cdnjs as backups. These are voice data (neural network weights), not code. The speech engine itself ships inside the app binary and is never downloaded.
-- ARASAAC (arasaac.org), the pictogram library of the Government of Aragón: pictures on the optional ARASAAC board are downloaded once by number, and symbol search is off unless the user turns it on.
 No personal data is collected. Privacy policy: https://bridgeaac.org/privacy
 
 4. REGIONS
@@ -25,7 +24,6 @@ The app works the same in every region. The interface and starter vocabularies a
 
 5. REGULATION AND THIRD-PARTY MATERIAL
 BridgeAAC is communication software, not a medical device. It makes no diagnostic or treatment claims, and the app and website state that it doesn't replace a speech-language pathologist (https://bridgeaac.org/terms). Third-party material is used under its licenses, with credit in Settings and at https://github.com/BridgeAAC/core/blob/main/THIRD-PARTY-NOTICES.md:
-- ARASAAC pictograms: CC BY-NC-SA 4.0. The app is free and non-commercial, and gives the required credit.
 - Voices: Piper voice models under their published licenses (public domain, CC0, CC BY 4.0, CC BY-NC-SA 4.0 and others), listed with their sources.
 - The app's own code and its 770+ built-in symbols are original and MIT licensed.
 

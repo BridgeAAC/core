@@ -57,7 +57,7 @@ function expectServerAccepts(key: string, value: Record<string, unknown>) {
 }
 
 describe('board ↔ element mapping', () => {
-  for (const size of [42, 50, 60, 84, 108] as const) {
+  for (const size of [42, 60, 84, 108] as const) {
     it(`round-trips every page of the ${size}-word starter set exactly, within server limits`, () => {
       const { vocab, assets } = createStarterVocabulary('en', size);
       const { enc, dec } = contexts(Object.fromEntries(assets.map((a) => [a.id, a.mime])));
@@ -94,7 +94,7 @@ describe('board ↔ element mapping', () => {
       {
         id: 'b2',
         label: 'more',
-        image: 'arasaac:2345',
+        image: 'svg:bs-more',
         style: {},
         actions: [{ type: 'navigate', pageId: 'page two' }, { type: 'clear' }],
         row: 1,
@@ -137,7 +137,7 @@ describe('board ↔ element mapping', () => {
     expect(b1).not.toHaveProperty('border_color');
     expect(b1).not.toHaveProperty('actions');
     expect(el.get(buttonKey('b2'))).toMatchObject({ load_board: { id: encodeId('page two') }, actions: [':clear'] });
-    expect(el.get(imageKey('b2'))).toEqual({ url: 'https://static.arasaac.org/pictograms/2345/2345_300.png', content_type: 'image/png' });
+    expect(el.has(imageKey('b2'))).toBe(false);
     expect(el.get(imageKey('b3'))).toEqual({ sha256: fakeSha('asset-photo'), content_type: 'image/jpeg' });
     expect(el.get(imageKey('b4'))).toEqual({ url: 'https://example.org/pics/dog.jpg', content_type: 'image/jpeg' });
     expect(el.has(imageKey('b1'))).toBe(false);

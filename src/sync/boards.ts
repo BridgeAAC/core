@@ -80,10 +80,6 @@ export function fromSyncImageRef(ref: string | undefined, ctx: DecodeContext): I
   return ref;
 }
 
-function arasaacUrl(id: string): string {
-  return `https://static.arasaac.org/pictograms/${id}/${id}_300.png`;
-}
-
 function guessContentType(url: string): string {
   const path = url.split('?')[0]!.toLowerCase();
   if (path.endsWith('.svg')) return 'image/svg+xml';
@@ -102,7 +98,6 @@ function imageElement(ref: ImageRef | undefined, ctx: EncodeContext): ImageValue
     const a = ctx.assetHash(value);
     return a && UPLOADABLE.has(a.mime) ? { sha256: a.sha256, content_type: a.mime } : null;
   }
-  if (scheme === 'arasaac' && /^\d{1,10}$/.test(value)) return { url: arasaacUrl(value), content_type: 'image/png' };
   if (scheme === 'url' && value.startsWith('https://') && value.length <= 2048) {
     return { url: value, content_type: guessContentType(value) };
   }

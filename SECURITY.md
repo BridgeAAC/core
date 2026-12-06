@@ -31,8 +31,7 @@ BridgeAAC is **local-first**. The full, feature-by-feature list of network use i
    - Vocabularies, imported archives (`.ce`, `.obf`, `.bridge`), recorded audio, planner and mood data, and Caregiver Notes are stored in local storage on the device (IndexedDB, localStorage or OPFS in the browser, or the app sandbox on iOS and desktop).
 3. **Online features that send text are opt-in and off by default.**
    - *Online speech* sends the text being spoken to Google's text-to-speech service, either directly from the device or through the bridgeaac.org `/api/tts` proxy.
-   - *Online symbol search* sends search words and button labels to `api.arasaac.org`.
-   - With both off, speech runs on the device (Piper neural voices, system voices or the bundled meSpeak voice), and no communication text is transmitted by the app.
+   - With it off, speech runs on the device (Piper neural voices, system voices or the bundled meSpeak voice), and no communication text is transmitted by the app.
 4. **PIN and Caregiver Notes.**
    - The settings PIN is stored as a salted PBKDF2-SHA256 hash. It is an access lock against accidental changes, **not encryption**, and does not protect against someone with full access to the browser's storage.
    - Caregiver Notes are encrypted with AES-256-GCM (key derived from the notes passcode via PBKDF2-SHA256) once a notes passcode is set. A short passcode can be brute-forced offline, so longer passcodes and OS device encryption are recommended.

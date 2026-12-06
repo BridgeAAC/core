@@ -145,7 +145,7 @@ function seeded() {
   s.staff('home', 'meta', { name: 'Home', locale: 'en' });
   s.staff('home', 'grid', { rows: 4, columns: 6 });
   s.staff('home', 'button:want', { label: 'want', row: 0, col: 0, image_id: 'pic1' });
-  s.staff('home', 'image:pic1', { url: 'https://static.arasaac.org/pictograms/1/1_300.png', content_type: 'image/png', width: 300 });
+  s.staff('home', 'image:pic1', { url: 'https://example.org/pictures/want.png', content_type: 'image/png', width: 300 });
   s.staff('home', 'button:more', { label: 'more', row: 0, col: 1, ext: { ext_other: { keep: true } } });
   s.staff('food', 'meta', { name: 'Food' });
   s.staff('food', 'grid', { rows: 2, columns: 2 });
@@ -163,7 +163,7 @@ describe('board sync engine', () => {
     await t.engine.cycle();
     expect(t.vocab).toMatchObject({ name: 'Room 104', homePageId: 'home' });
     expect(t.vocab.pages.map((p) => p.id).sort()).toEqual(['food', 'home']);
-    expect(t.button('want')).toMatchObject({ label: 'want', image: 'url:https://static.arasaac.org/pictograms/1/1_300.png' });
+    expect(t.button('want')).toMatchObject({ label: 'want', image: 'url:https://example.org/pictures/want.png' });
     for (let i = 0; i < 3; i++) await t.engine.cycle();
     expect(s.pushes).toBe(0);
     expect(t.applied).toBe(1);
@@ -205,10 +205,10 @@ describe('board sync engine', () => {
     expect(s.value('home', 'button:more')).toMatchObject({ label: 'more please', ext: { ext_other: { keep: true } } });
     expect(s.value('home', 'meta')).toMatchObject({ name: 'Start', locale: 'en' });
     const want = s.value('home', 'button:want')!;
-    expect(s.value('home', `image:${want.image_id}`)).toMatchObject({ url: expect.stringContaining('arasaac') });
+    expect(s.value('home', `image:${want.image_id}`)).toMatchObject({ url: expect.stringContaining('example.org') });
     await b.engine.cycle();
     expect(b.button('more')!.label).toBe('more please');
-    expect(b.button('want')!.image).toContain('arasaac');
+    expect(b.button('want')!.image).toContain('example.org');
     const pushes = s.pushes;
     await b.engine.cycle();
     await a.engine.cycle();

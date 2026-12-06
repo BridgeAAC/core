@@ -185,22 +185,6 @@ async function captureConferenceAssets() {
         path: path.join(outDir, '05-page-set-selection.png'),
       });
       console.log('Saved 05-page-set-selection.png');
-
-      const arasaacCard = page.locator('.pageset-card', { hasText: /ARASAAC Core 50/i }).first();
-      if (await arasaacCard.count()) {
-        await arasaacCard.click();
-        await page.waitForTimeout(150);
-        const nextBtn = page.locator('button.pageset-btn-next').first();
-        if (await nextBtn.count()) {
-          await nextBtn.click();
-          await page.waitForTimeout(500);
-
-          await page.screenshot({
-            path: path.join(outDir, '02-arasaac-core-50.png'),
-          });
-          console.log('Saved 02-arasaac-core-50.png');
-        }
-      }
     } else {
       const closeVocab = page.locator('.modal-card .icon-close').first();
       if (await closeVocab.count()) await closeVocab.click();
@@ -431,7 +415,7 @@ async function renderConferenceSlide() {
       <div class="feature-grid">
         <div class="feat-card">
           <h3>Standard Page Sets</h3>
-          <p>BridgeWords 42, 60, 84, 108 and Strict ARASAAC Core 50 with clinical Fitzgerald Key color coding.</p>
+          <p>BridgeWords 42, 60, 84 and 108 with clinical Fitzgerald Key color coding.</p>
         </div>
         <div class="feat-card">
           <h3>Open Board &amp; Standard Imports</h3>

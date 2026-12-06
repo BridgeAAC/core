@@ -10,7 +10,7 @@ This document describes the software architecture, WebAssembly pipelines, offlin
 ## 1. Architectural Overview & Philosophy
 
 BridgeAAC is built to meet strict criteria critical for assistive communication:
-1. **No Cloud Dependence**: Core communication (boards, speech, editing, import/export) must work offline. No telemetry and no external database. Features that use the network, such as online speech and ARASAAC symbol search, are optional and opt-in.
+1. **No Cloud Dependence**: Core communication (boards, speech, editing, import/export) must work offline. No telemetry and no external database. Features that use the network, such as online speech and voice downloads, are optional and opt-in.
 2. **Instant Response Latency**: When a button is tapped, speech and visual feedback must occur in under 50 milliseconds.
 3. **Low Memory Footprint**: Must run smoothly on 2GB RAM budget tablets and older iPads without crashing.
 
@@ -58,7 +58,7 @@ BridgeAAC operates three independent client-side storage tiers:
 
 ### 1. IndexedDB
 - **`bridgeaac_db`**: Stores user vocabularies, page grids, button configurations, and application preferences.
-- **`bridgeaac_assets`**: Stores binary image blobs (ARASAAC symbols you choose, user photos) and custom audio recordings.
+- **`bridgeaac_assets`**: Stores binary image blobs (user photos) and custom audio recordings.
 - **`bridgeaac_piper_files`**: Stores pre-cached vocabulary WAV clips (`tts_cache`).
 
 ### 2. Origin Private File System (OPFS)

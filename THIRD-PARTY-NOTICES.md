@@ -1,17 +1,12 @@
 # Third-Party Notices
 
-Last updated December 4, 2026
+Last updated December 5, 2026
 
 BridgeAAC's own code and its original symbols are MIT licensed (see [LICENSE](LICENSE)). The app also includes or downloads work by other people under their own licenses. This file credits them and states those licenses. The other licenses apply to their parts only and don't change the MIT License of BridgeAAC's own code.
 
-## ARASAAC pictograms
+## Pictures
 
-The pictographic symbols used are the property of the Government of Aragón and have been created by Sergio Palao for ARASAAC (https://arasaac.org), that distribute them under Creative Commons License BY-NC-SA.
-
-- License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-- BridgeAAC doesn't bundle ARASAAC pictograms. The app downloads them from static.arasaac.org by number when a board uses them.
-- **Non-commercial:** ARASAAC pictograms may not be used for commercial purposes. If you export a board that contains ARASAAC pictograms, those pictograms remain under this license.
-- **Share-alike:** a changed version of an ARASAAC pictogram must be shared under the same license.
+Every picture BridgeAAC ships is its own original work under the MIT License. Emoji are drawn by the font on your device; BridgeAAC doesn't include an emoji image set. BridgeAAC doesn't include, download or link to ARASAAC pictograms or any other third-party symbol library.
 
 ## Voices
 
@@ -66,4 +61,4 @@ The full license text of each library is included in its package and in the sour
 
 ## Online services
 
-When you turn them on, these services receive data as described in the [Privacy Policy](https://bridgeaac.org/privacy): ARASAAC (symbol search and pictures), Google text-to-speech (online speech), and the BridgeAAC voice server, with Hugging Face and public CDNs as backups (voice downloads). Each has its own terms.
+When you turn them on, these services receive data as described in the [Privacy Policy](https://bridgeaac.org/privacy): Google text-to-speech (online speech), and the BridgeAAC voice server, with Hugging Face and public CDNs as backups (voice downloads). Each has its own terms.

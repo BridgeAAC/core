@@ -40,7 +40,7 @@ Allow these through your web filter and firewall:
 
 The exact server and storage addresses will be listed here before launch. The complete list of every address the app can contact is in [docs/network.md](https://github.com/BridgeAAC/core/blob/main/docs/network.md), and an automated test keeps it complete. The pairing QR code contains the server address, and the app refuses any server that doesn't use HTTPS.
 
-Optional features in the free app use other services if someone turns them on: ARASAAC symbol search (`api.arasaac.org`, `static.arasaac.org`) and online voices (sent through `bridgeaac.org`). Both are off by default, and the online voices are hidden in the app store versions.
+One optional feature in the free app uses another service if someone turns it on: online voices (sent through `bridgeaac.org`). It's off by default and hidden in the app store versions.
 
 ## Device management (MDM)
 

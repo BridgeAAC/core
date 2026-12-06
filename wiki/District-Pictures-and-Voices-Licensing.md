@@ -14,11 +14,10 @@ The free BridgeAAC app is non-commercial: it's free, with no ads. Some picture s
 |---|---|---|---|
 | **BridgeAAC symbols** (770+, MIT License) | ✅ | ✅ Searched and shown | ✅ |
 | **Photos staff or families upload** | ✅ | ✅ | ✅ |
-| **ARASAAC** symbols (CC BY-NC-SA 4.0, non-commercial) | ✅ Optional | ❌ Never searched, downloaded or shown | Shown only if the board already had them |
 
 - **BridgeAAC's own symbols** are MIT licensed, so districts can use, print and share them freely. Symbol search in the dashboard runs in the browser, so search words never leave the computer.
 - **Uploaded photos** belong to whoever took them. Only upload pictures you have the right to use. Tablets remove hidden location data before uploading.
-- **ARASAAC.** The pictograms are the property of the Government of Aragón, created by Sergio Palao for [ARASAAC](https://arasaac.org), under CC BY-NC-SA. BridgeAAC Cloud doesn't search, download, show or serve them. If a board made in the free app already has ARASAAC pictures, BridgeAAC Cloud keeps those references unchanged, the dashboard shows a "shown on the tablet" placeholder, and the tablet loads the picture from ARASAAC itself under ARASAAC's license. If your district needs to avoid ARASAAC entirely, replace those pictures with BridgeAAC symbols or photos.
+- **No third-party symbol libraries.** BridgeAAC used to offer ARASAAC pictograms, which are licensed for non-commercial use only. They were removed in December 2026. When a tablet opens a board that still has an old ARASAAC picture, it swaps in the matching BridgeAAC symbol and syncs the change.
 
 ## Voices
 

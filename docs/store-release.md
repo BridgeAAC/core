@@ -50,13 +50,13 @@ Before the first upload, register the bundle ID `org.bridgeaac.app` at developer
 | Copyright | BridgeAAC Contributors |
 | Export compliance | Already answered in Info.plist (no non-exempt encryption) |
 
-**App Privacy:** choose "Data Not Collected". BridgeAAC has no accounts, analytics or ads, and boards, messages and notes stay on the device. Two optional features send data off the device while they're being used, and neither is stored by BridgeAAC: online speech (off by default) sends the sentence to Google's text-to-speech service to be read aloud, and online symbol search (off by default) sends the search word to ARASAAC.
+**App Privacy:** choose "Data Not Collected". BridgeAAC has no accounts, analytics or ads, and boards, messages and notes stay on the device. The app store versions don't send anything the user types or says off the device. The only downloads are app updates and voice files the user chooses.
 
 **Screenshots:** `store-assets/apple-app-store/iphone-6.3` for iPhone and `store-assets/apple-app-store/ipad-pro-13` for iPad.
 
 **Notes for the reviewer:**
 
-> BridgeAAC is a free augmentative and alternative communication (AAC) app for people who can't rely on speech. No account or login is needed. To try it: choose a starting board, tap "I", "want" and "play", then tap Speak. Everything works offline. Online speech and online symbol search are optional and off by default; they can be turned on under Settings > Speech and Settings > Privacy. Boards can be exported with the share sheet from the Vocabularies screen and imported from the Files app.
+> BridgeAAC is a free augmentative and alternative communication (AAC) app for people who can't rely on speech. No account or login is needed. To try it: choose a starting board, tap "I", "want" and "play", then tap Speak. Everything works offline. Boards can be exported with the share sheet from the Vocabularies screen and imported from the Files app.
 
 ### What the iOS app does differently from the website
 

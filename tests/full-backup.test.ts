@@ -169,9 +169,9 @@ describe('full backup and restore', () => {
 
   it('never turns online features on', async () => {
     a.put('core', 'Core', 10);
-    a.settings.updateSettings({ onlineSpeech: true, onlineSymbolSearch: true });
+    a.settings.updateSettings({ onlineSpeech: true });
     await b.restore(await a.backup(), 'replace');
-    expect(b.settings.settings.value).toMatchObject({ onlineSpeech: false, onlineSymbolSearch: false });
+    expect(b.settings.settings.value).toMatchObject({ onlineSpeech: false });
   });
 
   it('moves edits back and forth between two devices', async () => {

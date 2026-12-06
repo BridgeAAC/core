@@ -1451,27 +1451,39 @@ a.btn {
   background: #dbeafe;
 }
 
-.arasaac-grid {
+.symbol-pane input[type='search'] {
+  width: 100%;
+}
+
+.symbol-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
   gap: 6px;
-  max-height: 150px;
+  max-height: 220px;
   overflow-y: auto;
   margin-top: 8px;
 }
 
-.arasaac-item {
-  padding: 3px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+.symbol-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 8px;
   background: #fff;
   cursor: pointer;
 }
 
-.arasaac-item img {
+.symbol-item .btn-svg-wrap {
   width: 100%;
-  height: 48px;
-  object-fit: contain;
+  height: 100%;
+}
+
+.symbol-item.selected {
+  border-color: var(--accent);
+  background: #dbeafe;
 }
 
 .wordclass-grid {
@@ -1871,37 +1883,9 @@ a.btn {
   flex-wrap: wrap;
 }
 
-.pageset-segmented {
-  display: inline-flex;
-  padding: 4px;
-  background: var(--bg-sunken);
-  border-radius: 10px;
-  border: 1.5px solid var(--border-subtle);
-  gap: 4px;
-}
 
-.pageset-seg-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-dim);
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-}
 
-.pageset-seg-btn:hover {
-  color: var(--card-fg);
-}
 
-.pageset-seg-btn.active {
-  background: var(--card-bg);
-  color: var(--card-fg);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-}
 
 .pageset-lang-label {
   min-width: 0;
@@ -1965,11 +1949,6 @@ a.btn {
   background: rgba(59, 130, 246, 0.06);
 }
 
-.pageset-card.featured {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg-sunken) 100%);
-  border: 1.5px solid var(--border-subtle);
-}
 
 .pageset-card-main {
   flex: 1;
@@ -2012,17 +1991,7 @@ a.btn {
   border-color: #3b82f6;
 }
 
-.pageset-badge.is-arasaac {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
-  border-color: rgba(16, 185, 129, 0.4);
-}
 
-.pageset-card.selected .pageset-badge.is-arasaac {
-  background: rgba(16, 185, 129, 0.25);
-  color: #34d399;
-  border-color: #10b981;
-}
 
 .pageset-footer {
   flex-shrink: 0;

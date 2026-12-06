@@ -1,20 +1,12 @@
 import { t } from '../i18n/t';
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import type { Action, Button, ImageRef } from '../model';
 import { clipboardButton, editTarget, movingButton, toast, undo, vocab } from '../state';
 import { addPage, deleteButton, newButton, saveButton, uid } from '../edit';
 import { EMOJI_GROUPS, SWATCHES, WORD_CLASS } from '../data/palette';
-import { ensureButtonImage, resolveIconForButton } from '../data/icons';
-import { getLanguageInfo } from '../i18n';
-import { settings, updateSettings } from '../settings';
+import { ensureButtonImage, resolveIconForButton, searchSymbols } from '../data/icons';
 import { putAssets } from '../store/db';
-import { cacheArasaacPictogram } from '../store/assets';
 import { ButtonPicture } from './ButtonPicture';
-
-interface ArasaacHit {
-  _id: number;
-  keywords?: Array<{ keyword: string }>;
-}
 
 export function ButtonEditorModal() {
   const target = editTarget.value;
@@ -37,11 +29,11 @@ export function ButtonEditorModal() {
       });
 
   const [draft, setDraft] = useState<Button>(initial);
-  const [picTab, setPicTab] = useState<'emoji' | 'arasaac' | 'upload'>('emoji');
-  const [arasaacQuery, setArasaacQuery] = useState(initial.label || '');
-  const [arasaacResults, setArasaacResults] = useState<ArasaacHit[]>([]);
-  const [arasaacBusy, setArasaacBusy] = useState(false);
+  const [picTab, setPicTab] = useState<'symbols' | 'emoji' | 'upload'>('symbols');
+  const [symbolQuery, setSymbolQuery] = useState('');
   const [newPageName, setNewPageName] = useState('');
+  const symbolTerm = (symbolQuery || draft.label || '').trim();
+  const symbolHits = useMemo(() => (picTab === 'symbols' && symbolTerm ? searchSymbols(symbolTerm) : []), [picTab, symbolTerm]);
 
   function close() {
     editTarget.value = null;
@@ -49,16 +41,6 @@ export function ButtonEditorModal() {
 
   function handleSave(e: Event) {
     e.preventDefault();
-    if (draft.image?.startsWith('arasaac:')) {
-      void cacheArasaacPictogram(draft.image.slice(8));
-    }
-    if (draft.variants) {
-      for (const variant of Object.values(draft.variants)) {
-        if (variant?.image?.startsWith('arasaac:')) {
-          void cacheArasaacPictogram(variant.image.slice(8));
-        }
-      }
-    }
     saveButton(page!.id, draft);
     toast(existing ? t("Button updated") : t("Button added"), 'success');
     close();
@@ -135,30 +117,6 @@ export function ButtonEditorModal() {
   const navAction = draft.actions.find(
     (a): a is Extract<Action, { type: 'navigate' }> => a.type === 'navigate',
   );
-
-  async function searchArasaac() {
-    const q = (arasaacQuery || draft.label).trim();
-    if (!q) return;
-    if (!settings.value.onlineSymbolSearch) return;
-    setArasaacBusy(true);
-    try {
-      const arasaacLang = getLanguageInfo(v?.locale).arasaac;
-      const resp = await fetch(
-        `https://api.arasaac.org/v1/pictograms/${encodeURIComponent(arasaacLang)}/search/${encodeURIComponent(q)}`,
-      );
-      if (!resp.ok) throw new Error(t("No symbols found"));
-      const data = (await resp.json()) as ArasaacHit[];
-      const hits = Array.isArray(data) ? data.slice(0, 24) : [];
-      setArasaacResults(hits);
-      for (const hit of hits.slice(0, 8)) {
-        void cacheArasaacPictogram(hit._id);
-      }
-    } catch {
-      setArasaacResults([]);
-    } finally {
-      setArasaacBusy(false);
-    }
-  }
 
   async function handleImageUpload(file: File | undefined) {
     if (!file || !v) return;
@@ -375,20 +333,17 @@ export function ButtonEditorModal() {
                 <div class="tab-strip">
                   <button
                     type="button"
+                    class={`tab-btn ${picTab === 'symbols' ? 'active' : ''}`}
+                    onClick={() => setPicTab('symbols')}
+                  >
+                    {t("Symbols")}
+                  </button>
+                  <button
+                    type="button"
                     class={`tab-btn ${picTab === 'emoji' ? 'active' : ''}`}
                     onClick={() => setPicTab('emoji')}
                   >
                     {t("Emoji")}
-                  </button>
-                  <button
-                    type="button"
-                    class={`tab-btn ${picTab === 'arasaac' ? 'active' : ''}`}
-                    onClick={() => {
-                      setPicTab('arasaac');
-                      if (!arasaacQuery && draft.label) setArasaacQuery(draft.label);
-                    }}
-                  >
-                    {t("ARASAAC Symbols")}
                   </button>
                   <button
                     type="button"
@@ -421,69 +376,35 @@ export function ButtonEditorModal() {
                   </div>
                 )}
 
-                {picTab === 'arasaac' && (
-                  <div class="arasaac-Pane">
-                    {!settings.value.onlineSymbolSearch ? (
-                      <div class="section-box">
-                        <p class="hint" style={{ margin: '0 0 8px', lineHeight: 1.5 }}>
-                          {t("Symbol search looks words up on ARASAAC (api.arasaac.org), so whatever you type gets sent there. It's off until you turn it on.")}
-                        </p>
-                        <button
-                          type="button"
-                          class="sm-btn"
-                          onClick={() => updateSettings({ onlineSymbolSearch: true })}
-                        >
-                          {t("Turn on symbol search")}
-                        </button>
+                {picTab === 'symbols' && (
+                  <div class="symbol-pane">
+                    <input
+                      type="search"
+                      value={symbolQuery}
+                      onInput={(e) => setSymbolQuery((e.target as HTMLInputElement).value)}
+                      placeholder={t("Search symbols (e.g. eat, happy)")}
+                      aria-label={t("Search symbols")}
+                    />
+                    {symbolHits.length > 0 ? (
+                      <div class="symbol-grid">
+                        {symbolHits.map((id) => (
+                          <button
+                            key={id}
+                            type="button"
+                            class={`symbol-item ${draft.image === `svg:bs-${id}` ? 'selected' : ''}`}
+                            onClick={() => setDraft({ ...draft, image: `svg:bs-${id}` })}
+                            title={id}
+                            aria-label={id}
+                          >
+                            <ButtonPicture image={`svg:bs-${id}`} alt={id} />
+                          </button>
+                        ))}
                       </div>
                     ) : (
-                    <p class="hint" style={{ margin: '0 0 6px' }}>
-                      {t("Searches go to ARASAAC.")}
-                    </p>
+                      <p class="hint" style={{ margin: '8px 0 0' }}>
+                        {symbolTerm ? t("No matching symbols. Try another word, or use an emoji or a photo.") : t("Type a word to find a picture.")}
+                      </p>
                     )}
-                    <div class="inline-row">
-                      <input
-                        type="text"
-                        value={arasaacQuery}
-                        onInput={(e) => setArasaacQuery((e.target as HTMLInputElement).value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            void searchArasaac();
-                          }
-                        }}
-                        placeholder={t("Search ARASAAC symbols (e.g. eat, happy)...")}
-                      />
-                      <button
-                        type="button"
-                        class="sm-btn"
-                        disabled={!settings.value.onlineSymbolSearch}
-                        onClick={() => void searchArasaac()}
-                      >
-                        {arasaacBusy ? '...' : t("Search")}
-                      </button>
-                    </div>
-                    <div class="arasaac-grid">
-                      {arasaacResults.map((hit) => (
-                        <button
-                          key={hit._id}
-                          type="button"
-                          class={`arasaac-item ${
-                            draft.image === `arasaac:${hit._id}` ? 'selected' : ''
-                          }`}
-                          onClick={() => {
-                            setDraft({ ...draft, image: `arasaac:${hit._id}` });
-                            void cacheArasaacPictogram(hit._id);
-                          }}
-                        >
-                          <img
-                            src={`https://static.arasaac.org/pictograms/${hit._id}/${hit._id}_300.png`}
-                            alt={hit.keywords?.[0]?.keyword ?? ''}
-                            loading="lazy"
-                          />
-                        </button>
-                      ))}
-                    </div>
                   </div>
                 )}
 

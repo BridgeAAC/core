@@ -6,23 +6,22 @@ export type LangCode = 'en' | 'es' | 'fr' | 'de' | 'pt' | 'it' | 'ar' | 'zh' | '
 export interface LanguageInfo {
   code: LangCode;
   bcp47: string;
-  arasaac: string;
   nativeName: string;
   englishName: string;
   dir: 'ltr' | 'rtl';
 }
 
 export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
-  { code: 'en', bcp47: 'en-US', arasaac: 'en', nativeName: 'English', englishName: 'English', dir: 'ltr' },
-  { code: 'es', bcp47: 'es-MX', arasaac: 'es', nativeName: 'Español', englishName: 'Spanish', dir: 'ltr' },
-  { code: 'fr', bcp47: 'fr-FR', arasaac: 'fr', nativeName: 'Français', englishName: 'French', dir: 'ltr' },
-  { code: 'de', bcp47: 'de-DE', arasaac: 'de', nativeName: 'Deutsch', englishName: 'German', dir: 'ltr' },
-  { code: 'pt', bcp47: 'pt-BR', arasaac: 'pt', nativeName: 'Português', englishName: 'Portuguese', dir: 'ltr' },
-  { code: 'it', bcp47: 'it-IT', arasaac: 'it', nativeName: 'Italiano', englishName: 'Italian', dir: 'ltr' },
-  { code: 'ar', bcp47: 'ar-SA', arasaac: 'ar', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl' },
-  { code: 'zh', bcp47: 'zh-CN', arasaac: 'zh', nativeName: '中文', englishName: 'Chinese (Mandarin)', dir: 'ltr' },
-  { code: 'hi', bcp47: 'hi-IN', arasaac: 'en', nativeName: 'हिन्दी', englishName: 'Hindi', dir: 'ltr' },
-  { code: 'tl', bcp47: 'fil-PH', arasaac: 'en', nativeName: 'Tagalog', englishName: 'Tagalog (Filipino)', dir: 'ltr' },
+  { code: 'en', bcp47: 'en-US', nativeName: 'English', englishName: 'English', dir: 'ltr' },
+  { code: 'es', bcp47: 'es-MX', nativeName: 'Español', englishName: 'Spanish', dir: 'ltr' },
+  { code: 'fr', bcp47: 'fr-FR', nativeName: 'Français', englishName: 'French', dir: 'ltr' },
+  { code: 'de', bcp47: 'de-DE', nativeName: 'Deutsch', englishName: 'German', dir: 'ltr' },
+  { code: 'pt', bcp47: 'pt-BR', nativeName: 'Português', englishName: 'Portuguese', dir: 'ltr' },
+  { code: 'it', bcp47: 'it-IT', nativeName: 'Italiano', englishName: 'Italian', dir: 'ltr' },
+  { code: 'ar', bcp47: 'ar-SA', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl' },
+  { code: 'zh', bcp47: 'zh-CN', nativeName: '中文', englishName: 'Chinese (Mandarin)', dir: 'ltr' },
+  { code: 'hi', bcp47: 'hi-IN', nativeName: 'हिन्दी', englishName: 'Hindi', dir: 'ltr' },
+  { code: 'tl', bcp47: 'fil-PH', nativeName: 'Tagalog', englishName: 'Tagalog (Filipino)', dir: 'ltr' },
 ];
 
 export function normalizeLangCode(raw?: string | null): LangCode {

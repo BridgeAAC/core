@@ -17,11 +17,13 @@ import {
   listVocabs,
   loadVocab,
   requestPersistentStorage,
+  purgeRetiredPictureCache,
   saveVocab,
   summarize,
   type VocabSummary,
 } from './store/db';
-import { playAsset, preloadArasaacForVocabulary, stopAudio } from './store/assets';
+import { playAsset, stopAudio } from './store/assets';
+import { replaceRetiredPictures } from './data/retired-pictures';
 import { backspace, deleteWord, insertText } from './engine/message';
 import {
   isSpeaking,
@@ -176,6 +178,7 @@ export async function boot(): Promise<void> {
     const pick = list.find((l) => l.id === last) ?? list[0];
     await openVocab(pick.id);
     whenIdle(() => warmupOfflineVoice(vocab.value?.locale ?? 'en'));
+    whenIdle(() => void purgeRetiredPictureCache());
   } catch (e) {
     fatalError.value = e instanceof Error ? e.message : String(e);
   } finally {
@@ -220,7 +223,6 @@ export async function openVocab(id: ID): Promise<void> {
     }
   }
   predictor.observeVocabulary(labels);
-  void preloadArasaacForVocabulary(v);
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -283,6 +285,7 @@ function clearUndo(): void {
 }
 
 export async function applySyncedVocabulary(v: Vocabulary): Promise<void> {
+  replaceRetiredPictures(v);
   if (vocab.value?.id === v.id) {
     batch(() => {
       vocab.value = v;
@@ -729,7 +732,6 @@ export async function installStarter(locale = 'en', size: PageSetSize = 60): Pro
   await putAssets(assets.map((a) => ({ ...a, vocabId: starter.id })));
   await saveVocab(starter);
   await refreshVocabList();
-  void preloadArasaacForVocabulary(starter);
   return starter.id;
 }
 

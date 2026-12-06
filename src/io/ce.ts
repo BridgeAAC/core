@@ -595,7 +595,7 @@ export async function importCe(data: Uint8Array, opts: ImportOptions = {}): Prom
     const buttonById = new Map<number, RawButtonRow>();
     const buttonByResourceId = new Map<number, RawButtonRow>();
     let missingSymbolRefs = 0;
-    let autoMappedArasaac = 0;
+    let autoMappedPictures = 0;
 
     {
       const res = db.exec(
@@ -755,7 +755,7 @@ export async function importCe(data: Uint8Array, opts: ImportOptions = {}): Prom
           directImg ??
           resolveIconForButton(baseRaw.label, baseRaw.message, baseActions);
         if (!directImg && baseImage && !baseImage.startsWith('badge:word:')) {
-          autoMappedArasaac++;
+          autoMappedPictures++;
         }
         const baseStyle = buttonStyles.get(baseRaw.styleId) ?? {};
         const baseSig = JSON.stringify({
@@ -815,7 +815,7 @@ export async function importCe(data: Uint8Array, opts: ImportOptions = {}): Prom
           directImg ??
           resolveIconForButton(directBtn.label, directBtn.message, actions);
         if (!directImg && image && !image.startsWith('badge:word:')) {
-          autoMappedArasaac++;
+          autoMappedPictures++;
         }
         const style = buttonStyles.get(directBtn.styleId) ?? {};
         const rInfo = resourceById.get(resourceId);
@@ -933,9 +933,9 @@ export async function importCe(data: Uint8Array, opts: ImportOptions = {}): Prom
     }
 
     if (missingSymbolRefs > 0) {
-      if (autoMappedArasaac > 0) {
+      if (autoMappedPictures > 0) {
         warnings.push(
-          `${missingSymbolRefs.toLocaleString()} buttons used symbols that aren't included in the file. ${autoMappedArasaac.toLocaleString()} of them were matched to built-in pictures.`,
+          `${missingSymbolRefs.toLocaleString()} buttons used symbols that aren't included in the file. ${autoMappedPictures.toLocaleString()} of them were matched to built-in pictures.`,
         );
       } else {
         warnings.push(

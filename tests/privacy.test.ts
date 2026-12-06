@@ -8,7 +8,6 @@ import {
   verifySecret,
 } from '../src/store/secure';
 import { precacheVocabularyAudio, setOnlineSpeechAllowed } from '../src/engine/speech';
-import { fetchArasaacIdOnline } from '../src/data/arasaac';
 import { DEFAULT_SETTINGS, settings, updateSettings } from '../src/settings';
 import { createBlankVocabulary } from '../src/data/starter';
 
@@ -32,7 +31,6 @@ describe('PIN hashing', () => {
 
   it('defaults online features to off', () => {
     expect(DEFAULT_SETTINGS.onlineSpeech).toBe(false);
-    expect(DEFAULT_SETTINGS.onlineSymbolSearch).toBe(false);
   });
 });
 
@@ -59,7 +57,6 @@ describe('network privacy gates', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     setOnlineSpeechAllowed(false);
-    updateSettings({ onlineSymbolSearch: false });
   });
 
   it('never calls /api/tts while online speech is off', async () => {
@@ -72,12 +69,6 @@ describe('network privacy gates', () => {
     expect(ttsCalls).toHaveLength(0);
   });
 
-  it('never queries api.arasaac.org while online symbol search is off', async () => {
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('[]'));
-    expect(settings.value.onlineSymbolSearch).toBe(false);
-    expect(await fetchArasaacIdOnline('zzqx-unmapped-word')).toBeUndefined();
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
 });
 
 describe('import and input hardening', () => {
@@ -123,7 +114,6 @@ describe('settings backup import', () => {
       pin: 'attacker',
       onboarded: false,
       onlineSpeech: true,
-      onlineSymbolSearch: true,
       rate: 1.4,
       theme: 'dark',
       fontFamily: 'comic-sans',

@@ -33,10 +33,9 @@ Any reference within the Software or documentation to third-party commercial pro
 - **AAC Backup & NovaChat®** are registered trademarks of PRC-Saltillo / Prentke Romich Company.
 - **WordPower™** is a registered trademark of Inman Innovations, Inc.
 - **SymbolStix®** is a registered trademark of n2y LLC.
-- **ARASAAC** pictograms are produced and owned by the Government of Aragon (CC BY-NC-SA 4.0).
 - **Apple®**, **iPad®**, and **iOS®** are registered trademarks of Apple Inc.
 - **BridgeAAC is an independent open-source project and is NOT affiliated with, sponsored by, authorized by, licensed by, or endorsed by PRC-Saltillo, Prentke Romich Company, Inman Innovations, Inc., n2y LLC, Tobii Dynavox, or Apple Inc.**
-- BridgeAAC does **not** distribute, bundle, copy, or sell proprietary commercial vocabularies (such as WordPower™ or commercial SymbolStix® libraries). All starter vocabularies in BridgeAAC are independently authored and rely exclusively on open-access and open-source symbol sets (such as ARASAAC).
+- BridgeAAC does **not** distribute, bundle, copy, or sell proprietary commercial vocabularies (such as WordPower™ or commercial SymbolStix® libraries). All starter vocabularies in BridgeAAC are independently authored and use BridgeAAC's own original, MIT-licensed symbols and the emoji font on your device.
 
 ### User Data Responsibility
 Users who import files into BridgeAAC are solely responsible for ensuring they possess the lawful right, license, or personal ownership to import, convert, or view their communication files.

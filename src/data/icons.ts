@@ -1,7 +1,6 @@
 import type { Action, Button, ImageRef } from '../model';
 import { VOCAB_TRANSLATIONS } from './multilingual';
-import { getArasaacIdForWord } from './arasaac';
-import { getSymbolSvg, symbolIdForWord } from './symbols';
+import { getSymbolSvg, SYMBOL_ALIASES, SYMBOLS, symbolIdForWord } from './symbols';
 
 let reverseMultilingualMap: Map<string, string> | null = null;
 function getReverseMultilingualMap(): Map<string, string> {
@@ -1233,12 +1232,7 @@ export function resolveIconForButton(
     const hit = WORD_ICON_MAP[key];
     if (hit) return hit;
     if (COLOR_SWATCH_MAP[key]) return `badge:color:${COLOR_SWATCH_MAP[key]}`;
-    const arasaacId = getArasaacIdForWord(key);
-    if (arasaacId) return `arasaac:${arasaacId}`;
   }
-
-  const directArasaac = getArasaacIdForWord(trimmed);
-  if (directArasaac) return `arasaac:${directArasaac}`;
 
   if (/^-[a-z']+$/i.test(trimmed)) {
     return `badge:gram:${trimmed}`;
@@ -1268,6 +1262,45 @@ export function resolveIconForButton(
     .map((w) => Array.from(w)[0]?.toUpperCase() ?? '')
     .join('');
   return `badge:word:${initials || Array.from(trimmed).slice(0, 2).join('').toUpperCase()}`;
+}
+
+export function searchSymbols(query: string, limit = 48): string[] {
+  const keys = candidateKeys(query);
+  if (!keys.length) return [];
+  const norm = keys[0];
+  const scored = new Map<string, number>();
+  const add = (id: string | undefined, score: number) => {
+    if (!id) return;
+    const prev = scored.get(id);
+    if (prev === undefined || score < prev) scored.set(id, score);
+  };
+  keys.forEach((k, i) => add(symbolIdForWord(k), i === 0 ? 0 : 1));
+  const terms = new Set([norm]);
+  for (const [trans, en] of getReverseMultilingualMap()) {
+    if (trans === norm) terms.add(en);
+    else if (norm.length >= 2 && trans.startsWith(norm)) add(symbolIdForWord(en), 3);
+  }
+  const rank = (word: string, term: string): number => {
+    if (word === term) return 2;
+    if (word.startsWith(term)) return 3;
+    if (term.length >= 3 && (` ${word}`.includes(` ${term}`) || word.includes(`-${term}`))) return 4;
+    if (term.length >= 3 && word.includes(term)) return 5;
+    return -1;
+  };
+  for (const term of terms) {
+    for (const id of Object.keys(SYMBOLS)) {
+      const r = rank(id, term);
+      if (r >= 0) add(id, r);
+    }
+    for (const [alias, id] of Object.entries(SYMBOL_ALIASES)) {
+      const r = rank(alias, term);
+      if (r >= 0 && Object.prototype.hasOwnProperty.call(SYMBOLS, id)) add(id, r + 1);
+    }
+  }
+  return [...scored.entries()]
+    .sort((a, b) => a[1] - b[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([id]) => id);
 }
 
 const iconCache = new Map<string, ImageRef | undefined>();
