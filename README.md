@@ -1,30 +1,55 @@
 <div align="center">
-  <img src="public/icon.svg" alt="BridgeAAC Logo" width="80" height="80" />
+  <img src="public/icon.svg" alt="BridgeAAC logo" width="80" height="80" />
   <h1>BridgeAAC</h1>
-  <p><strong>A free-forever, open-source AAC app that works offline.</strong></p>
+  <p><strong>Free, open-source communication software for people who can't rely on speech.</strong></p>
   <p>
-    Opens <code>.obf</code>, <code>.obz</code>, <code>.bridge</code>, <code>.ce</code>, <code>.c4v</code>, and <code>.wf</code> boards. No accounts, no ads, no tracking.
+    <a href="https://bridgeaac.org"><strong>Website</strong></a> &bull;
+    <a href="https://bridgeaac.org/app/"><strong>Open the app</strong></a> &bull;
+    <a href="https://github.com/BridgeAAC/core/wiki"><strong>Documentation</strong></a> &bull;
+    <a href="#project-status"><strong>Status</strong></a> &bull;
+    <a href="#governance-and-funding"><strong>Governance and funding</strong></a> &bull;
+    <a href="#developing"><strong>Developing</strong></a>
   </p>
   <p>
-    <a href="https://bridgeaac.org"><strong>bridgeaac.org</strong></a> &bull;
-    <a href="https://github.com/BridgeAAC/core/wiki"><strong>Wiki</strong></a> &bull;
-    <a href="#screenshots"><strong>Screenshots</strong></a> &bull;
-    <a href="#install"><strong>Install</strong></a> &bull;
-    <a href="#languages"><strong>Languages</strong></a> &bull;
-    <a href="#privacy-and-security"><strong>Privacy</strong></a> &bull;
-    <a href="DISTRICTS.md"><strong>For districts</strong></a> &bull;
-    <a href="#developing"><strong>Developing</strong></a> &bull;
-    <a href="https://ko-fi.com/kashcotton"><strong>Ko-fi</strong></a>
+    <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
+    <a href="https://github.com/BridgeAAC/core/actions/workflows/ci-deploy.yml"><img alt="CI" src="https://github.com/BridgeAAC/core/actions/workflows/ci-deploy.yml/badge.svg" /></a>
+    <a href="https://hosted.weblate.org/projects/bridgeaac/"><img alt="Translation status" src="https://hosted.weblate.org/widget/bridgeaac/svg-badge.svg" /></a>
   </p>
 </div>
 
 ---
 
-## Why I built this
+## Mission
 
-I'm 15. I built BridgeAAC because my 16-year-old sister uses an iPad as her AAC device to communicate. An iPad alone costs hundreds of dollars, and most AAC apps cost hundreds more on top of that.
+Augmentative and alternative communication (AAC) lets people who can't rely on speech talk by tapping pictures and words that a device speaks aloud. Autistic children and adults, and people with cerebral palsy, Down syndrome, apraxia, ALS or a brain injury, may depend on it every day.
 
-I love my sister, and I don't think a family should have to spend hundreds of dollars just so their kid can talk. BridgeAAC is free, open-source (MIT), and runs offline on whatever tablet, phone, Chromebook, or computer a family already has.
+Commercial AAC apps usually cost hundreds of dollars, on top of the device. That price keeps many families, classrooms and clinics without a tool their child or client needs.
+
+BridgeAAC exists so that cost is never the reason someone can't communicate. The app is:
+
+- **Free, with every feature.** No paywalls, subscriptions, ads or "pro" version, now or later.
+- **Private.** No accounts, analytics or tracking. Boards, messages and notes stay on the device.
+- **Offline.** Speaking, building messages and editing boards all work with no internet connection.
+- **Open.** All source code is public under the MIT License, so anyone can inspect, audit, improve or host it.
+- **Runs on what people already own.** iPad, iPhone, Android, Chromebook, Windows, Mac, Linux, or any modern web browser.
+
+### Why it was started
+
+BridgeAAC was started by Kash Cotton, a 15-year-old developer in California, whose older sister uses an iPad to communicate. Seeing what families pay for AAC software led to building a version that anyone can use for free.
+
+---
+
+## Project status
+
+| Platform | Status |
+| :--- | :--- |
+| Web app | **Available** at [bridgeaac.org/app](https://bridgeaac.org/app/). Installable on any device and works offline. |
+| iPad and iPhone | **Beta** through TestFlight while the App Store version is in review. Join at [bridgeaac.org/try](https://bridgeaac.org/try). |
+| Android | **Closed beta** on Google Play. Join at [bridgeaac.org/try](https://bridgeaac.org/try). |
+| Windows, macOS and Linux | **Beta** installers on [GitHub Releases](https://github.com/BridgeAAC/core/releases). |
+| Interface languages | **10** built in (English, Spanish, French, German, Portuguese, Italian, Arabic, Chinese, Hindi, Tagalog), with more added by volunteers on [Weblate](https://hosted.weblate.org/projects/bridgeaac/). |
+
+Changes in each version are listed in **[CHANGELOG.md](CHANGELOG.md)**.
 
 ---
 
@@ -54,34 +79,37 @@ I love my sister, and I don't think a family should have to spend hundreds of do
 
 ---
 
-## What's in it
+## Features
 
-### Vocabulary design
-**BridgeWords**, the built-in vocabulary, puts core words on the home page, groups them by part of speech, and colors them with the modified Fitzgerald Key. It has word endings for grammar, a keyboard with prediction, and a **Find a Word** guide that highlights each button step by step for modeling. BridgeWords is new and hasn't been studied in published research. If a communicator already does well with an established language system, keep it; BridgeAAC can open backups from some of those apps. How it's designed, and what it is and isn't, is explained in **[Vocabulary Design and Clinical Foundations](https://github.com/BridgeAAC/core/wiki/Vocabulary-Design-and-Clinical-Foundations)**.
+### Vocabulary
+**BridgeWords**, the built-in vocabulary, puts high-frequency core words on the home page, groups them by part of speech and colors them with the modified Fitzgerald Key. It comes in 42, 60, 84 and 108 buttons per page, and includes word endings for grammar, a keyboard with offline word prediction, and a **Find a Word** guide that highlights each step for modeling.
 
-### Boards, symbols, and importing old files
-- Comes with **BridgeWords** starter boards in 42, 60, 84, and 108 button sizes, plus an **ARASAAC Core 50** board.
-- Includes **770+ original built-in symbols** so boards work out of the box without Wi-Fi. You can also upload your own photos or turn on optional ARASAAC symbol search (opt-in; sends search words to `api.arasaac.org`).
-- Imports and exports `.ce`, `.c4v`, and `.wf` backups directly on your device using WebAssembly (`sql.js` and `fflate`), keeping grid positions, multi-cell spans, colors, borders, custom images, folder navigation, and grammar word endings (`-s`, `-ing`, `-ed`, `-er`, `-est`).
-- Full Open Board Format (`.obf` and `.obz`) import and export, plus `.bridge` backups.
+BridgeWords is new and hasn't been studied in published research. Communicators who already do well with an established language system should keep it; BridgeAAC can open backups from several of those apps. The design and its limits are explained in **[Vocabulary Design and Clinical Foundations](https://github.com/BridgeAAC/core/wiki/Vocabulary-Design-and-Clinical-Foundations)**.
 
-### Offline speech
-Speech works without internet, and by default nothing you type or tap leaves the device. Optional *Online Natural* voices are off until you turn them on (they send spoken text to Google's text-to-speech service — see [Privacy & Security](https://github.com/BridgeAAC/core/wiki/Privacy-HIPAA-and-Security)).
-- **Built-in synth (`meSpeak`)** works immediately with zero downloads.
-- **Downloadable neural voices (Piper)** run on your device once downloaded, in English (US and UK), Spanish (Mexico and Spain), French, German, Portuguese, Italian, Arabic and Chinese. They download from BridgeAAC's own voice server, `voices.bridgeaac.org`, with Hugging Face as a backup, and every file is checked against a fixed checksum.
-- **Personal-use voices:** a few voices (amy, hfc female, hfc male, riccardo, kareem and huayan) have non-commercial or unclear licenses. They're free for personal use and turn off automatically on tablets managed by a school district.
-- **One-click board audio cache** pre-saves spoken clips for every button on your board so taps speak right away.
-- **System voices** (like Apple's Enhanced/Premium voices on iPad) work too, with automatic fallback if a system voice goes silent.
+### Pictures
+- **1,200+ original symbols**, drawn for BridgeAAC and released under the MIT License, so boards work without an internet connection and can be printed and shared freely.
+- Offline symbol search in the button editor, emoji, and your own photos.
+- No third-party symbol libraries with restrictive licenses are included.
 
-### Editing and finding words
-- Tap **Edit** to change any button's label, spoken message, color, picture, action, or grammar variants, with 60-step undo/redo.
-- **Find Word** shows the exact folder path from Home to any word in your vocabulary.
-- Optional **PIN lock** for Edit Mode, Vocabularies, and Settings so nobody accidentally changes their board. The PIN is stored as a salted PBKDF2 hash, and wrong guesses lock it for longer each time, even after a restart. It's an access lock, not encryption.
+### Speech
+- **Natural neural voices (Piper)** that run on the device after a one-time download, in English (US and UK), Spanish, French, German, Portuguese, Italian, Arabic and Chinese. Voices download from BridgeAAC's own server and are checked against fixed checksums.
+- A **built-in voice** that works immediately with no download, and support for the device's own system voices.
+- An **audio cache** that prepares every button on a board in advance so taps speak instantly.
+- Optional online voices, off by default, sent through BridgeAAC's relay so Google never sees the user's IP address.
 
-### Access, themes, and extra tools
-- **Themes:** Light, Dark, High Contrast, and **Calm** (warmer, muted colors for sensory comfort).
-- **Motor access:** Hold duration (`0–1200 ms`), ignore repeat / debounce (`0–2000 ms`), activate on release, pointer dwell (`0–2500 ms` with a progress ring for eye-gaze or head tracking), and 1-switch / 2-switch scanning (row-column, column-row, or linear).
-- **Daily tools:** A visual daily planner with spoken steps and star rewards, a quick-phrase soundboard, mood check-ins with coping phrases, sentence-builder and emotion-match games, an **About Me** communication passport (allergies, triggers, calming strategies, emergency contacts), and **Caregiver Notes** (encrypted on-device with AES-256-GCM when you set a passcode; `.txt` exports are plaintext).
+### Access
+- **Motor access:** hold time, repeat filtering, activate on release, dwell selection for eye-gaze and head tracking, and 1-switch or 2-switch scanning.
+- **Themes:** light, dark, high contrast and a low-glare **Calm** theme for sensory comfort, plus a dyslexia-friendly font.
+- **PIN lock** so boards and settings aren't changed by accident.
+
+### Tools for families, teachers and therapists
+- Visual daily planner with spoken steps and star rewards, quick-phrase soundboard, mood check-ins with coping phrases, and sentence-building and emotion games.
+- **About Me** communication passport (allergies, triggers, calming strategies, emergency contacts).
+- **Caregiver Notes**, encrypted on the device with AES-256-GCM when a passcode is set.
+
+### Bringing existing boards
+- Full **Open Board Format** (`.obf`, `.obz`) import and export.
+- Imports `.ce`, `.c4v` and `.wf` backups on the device, keeping layout, colors, pictures, folders and word endings, so families don't have to rebuild a board by hand.
 
 ---
 
@@ -113,11 +141,11 @@ BridgeAAC has 10 starter vocabularies (11 pages each: Home, Questions, Social, P
 BridgeAAC is built for kids, so it collects as little as possible:
 
 - **No accounts, ads, analytics or tracking.** Boards, settings, notes and recordings stay on the device in local storage.
-- **Works offline, and stays offline.** After the first load, tapping, building messages and speaking make no network requests. The only connections are app updates, ARASAAC pictures on boards that use them (downloaded once), and features you choose: voice downloads, online voices, ARASAAC search and joining a school district.
+- **Works offline, and stays offline.** After the first load, tapping, building messages and speaking make no network requests. The only connections are app updates and features you choose: voice downloads, online voices and joining a school district.
 - **Every connection is listed and tested.** **[docs/network.md](docs/network.md)** lists every address the app can contact, when, and what it sends, and an automated test fails if the code ever contacts an address that isn't on that list. Online voices always go through BridgeAAC's relay, so Google never sees your IP address. You can check it yourself: load the app, turn on airplane mode, and keep using it.
 - **Encryption:** caregiver notes and encrypted backups use AES-256-GCM with keys from PBKDF2-SHA256 (600,000 rounds). PIN checks take the same time whether they're right or wrong.
 - **Locked-down app:** the website and desktop app use a strict Content Security Policy. Desktop windows are sandboxed, and the online voice relay only answers BridgeAAC itself.
-- **Checked code:** every change runs type checks, 160+ tests and CodeQL security scanning, and Dependabot keeps dependencies up to date.
+- **Checked code:** every change runs type checks, 180+ automated tests and CodeQL security scanning, and Dependabot keeps dependencies up to date.
 
 Found a security problem? Please follow **[SECURITY.md](SECURITY.md)** instead of opening a public issue.
 
@@ -125,25 +153,40 @@ Found a security problem? Please follow **[SECURITY.md](SECURITY.md)** instead o
 
 ## Install
 
-### iPad & iPhone
-The App Store version is in the works. In the meantime, you can install it right now for free:
-1. Open **[bridgeaac.org/app](https://bridgeaac.org/app/)** in **Safari**.
-2. Tap **Share** and choose **Add to Home Screen**.
-3. Open **BridgeAAC** from your Home Screen — it runs full-screen and works offline.
-4. *(Optional)* Tap **Install** in the top bar and hit **Save Voices Offline** to cache audio for your board, or turn on **Guided Access** in iPadOS Settings to keep the screen locked to BridgeAAC.
+The fastest way to start is the web app: open **[bridgeaac.org/app](https://bridgeaac.org/app/)** and use it right away, or add it to the home screen to run full-screen and offline.
 
-### Android
-- **Chrome:** Open **[bridgeaac.org/app](https://bridgeaac.org/app/)** in Chrome and tap **Install app** from the menu.
-- **APK:** Grab `BridgeAAC-android.apk` from [GitHub Releases](https://github.com/BridgeAAC/core/releases), or build it yourself with `npm run android:init && npm run android:build`.
+- **iPad and iPhone:** join the TestFlight beta at [bridgeaac.org/try](https://bridgeaac.org/try), or open [bridgeaac.org/app](https://bridgeaac.org/app/) in Safari and choose **Share → Add to Home Screen**.
+- **Android:** join the Google Play beta at [bridgeaac.org/try](https://bridgeaac.org/try), or open [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome and choose **Install app**.
+- **Windows, macOS and Linux:** download the installer from [GitHub Releases](https://github.com/BridgeAAC/core/releases).
 
-### Windows, macOS & Linux
-Download the installer for your OS (`.exe`, `.dmg`, `.AppImage`, or `.deb`) from [GitHub Releases](https://github.com/BridgeAAC/core/releases), or build locally:
+Step-by-step guides, including setting up a dedicated communication tablet, are in the **[documentation](https://github.com/BridgeAAC/core/wiki)**.
 
-```bash
-npm run desktop:build:win
-npm run desktop:build:mac
-npm run desktop:build:linux
-```
+---
+
+## Governance and funding
+
+### Who runs BridgeAAC
+BridgeAAC is built and maintained by **Kash Cotton** and operated by **Darcy Cotton**, Kash's parent, as individuals in California. Darcy Cotton holds the BridgeAAC name and logo (see [TRADEMARKS.md](TRADEMARKS.md)) and is responsible for the project's legal agreements, including the [Terms of Use](https://bridgeaac.org/terms) and [Privacy Policy](https://bridgeaac.org/privacy).
+
+Development happens in public. Every change runs through automated tests and security scanning before it is deployed. Outside contributions, translations and bug reports are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+### Commitments
+- The app stays **free and fully featured** for everyone. Nothing will be removed from the free app to be sold.
+- The app's code stays **open source** under the MIT License.
+- The app collects **no personal data**, and every network connection it can make is published in [docs/network.md](docs/network.md) and enforced by a test.
+- Third-party material is used only under licenses that allow it, and is credited in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### How money is used
+BridgeAAC has no investors and no revenue from the app. Donations go toward the costs of keeping it free and available:
+
+- Apple Developer Program and Google Play developer accounts, required to publish in the app stores
+- Hardware for building and testing on Apple and Android devices
+- Hosting for the website and the natural-voice download server, and the domain
+
+You can support the project at **[ko-fi.com/kashcotton](https://ko-fi.com/kashcotton)**.
+
+### School districts
+A separate service, **BridgeAAC Cloud**, is in development to help school districts manage boards across many student tablets from a web dashboard. It is a distinct product, not part of this repository, and it doesn't change the free app: families, teachers and therapists keep every feature at no cost. Details are in **[DISTRICTS.md](DISTRICTS.md)** and at [bridgeaac.org/districts](https://bridgeaac.org/districts).
 
 ---
 
@@ -195,40 +238,18 @@ Pull requests are welcome, including ones made with AI tools. Please read **[CON
 
 ---
 
-## Free forever
+## Contact
 
-The BridgeAAC app is free forever: every feature, on every device, with no paywalls, ads, subscriptions or "pro" version. It stays open source under the MIT License.
-
-## For school districts
-
-I'm also working on **BridgeAAC Cloud**, a separate service that helps school districts manage boards across many tablets. SLPs and teachers edit boards from a web dashboard, and the changes reach students' tablets. It's still in development, and it will be a paid, closed-source product for districts.
-
-That doesn't change the app. Families, teachers and therapists keep the full app for free, and nothing is ever taken out of the free app to sell to districts.
-
-Everything about it (what it does, privacy, security, licensing and devices) is on **[DISTRICTS.md](DISTRICTS.md)** and at **[bridgeaac.org/districts](https://bridgeaac.org/districts)**. If your district is interested, or you have any questions, email me directly at **[hello@kashcotton.com](mailto:hello@kashcotton.com)**.
+- **Help and bug reports:** [support@bridgeaac.org](mailto:support@bridgeaac.org), or [open an issue](https://github.com/BridgeAAC/core/issues). Problems that stop someone from communicating are treated as the top priority.
+- **Security issues:** follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+- **Schools, clinics, partners and press:** [hello@kashcotton.com](mailto:hello@kashcotton.com)
 
 ---
 
-## Support the project
+## License and legal
 
-BridgeAAC is in the works to be published on the Apple App Store and Google Play. To make that happen, I bought a MacBook and paid for both the Apple Developer Program and Google Play developer accounts — and things are getting expensive.
-
-BridgeAAC will always be free, with no paywalls or ads. If it's helped your family and you're able to chip in toward the hardware and developer fees, it really helps: **[ko-fi.com/kashcotton](https://ko-fi.com/kashcotton)**.
-
----
-
-## Need help?
-
-If you're a parent, caregiver, teacher, or SLP and something is broken or getting in the way of someone communicating, email **[support@bridgeaac.org](mailto:support@bridgeaac.org)** or open an issue. You can also reach me personally at **[hello@kashcotton.com](mailto:hello@kashcotton.com)**. I take bugs that affect actual communicators seriously and try to fix them fast.
-
----
-
-## Disclaimer & License
-
-- **Not a medical device:** BridgeAAC is open-source software, not an FDA-approved medical device, and not a substitute for professional medical or speech-language pathology advice.
-- **No 911 / emergency calling:** BridgeAAC cannot dial emergency services. Always keep a regular phone available.
-- **Trademarks:** WordPower™ is a trademark of Inman Innovations, Inc. SymbolStix® is a trademark of n2y LLC. File extensions like `.ce`, `.c4v`, `.wf`, and `.obf` are only mentioned for importing user-owned backups. BridgeAAC is an independent project and is not affiliated with PRC-Saltillo, Inman Innovations, n2y, or Apple.
-- **Warranty:** Provided as-is under the **[MIT License](LICENSE)** with no warranty. See **[DISCLAIMER.md](DISCLAIMER.md)** for full details.
-- **Pictures and voices:** The pictographic symbols used are the property of the Government of Aragón and have been created by Sergio Palao for ARASAAC (https://arasaac.org), that distribute them under Creative Commons License BY-NC-SA. Voices and libraries are credited in **[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)**.
-- **Name and logo:** BridgeAAC™ and its logo are trademarks. The MIT License covers the code, not the name; see **[TRADEMARKS.md](TRADEMARKS.md)**.
-- **Terms and privacy:** **[Terms of Use](https://bridgeaac.org/terms)** and **[Privacy Policy](https://bridgeaac.org/privacy)**. Contributions follow **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+- **License:** the code and built-in symbols are released under the **[MIT License](LICENSE)**, provided as-is with no warranty. Voices and libraries are credited in **[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)**.
+- **Not a medical device:** BridgeAAC is communication software. It isn't FDA-cleared and doesn't replace a speech-language pathologist. See **[DISCLAIMER.md](DISCLAIMER.md)**.
+- **No emergency calling:** BridgeAAC can't contact 911 or other emergency services. Make sure the person using it always has another way to get help.
+- **Trademarks:** BridgeAAC™ and its logo are trademarks of Darcy Cotton; the MIT License covers the code, not the name (see **[TRADEMARKS.md](TRADEMARKS.md)**). WordPower™ is a trademark of Inman Innovations, Inc. and SymbolStix® is a trademark of n2y LLC. File formats are named only to describe compatibility with backups people already own. BridgeAAC isn't affiliated with PRC-Saltillo, Inman Innovations, n2y, Tobii Dynavox, Apple or Google.
+- **Terms and privacy:** [Terms of Use](https://bridgeaac.org/terms) · [Privacy Policy](https://bridgeaac.org/privacy)
