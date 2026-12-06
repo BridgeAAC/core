@@ -59,7 +59,7 @@ describe('network inventory', () => {
   it('never sends online speech from the device straight to Google', () => {
     const offenders = codeFiles
       .filter((f) => f.includes('/src/'))
-      .filter((f) => readFileSync(f, 'utf8').includes('translate.googleapis.com'));
+      .filter((f) => /\btranslate\.googleapis\.com\b/.test(readFileSync(f, 'utf8')));
     expect(offenders).toEqual([]);
   });
 
