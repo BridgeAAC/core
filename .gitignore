@@ -24,5 +24,10 @@ social/youtube/*.mp4
 social/youtube/*.webm
 social/youtube/stems/
 social/youtube/preview/
+social/youtube/audio/
+social/facebook/
+social/instagram/
+docs/images/instagram/
+press-kit/
 
 Sources/BridgeAAC/Resources/WebBundle/piper-engine/
