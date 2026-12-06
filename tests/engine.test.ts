@@ -31,7 +31,8 @@ import { firstFreeCell, newButton, occupancy, saveButton, searchButtons } from '
 import { vocab as vocabSignal } from '../src/state';
 import { replaceRetiredPictures, isRetiredPicture } from '../src/data/retired-pictures';
 import { searchSymbols, symbolSearchTerms } from '../src/data/icons';
-import { isMulberrySymbol, mulberryForWord, mulberryUrl, searchMulberry } from '../src/data/mulberry';
+import { isMulberrySymbol, mulberryForWord, mulberryUrl } from '../src/data/mulberry';
+import { searchMulberry } from '../src/data/mulberry-search';
 import { resolveImageSync } from '../src/store/assets';
 
 describe('message engine', () => {
@@ -603,8 +604,8 @@ describe('starter vocabulary & edit operations', () => {
     expect(resolveIconForButton('水')).toBe(resolveIconForButton('water'));
   });
 
-  it('generates the BridgeWords page sets with only built-in pictures', () => {
-    expect(PAGE_SETS.map((p) => p.size)).toEqual([42, 60, 84, 108]);
+  it('generates every page set with only built-in pictures', () => {
+    expect(PAGE_SETS.map((p) => p.size)).toEqual([42, 50, 60, 84, 108]);
     for (const info of PAGE_SETS) {
       const { vocab } = createStarterVocabulary('en', info.size);
       expect(vocab.name).toBe(info.name);
@@ -660,6 +661,40 @@ describe('starter vocabulary & edit operations', () => {
     expect(mulberryForWord('swing')).toBeDefined();
     expect(mulberryUrl('swing_,_to')).toMatch(/mulberry\/swing_%2C_to\.svg$/);
     expect(resolveImageSync('mulberry:acorn')).toEqual({ kind: 'src', url: mulberryUrl('acorn') });
+  });
+
+  it('gives an old ARASAAC Core 50 board the Core 50 Mulberry pictures, unless a button was renamed', () => {
+    const { vocab } = createStarterVocabulary('en', 50);
+    const home = vocab.pages.find((p) => p.id === 'home')!;
+    const want = home.buttons.find((b) => b.label === 'want')!;
+    const renamed = home.buttons.find((b) => b.label === 'like')!;
+    want.image = 'arasaac:5441';
+    renamed.image = 'arasaac:2418';
+    renamed.label = 'water';
+    vocab.name = 'ARASAAC Core 50';
+    expect(replaceRetiredPictures(vocab)).toBe(true);
+    expect(want.image).toBe('mulberry:want_,_to');
+    expect(renamed.image).not.toBe('mulberry:favourite');
+    expect(isRetiredPicture(renamed.image)).toBe(false);
+    expect(vocab.name).toBe('Core 50');
+  });
+
+  it('builds Core 50 with a Mulberry symbol on every button, in every language', () => {
+    expect(PAGE_SETS.map((p) => p.size)).toContain(50);
+    for (const lang of SUPPORTED_LANGUAGES) {
+      const { vocab } = createStarterVocabulary(lang.code, 50);
+      const home = vocab.pages.find((p) => p.id === vocab.homePageId)!;
+      expect(home.rows * home.cols).toBe(50);
+      expect(home.buttons.length).toBe(50);
+      for (const page of vocab.pages) {
+        for (const btn of page.buttons) {
+          expect(btn.image?.startsWith('mulberry:'), `${lang.code} ${page.id} ${btn.label}`).toBe(true);
+          expect(isMulberrySymbol(btn.image!.slice('mulberry:'.length)), btn.image).toBe(true);
+        }
+      }
+    }
+    expect(createStarterVocabulary('en', 50).vocab.name).toBe('Core 50');
+    expect(createStarterVocabulary('es', 50).vocab.name).toBe('Núcleo 50');
   });
 
   it('searches Mulberry Symbols by English and French names, without letters or rated symbols', () => {

@@ -2,6 +2,7 @@ import type { Action, AssetBlob, Button, Page, Vocabulary } from '../model';
 import { WORD_CLASS } from './palette';
 import { resolveIconForButton } from './icons';
 import { symbolIdForWord } from './symbols';
+import { mulberryForWord } from './mulberry';
 import { normalizeLangCode } from '../i18n';
 import { translateVocabularyToLocale } from './multilingual';
 import { randomToken } from '../store/secure';
@@ -69,7 +70,208 @@ function folder(label: string, emoji: string, go: string): Item {
   return { l: label, e: emoji, k: 'folder', go };
 }
 
-export type PageSetSize = 42 | 60 | 84 | 108;
+function mul(label: string, name: string, kind: Kind): Item {
+  return { l: label, img: `mulberry:${name}`, k: kind };
+}
+
+function mulFolder(label: string, name: string, go: string): Item {
+  return { l: label, img: `mulberry:${name}`, k: 'folder', go };
+}
+
+const MULBERRY_OVERRIDES: Record<string, string> = {
+  "how much": "money",
+  "what time": "clock",
+  "what is that": "what",
+  "where is": "where",
+  "can i": "ask_,_to",
+  "can you": "ask_,_to",
+  "do you": "ask_,_to",
+  "is it": "ask_,_to",
+  "will you": "ask_,_to",
+  "are you": "ask_,_to",
+  "hi": "hello",
+  "bye": "hello",
+  "good morning": "morning",
+  "good night": "night",
+  "how are you": "how",
+  "okay": "good",
+  "yes": "correct",
+  "no": "mistake_no_wrong",
+  "i don't know": "confused_man",
+  "your turn": "point_,_to",
+  "nice to meet you": "shake_hands_,_to",
+  "i'm fine": "happy_man",
+  "i love you": "heart",
+  "congratulations": "clap_hands_,_to",
+  "i agree": "nod_,_to",
+  "mom": "mum_parent",
+  "dad": "dad_parent",
+  "grandma": "grandmother",
+  "grandpa": "grandfather",
+  "friend": "hold_hands_,_to",
+  "teacher": "teacher_1a",
+  "doctor": "doctor_1a",
+  "nurse": "nurse_1a",
+  "helper": "care_assistant_1a",
+  "boy": "son",
+  "girl": "daughter",
+  "man": "serene_man",
+  "woman": "serene_lady",
+  "everybody": "group_work",
+  "aunt": "aunt_maternal",
+  "uncle": "uncle_maternal",
+  "cousin": "family",
+  "neighbor": "house",
+  "therapist": "speech_language_therapist_1a",
+  "driver": "taxi_driver_1a",
+  "juice": "orange_juice",
+  "soda": "orange_fizzy_drink",
+  "smoothie": "milkshake",
+  "snack": "crisps",
+  "breakfast": "breakfast_1",
+  "lunch": "lunch_1",
+  "burger": "cheese_burger",
+  "fries": "chips",
+  "cookie": "biscuit_chocolate_chip",
+  "candy": "sweet",
+  "cup": "cup_non_spill",
+  "napkin": "tissues",
+  "all done": "finish",
+  "happy": "happy_lady",
+  "sad": "sad_lady",
+  "angry": "angry_man",
+  "scared": "afraid_lady",
+  "tired": "yawn_,_to",
+  "sick": "vomit_,_to",
+  "hurt": "cut",
+  "excited": "excited_man",
+  "worried": "worried_lady",
+  "proud": "medal",
+  "silly": "funny_laugh",
+  "calm": "serene_lady",
+  "frustrated": "angry_lady",
+  "confused": "confused_lady",
+  "upset": "sad_man",
+  "love": "heart",
+  "cold": "winter",
+  "sleepy": "sleep_female_,_to",
+  "need bathroom": "need_toilet",
+  "need medicine": "medicine",
+  "need a break": "take_a_work_break_,_to",
+  "need help": "help_,_to",
+  "home": "house",
+  "bathroom": "toilet",
+  "bedroom": "single_bed",
+  "kitchen": "cooker",
+  "living room": "arm_chair",
+  "playground": "swing",
+  "restaurant": "cafe",
+  "hospital": "ambulance",
+  "library": "bookcase",
+  "doctor's office": "doctor_1a",
+  "pool": "swim_,_to",
+  "zoo": "elephant",
+  "movies": "childrens_tv",
+  "friend's house": "house",
+  "bed": "single_bed",
+  "later": "future",
+  "soon": "wait_,_to",
+  "evening": "dinner_time",
+  "always": "every",
+  "hour": "one_hour",
+  "what time is it?": "clock",
+  "today's date": "date",
+  "monday": "calendar",
+  "tuesday": "calendar",
+  "wednesday": "calendar",
+  "thursday": "calendar",
+  "friday": "calendar",
+  "saturday": "calendar",
+  "sunday": "calendar",
+  "0": "Zero",
+  "1": "one",
+  "2": "two",
+  "3": "three",
+  "4": "four",
+  "5": "five",
+  "6": "six",
+  "7": "seven",
+  "8": "eight",
+  "9": "nine",
+  "10": "ten",
+  "11": "eleven",
+  "12": "twelve",
+  "13": "thirteen",
+  "14": "fourteen",
+  "15": "fifteen",
+  "16": "sixteen",
+  "17": "seventeen",
+  "18": "eighteen",
+  "19": "nineteen",
+  "20": "twenty",
+  "30": "thirty",
+  "40": "forty",
+  "50": "fifty",
+  "60": "sixty",
+  "70": "seventy",
+  "80": "eighty",
+  "90": "ninety",
+  "100": "hundred",
+  "colors": "colour",
+  "gray": "grey_light",
+  "gold": "gold_bar",
+  "i need help": "help_,_to",
+  "i need a break": "take_a_work_break_,_to",
+  "i'm hungry": "hungry",
+  "i'm thirsty": "thirsty",
+  "i don't feel well": "sneeze_cold",
+  "i'm in pain": "headache",
+  "emergency": "ambulance",
+  "please wait": "wait_,_to",
+  "say it again": "talk_1_,_to",
+  "slow down": "tortoise",
+  "i don't understand": "confused_man",
+  "my device": "communication_device",
+  "my name is…": "personal_passport",
+  "i'm done": "finish",
+  "yes please": "correct",
+  "no thank you": "mistake_no_wrong",
+  "look at me": "look_,_to",
+  "come here": "come_,_to",
+  "turn it up": "loud",
+  "turn it down": "quiet",
+  "good job": "star",
+  "please": "desiring_lady",
+  "thank you": "smile_,_to",
+  "you're welcome": "smile_,_to",
+  "sorry": "sad_man",
+  "excuse me": "show_me_,_to",
+  "maybe": "which",
+  "my turn": "I",
+  "bored": "yawn_,_to",
+  "lonely": "sad_lady",
+  "dizzy": "spin_,_to",
+  "never": "mistake_no_wrong",
+  "again": "return_,_to",
+};
+
+function mulberryFor(label: string): string | undefined {
+  const key = label.trim().toLowerCase();
+  return MULBERRY_OVERRIDES[key] ?? mulberryForWord(key);
+}
+
+function toMulberryPage(page: Page): Page {
+  return {
+    ...page,
+    buttons: page.buttons.map((b) => {
+      if (b.image?.startsWith('mulberry:')) return b;
+      const name = mulberryFor(b.label);
+      return { ...b, image: name ? `mulberry:${name}` : undefined };
+    }),
+  };
+}
+
+export type PageSetSize = 42 | 50 | 60 | 84 | 108;
 
 export interface PageSetInfo {
   size: PageSetSize;
@@ -78,6 +280,7 @@ export interface PageSetInfo {
   rows: number;
   cols: number;
   description: string;
+  badge?: string;
 }
 
 export const PAGE_SETS: PageSetInfo[] = [
@@ -88,6 +291,15 @@ export const PAGE_SETS: PageSetInfo[] = [
     rows: 6,
     cols: 7,
     description: 'Bigger buttons and fewer choices. A good place to start.',
+  },
+  {
+    size: 50,
+    name: 'Core 50',
+    grid: '5×10',
+    rows: 5,
+    cols: 10,
+    description: 'Every button uses a Mulberry Symbol, color-coded by word type.',
+    badge: 'Mulberry',
   },
   {
     size: 60,
@@ -115,7 +327,10 @@ export const PAGE_SETS: PageSetInfo[] = [
   },
 ];
 
-export function starterName(size: PageSetSize, _locale = 'en'): string {
+const CORE_WORD: Partial<Record<string, string>> = { es: 'Núcleo', fr: 'Base', de: 'Kern', pt: 'Núcleo', it: 'Base', ar: 'الأساسية', zh: '核心', hi: 'मूल' };
+
+export function starterName(size: PageSetSize, locale = 'en'): string {
+  if (size === 50) return `${CORE_WORD[normalizeLangCode(locale)] ?? 'Core'} 50`;
   return `BridgeWords ${size}`;
 }
 
@@ -127,7 +342,31 @@ export function createStarterVocabulary(
 
   let home: Page;
 
-  if (size === 42) {
+  if (size === 50) {
+    home = grid(
+      'home',
+      'Home',
+      10,
+      'misc',
+      [
+        mul('I', 'I', 'pronoun'), mul('you', 'point_,_to', 'pronoun'), mul('he', 'serene_man', 'pronoun'), mul('she', 'serene_lady', 'pronoun'), mul('it', 'old_object', 'pronoun'), mul('we', 'group_work', 'pronoun'), mul('they', 'family', 'pronoun'), mul('who', 'who', 'question'), mul('what', 'what', 'question'), mul('where', 'where', 'question'),
+        mul('want', 'want_,_to', 'verb'), mul('go', 'go_,_to', 'verb'), mul('like', 'favourite', 'verb'), mul('have', 'hold_,_to', 'verb'), mul('see', 'eyes', 'verb'), mul('help', 'help_,_to', 'verb'), mul('stop', 'traffic_lights', 'negation'), mul('eat', 'eat_,_to', 'verb'), mul('play', 'play_,_to', 'verb'), mul('need', 'reach_for_,_to', 'verb'),
+        mul('make', 'make_,_to', 'verb'), mul('do', 'work_2_,_to', 'verb'), mul('look', 'look_,_to', 'verb'), mul('come', 'come_,_to', 'verb'), mul('open', 'open_,_to', 'verb'), mul('close', 'close_,_to', 'verb'), mul('put', 'put_,_to', 'verb'), mul('give', 'give_,_to', 'verb'), mul('turn', 'turn_,_to', 'verb'), mul('say', 'talk_1_,_to', 'verb'),
+        mul('more', 'more', 'descriptor'), mul('finished', 'finish', 'descriptor'), mul('good', 'good', 'descriptor'), mul('bad', 'bad', 'descriptor'), mul('big', 'large', 'descriptor'), mul('little', 'little', 'descriptor'), mul('in', 'in', 'preposition'), mul('on', 'on', 'preposition'), mul('yes', 'correct', 'social'), mul('no', 'mistake_no_wrong', 'negation'),
+        mulFolder('Questions', 'ask_,_to', 'questions'),
+        mulFolder('Social', 'hello', 'social'),
+        mulFolder('People', 'family_2', 'people'),
+        mulFolder('Food', 'food', 'food'),
+        mulFolder('Feelings', 'happy_lady', 'feelings'),
+        mulFolder('Places', 'signpost', 'places'),
+        mulFolder('Time', 'clock', 'time'),
+        mulFolder('Numbers', 'count_,_to', 'numbers'),
+        mulFolder('Quick Chat', 'communication_book', 'quick'),
+        { l: 'Keyboard', img: 'mulberry:computer_keyboard', k: 'control', a: [{ type: 'keyboard' }] },
+      ],
+      { rows: 5 },
+    );
+  } else if (size === 42) {
     home = grid(
       'home',
       'Home',
@@ -357,7 +596,9 @@ export function createStarterVocabulary(
     locale: 'en',
     source: { kind: 'builtin', importedAt: now },
     homePageId: 'home',
-    pages: [home, questions, social, people, food, feelings, places, time, numbers, colors, quick],
+    pages: size === 50
+      ? [home, questions, social, people, food, feelings, places, time, numbers, colors, quick].map(toMulberryPage)
+      : [home, questions, social, people, food, feelings, places, time, numbers, colors, quick],
     createdAt: now,
     updatedAt: now,
     schema: 1,

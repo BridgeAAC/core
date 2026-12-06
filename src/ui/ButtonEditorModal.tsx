@@ -5,7 +5,8 @@ import { clipboardButton, editTarget, movingButton, toast, undo, vocab } from '.
 import { addPage, deleteButton, newButton, saveButton, uid } from '../edit';
 import { EMOJI_GROUPS, SWATCHES, WORD_CLASS } from '../data/palette';
 import { ensureButtonImage, resolveIconForButton, searchSymbols, symbolSearchTerms } from '../data/icons';
-import { mulberryLabel, mulberryUrl, searchMulberry } from '../data/mulberry';
+import { mulberryLabel, mulberryUrl } from '../data/mulberry';
+import { searchMulberry } from '../data/mulberry-search';
 import { putAssets } from '../store/db';
 import { ButtonPicture } from './ButtonPicture';
 

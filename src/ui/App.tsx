@@ -32,7 +32,6 @@ import { getLanguageInfo, isBuiltInLanguage, resolveActiveLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Board } from './Board';
 import { KeyboardModal } from './KeyboardModal';
-import { InstallModal } from './InstallModal';
 import { lazyView, preloadViews } from './lazy';
 
 const ButtonEditorModal = lazyView(() => import('./ButtonEditorModal').then((m) => m.ButtonEditorModal));
@@ -43,6 +42,7 @@ const SettingsModal = lazyView(() => import('./SettingsModal').then((m) => m.Set
 const MessagesModal = lazyView(() => import('./MessagesModal').then((m) => m.MessagesModal));
 const RestoreModal = lazyView(() => import('./RestoreModal').then((m) => m.RestoreModal));
 const ToolsModal = lazyView(() => import('./ToolsModal').then((m) => m.ToolsModal));
+const InstallModal = lazyView(() => import('./InstallModal').then((m) => m.InstallModal));
 const PageSetModal = lazyView<{ isOnboarding?: boolean }>(() => import('./PageSetModal').then((m) => m.PageSetModal));
 
 function PinModal() {

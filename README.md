@@ -82,7 +82,7 @@ Changes in each version are listed in **[CHANGELOG.md](CHANGELOG.md)**.
 ## Features
 
 ### Vocabulary
-**BridgeWords**, the built-in vocabulary, puts high-frequency core words on the home page, groups them by part of speech and colors them with the modified Fitzgerald Key. It comes in 42, 60, 84 and 108 buttons per page, and includes word endings for grammar, a keyboard with offline word prediction, and a **Find a Word** guide that highlights each step for modeling.
+**BridgeWords**, the built-in vocabulary, puts high-frequency core words on the home page, groups them by part of speech and colors them with the modified Fitzgerald Key. It comes in 42, 60, 84 and 108 buttons per page, and includes word endings for grammar, a keyboard with offline word prediction, and a **Find a Word** guide that highlights each step for modeling. **Core 50** is a 50-word core board with a Mulberry symbol on every button.
 
 BridgeWords is new and hasn't been studied in published research. Communicators who already do well with an established language system should keep it; BridgeAAC can open backups from several of those apps. The design and its limits are explained in **[Vocabulary Design and Clinical Foundations](https://github.com/BridgeAAC/core/wiki/Vocabulary-Design-and-Clinical-Foundations)**.
 

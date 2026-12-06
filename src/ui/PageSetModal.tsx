@@ -102,7 +102,7 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
                   <p class="pageset-card-desc">{ps.desc[p.size]}</p>
                 </div>
                 <div class="pageset-badge">
-                  {p.grid}
+                  {p.badge ? `${p.grid} • ${p.badge}` : p.grid}
                 </div>
               </button>
             );

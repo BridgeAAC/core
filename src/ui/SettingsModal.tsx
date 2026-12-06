@@ -46,7 +46,7 @@ const BOARD_LANGUAGE_CHANGED: Record<LangCode, string> = {
   hi: 'बोर्ड अब हिन्दी में है। आपके बनाए बटन अपने शब्द रखते हैं।',
   tl: 'Nasa Tagalog na ang board. Ang mga button na ginawa mo ay mananatili ang mga salita.',
 };
-import { isStoreApp } from './InstallModal';
+import { isStoreApp } from '../platform';
 import { saveFile } from '../io/save';
 import { BackupSection } from './BackupSection';
 import { DistrictSection } from './DistrictSection';

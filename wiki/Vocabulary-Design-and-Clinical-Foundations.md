@@ -40,6 +40,8 @@ Teams that use a different color scheme can switch to pastel, vivid or monochrom
 
 BridgeWords comes in **42, 60, 84 and 108** buttons per page. Smaller grids have larger targets and fewer choices. Larger grids put more words on the home page, so fewer taps are needed.
 
+**Core 50** is a 5×10 board with 50 core words and the same topic pages. Every button uses a Mulberry symbol, so the whole board has one consistent picture style.
+
 ### Grammar
 
 - **Word endings.** Add *-s*, *-ing*, *-ed*, *-er* and *-est* to words, so communicators can build grammatical sentences rather than only single words.

@@ -38,7 +38,7 @@ BridgeAAC is a free AAC (augmentative and alternative communication) app. The us
 
 ## Capabilities and Constraints
 
-- BridgeWords core vocabulary in 42, 60, 84 and 108 buttons, modified Fitzgerald Key colors, word endings, keyboard with offline word prediction, Find a Word guide, hidden buttons, 60-step undo.
+- BridgeWords core vocabulary in 42, 60, 84 and 108 buttons, plus Core 50 with a Mulberry symbol on every button, modified Fitzgerald Key colors, word endings, keyboard with offline word prediction, Find a Word guide, hidden buttons, 60-step undo.
 - 770+ original symbols with offline search, emoji, own photos and recordings.
 - Imports `.ce`, `.c4v`, `.wf` backups and Open Board (`.obf`, `.obz`); exports `.ce` and Open Board (`.obz`).
 - Switch scanning, dwell, hold time and repeat filters.

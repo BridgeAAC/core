@@ -226,7 +226,7 @@ export function VocabModal() {
                   onClick={() => {
                     panel.value = 'pageset';
                   }}
-                  title={t("BridgeWords 42, 60, 84 or 108")}
+                  title={t("Core 50 or BridgeWords 42, 60, 84 or 108")}
                 >
                   {t("Choose starting board")}
                 </button>

@@ -41,7 +41,7 @@ import {
 import { FORM_DEFAULT } from '../model';
 import { resolveActiveLang, ui } from '../i18n';
 import { Icon } from './Icon';
-import { isRunningStandalone } from './InstallModal';
+import { isRunningStandalone } from '../platform';
 
 const suggestions = computed<string[]>(() => {
   const msg = message.value;

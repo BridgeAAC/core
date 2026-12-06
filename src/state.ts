@@ -37,7 +37,6 @@ import { Predictor, type PredictorData } from './engine/predict';
 import { createStarterVocabulary, type PageSetSize } from './data/starter';
 import { ensureButtonImage } from './data/icons';
 import { putAssets } from './store/db';
-import { importAnyFile } from './io/detect';
 import { isSecureBackup } from './io/secureBackup';
 import { randomToken } from './store/secure';
 import type { ImportResult } from './model';
@@ -740,6 +739,7 @@ export async function importBoardFile(
   file: { name: string; bytes: Uint8Array },
   onProgress?: (frac: number, msg: string) => void,
 ): Promise<ImportResult> {
+  const { importAnyFile } = await import('./io/detect');
   const res = await importAnyFile(file, { filename: file.name, onProgress });
   onProgress?.(0.97, 'Saving…');
   await putAssets(res.assets);

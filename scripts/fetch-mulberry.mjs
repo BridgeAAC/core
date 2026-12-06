@@ -20,6 +20,7 @@ const zipPath = path.join(cacheDir, `mulberry-symbols-${MULBERRY.version}.zip`);
 const outDir = path.join(root, 'public/mulberry');
 const stampPath = path.join(outDir, '.version');
 const indexPath = path.join(root, 'src/data/mulberry/index.json');
+const searchPath = path.join(root, 'src/data/mulberry/search.json');
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const matches = (buf) => buf.length === MULBERRY.size && sha256(buf) === MULBERRY.sha256;
@@ -88,6 +89,7 @@ export async function ensureMulberry({ writeIndex = false } = {}) {
   }
 
   const index = [];
+  const search = [];
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
   for (const r of parseCsv(strFromU8(files[csvEntry]))) {
@@ -96,12 +98,14 @@ export async function ensureMulberry({ writeIndex = false } = {}) {
     if (!svg || r.rated === '1' || SKIP_CATEGORIES.has(r['category-en'])) continue;
     if (UNSAFE.test(strFromU8(svg))) continue;
     fs.writeFileSync(path.join(outDir, `${name}.svg`), svg);
-    index.push([name, r.grammar, r['category-en'], r.tags, r['symbol-fr'] ?? '']);
+    index.push([name, r.grammar, r['symbol-fr'] ?? '']);
+    search.push([r['category-en'], r.tags]);
   }
   fs.copyFileSync(path.join(root, 'src/data/mulberry/LICENSE.txt'), path.join(outDir, 'LICENSE.txt'));
   fs.writeFileSync(stampPath, MULBERRY.version + '\n');
   if (writeIndex) {
     fs.writeFileSync(indexPath, JSON.stringify({ version: MULBERRY.version, symbols: index }) + '\n');
+    fs.writeFileSync(searchPath, JSON.stringify({ version: MULBERRY.version, symbols: search }) + '\n');
   }
   return { skipped: false, count: index.length };
 }

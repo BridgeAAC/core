@@ -5,15 +5,7 @@ import { ttsCacheCount } from '../store/db';
 import { panel, speakText, toast, vocab } from '../state';
 import { settings } from '../settings';
 import { getLanguageInfo } from '../i18n';
-
-let deferredInstallPrompt: any = null;
-
-if (typeof window !== 'undefined') {
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-  });
-}
+import { clearInstallPrompt, installPrompt, isRunningStandalone, isStoreApp } from '../platform';
 
 type PlatformTab = 'ios' | 'android' | 'windows' | 'mac' | 'linux';
 
@@ -48,35 +40,9 @@ function detectPlatform(): PlatformTab {
   return 'windows';
 }
 
-export function isStoreApp(): boolean {
-  if (typeof window === 'undefined') return false;
-  const w = window as any;
-  return (
-    Boolean(w.Capacitor?.isNativePlatform?.()) ||
-    Boolean(w.bridgeSwift) ||
-    Boolean(w.webkit?.messageHandlers?.bridgeSwift) ||
-    window.location?.protocol === 'bridgeaac:'
-  );
-}
-
-export function isRunningStandalone(): boolean {
-  if (typeof window === 'undefined') return false;
-  return (
-    window.matchMedia?.('(display-mode: standalone)').matches === true ||
-    window.matchMedia?.('(display-mode: fullscreen)').matches === true ||
-    window.matchMedia?.('(display-mode: window-controls-overlay)').matches === true ||
-    (window.navigator as any)?.standalone === true ||
-    Boolean((window as any).bridgeDesktop) ||
-    Boolean((window as any).bridgeSwift) ||
-    Boolean((window as any).webkit?.messageHandlers?.bridgeSwift) ||
-    Boolean((window as any).Capacitor?.isNativePlatform?.()) ||
-    window.location?.protocol === 'bridgeaac:'
-  );
-}
-
 export function InstallModal() {
   const [platformTab, setPlatformTab] = useState<PlatformTab>(detectPlatform);
-  const [canPromptInstall, setCanPromptInstall] = useState<boolean>(() => !!deferredInstallPrompt);
+  const [canPromptInstall, setCanPromptInstall] = useState<boolean>(() => !!installPrompt());
   const [standalone] = useState<boolean>(isRunningStandalone);
   const storeApp = isStoreApp();
   const [cachedCount, setCachedCount] = useState<number>(0);
@@ -91,13 +57,14 @@ export function InstallModal() {
   }
 
   async function triggerNativeInstallPrompt() {
-    if (!deferredInstallPrompt) return;
+    const prompt = installPrompt();
+    if (!prompt) return;
     try {
-      await deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
       if (choice?.outcome === 'accepted') {
         toast(t("BridgeAAC installed."), 'success');
-        deferredInstallPrompt = null;
+        clearInstallPrompt();
         setCanPromptInstall(false);
       }
     } catch {}
