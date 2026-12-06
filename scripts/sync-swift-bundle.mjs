@@ -42,10 +42,13 @@ const engineDir = path.join(targetDir, 'piper-engine');
 fs.mkdirSync(cacheDir, { recursive: true });
 fs.mkdirSync(engineDir, { recursive: true });
 
+function matches(data, entry) {
+  return data.length === entry.size && crypto.createHash('sha256').update(data).digest('hex') === entry.sha;
+}
+
 function verified(file, entry) {
   if (!fs.existsSync(file)) return false;
-  const data = fs.readFileSync(file);
-  return data.length === entry.size && crypto.createHash('sha256').update(data).digest('hex') === entry.sha;
+  return matches(fs.readFileSync(file), entry);
 }
 
 for (const name of engineFiles) {
@@ -67,7 +70,12 @@ for (const name of engineFiles) {
       console.error(`[sync-swift-bundle] Couldn't download ${name}: HTTP ${res.status}.`);
       process.exit(1);
     }
-    fs.writeFileSync(cached, Buffer.from(await res.arrayBuffer()));
+    const data = Buffer.from(await res.arrayBuffer());
+    if (!matches(data, entry)) {
+      console.error(`[sync-swift-bundle] ${name} from ${entry.url} doesn't match its pinned checksum.`);
+      process.exit(1);
+    }
+    fs.writeFileSync(cached, data);
   }
   if (!verified(cached, entry)) {
     console.error(`[sync-swift-bundle] ${name} doesn't match its pinned checksum.`);

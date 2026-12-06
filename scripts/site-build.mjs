@@ -28,10 +28,19 @@ export function fillPage(html) {
 export const pageSlug = (name) => (name === 'Home' ? '' : name.toLowerCase());
 export const pageHref = (name) => (name === 'Home' ? '/help/' : `/help/${pageSlug(name)}/`);
 
+function stripTags(html) {
+  let prev;
+  let out = html;
+  do {
+    prev = out;
+    out = out.replace(/<[^<>]*>/g, '');
+  } while (out !== prev);
+  return out.replace(/[<>]/g, '');
+}
+
 const headingId = (text) =>
-  text
+  stripTags(text)
     .toLowerCase()
-    .replace(/<[^>]+>/g, '')
     .replace(/&[a-z]+;/g, '')
     .replace(/[^\p{L}\p{N}\s-]/gu, '')
     .trim()
@@ -128,13 +137,12 @@ function describe(md) {
 }
 
 function plainText(html) {
-  return html
-    .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
+  return stripTags(html)
     .replace(/&#39;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -265,12 +273,16 @@ export function buildSite(outDir) {
     writeFileSync(resolve(dir, 'index.html'), renderDoc(route));
   }
   const sitemap = resolve(outDir, 'sitemap.xml');
-  if (existsSync(sitemap)) {
+  let sitemapXml = null;
+  try {
+    sitemapXml = readFileSync(sitemap, 'utf8');
+  } catch {}
+  if (sitemapXml !== null) {
     const urls = pages
       .map((name) => `  <url><loc>https://bridgeaac.org${pageHref(name)}</loc><priority>${name === 'Home' ? '0.8' : '0.5'}</priority></url>`)
       .join('\n');
     const docUrls = Object.keys(docPages).map((r) => `  <url><loc>https://bridgeaac.org${r}</loc><priority>0.5</priority></url>`).join('\n');
-    writeFileSync(sitemap, readFileSync(sitemap, 'utf8').replace('</urlset>', `${urls}\n${docUrls}\n</urlset>`));
+    writeFileSync(sitemap, sitemapXml.replace('</urlset>', `${urls}\n${docUrls}\n</urlset>`));
   }
   if (existsSync(resolve(wikiDir, 'images'))) cpSync(resolve(wikiDir, 'images'), resolve(outDir, 'help', 'images'), { recursive: true });
   return pages.length;

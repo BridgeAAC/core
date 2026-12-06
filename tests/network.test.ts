@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(__dirname, '..');
 const doc = readFileSync(join(root, 'docs/network.md'), 'utf8');
+const documented = new Set([...doc.matchAll(/`([^`\s]+)`/g)].map((m) => m[1].toLowerCase()));
 
 const sources = [
   'src',
@@ -51,7 +52,7 @@ describe('network inventory', () => {
   });
 
   it('documents every address the code can contact in docs/network.md', () => {
-    const missing = [...found].filter(([host]) => !doc.includes(`\`${host}\``)).map(([host, file]) => `${host} (${file})`);
+    const missing = [...found].filter(([host]) => !documented.has(host)).map(([host, file]) => `${host} (${file})`);
     expect(missing, 'Add these to docs/network.md').toEqual([]);
   });
 

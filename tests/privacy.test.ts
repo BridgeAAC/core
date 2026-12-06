@@ -8,7 +8,7 @@ import {
   verifySecret,
 } from '../src/store/secure';
 import { precacheVocabularyAudio, setOnlineSpeechAllowed } from '../src/engine/speech';
-import { DEFAULT_SETTINGS, settings, updateSettings } from '../src/settings';
+import { DEFAULT_SETTINGS } from '../src/settings';
 import { createBlankVocabulary } from '../src/data/starter';
 
 describe('PIN hashing', () => {
