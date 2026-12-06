@@ -80,6 +80,7 @@ export const spokenRange = signal<{ start: number; end: number } | null>(null);
 export const mode = signal<'use' | 'edit'>('use');
 export const panel = signal<Panel>(null);
 export const keyboardOpen = signal(false);
+export const showText = signal<string | null>(null);
 export const booted = signal(false);
 export const fatalError = signal<string | null>(null);
 

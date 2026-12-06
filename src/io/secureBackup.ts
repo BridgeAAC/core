@@ -1,5 +1,5 @@
 import { t } from '../i18n/t';
-import { b64ToBytes, bytesToB64, deriveEncryptionKey } from '../store/secure';
+import { b64ToBytes, bytesToB64, deriveEncryptionKey, KDF, type KdfName } from '../store/secure';
 
 const MAGIC = new TextEncoder().encode('BRIDGEAAC-BACKUP\n');
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -11,10 +11,12 @@ const MAX_ITER = 2_000_000;
 
 export const SECURE_BACKUP_EXT = '.bridgebackup';
 
+const VERSION = 2;
+
 interface Header {
-  v: 1;
+  v: 1 | 2;
   alg: 'AES-256-GCM';
-  kdf: 'PBKDF2-SHA256';
+  kdf: KdfName;
   iter: number;
   salt: string;
   iv: string;
@@ -61,7 +63,7 @@ export async function sealBackup(plain: Uint8Array, code: string): Promise<Uint8
   if (!normalized) throw new BackupError('code', t("That recovery code isn't right. Check each letter and number."));
   const dk = await deriveEncryptionKey(normalized);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const header: Header = { v: 1, alg: 'AES-256-GCM', kdf: 'PBKDF2-SHA256', iter: dk.iter, salt: bytesToB64(dk.salt), iv: bytesToB64(iv) };
+  const header: Header = { v: VERSION, alg: 'AES-256-GCM', kdf: KDF, iter: dk.iter, salt: bytesToB64(dk.salt), iv: bytesToB64(iv) };
   const json = new TextEncoder().encode(JSON.stringify(header));
   const prefix = new Uint8Array(MAGIC.length + 4 + json.length);
   prefix.set(MAGIC);
@@ -87,7 +89,7 @@ export async function openBackup(bytes: Uint8Array, code: string): Promise<Uint8
   let iv: Uint8Array;
   try {
     h = JSON.parse(new TextDecoder().decode(bytes.subarray(MAGIC.length + 4, end))) as Header;
-    if (typeof h.v === 'number' && h.v > 1) {
+    if (typeof h.v === 'number' && h.v > VERSION) {
       throw new BackupError('newer', t("This backup was made by a newer version of BridgeAAC. Update the app, then try again."));
     }
     salt = b64ToBytes(h.salt);
@@ -95,13 +97,14 @@ export async function openBackup(bytes: Uint8Array, code: string): Promise<Uint8
   } catch (err) {
     throw err instanceof BackupError ? err : damaged();
   }
-  if (h.v !== 1 || h.alg !== 'AES-256-GCM' || h.kdf !== 'PBKDF2-SHA256' || salt.length !== 16 || iv.length !== 12) throw damaged();
+  const kdfOk = (h.v === 1 && h.kdf === 'PBKDF2-SHA256') || (h.v === 2 && h.kdf === KDF);
+  if (!kdfOk || h.alg !== 'AES-256-GCM' || salt.length !== 16 || iv.length !== 12) throw damaged();
   if (!Number.isInteger(h.iter) || h.iter < MIN_ITER || h.iter > MAX_ITER) throw damaged();
 
   const wrong = () => new BackupError('code', t("That recovery code isn't right. Check each letter and number."));
   const normalized = normalizeRecoveryCode(code);
   if (!normalized) throw wrong();
-  const dk = await deriveEncryptionKey(normalized, salt, h.iter);
+  const dk = await deriveEncryptionKey(normalized, salt, h.iter, h.kdf);
   try {
     return new Uint8Array(
       await crypto.subtle.decrypt(

@@ -11,10 +11,19 @@
 - **Core 50** is back as a starting board, with a Mulberry symbol on every button of every page, color-coded by word type.
 - New **Symbols** tab in the Button Editor. It searches BridgeAAC's own symbols on the device, starting from the button's label, so nothing is sent anywhere. The "Symbol search" switch in Settings → Privacy is gone, since there's nothing left to turn on.
 
+### Easier to use
+
+- **Show:** a new button on the message bar shows your message in big text, filling the screen, so someone across the table or in a noisy room can read it. **Flip** turns it upside down for the person facing you.
+- **Now and Next** in the Planner: big cards show the current activity and the one after it. Tap them to hear "Now …, then …", and tap **Done** to move on. Reordering, removing and adding activities now sit behind **Edit Plan**, so the everyday view is just the list.
+- **Settings** is laid out in clear cards with even spacing on every tab. Speech starts with the voice, then what happens when speaking, then the advanced voice options. Display is grouped into Look, Language, Size and spacing, and Buttons.
+- **Privacy** has one Help and contact card, with Email Support and Copy Address for devices with no mail account set up, plus links to the Privacy Policy and Terms of Use.
+- **Soundboard:** every tile is one big button that speaks when tapped. A small + adds the phrase to the message bar. Categories are easier to tap.
+- **Tools:** the extra theme menu is gone (it's in Settings → Display). About me's Speak buttons no longer wrap, and caregiver notes are filtered from the Saved notes card.
+
 ### Security
 
 - The PIN lock and the caregiver notes passcode keep their lockout after the app is closed or reloaded. Before, reloading reset the count. Lockouts now grow to 15 minutes.
-- PINs, caregiver notes and encrypted backups use 600,000 rounds of PBKDF2-SHA256, the current OWASP recommendation (was 310,000). Existing PINs and notes are upgraded the next time they're unlocked; older backups still open.
+- PINs, caregiver notes and encrypted backups now use PBKDF2 with HMAC-SHA-512 (210,000 rounds, the OWASP recommendation for SHA-512) and AES-256-GCM. These are the symmetric algorithms in the NSA's CNSA 2.0 suite for resisting future quantum computers. BridgeAAC has no public-key cryptography of its own, so nothing needed ML-KEM or ML-DSA. Existing PINs and notes are upgraded the next time they're unlocked, and older backups still open. New backups are version 2 and need this version of the app to open.
 - An old-style PIN could be unlocked by typing its stored fingerprint instead of the PIN. Fixed, and all PIN checks now take the same time whether they're right or wrong.
 - Every ID is made with the secure random generator. Fixes code scanning alert #22.
 - **Desktop:** the app has the same Content Security Policy and security headers as the website, every window is sandboxed, embedded web views are blocked, and the spellchecker no longer downloads dictionaries from Google.
@@ -40,6 +49,7 @@
 - **iPad keyboard and menu bar:** a Board menu with Speak (⌘↩), Clear Message (⌘K), Home (⇧⌘H), Back (⌘[), Keyboard (⌘T) and Phrases (⇧⌘P). ⌘, opens Settings.
 - Pinch zoom and link previews are off, so the board no longer zooms or pops up previews by accident.
 - The offline speech engine now ships inside the app. Only voice data is ever downloaded, never code.
+- Settings in the App Store version no longer shows GitHub links, and Privacy describes what the app itself does: it only goes online to download a voice you pick, and updates come from the App Store.
 - The App Store version no longer shows links to other platforms or beta programs, and hides the school district and online speech settings, which aren't available there yet.
 - New sample board for trying an import: [snack-time.obf](https://bridgeaac.org/samples/snack-time.obf).
 

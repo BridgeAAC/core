@@ -19,6 +19,7 @@ import {
   undo,
   vocab,
   whenIdle,
+  showText,
 } from '../state';
 import { setSettingsPin, settings } from '../settings';
 import {
@@ -43,6 +44,7 @@ const SettingsModal = lazyView(() => import('./SettingsModal').then((m) => m.Set
 const MessagesModal = lazyView(() => import('./MessagesModal').then((m) => m.MessagesModal));
 const RestoreModal = lazyView(() => import('./RestoreModal').then((m) => m.RestoreModal));
 const ToolsModal = lazyView(() => import('./ToolsModal').then((m) => m.ToolsModal));
+const ShowTextView = lazyView(() => import('./ShowText').then((m) => m.ShowText));
 const InstallModal = lazyView(() => import('./InstallModal').then((m) => m.InstallModal));
 const PageSetModal = lazyView<{ isOnboarding?: boolean }>(() => import('./PageSetModal').then((m) => m.PageSetModal));
 
@@ -342,6 +344,7 @@ export function App() {
       {panel.value === 'messages' && <MessagesModal />}
       {panel.value === 'tools' && <ToolsModal />}
       {panel.value === 'help' && <InstallModal />}
+      {showText.value && <ShowTextView />}
       {(!s.onboarded || panel.value === 'pageset') && (
         <PageSetModal isOnboarding={!s.onboarded} />
       )}

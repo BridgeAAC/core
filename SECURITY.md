@@ -33,10 +33,11 @@ BridgeAAC is **local-first**. The full, feature-by-feature list of network use i
    - *Online speech* sends the text being spoken to Google's text-to-speech service, either directly from the device or through the bridgeaac.org `/api/tts` proxy.
    - With it off, speech runs on the device (Piper neural voices, system voices or the bundled meSpeak voice), and no communication text is transmitted by the app.
 4. **PIN and Caregiver Notes.**
-   - The settings PIN is stored as a salted PBKDF2-SHA256 hash. It is an access lock against accidental changes, **not encryption**, and does not protect against someone with full access to the browser's storage.
-   - Caregiver Notes are encrypted with AES-256-GCM (key derived from the notes passcode via PBKDF2-SHA256) once a notes passcode is set. A short passcode can be brute-forced offline, so longer passcodes and OS device encryption are recommended.
+   - The settings PIN is stored as a salted PBKDF2-HMAC-SHA-512 hash (210,000 iterations). It is an access lock against accidental changes, **not encryption**, and does not protect against someone with full access to the browser's storage.
+   - Caregiver Notes are encrypted with AES-256-GCM (key derived from the notes passcode via PBKDF2-HMAC-SHA-512) once a notes passcode is set. A short passcode can be brute-forced offline, so longer passcodes and OS device encryption are recommended.
 5. **Encrypted backups.**
    - Full backups are encrypted on the device with AES-256-GCM under a generated 120-bit recovery code, and saved wherever the user chooses. The project never receives the file or the code, and can't recover a lost code. The code is kept on the device so later backups take one tap; like the boards themselves, it isn't protected against someone with full access to the browser's storage. Format: [docs/encrypted-backup.md](docs/encrypted-backup.md).
+   - These choices follow the symmetric algorithms in the NSA's CNSA 2.0 suite (AES-256, SHA-512). The app has no public-key cryptography of its own; connections to bridgeaac.org use the operating system's TLS. This isn't a certification.
 6. **HIPAA.**
    - BridgeAAC is not certified as HIPAA compliant, and the project does not sign BAAs. Organizations must do their own risk assessment.
 

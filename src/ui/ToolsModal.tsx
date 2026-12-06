@@ -1,7 +1,7 @@
 import { t } from '../i18n/t';
 import { useEffect, useState } from 'preact/hooks';
 import { panel, speakText, toast } from '../state';
-import { settings, updateSettings, type ThemeSetting } from '../settings';
+import { settings } from '../settings';
 import { kvGet, kvSet } from '../store/db';
 import {
   decryptJsonWithPasscode,
@@ -10,7 +10,7 @@ import {
   clearFailedAttempts,
   isEncryptedEnvelope,
   lockoutSeconds,
-  PBKDF2_ITERATIONS,
+  keyNeedsUpgrade,
   recordFailedAttempt,
   verifySecret,
   type DerivedKey,
@@ -285,6 +285,7 @@ export function ToolsModal() {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [newTaskEmoji, setNewTaskEmoji] = useState('⭐');
   const [newTaskPeriod, setNewTaskPeriod] = useState<PlannerTask['period']>('Morning');
+  const [editingPlan, setEditingPlan] = useState(false);
 
   const [moodLogs, setMoodLogs] = useState<MoodLogEntry[]>([]);
   const [selectedTrigger, setSelectedTrigger] = useState<string>('With Family');
@@ -364,6 +365,19 @@ export function ToolsModal() {
     await kvSet('gamified_stars', next);
   }
 
+  const nowIdx = tasks.findIndex((task) => !task.done);
+  const nextIdx = nowIdx < 0 ? -1 : tasks.findIndex((task, i) => i > nowIdx && !task.done);
+
+  function spoken(title: string) {
+    return t(title).replace(/\s*&\s*/g, ' and ').replace(/\s*\/\s*/g, ' or ');
+  }
+
+  function speakNowNext() {
+    if (nowIdx < 0) return;
+    const now = spoken(tasks[nowIdx].title);
+    speakText(nextIdx >= 0 ? t("Now {0}, then {1}.", now, spoken(tasks[nextIdx].title)) : t("Now {0}.", now));
+  }
+
   async function toggleTask(idx: number) {
     const next = tasks.map((t, i) => (i === idx ? { ...t, done: !t.done } : t));
     const item = next[idx];
@@ -371,11 +385,10 @@ export function ToolsModal() {
     await kvSet('planner_tasks', next);
     if (item.done) {
       await awardStars(1);
-      const say = t(item.title).replace(/\s*&\s*/g, ' and ').replace(/\s*\/\s*/g, ' or ');
-      speakText(t("Nice work! {0} is done. You earned a star.", say));
+      speakText(t("Nice work! {0} is done. You earned a star.", spoken(item.title)));
       toast(t("Star earned for \"{0}\"", t(item.title)), 'success');
     } else {
-      speakText(t(item.title));
+      speakText(spoken(item.title));
     }
   }
 
@@ -576,7 +589,7 @@ export function ToolsModal() {
         }
         const unlocked = Array.isArray(res.value) ? res.value : [];
         setNotes(unlocked);
-        if (res.dk.iter < PBKDF2_ITERATIONS) {
+        if (keyNeedsUpgrade(res.dk)) {
           const stronger = await deriveEncryptionKey(input);
           await persistNotes(unlocked, stronger);
           setNotesKey(stronger);
@@ -687,22 +700,6 @@ export function ToolsModal() {
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <select
-              aria-label={t("Color Mode")}
-              value={settings.value.theme}
-              onChange={(e) =>
-                updateSettings({
-                  theme: (e.target as HTMLSelectElement).value as ThemeSetting,
-                })
-              }
-              style={{ padding: '5px 8px', borderRadius: '8px', fontSize: '0.84rem' }}
-            >
-              <option value="auto">{t("Theme: Auto")}</option>
-              <option value="light">{t("☀️ Light Mode")}</option>
-              <option value="dark">{t("🌙 Dark Mode")}</option>
-              <option value="calm">{t("🌿 Calm Mode")}</option>
-              <option value="contrast">{t("⚡ High Contrast")}</option>
-            </select>
             <button type="button" class="icon-close" onClick={close} aria-label={t("Close")}>
               ×
             </button>
@@ -710,7 +707,7 @@ export function ToolsModal() {
         </div>
 
         <div class="modal-body">
-          <div class="tab-strip" style={{ flexWrap: 'wrap', marginBottom: '10px' }}>
+          <div class="tab-strip">
             <button
               type="button"
               class={`tab-btn ${tab === 'planner' ? 'active' : ''}`}
@@ -749,25 +746,12 @@ export function ToolsModal() {
           </div>
 
           {tab === 'planner' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div class="tools-section">
               <div class="section-box">
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '10px',
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <div style={{ flex: 1, minWidth: '220px' }}>
-                    <strong>
-                      {t("{0} of {1} done today", completedTasks, tasks.length)}
-                    </strong>
-                    <div
-                      class="progress-bar-track"
-                      style={{ marginTop: '6px', height: '12px', borderRadius: '999px' }}
-                    >
+                <div class="planner-summary">
+                  <div class="planner-progress">
+                    <strong>{t("{0} of {1} done today", completedTasks, tasks.length)}</strong>
+                    <div class="progress-bar-track planner-track">
                       <div
                         class="progress-bar-fill"
                         style={{
@@ -775,141 +759,171 @@ export function ToolsModal() {
                         }}
                       />
                     </div>
-                    <div class="hint" style={{ marginTop: '6px' }}>
+                    <span class="hint">
                       🎁 <strong>{t("Reward:")}</strong> {t(rewardGoal)}
-                    </div>
+                    </span>
                   </div>
-                  <div style={{ display: 'flex', gap: '6px' }}>
-                    <button type="button" class="btn secondary sm" onClick={() => void resetPlannerDay()}>
-                      {t("Start a new day")}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <form class="section-box" onSubmit={(e) => void handleAddTask(e)}>
-                <strong>{t("Add an activity (drag rows to reorder)")}</strong>
-                <div class="inline-row" style={{ marginTop: '8px', flexWrap: 'wrap' }}>
-                  <input
-                    type="text"
-                    value={newTaskEmoji}
-                    onInput={(e) => setNewTaskEmoji((e.target as HTMLInputElement).value)}
-                    style={{ maxWidth: '70px' }}
-                    placeholder={t("Emoji")}
-                  />
-                  <input
-                    type="text"
-                    value={newTaskTitle}
-                    onInput={(e) => setNewTaskTitle((e.target as HTMLInputElement).value)}
-                    placeholder={t("Activity name (e.g. Occupational Therapy)")}
-                    required
-                  />
-                  <select
-                    value={newTaskPeriod}
-                    onChange={(e) =>
-                      setNewTaskPeriod(
-                        (e.target as HTMLSelectElement).value as PlannerTask['period'],
-                      )
-                    }
-                  >
-                    <option value="Morning">{t("Morning")}</option>
-                    <option value="Afternoon">{t("Afternoon")}</option>
-                    <option value="Evening">{t("Evening")}</option>
-                  </select>
-                  <button type="submit" class="btn primary sm">
-                    {t("Add")}
+                  <button type="button" class="btn secondary sm" onClick={() => void resetPlannerDay()}>
+                    {t("Start a new day")}
                   </button>
                 </div>
-              </form>
-
-              <div class="vocab-list" style={{ maxHeight: '360px' }}>
-                {tasks.map((task, idx) => (
-                  <div
-                    key={task.id}
-                    draggable
-                    onDragStart={() => setDragIdx(idx)}
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={() => {
-                      if (dragIdx !== null) {
-                        void moveTask(dragIdx, idx);
-                        setDragIdx(null);
-                      }
-                    }}
-                    class={`vocab-row ${task.done ? 'current' : ''}`}
-                    style={{
-                      cursor: 'grab',
-                      opacity: task.done ? 0.82 : 1,
-                      background: task.done ? 'rgba(34, 197, 94, 0.12)' : undefined,
-                    }}
-                  >
-                    <div
-                      style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}
-                      onClick={() => void toggleTask(idx)}
+                {nowIdx >= 0 ? (
+                  <div class="now-next">
+                    <button
+                      type="button"
+                      class="now-next-card now"
+                      onClick={speakNowNext}
+                      aria-label={t("Now: {0}", t(tasks[nowIdx].title))}
                     >
-                      <input
-                        type="checkbox"
-                        checked={task.done}
-                        onChange={() => {}}
-                        style={{ width: '20px', height: '20px', cursor: 'pointer' }}
-                      />
-                      <span style={{ fontSize: '1.6rem' }}>{task.emoji}</span>
-                      <div>
-                        <div
-                          style={{
-                            fontWeight: 700,
-                            textDecoration: task.done ? 'line-through' : 'none',
-                          }}
+                      <span class="now-next-label">{t("Now")}</span>
+                      <span class="now-next-emoji" aria-hidden="true">{tasks[nowIdx].emoji}</span>
+                      <span class="now-next-title">{t(tasks[nowIdx].title)}</span>
+                    </button>
+                    {nextIdx >= 0 && (
+                      <>
+                        <span class="now-next-arrow" aria-hidden="true">→</span>
+                        <button
+                          type="button"
+                          class="now-next-card"
+                          onClick={speakNowNext}
+                          aria-label={t("Next: {0}", t(tasks[nextIdx].title))}
                         >
-                          {t(task.title)}
-                        </div>
-                        <div class="vocab-meta">{t(task.period)}</div>
+                          <span class="now-next-label">{t("Next")}</span>
+                          <span class="now-next-emoji" aria-hidden="true">{tasks[nextIdx].emoji}</span>
+                          <span class="now-next-title">{t(tasks[nextIdx].title)}</span>
+                        </button>
+                      </>
+                    )}
+                    <button type="button" class="btn primary now-next-done" onClick={() => void toggleTask(nowIdx)}>
+                      {t("Done ✓")}
+                    </button>
+                  </div>
+                ) : tasks.length > 0 ? (
+                  <p class="now-next-finished">{t("All done for today! 🎉")}</p>
+                ) : null}
+              </div>
+
+              <div class="section-box">
+                <div class="section-head">
+                  <strong>{t("Today's plan")}</strong>
+                  <button type="button" class="btn secondary sm" aria-pressed={editingPlan} onClick={() => setEditingPlan(!editingPlan)}>
+                    {editingPlan ? t("Done Editing") : t("Edit Plan")}
+                  </button>
+                </div>
+                <div class="planner-list">
+                  {tasks.map((task, idx) => (
+                    <div
+                      key={task.id}
+                      draggable={editingPlan}
+                      onDragStart={() => setDragIdx(idx)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={() => {
+                        if (dragIdx !== null) {
+                          void moveTask(dragIdx, idx);
+                          setDragIdx(null);
+                        }
+                      }}
+                      class={`planner-row${task.done ? ' done' : ''}${idx === nowIdx ? ' now' : ''}`}
+                    >
+                      <label class="planner-main">
+                        <input type="checkbox" checked={task.done} onChange={() => void toggleTask(idx)} />
+                        <span class="planner-emoji" aria-hidden="true">{task.emoji}</span>
+                        <span class="planner-text">
+                          <span class="planner-title">{t(task.title)}</span>
+                          <span class="vocab-meta">{t(task.period)}</span>
+                        </span>
+                      </label>
+                      <div class="planner-actions">
+                        {editingPlan ? (
+                          <>
+                            <button
+                              type="button"
+                              class="icon-btn"
+                              disabled={idx === 0}
+                              onClick={() => void moveTask(idx, idx - 1)}
+                              aria-label={t("Move up")}
+                              title={t("Move up")}
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              class="icon-btn"
+                              disabled={idx === tasks.length - 1}
+                              onClick={() => void moveTask(idx, idx + 1)}
+                              aria-label={t("Move down")}
+                              title={t("Move down")}
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              class="icon-btn danger"
+                              onClick={() => void handleDeleteTask(task.id)}
+                              aria-label={t("Remove step")}
+                              title={t("Remove step")}
+                            >
+                              ×
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            class="icon-btn"
+                            onClick={() => speakText(spoken(task.title))}
+                            aria-label={t("Speak step")}
+                            title={t("Speak step")}
+                          >
+                            🔊
+                          </button>
+                        )}
                       </div>
                     </div>
-
-                    <div class="vocab-actions">
-                      <button
-                        type="button"
-                        class="sm-btn"
-                        onClick={() => speakText(t(task.title))}
-                        title={t("Speak step")}
+                  ))}
+                </div>
+                {editingPlan && (
+                  <form class="planner-add" onSubmit={(e) => void handleAddTask(e)}>
+                    <strong>{t("Add an activity")}</strong>
+                    <div class="inline-row">
+                      <input
+                        type="text"
+                        value={newTaskEmoji}
+                        onInput={(e) => setNewTaskEmoji((e.target as HTMLInputElement).value)}
+                        style={{ maxWidth: '70px' }}
+                        aria-label={t("Emoji")}
+                        placeholder={t("Emoji")}
+                      />
+                      <input
+                        type="text"
+                        value={newTaskTitle}
+                        onInput={(e) => setNewTaskTitle((e.target as HTMLInputElement).value)}
+                        placeholder={t("Activity name (e.g. Occupational Therapy)")}
+                        aria-label={t("Activity name")}
+                        required
+                      />
+                      <select
+                        value={newTaskPeriod}
+                        aria-label={t("Time of day")}
+                        onChange={(e) =>
+                          setNewTaskPeriod((e.target as HTMLSelectElement).value as PlannerTask['period'])
+                        }
                       >
-                        {t("🔊 Speak")}
-                      </button>
-                      <button
-                        type="button"
-                        class="sm-btn"
-                        disabled={idx === 0}
-                        onClick={() => void moveTask(idx, idx - 1)}
-                        title={t("Move up")}
-                      >
-                        ↑
-                      </button>
-                      <button
-                        type="button"
-                        class="sm-btn"
-                        disabled={idx === tasks.length - 1}
-                        onClick={() => void moveTask(idx, idx + 1)}
-                        title={t("Move down")}
-                      >
-                        ↓
-                      </button>
-                      <button
-                        type="button"
-                        class="sm-btn danger-text"
-                        onClick={() => void handleDeleteTask(task.id)}
-                        title={t("Remove step")}
-                      >
-                        ×
+                        <option value="Morning">{t("Morning")}</option>
+                        <option value="Afternoon">{t("Afternoon")}</option>
+                        <option value="Evening">{t("Evening")}</option>
+                      </select>
+                      <button type="submit" class="btn primary sm">
+                        {t("Add")}
                       </button>
                     </div>
-                  </div>
-                ))}
+                  </form>
+                )}
               </div>
             </div>
           )}
 
           {tab === 'mood' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div class="tools-section">
               <div class="section-box">
                 <strong>{t("How are you feeling?")}</strong>
                 <div class="inline-row" style={{ margin: '8px 0 12px', flexWrap: 'wrap' }}>
@@ -1055,7 +1069,7 @@ export function ToolsModal() {
           )}
 
           {tab === 'games' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div class="tools-section">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                 <div class="tab-strip">
                   <button
@@ -1252,7 +1266,7 @@ export function ToolsModal() {
           )}
 
           {tab === 'aboutme' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div class="tools-section">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                 <div>
                   <strong>{t("About me")}</strong>
@@ -1383,11 +1397,11 @@ export function ToolsModal() {
                   }}
                 >
                   <div class="section-box">
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <div class="about-card-head">
                       <strong>{t("Who I am")}</strong>
                       <button
                         type="button"
-                        class="sm-btn"
+                        class="sm-btn about-speak"
                         onClick={() =>
                           speakText(
                             `${aboutMe.name ? t('My name is {0}.', aboutMe.name) : ''} ${t(aboutMe.communicationStyle)}`,
@@ -1397,7 +1411,7 @@ export function ToolsModal() {
                         {t("🔊 Speak")}
                       </button>
                     </div>
-                    <p style={{ margin: '6px 0 0', fontSize: '0.92rem' }}>
+                    <p class="about-card-text">
                       {aboutMe.name && (
                         <>
                           <strong>{t("Name:")}</strong> {aboutMe.name}{' '}
@@ -1413,66 +1427,66 @@ export function ToolsModal() {
                     class="section-box"
                     style={{ borderColor: 'rgba(220, 38, 38, 0.45)', background: 'rgba(254, 226, 226, 0.2)' }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <div class="about-card-head">
                       <strong>{t("Allergies and medical")}</strong>
                       <button
                         type="button"
-                        class="sm-btn"
+                        class="sm-btn about-speak"
                         onClick={() => speakText(t("Allergies and medical needs: {0}", aboutMe.allergies))}
                       >
                         {t("🔊 Speak")}
                       </button>
                     </div>
-                    <p style={{ margin: '6px 0 0', fontSize: '0.92rem' }}>{t(aboutMe.allergies)}</p>
+                    <p class="about-card-text">{t(aboutMe.allergies)}</p>
                   </div>
 
                   <div class="section-box">
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <div class="about-card-head">
                       <strong>{t("Things I like")}</strong>
                       <button
                         type="button"
-                        class="sm-btn"
+                        class="sm-btn about-speak"
                         onClick={() => speakText(t("Things I love include {0}", aboutMe.likes))}
                       >
                         {t("🔊 Speak")}
                       </button>
                     </div>
-                    <p style={{ margin: '6px 0 0', fontSize: '0.92rem' }}>{t(aboutMe.likes)}</p>
+                    <p class="about-card-text">{t(aboutMe.likes)}</p>
                   </div>
 
                   <div class="section-box">
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <div class="about-card-head">
                       <strong>{t("Things I don't like")}</strong>
                       <button
                         type="button"
-                        class="sm-btn"
+                        class="sm-btn about-speak"
                         onClick={() => speakText(t("Things that bother me include {0}", aboutMe.dislikes))}
                       >
                         {t("🔊 Speak")}
                       </button>
                     </div>
-                    <p style={{ margin: '6px 0 0', fontSize: '0.92rem' }}>{t(aboutMe.dislikes)}</p>
+                    <p class="about-card-text">{t(aboutMe.dislikes)}</p>
                   </div>
 
                   <div class="section-box">
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <div class="about-card-head">
                       <strong>{t("What helps me calm down")}</strong>
                       <button
                         type="button"
-                        class="sm-btn"
+                        class="sm-btn about-speak"
                         onClick={() => speakText(t("What helps me feel calm: {0}", aboutMe.calmingStrategies))}
                       >
                         {t("🔊 Speak")}
                       </button>
                     </div>
-                    <p style={{ margin: '6px 0 0', fontSize: '0.92rem' }}>
+                    <p class="about-card-text">
                       {t(aboutMe.calmingStrategies)}
                     </p>
                   </div>
 
                   <div class="section-box">
                     <strong>{t("Contacts")}</strong>
-                    <p style={{ margin: '6px 0 0', fontSize: '0.92rem' }}>{t(aboutMe.contacts)}</p>
+                    <p class="about-card-text">{t(aboutMe.contacts)}</p>
                   </div>
                 </div>
               )}
@@ -1480,7 +1494,7 @@ export function ToolsModal() {
           )}
 
           {tab === 'notes' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div class="tools-section">
               {!notesUnlocked ? (
                 <form
                   class="section-box"
@@ -1572,7 +1586,7 @@ export function ToolsModal() {
                         {savedPasscode ? t("Update Passcode") : t("Set Passcode")}
                       </button>
                     </form>
-                    <p class="hint" style={{ margin: '8px 0 0', lineHeight: 1.5 }}>
+                    <p class="hint" style={{ margin: '8px 0 0' }}>
                       {savedPasscode
                         ? t("Notes are encrypted with your passcode. ")
                         : t("Notes aren't encrypted yet. Set a passcode to lock and encrypt them. ")}
@@ -1610,21 +1624,24 @@ export function ToolsModal() {
                     </div>
                   </form>
 
-                  <div class="inline-row">
-                    <span class="hint">{t("Filter by category:")}</span>
-                    <select
-                      value={noteFilter}
-                      onChange={(e) => setNoteFilter((e.target as HTMLSelectElement).value)}
-                    >
-                      <option value="All">{t("All Categories ({0})", notes.length)}</option>
-                      <option value="Communication">{t("Communication")}</option>
-                      <option value="Sensory & Behavior">{t("Sensory & Behavior")}</option>
-                      <option value="Medical & Health">{t("Medical & Health")}</option>
-                      <option value="School & Therapy">{t("School & Therapy")}</option>
-                    </select>
-                  </div>
-
-                  <div class="phrase-list" style={{ maxHeight: '240px' }}>
+                  <div class="section-box">
+                    <div class="section-head">
+                      <strong>{t("Saved notes")}</strong>
+                      {notes.length > 0 && (
+                        <select
+                          aria-label={t("Filter by category:")}
+                          value={noteFilter}
+                          onChange={(e) => setNoteFilter((e.target as HTMLSelectElement).value)}
+                        >
+                          <option value="All">{t("All Categories ({0})", notes.length)}</option>
+                          <option value="Communication">{t("Communication")}</option>
+                          <option value="Sensory & Behavior">{t("Sensory & Behavior")}</option>
+                          <option value="Medical & Health">{t("Medical & Health")}</option>
+                          <option value="School & Therapy">{t("School & Therapy")}</option>
+                        </select>
+                      )}
+                    </div>
+                  <div class="phrase-list" style={{ maxHeight: '320px' }}>
                     {notes.filter((n) => noteFilter === 'All' || n.category === noteFilter).length ===
                     0 ? (
                       <p class="hint">{t("No caregiver notes recorded yet.")}</p>
@@ -1652,6 +1669,7 @@ export function ToolsModal() {
                           </div>
                         ))
                     )}
+                  </div>
                   </div>
                 </>
               )}

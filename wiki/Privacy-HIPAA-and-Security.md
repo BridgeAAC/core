@@ -44,9 +44,9 @@ With online speech off, all speech is generated on the device:
 
 ## 4. PIN lock and Caregiver Notes
 
-**Settings PIN.** The PIN in Settings → Privacy stops Edit Mode, Vocabularies and Settings from being opened by accident. It is stored as a salted PBKDF2-SHA256 hash, not as plaintext. It is an **access lock, not encryption**. Anyone with full access to the browser's storage (for example through developer tools on an unlocked computer) can remove it. It does not protect boards or settings from someone with that level of access.
+**Settings PIN.** The PIN in Settings → Privacy stops Edit Mode, Vocabularies and Settings from being opened by accident. It is stored as a salted PBKDF2-HMAC-SHA-512 hash, not as plaintext. It is an **access lock, not encryption**. Anyone with full access to the browser's storage (for example through developer tools on an unlocked computer) can remove it. It does not protect boards or settings from someone with that level of access.
 
-**Caregiver Notes.** When a Caregiver Notes passcode is set, the notes are **encrypted on the device** with AES-256-GCM, using a key derived from the passcode with PBKDF2-SHA256 (310,000 iterations). The stored data cannot be read without the passcode.
+**Caregiver Notes.** When a Caregiver Notes passcode is set, the notes are **encrypted on the device** with AES-256-GCM, using a key derived from the passcode with PBKDF2-HMAC-SHA-512 (210,000 iterations). The stored data cannot be read without the passcode.
 
 - A short numeric passcode can be guessed by someone who copies the device's storage. **Use 8 or more characters** for meaningful protection.
 - If the passcode is forgotten, encrypted notes **cannot be recovered**.

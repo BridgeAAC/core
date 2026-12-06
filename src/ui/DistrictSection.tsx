@@ -102,7 +102,7 @@ export function DistrictSection() {
     return (
       <div class="section-box" data-testid="district-section">
         <strong>{t('School district')}</strong>
-        <p class="hint" style={{ margin: '4px 0 10px' }}>
+        <p class="hint">
           {t('This tablet is managed by {0}.', info.tenant_name)}
         </p>
         <dl class="district-details">
@@ -122,13 +122,13 @@ export function DistrictSection() {
           )}
         </dl>
         {info.board_set && (
-          <p style={{ margin: '8px 0' }}>
+          <p>
             <button type="button" class="btn secondary sm" onClick={syncBoardsNow} disabled={boardSyncState.value.syncing}>
               {boardSyncState.value.syncing ? t('Syncing boards…') : t('Sync boards now')}
             </button>
           </p>
         )}
-        <p class="hint" style={{ margin: '8px 0 10px', lineHeight: 1.5 }}>
+        <p class="hint">
           {t('Shared with the district: boards, pictures added to buttons, and tablet health such as battery. Speech, messages and About me stay on this tablet.')}
         </p>
         {!confirmLeave ? (
@@ -137,7 +137,7 @@ export function DistrictSection() {
           </button>
         ) : (
           <div role="group" aria-label={t('Leave district')}>
-            <p class="hint" style={{ margin: '0 0 8px' }}>
+            <p class="hint">
               {t('Leave {0}? The district will no longer manage this tablet. Boards stay on this tablet.', info.tenant_name)}
             </p>
             <div class="inline-row" style={{ gap: '8px' }}>
@@ -158,7 +158,7 @@ export function DistrictSection() {
     return (
       <div class="section-box" data-testid="district-section">
         <strong>{t('School district')}</strong>
-        <p class="hint" role="status" style={{ margin: '4px 0 10px' }}>
+        <p class="hint" role="status">
           {t('{0} removed this tablet. It no longer syncs, and its boards are still here.', status.tenant_name)}
         </p>
         <button type="button" class="btn secondary sm" onClick={() => void leave()} disabled={busy}>
@@ -171,29 +171,29 @@ export function DistrictSection() {
   return (
     <div class="section-box" data-testid="district-section">
       <strong>{t('School district')}</strong>
-      <p class="hint" style={{ margin: '4px 0 10px', lineHeight: 1.5 }}>
+      <p class="hint">
         {t('If your school uses BridgeAAC Cloud, staff can manage this tablet’s boards and check its battery. Speech, messages and About me always stay on this tablet.')}
       </p>
 
       {!pinSet && (
-        <p class="hint" role="note" style={{ margin: '0 0 10px' }}>
+        <p class="hint" role="note">
           <strong>{t('Set a PIN above before joining a district')}</strong>
           {t(', so students can’t leave it or change it by accident.')}
         </p>
       )}
 
       {error && (
-        <p class="hint" role="alert" style={{ margin: '0 0 10px' }}>
+        <p class="hint" role="alert">
           <strong>{error}</strong>
         </p>
       )}
 
       {pending ? (
         <div role="group" aria-label={t('Join a district')}>
-          <p style={{ margin: '0 0 8px' }}>
+          <p>
             {t('Join the school district using {0}?', new URL(pending.api_base).host)}
           </p>
-          <p class="hint" style={{ margin: '0 0 10px', lineHeight: 1.5 }}>
+          <p class="hint">
             {t('Shared with the district: boards, pictures added to buttons, and tablet health such as battery. Speech, messages and About me stay on this tablet.')}
           </p>
           <div class="inline-row" style={{ gap: '8px' }}>
@@ -224,14 +224,14 @@ export function DistrictSection() {
           >
             {busy ? t('Reading code…') : t('Scan pairing code')}
           </button>
-          <p class="hint" style={{ margin: '6px 0 10px' }}>
+          <p class="hint">
             {t('Takes one photo of the code on the staff screen. The photo is read on this tablet and not kept.')}
           </p>
           <details>
             <summary class="hint">{t('Paste a pairing link instead')}</summary>
             <form
               class="inline-row"
-              style={{ flexWrap: 'wrap', alignItems: 'flex-end', marginTop: '8px' }}
+              style={{ alignItems: 'flex-end' }}
               onSubmit={(e) => {
                 e.preventDefault();
                 accept(pasted);

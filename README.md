@@ -144,7 +144,7 @@ BridgeAAC is built for kids, so it collects as little as possible:
 - **No accounts, ads, analytics or tracking.** Boards, settings, notes and recordings stay on the device in local storage.
 - **Works offline, and stays offline.** After the first load, tapping, building messages and speaking make no network requests. The only connections are app updates and features you choose: voice downloads, online voices and joining a school district.
 - **Every connection is listed and tested.** **[docs/network.md](docs/network.md)** lists every address the app can contact, when, and what it sends, and an automated test fails if the code ever contacts an address that isn't on that list. Online voices always go through BridgeAAC's relay, so Google never sees your IP address. You can check it yourself: load the app, turn on airplane mode, and keep using it.
-- **Encryption:** caregiver notes and encrypted backups use AES-256-GCM with keys from PBKDF2-SHA256 (600,000 rounds). PIN checks take the same time whether they're right or wrong.
+- **Encryption:** caregiver notes and encrypted backups use AES-256-GCM with keys from PBKDF2-HMAC-SHA-512 (210,000 rounds), the symmetric algorithms the NSA's CNSA 2.0 suite lists for resisting quantum computers. PIN checks take the same time whether they're right or wrong.
 - **Locked-down app:** the website and desktop app use a strict Content Security Policy. Desktop windows are sandboxed, and the online voice relay only answers BridgeAAC itself.
 - **Checked code:** every change runs type checks, 180+ automated tests and CodeQL security scanning, and Dependabot keeps dependencies up to date.
 

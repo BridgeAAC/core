@@ -78,6 +78,13 @@ export function MessagesModal() {
   const [customEmoji, setCustomEmoji] = useState('⭐');
   const [customCat, setCustomCat] = useState<SoundboardCategory>('wants');
   const [newPhrase, setNewPhrase] = useState('');
+  const [playing, setPlaying] = useState<string | null>(null);
+
+  function play(item: SoundboardItem) {
+    speakText(item.speech);
+    setPlaying(item.id);
+    window.setTimeout(() => setPlaying((cur) => (cur === item.id ? null : cur)), 700);
+  }
 
   useEffect(() => {
     void kvGet<SoundboardItem[]>('soundboard_custom').then((list) => {
@@ -158,6 +165,13 @@ export function MessagesModal() {
         onClick={(e) => e.stopPropagation()}
       >
         <div class="modal-header">
+          <h2>{t("Phrases")}</h2>
+          <button type="button" class="icon-close" onClick={close} aria-label={t("Close")}>
+            ×
+          </button>
+        </div>
+
+        <div class="modal-body">
           <div class="tab-strip">
             <button
               type="button"
@@ -174,55 +188,41 @@ export function MessagesModal() {
               {u.saved} ({saved.length})
             </button>
           </div>
-          <button type="button" class="icon-close" onClick={close} aria-label={t("Close")}>
-            ×
-          </button>
-        </div>
-
-        <div class="modal-body">
           {tab === 'soundboard' ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '8px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <div class="tab-strip" style={{ flexWrap: 'wrap' }}>
+            <div class="tools-section">
+              <div class="soundboard-bar">
+                <div class="chip-row" role="group" aria-label={t("Categories")}>
                   <button
                     type="button"
-                    class={`tab-btn ${catFilter === 'all' ? 'active' : ''}`}
+                    class={`chip ${catFilter === 'all' ? 'active' : ''}`}
                     onClick={() => setCatFilter('all')}
                   >
                     {cats.all}
                   </button>
                   <button
                     type="button"
-                    class={`tab-btn ${catFilter === 'wants' ? 'active' : ''}`}
+                    class={`chip ${catFilter === 'wants' ? 'active' : ''}`}
                     onClick={() => setCatFilter('wants')}
                   >
                     {cats.wants}
                   </button>
                   <button
                     type="button"
-                    class={`tab-btn ${catFilter === 'needs' ? 'active' : ''}`}
+                    class={`chip ${catFilter === 'needs' ? 'active' : ''}`}
                     onClick={() => setCatFilter('needs')}
                   >
                     {cats.needs}
                   </button>
                   <button
                     type="button"
-                    class={`tab-btn ${catFilter === 'feelings' ? 'active' : ''}`}
+                    class={`chip ${catFilter === 'feelings' ? 'active' : ''}`}
                     onClick={() => setCatFilter('feelings')}
                   >
                     {cats.feelings}
                   </button>
                   <button
                     type="button"
-                    class={`tab-btn ${catFilter === 'quick' ? 'active' : ''}`}
+                    class={`chip ${catFilter === 'quick' ? 'active' : ''}`}
                     onClick={() => setCatFilter('quick')}
                   >
                     {cats.quick}
@@ -230,7 +230,7 @@ export function MessagesModal() {
                   {customItems.length > 0 && (
                     <button
                       type="button"
-                      class={`tab-btn ${catFilter === 'custom' ? 'active' : ''}`}
+                      class={`chip ${catFilter === 'custom' ? 'active' : ''}`}
                       onClick={() => setCatFilter('custom')}
                     >
                       {u.mine} ({customItems.length})
@@ -240,7 +240,7 @@ export function MessagesModal() {
 
                 <button
                   type="button"
-                  class="btn primary sm"
+                  class={`btn sm ${showAddCustom ? 'secondary' : 'primary'}`}
                   onClick={() => setShowAddCustom(!showAddCustom)}
                 >
                   {showAddCustom ? u.cancel : u.add}
@@ -250,7 +250,7 @@ export function MessagesModal() {
               {showAddCustom && (
                 <form class="section-box" onSubmit={(e) => void handleAddSoundboardItem(e)}>
                   <strong>{t("New soundboard button")}</strong>
-                  <div class="inline-row" style={{ marginTop: '8px', flexWrap: 'wrap' }}>
+                  <div class="inline-row" style={{ marginTop: '10px' }}>
                     <input
                       type="text"
                       placeholder={t("Emoji (e.g. 🍕)")}
@@ -290,71 +290,38 @@ export function MessagesModal() {
                 </form>
               )}
 
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))',
-                  gap: '10px',
-                }}
-              >
+              <div class="sound-grid">
                 {visibleSoundboard.map((item) => (
-                  <div
-                    key={item.id}
-                    style={{
-                      background: item.bg,
-                      color: '#0f172a',
-                      border: '2px solid rgba(15, 23, 42, 0.16)',
-                      borderRadius: '12px',
-                      padding: '12px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '8px',
-                    }}
-                  >
+                  <div key={item.id} class="sound-tile" style={{ background: item.bg }}>
                     <button
                       type="button"
-                      onClick={() => speakText(item.speech)}
-                      style={{
-                        background: 'transparent',
-                        border: 'none',
-                        padding: 0,
-                        textAlign: 'left',
-                        cursor: 'pointer',
-                        color: '#0f172a',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                      }}
+                      class={`sound-main${playing === item.id ? ' playing' : ''}`}
+                      onClick={() => play(item)}
+                      aria-label={t("Say \"{0}\"", item.speech)}
                     >
-                      <span style={{ fontSize: '2rem', lineHeight: 1 }}>{item.emoji}</span>
-                      <div>
-                        <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.25 }}>
-                          {item.label}
-                        </div>
-                        <div style={{ fontSize: '0.76rem', opacity: 0.78, marginTop: '2px' }}>
-                          🔊 {u.tap}
-                        </div>
-                      </div>
+                      <span class="sound-emoji" aria-hidden="true">{item.emoji}</span>
+                      <span class="sound-label">{item.label}</span>
                     </button>
-                    <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
+                    <div class="sound-actions">
                       <button
                         type="button"
-                        class="sm-btn"
-                        style={{ background: 'rgba(255,255,255,0.75)', color: '#0f172a' }}
+                        class="sound-mini"
                         onClick={() => {
                           insertIntoMessage(item.speech);
                           toast(t("Added \"{0}\"", item.label), 'info');
                         }}
+                        aria-label={t("Add \"{0}\" to the message bar", item.label)}
+                        title={t("Add to message bar")}
                       >
-                        {u.toBar}
+                        +
                       </button>
                       {item.custom && (
                         <button
                           type="button"
-                          class="sm-btn danger-text"
-                          style={{ background: 'rgba(255,255,255,0.75)' }}
+                          class="sound-mini danger"
                           onClick={() => void handleDeleteCustomItem(item.id)}
+                          aria-label={t("Remove \"{0}\"", item.label)}
+                          title={t("Remove")}
                         >
                           ×
                         </button>
@@ -362,6 +329,7 @@ export function MessagesModal() {
                     </div>
                   </div>
                 ))}
+                {visibleSoundboard.length === 0 && <p class="hint">{t("Nothing here yet.")}</p>}
               </div>
             </div>
           ) : (

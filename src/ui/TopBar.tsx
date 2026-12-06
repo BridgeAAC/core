@@ -22,6 +22,7 @@ import {
   redoDepth,
   requireUnlock,
   saveCurrentMessage,
+  showText,
   speakMessage,
   speakText,
   speaking,
@@ -329,6 +330,16 @@ export function TopBar({ onQuickImport }: { onQuickImport: () => void }) {
           >
             <Icon name="star" size={20} />
             <span class="msg-btn-label">{u.save}</span>
+          </button>
+          <button
+            type="button"
+            class="msg-btn"
+            onClick={() => (showText.value = msg.trim())}
+            disabled={!msg.trim()}
+            aria-label={t("Show message in large text")}
+          >
+            <Icon name="show" size={20} />
+            <span class="msg-btn-label">{t("Show")}</span>
           </button>
         </div>
       </div>

@@ -52,6 +52,8 @@ import { saveFile } from '../io/save';
 import { BackupSection } from './BackupSection';
 import { DistrictSection } from './DistrictSection';
 
+const SUPPORT_EMAIL = 'support@bridgeaac.org';
+
 export function SettingsModal() {
   const s = settings.value;
   const v = vocab.value;
@@ -75,6 +77,15 @@ export function SettingsModal() {
   const [confirmErase, setConfirmErase] = useState(false);
   const [savingPin, setSavingPin] = useState(false);
   const storeApp = isStoreApp();
+
+  function copySupportEmail() {
+    const done = () => toast(t("Email address copied"), 'success');
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(SUPPORT_EMAIL).then(done, () => toast(SUPPORT_EMAIL, 'info'));
+    } else {
+      toast(SUPPORT_EMAIL, 'info');
+    }
+  }
 
   function setOnlineSpeech(on: boolean) {
     if (on) {
@@ -225,24 +236,26 @@ export function SettingsModal() {
         <div class="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <h2>{t("Settings")}</h2>
-            <a
-              href="https://github.com/bridgeaac/core"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn secondary sm"
-              style={{
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-              }}
-              aria-label={t("BridgeAAC on GitHub")}
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              {t("GitHub")}
-            </a>
+            {!storeApp && (
+              <a
+                href="https://github.com/bridgeaac/core"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn secondary sm"
+                style={{
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                }}
+                aria-label={t("BridgeAAC on GitHub")}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                {t("GitHub")}
+              </a>
+            )}
           </div>
           <button type="button" class="icon-close" onClick={close} aria-label={t("Close")}>
             ×
@@ -250,7 +263,7 @@ export function SettingsModal() {
         </div>
 
         <div class="modal-body">
-          <div class="tab-strip" style={{ marginBottom: '14px' }}>
+          <div class="tab-strip">
             <button
               type="button"
               class={`tab-btn ${tab === 'speech' ? 'active' : ''}`}
@@ -283,143 +296,213 @@ export function SettingsModal() {
 
           {tab === 'speech' && (
             <div class="settings-section">
-              <label class="field">
-                <span>{t("Voice")}</span>
-                <select
-                  value={s.voiceURI}
-                  onChange={(e) =>
-                    updateSettings({ voiceURI: (e.target as HTMLSelectElement).value })
-                  }
-                >
-                  <option value="">{t("System Default")}</option>
-                  {voices
-                    .filter((voice) => !(storeApp && voice.uri.startsWith('bridge:natural-')) && voiceAllowed(voice.uri))
-                    .map((voice) => {
-                    const isPiper = voice.uri.startsWith('bridge:piper-');
-                    const piperModelId = isPiper ? voice.uri.slice('bridge:piper-'.length) : '';
-                    const isPiperInstalled = isPiper
-                      ? storedModels.includes(piperModelId) || s.voiceURI === voice.uri
-                      : true;
-                    const isOnline = voice.uri.startsWith('bridge:natural-');
-                    return (
-                      <option
-                        key={voice.uri}
-                        value={voice.uri}
-                        disabled={
-                          (isPiper && !isPiperInstalled) ||
-                          (isOnline && !s.onlineSpeech && s.voiceURI !== voice.uri)
-                        }
-                      >
-                        {voice.name} ({voice.lang})
-                        {isPiper
-                          ? isPiperInstalled
-                            ? t(" [offline neural — ready]")
-                            : t(" [download below first]")
-                          : isOnline
-                            ? s.onlineSpeech
-                              ? t(" [online — sends text to Google]")
-                              : t(" [online — turn on below first]")
-                            : voice.local
-                              ? t(" [offline]")
-                              : ''}
-                      </option>
-                    );
-                  })}
-                </select>
-              </label>
+              <div class="section-box">
+                <strong>{t("Voice")}</strong>
+                <label class="field">
+                  <select aria-label={t("Voice")}
+                    value={s.voiceURI}
+                    onChange={(e) =>
+                      updateSettings({ voiceURI: (e.target as HTMLSelectElement).value })
+                    }
+                  >
+                    <option value="">{t("System Default")}</option>
+                    {voices
+                      .filter((voice) => !(storeApp && voice.uri.startsWith('bridge:natural-')) && voiceAllowed(voice.uri))
+                      .map((voice) => {
+                      const isPiper = voice.uri.startsWith('bridge:piper-');
+                      const piperModelId = isPiper ? voice.uri.slice('bridge:piper-'.length) : '';
+                      const isPiperInstalled = isPiper
+                        ? storedModels.includes(piperModelId) || s.voiceURI === voice.uri
+                        : true;
+                      const isOnline = voice.uri.startsWith('bridge:natural-');
+                      return (
+                        <option
+                          key={voice.uri}
+                          value={voice.uri}
+                          disabled={
+                            (isPiper && !isPiperInstalled) ||
+                            (isOnline && !s.onlineSpeech && s.voiceURI !== voice.uri)
+                          }
+                        >
+                          {voice.name} ({voice.lang})
+                          {isPiper
+                            ? isPiperInstalled
+                              ? t(" [offline neural — ready]")
+                              : t(" [download below first]")
+                            : isOnline
+                              ? s.onlineSpeech
+                                ? t(" [online — sends text to Google]")
+                                : t(" [online — turn on below first]")
+                              : voice.local
+                                ? t(" [offline]")
+                                : ''}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </label>
 
-              {personalVoice && personalVoice !== 'unsupported' && (
-                <div class="personal-voice">
-                  {personalVoice === 'notDetermined' && (
-                    <>
-                      <p class="hint">{t("If you made a Personal Voice on this device, BridgeAAC can speak with it.")}</p>
-                      <button
-                        type="button"
-                        class="sm-btn"
-                        onClick={() => {
-                          personalVoiceAsked.current = true;
-                          requestPersonalVoice();
-                        }}
-                      >
-                        {t("Use my Personal Voice")}
-                      </button>
-                    </>
-                  )}
-                  {personalVoice === 'denied' && (
-                    <p class="hint">{t("To use your Personal Voice, turn on BridgeAAC in Settings > Accessibility > Personal Voice.")}</p>
-                  )}
-                  {personalVoice === 'authorized' &&
-                    (voices.some((v) => v.name.endsWith('(Personal Voice)')) ? (
-                      <p class="hint">{t("Your Personal Voice is in the voice list.")}</p>
-                    ) : (
-                      <p class="hint">{t("No Personal Voice yet. Make one in Settings > Accessibility > Personal Voice, then come back.")}</p>
-                    ))}
+                {personalVoice && personalVoice !== 'unsupported' && (
+                  <div class="personal-voice">
+                    {personalVoice === 'notDetermined' && (
+                      <>
+                        <p class="hint">{t("If you made a Personal Voice on this device, BridgeAAC can speak with it.")}</p>
+                        <button
+                          type="button"
+                          class="sm-btn"
+                          onClick={() => {
+                            personalVoiceAsked.current = true;
+                            requestPersonalVoice();
+                          }}
+                        >
+                          {t("Use my Personal Voice")}
+                        </button>
+                      </>
+                    )}
+                    {personalVoice === 'denied' && (
+                      <p class="hint">{t("To use your Personal Voice, turn on BridgeAAC in Settings > Accessibility > Personal Voice.")}</p>
+                    )}
+                    {personalVoice === 'authorized' &&
+                      (voices.some((v) => v.name.endsWith('(Personal Voice)')) ? (
+                        <p class="hint">{t("Your Personal Voice is in the voice list.")}</p>
+                      ) : (
+                        <p class="hint">{t("No Personal Voice yet. Make one in Settings > Accessibility > Personal Voice, then come back.")}</p>
+                      ))}
+                  </div>
+                )}
+
+                <div class="inline-row">
+                  <label class="field" style={{ flex: 1 }}>
+                    <span>{t("Rate ({0}x)", s.rate.toFixed(1))}</span>
+                    <input
+                      type="range"
+                      min={0.4}
+                      max={1.8}
+                      step={0.1}
+                      value={s.rate}
+                      onInput={(e) =>
+                        updateSettings({ rate: Number((e.target as HTMLInputElement).value) })
+                      }
+                    />
+                  </label>
+                  <label class="field" style={{ flex: 1 }}>
+                    <span>{t("Pitch ({0})", s.pitch.toFixed(1))}</span>
+                    <input
+                      type="range"
+                      min={0.5}
+                      max={1.6}
+                      step={0.1}
+                      value={s.pitch}
+                      onInput={(e) =>
+                        updateSettings({ pitch: Number((e.target as HTMLInputElement).value) })
+                      }
+                    />
+                  </label>
+                  <label class="field" style={{ flex: 1 }}>
+                    <span>{t("Volume ({0}%)", Math.round(s.volume * 100))}</span>
+                    <input
+                      type="range"
+                      min={0.1}
+                      max={1}
+                      step={0.05}
+                      value={s.volume}
+                      onInput={(e) =>
+                        updateSettings({ volume: Number((e.target as HTMLInputElement).value) })
+                      }
+                    />
+                  </label>
                 </div>
-              )}
 
-              <div class="inline-row">
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Rate ({0}x)", s.rate.toFixed(1))}</span>
-                  <input
-                    type="range"
-                    min={0.4}
-                    max={1.8}
-                    step={0.1}
-                    value={s.rate}
-                    onInput={(e) =>
-                      updateSettings({ rate: Number((e.target as HTMLInputElement).value) })
-                    }
-                  />
-                </label>
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Pitch ({0})", s.pitch.toFixed(1))}</span>
-                  <input
-                    type="range"
-                    min={0.5}
-                    max={1.6}
-                    step={0.1}
-                    value={s.pitch}
-                    onInput={(e) =>
-                      updateSettings({ pitch: Number((e.target as HTMLInputElement).value) })
-                    }
-                  />
-                </label>
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Volume ({0}%)", Math.round(s.volume * 100))}</span>
-                  <input
-                    type="range"
-                    min={0.1}
-                    max={1}
-                    step={0.05}
-                    value={s.volume}
-                    onInput={(e) =>
-                      updateSettings({ volume: Number((e.target as HTMLInputElement).value) })
-                    }
-                  />
-                </label>
+                <div class="inline-row">
+                  <button
+                    type="button"
+                    class="btn primary sm"
+                    onClick={() => speakText(t("Hello, this is my voice in Bridge A A C."))}
+                  >
+                    {t("Test Voice")}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn secondary sm"
+                    onClick={() => {
+                      panel.value = 'help';
+                    }}
+                  >
+                    {isStoreApp() ? t("Offline Setup") : t("Device Install Guide")}
+                  </button>
+                </div>
               </div>
 
-              <div class="inline-row" style={{ gap: '8px', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  class="btn primary sm"
-                  onClick={() => speakText(t("Hello, this is my voice in Bridge A A C."))}
-                >
-                  {t("Test Voice")}
-                </button>
-                <button
-                  type="button"
-                  class="btn secondary sm"
-                  onClick={() => {
-                    panel.value = 'help';
-                  }}
-                >
-                  {isStoreApp() ? t("Offline Setup") : t("Device Install Guide")}
-                </button>
+              <div class="section-box">
+                <strong>{t("When speaking")}</strong>
+                <div class="check-grid">
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.speakButtons}
+                      onChange={(e) =>
+                        updateSettings({ speakButtons: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Speak each button when tapped")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.speakOnTapWindow}
+                      onChange={(e) =>
+                        updateSettings({ speakOnTapWindow: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Speak sentence when message bar is tapped")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.clearAfterSpeak}
+                      onChange={(e) =>
+                        updateSettings({ clearAfterSpeak: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Clear message bar after speaking")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.returnHomeAfterWord}
+                      onChange={(e) =>
+                        updateSettings({
+                          returnHomeAfterWord: (e.target as HTMLInputElement).checked,
+                        })
+                      }
+                    />
+                    {t("Return to Home page after adding a word")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.autoCapitalize}
+                      onChange={(e) =>
+                        updateSettings({ autoCapitalize: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Auto-capitalize sentences and \"I\"")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.highlightSpoken}
+                      onChange={(e) =>
+                        updateSettings({ highlightSpoken: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Highlight words as they are spoken")}
+                  </label>
+                </div>
               </div>
 
               {!storeApp && (
-              <div class="section-box" style={{ marginTop: '8px' }}>
+              <div class="section-box">
                 <label class="check-row" style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                   <input
                     type="checkbox"
@@ -441,14 +524,82 @@ export function SettingsModal() {
                   </span>
                 </label>
                 {!s.onlineSpeech && s.voiceURI.startsWith('bridge:natural-') && (
-                  <p class="alert-box" style={{ marginTop: '8px' }}>
+                  <p class="alert-box">
                     {t("You picked an online voice but online speech is off, so an offline voice is speaking instead.")}
                   </p>
                 )}
               </div>
               )}
 
-              <div class="section-box" style={{ marginTop: '8px' }}>
+              <div class="section-box">
+                <strong>{t("Pronunciations")}</strong>
+                <p class="hint">
+                  {t("Fix how the voice says names, places or abbreviations.")}
+                </p>
+                <div class="inline-row">
+                  <input
+                    type="text"
+                    placeholder={t("Word (e.g. Kayleigh)")}
+                    value={pronWord}
+                    onInput={(e) => setPronWord((e.target as HTMLInputElement).value)}
+                  />
+                  <input
+                    type="text"
+                    placeholder={t("Sounds like (e.g. Kay-lee)")}
+                    value={pronSoundsLike}
+                    onInput={(e) => setPronSoundsLike((e.target as HTMLInputElement).value)}
+                  />
+                  <button
+                    type="button"
+                    class="btn secondary sm"
+                    onClick={() => {
+                      const w = pronWord.trim();
+                      const ph = pronSoundsLike.trim();
+                      if (!w || !ph) return;
+                      updateSettings({
+                        pronunciations: { ...s.pronunciations, [w]: ph },
+                      });
+                      setPronWord('');
+                      setPronSoundsLike('');
+                    }}
+                  >
+                    {t("Add")}
+                  </button>
+                </div>
+                {Object.keys(s.pronunciations).length > 0 && (
+                  <div class="phrase-list" style={{ marginTop: '8px', maxHeight: '140px' }}>
+                    {Object.entries(s.pronunciations).map(([w, ph]) => (
+                      <div key={w} class="vocab-row">
+                        <span>
+                          <strong>{w}</strong> &rarr; {ph}
+                        </span>
+                        <div class="vocab-actions">
+                          <button
+                            type="button"
+                            class="sm-btn"
+                            onClick={() => speakText(w)}
+                          >
+                            {t("Test")}
+                          </button>
+                          <button
+                            type="button"
+                            class="sm-btn danger-text"
+                            onClick={() => {
+                              const next = { ...s.pronunciations };
+                              delete next[w];
+                              updateSettings({ pronunciations: next });
+                            }}
+                          >
+                            {t("Remove")}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div class="section-box">
                 <div
                   style={{
                     display: 'flex',
@@ -460,7 +611,7 @@ export function SettingsModal() {
                 >
                   <div>
                     <strong>{t("Offline audio")}</strong>
-                    <p class="hint" style={{ margin: '2px 0 0' }}>
+                    <p class="hint">
                       {t("Save audio for every button in")}{' '}
                       <strong>{v?.name ?? t("current vocabulary")}</strong>{' '}{t("({0} saved so far).", cachedPhrases)}
                     </p>
@@ -493,9 +644,9 @@ export function SettingsModal() {
                 </div>
               </div>
 
-              <div class="section-box" style={{ marginTop: '6px' }}>
+              <div class="section-box">
                 <strong>{t("Piper voices")}</strong>
-                <p class="hint" style={{ margin: '2px 0 8px' }}>
+                <p class="hint">
                   {t("These run on the device and work offline once downloaded.")}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -603,11 +754,11 @@ export function SettingsModal() {
                 </div>
               </div>
 
-              <div class="section-box" style={{ marginTop: '8px' }}>
+              <div class="section-box">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                   <div>
                     <strong>{t("Voice download server")}</strong>
-                    <p class="hint" style={{ margin: '2px 0 0' }}>
+                    <p class="hint">
                       {t("If your school or clinic hosts the Piper voice files, put that address here.")}
                     </p>
                   </div>
@@ -648,147 +799,14 @@ export function SettingsModal() {
                   )}
                 </div>
               </div>
-
-              <div class="check-grid">
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.speakButtons}
-                    onChange={(e) =>
-                      updateSettings({ speakButtons: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Speak each button when tapped")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.speakOnTapWindow}
-                    onChange={(e) =>
-                      updateSettings({ speakOnTapWindow: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Speak sentence when message bar is tapped")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.clearAfterSpeak}
-                    onChange={(e) =>
-                      updateSettings({ clearAfterSpeak: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Clear message bar after speaking")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.returnHomeAfterWord}
-                    onChange={(e) =>
-                      updateSettings({
-                        returnHomeAfterWord: (e.target as HTMLInputElement).checked,
-                      })
-                    }
-                  />
-                  {t("Return to Home page after adding a word")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.autoCapitalize}
-                    onChange={(e) =>
-                      updateSettings({ autoCapitalize: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Auto-capitalize sentences and \"I\"")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.highlightSpoken}
-                    onChange={(e) =>
-                      updateSettings({ highlightSpoken: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Highlight words as they are spoken")}
-                </label>
-              </div>
-
-              <div class="section-box" style={{ marginTop: '10px' }}>
-                <strong>{t("Pronunciations")}</strong>
-                <p class="hint" style={{ margin: '2px 0 8px' }}>
-                  {t("Fix how the voice says names, places or abbreviations.")}
-                </p>
-                <div class="inline-row">
-                  <input
-                    type="text"
-                    placeholder={t("Word (e.g. Kayleigh)")}
-                    value={pronWord}
-                    onInput={(e) => setPronWord((e.target as HTMLInputElement).value)}
-                  />
-                  <input
-                    type="text"
-                    placeholder={t("Sounds like (e.g. Kay-lee)")}
-                    value={pronSoundsLike}
-                    onInput={(e) => setPronSoundsLike((e.target as HTMLInputElement).value)}
-                  />
-                  <button
-                    type="button"
-                    class="btn secondary sm"
-                    onClick={() => {
-                      const w = pronWord.trim();
-                      const ph = pronSoundsLike.trim();
-                      if (!w || !ph) return;
-                      updateSettings({
-                        pronunciations: { ...s.pronunciations, [w]: ph },
-                      });
-                      setPronWord('');
-                      setPronSoundsLike('');
-                    }}
-                  >
-                    {t("Add")}
-                  </button>
-                </div>
-                {Object.keys(s.pronunciations).length > 0 && (
-                  <div class="phrase-list" style={{ marginTop: '8px', maxHeight: '140px' }}>
-                    {Object.entries(s.pronunciations).map(([w, ph]) => (
-                      <div key={w} class="vocab-row">
-                        <span>
-                          <strong>{w}</strong> &rarr; {ph}
-                        </span>
-                        <div class="vocab-actions">
-                          <button
-                            type="button"
-                            class="sm-btn"
-                            onClick={() => speakText(w)}
-                          >
-                            {t("Test")}
-                          </button>
-                          <button
-                            type="button"
-                            class="sm-btn danger-text"
-                            onClick={() => {
-                              const next = { ...s.pronunciations };
-                              delete next[w];
-                              updateSettings({ pronunciations: next });
-                            }}
-                          >
-                            {t("Remove")}
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
             </div>
           )}
 
           {tab === 'access' && (
             <div class="settings-section">
-              <label class="field">
-                <span>{t("Access Method")}</span>
-                <select
+              <div class="section-box">
+                <strong>{t("Access Method")}</strong>
+                <select aria-label={t("Access Method")}
                   value={s.access}
                   onChange={(e) =>
                     updateSettings({
@@ -799,12 +817,12 @@ export function SettingsModal() {
                   <option value="touch">{t("Direct Touch / Mouse / Dwell")}</option>
                   <option value="scan">{t("Switch Scanning")}</option>
                 </select>
-              </label>
+              </div>
 
               {s.access === 'touch' ? (
                 <div class="section-box">
                   <strong>{t("Touch timing")}</strong>
-                  <div class="inline-row" style={{ marginTop: '8px' }}>
+                  <div class="inline-row">
                     <label class="field" style={{ flex: 1 }}>
                       <span>{t("Hold Duration ({0} ms)", s.holdMs)}</span>
                       <input
@@ -847,7 +865,7 @@ export function SettingsModal() {
                       />
                     </label>
                   </div>
-                  <label class="check-label" style={{ marginTop: '8px' }}>
+                  <label class="check-label">
                     <input
                       type="checkbox"
                       checked={s.activateOnRelease}
@@ -863,7 +881,7 @@ export function SettingsModal() {
               ) : (
                 <div class="section-box">
                   <strong>{t("Switch scanning")}</strong>
-                  <div class="inline-row" style={{ marginTop: '8px' }}>
+                  <div class="inline-row">
                     <label class="field" style={{ flex: 1 }}>
                       <span>{t("Scan Pattern")}</span>
                       <select
@@ -894,7 +912,7 @@ export function SettingsModal() {
                       </select>
                     </label>
                   </div>
-                  <div class="inline-row" style={{ marginTop: '8px' }}>
+                  <div class="inline-row">
                     <label class="field" style={{ flex: 1 }}>
                       <span>{t("Scan Speed ({0} ms)", s.scanIntervalMs)}</span>
                       <input
@@ -938,7 +956,7 @@ export function SettingsModal() {
                       />
                     </label>
                   </div>
-                  <label class="check-label" style={{ marginTop: '8px' }}>
+                  <label class="check-label">
                     <input
                       type="checkbox"
                       checked={s.auditoryScanning}
@@ -952,9 +970,9 @@ export function SettingsModal() {
                   </label>
                 </div>
               )}
-              <div class="section-box" style={{ marginTop: '8px' }}>
+              <div class="section-box">
                 <strong>{t("Keyboard navigation")}</strong>
-                <p class="hint" style={{ margin: '2px 0 8px' }}>
+                <p class="hint">
                   {t("Tab and the arrow keys move between buttons. Enter or Space presses one.")}
                 </p>
                 <div class="check-grid">
@@ -989,278 +1007,279 @@ export function SettingsModal() {
 
           {tab === 'display' && (
             <div class="settings-section">
-              <div class="inline-row">
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Theme")}</span>
-                  <select
-                    value={s.theme}
-                    onChange={(e) =>
-                      updateSettings({
-                        theme: (e.target as HTMLSelectElement).value as ThemeSetting,
-                      })
-                    }
-                  >
-                    <option value="auto">{t("System Default")}</option>
-                    <option value="light">{t("Light Mode")}</option>
-                    <option value="dark">{t("Dark Mode")}</option>
-                    <option value="calm">{t("Calm Mode (Low Visual Overload)")}</option>
-                    <option value="contrast">{t("High Contrast")}</option>
-                  </select>
-                </label>
-
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("App Interface Language")}</span>
-                  <select
-                    value={s.uiLanguage || 'auto'}
-                    onChange={(e) =>
-                      updateSettings({
-                        uiLanguage: (e.target as HTMLSelectElement).value,
-                      })
-                    }
-                  >
-                    <option value="auto">{t("Auto (Follow Active Board)")}</option>
-                    {SUPPORTED_LANGUAGES.map((l) => (
-                      <option key={l.code} value={l.code}>
-                        {l.nativeName} ({l.englishName})
-                      </option>
-                    ))}
-                    {[
-                      ...availableLocales().filter((c) => !isBuiltInLanguage(c)),
-                      ...(s.uiLanguage && s.uiLanguage !== 'auto' && !isBuiltInLanguage(s.uiLanguage) && !availableLocales().includes(s.uiLanguage) ? [s.uiLanguage] : []),
-                    ].map((code) => (
-                      <option key={code} value={code}>
-                        {languageLabel(code)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                {v && (
-                  <label class="field" style={{ flex: 1 }}>
-                    <span>{t("Active Board Language")}</span>
-                    <select
-                      value={getLanguageInfo(v.locale).code}
-                      onChange={(e) => {
-                        const code = normalizeLangCode((e.target as HTMLSelectElement).value);
-                        commit((cur) => translateVocabulary(cur, code));
-                        toast(BOARD_LANGUAGE_CHANGED[code]);
-                      }}
-                    >
-                      {SUPPORTED_LANGUAGES.map((l) => (
-                        <option key={l.code} value={l.code}>
-                          {l.nativeName} ({l.englishName})
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
+              <div class="section-box">
+                <strong>{t("Look")}</strong>
+                <div class="settings-grid">
+                    <label class="field">
+                      <span>{t("Theme")}</span>
+                      <select
+                        value={s.theme}
+                        onChange={(e) =>
+                          updateSettings({
+                            theme: (e.target as HTMLSelectElement).value as ThemeSetting,
+                          })
+                        }
+                      >
+                        <option value="auto">{t("System Default")}</option>
+                        <option value="light">{t("Light Mode")}</option>
+                        <option value="dark">{t("Dark Mode")}</option>
+                        <option value="calm">{t("Calm Mode (Low Visual Overload)")}</option>
+                        <option value="contrast">{t("High Contrast")}</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>{t("Button Color Palette")}</span>
+                      <select
+                        value={s.colorCoding || 'default'}
+                        onChange={(e) =>
+                          updateSettings({
+                            colorCoding: (e.target as HTMLSelectElement).value as ColorCodingSetting,
+                          })
+                        }
+                      >
+                        <option value="default">{t("Standard Fitzgerald Key")}</option>
+                        <option value="pastel">{t("Soft Pastel (Low Sensory)")}</option>
+                        <option value="vivid">{t("Vivid High-Saturation")}</option>
+                        <option value="monochrome">{t("Uniform Monochrome")}</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>{t("Font Style")}</span>
+                      <select
+                        value={s.fontFamily || 'system'}
+                        onChange={(e) =>
+                          updateSettings({
+                            fontFamily: (e.target as HTMLSelectElement).value as FontFamilySetting,
+                          })
+                        }
+                      >
+                        <option value="system">{t("System Sans-Serif (Default)")}</option>
+                        <option value="rounded">{t("Friendly Rounded")}</option>
+                        <option value="dyslexic">{t("Accessible / Dyslexia-Friendly")}</option>
+                        <option value="serif">{t("Classic Serif")}</option>
+                        <option value="mono">{t("Monospace")}</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>{t("Accent Color")}</span>
+                      <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                        <input
+                          type="color"
+                          value={s.accentColor || '#2563eb'}
+                          onInput={(e) =>
+                            updateSettings({ accentColor: (e.target as HTMLInputElement).value })
+                          }
+                          style={{ height: '34px', width: '44px', padding: '2px', cursor: 'pointer' }}
+                        />
+                        {['#2563eb', '#0d9488', '#7c3aed', '#db2777', '#ea580c'].map((hex) => (
+                          <button
+                            key={hex}
+                            type="button"
+                            onClick={() => updateSettings({ accentColor: hex })}
+                            aria-label={t("Accent color {0}", hex)}
+                            style={{
+                              width: '32px',
+                              height: '32px',
+                              borderRadius: '999px',
+                              background: hex,
+                              border:
+                                s.accentColor === hex ? '2px solid var(--card-fg)' : '1px solid #94a3b8',
+                              cursor: 'pointer',
+                            }}
+                          />
+                        ))}
+                      </div>
+                    </label>
+                </div>
               </div>
-
-              <div class="inline-row">
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Font Style")}</span>
-                  <select
-                    value={s.fontFamily || 'system'}
-                    onChange={(e) =>
-                      updateSettings({
-                        fontFamily: (e.target as HTMLSelectElement).value as FontFamilySetting,
-                      })
-                    }
-                  >
-                    <option value="system">{t("System Sans-Serif (Default)")}</option>
-                    <option value="rounded">{t("Friendly Rounded")}</option>
-                    <option value="dyslexic">{t("Accessible / Dyslexia-Friendly")}</option>
-                    <option value="serif">{t("Classic Serif")}</option>
-                    <option value="mono">{t("Monospace")}</option>
-                  </select>
-                </label>
-
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Button Color Palette")}</span>
-                  <select
-                    value={s.colorCoding || 'default'}
-                    onChange={(e) =>
-                      updateSettings({
-                        colorCoding: (e.target as HTMLSelectElement).value as ColorCodingSetting,
-                      })
-                    }
-                  >
-                    <option value="default">{t("Standard Fitzgerald Key")}</option>
-                    <option value="pastel">{t("Soft Pastel (Low Sensory)")}</option>
-                    <option value="vivid">{t("Vivid High-Saturation")}</option>
-                    <option value="monochrome">{t("Uniform Monochrome")}</option>
-                  </select>
-                </label>
-
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Label Position")}</span>
-                  <select
-                    value={s.labelPosition || 'auto'}
-                    onChange={(e) =>
-                      updateSettings({
-                        labelPosition: (e.target as HTMLSelectElement).value as LabelPositionSetting,
-                      })
-                    }
-                  >
-                    <option value="auto">{t("Per-Button Default")}</option>
-                    <option value="top">{t("Always Above Symbol")}</option>
-                    <option value="bottom">{t("Always Below Symbol")}</option>
-                  </select>
-                </label>
+              <div class="section-box">
+                <strong>{t("Language")}</strong>
+                <div class="settings-grid">
+                    <label class="field">
+                      <span>{t("App Interface Language")}</span>
+                      <select
+                        value={s.uiLanguage || 'auto'}
+                        onChange={(e) =>
+                          updateSettings({
+                            uiLanguage: (e.target as HTMLSelectElement).value,
+                          })
+                        }
+                      >
+                        <option value="auto">{t("Auto (Follow Active Board)")}</option>
+                        {SUPPORTED_LANGUAGES.map((l) => (
+                          <option key={l.code} value={l.code}>
+                            {l.nativeName} ({l.englishName})
+                          </option>
+                        ))}
+                        {[
+                          ...availableLocales().filter((c) => !isBuiltInLanguage(c)),
+                          ...(s.uiLanguage && s.uiLanguage !== 'auto' && !isBuiltInLanguage(s.uiLanguage) && !availableLocales().includes(s.uiLanguage) ? [s.uiLanguage] : []),
+                        ].map((code) => (
+                          <option key={code} value={code}>
+                            {languageLabel(code)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {v && (
+                      <label class="field">
+                        <span>{t("Active Board Language")}</span>
+                        <select
+                          value={getLanguageInfo(v.locale).code}
+                          onChange={(e) => {
+                            const code = normalizeLangCode((e.target as HTMLSelectElement).value);
+                            commit((cur) => translateVocabulary(cur, code));
+                            toast(BOARD_LANGUAGE_CHANGED[code]);
+                          }}
+                        >
+                          {SUPPORTED_LANGUAGES.map((l) => (
+                            <option key={l.code} value={l.code}>
+                              {l.nativeName} ({l.englishName})
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                </div>
               </div>
-
-              <div class="inline-row">
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Button Text Size ({0}%)", Math.round(s.labelScale * 100))}</span>
-                  <input
-                    type="range"
-                    min={0.7}
-                    max={1.6}
-                    step={0.05}
-                    value={s.labelScale}
-                    onInput={(e) =>
-                      updateSettings({ labelScale: Number((e.target as HTMLInputElement).value) })
-                    }
-                  />
-                </label>
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Symbol Size ({0}%)", Math.round((s.iconScale ?? 1) * 100))}</span>
-                  <input
-                    type="range"
-                    min={0.6}
-                    max={1.4}
-                    step={0.05}
-                    value={s.iconScale ?? 1}
-                    onInput={(e) =>
-                      updateSettings({ iconScale: Number((e.target as HTMLInputElement).value) })
-                    }
-                  />
-                </label>
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Message Bar Text Size ({0}%)", Math.round(s.messageFontScale * 100))}</span>
-                  <input
-                    type="range"
-                    min={0.8}
-                    max={1.8}
-                    step={0.1}
-                    value={s.messageFontScale}
-                    onInput={(e) =>
-                      updateSettings({
-                        messageFontScale: Number((e.target as HTMLInputElement).value),
-                      })
-                    }
-                  />
-                </label>
-              </div>
-
-              <div class="inline-row">
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Button Spacing ({0} px)", s.buttonGap)}</span>
-                  <input
-                    type="range"
-                    min={1}
-                    max={14}
-                    step={1}
-                    value={s.buttonGap}
-                    onInput={(e) =>
-                      updateSettings({ buttonGap: Number((e.target as HTMLInputElement).value) })
-                    }
-                  />
-                </label>
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Corner Roundness (")}{s.buttonRadius ?? 10}{' '}{t("px)")}</span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={28}
-                    step={2}
-                    value={s.buttonRadius ?? 10}
-                    onInput={(e) =>
-                      updateSettings({ buttonRadius: Number((e.target as HTMLInputElement).value) })
-                    }
-                  />
-                </label>
-                <label class="field" style={{ flex: 1 }}>
-                  <span>{t("Accent Color")}</span>
-                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                    <input
-                      type="color"
-                      value={s.accentColor || '#2563eb'}
-                      onInput={(e) =>
-                        updateSettings({ accentColor: (e.target as HTMLInputElement).value })
-                      }
-                      style={{ height: '34px', width: '44px', padding: '2px', cursor: 'pointer' }}
-                    />
-                    {['#2563eb', '#0d9488', '#7c3aed', '#db2777', '#ea580c'].map((hex) => (
-                      <button
-                        key={hex}
-                        type="button"
-                        onClick={() => updateSettings({ accentColor: hex })}
-                        aria-label={t("Accent color {0}", hex)}
-                        style={{
-                          width: '32px',
-                          height: '32px',
-                          borderRadius: '999px',
-                          background: hex,
-                          border:
-                            s.accentColor === hex ? '2px solid var(--card-fg)' : '1px solid #94a3b8',
-                          cursor: 'pointer',
-                        }}
+              <div class="section-box">
+                <strong>{t("Size and spacing")}</strong>
+                <div class="settings-grid">
+                    <label class="field">
+                      <span>{t("Button Text Size ({0}%)", Math.round(s.labelScale * 100))}</span>
+                      <input
+                        type="range"
+                        min={0.7}
+                        max={1.6}
+                        step={0.05}
+                        value={s.labelScale}
+                        onInput={(e) =>
+                          updateSettings({ labelScale: Number((e.target as HTMLInputElement).value) })
+                        }
                       />
-                    ))}
-                  </div>
-                </label>
+                    </label>
+                    <label class="field">
+                      <span>{t("Symbol Size ({0}%)", Math.round((s.iconScale ?? 1) * 100))}</span>
+                      <input
+                        type="range"
+                        min={0.6}
+                        max={1.4}
+                        step={0.05}
+                        value={s.iconScale ?? 1}
+                        onInput={(e) =>
+                          updateSettings({ iconScale: Number((e.target as HTMLInputElement).value) })
+                        }
+                      />
+                    </label>
+                    <label class="field">
+                      <span>{t("Message Bar Text Size ({0}%)", Math.round(s.messageFontScale * 100))}</span>
+                      <input
+                        type="range"
+                        min={0.8}
+                        max={1.8}
+                        step={0.1}
+                        value={s.messageFontScale}
+                        onInput={(e) =>
+                          updateSettings({
+                            messageFontScale: Number((e.target as HTMLInputElement).value),
+                          })
+                        }
+                      />
+                    </label>
+                    <label class="field">
+                      <span>{t("Label Position")}</span>
+                      <select
+                        value={s.labelPosition || 'auto'}
+                        onChange={(e) =>
+                          updateSettings({
+                            labelPosition: (e.target as HTMLSelectElement).value as LabelPositionSetting,
+                          })
+                        }
+                      >
+                        <option value="auto">{t("Per-Button Default")}</option>
+                        <option value="top">{t("Always Above Symbol")}</option>
+                        <option value="bottom">{t("Always Below Symbol")}</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>{t("Button Spacing ({0} px)", s.buttonGap)}</span>
+                      <input
+                        type="range"
+                        min={1}
+                        max={14}
+                        step={1}
+                        value={s.buttonGap}
+                        onInput={(e) =>
+                          updateSettings({ buttonGap: Number((e.target as HTMLInputElement).value) })
+                        }
+                      />
+                    </label>
+                    <label class="field">
+                      <span>{t("Corner Roundness (")}{s.buttonRadius ?? 10}{' '}{t("px)")}</span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={28}
+                        step={2}
+                        value={s.buttonRadius ?? 10}
+                        onInput={(e) =>
+                          updateSettings({ buttonRadius: Number((e.target as HTMLInputElement).value) })
+                        }
+                      />
+                    </label>
+                </div>
               </div>
-
-              <div class="check-grid">
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.showImages}
-                    onChange={(e) =>
-                      updateSettings({ showImages: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Show button symbols")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.showButtonBorders}
-                    onChange={(e) =>
-                      updateSettings({ showButtonBorders: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Show button borders")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.soundFeedback}
-                    onChange={(e) =>
-                      updateSettings({ soundFeedback: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Play click sound on press")}
-                </label>
-                <label class="check-label">
-                  <input
-                    type="checkbox"
-                    checked={s.reducedMotion}
-                    onChange={(e) =>
-                      updateSettings({ reducedMotion: (e.target as HTMLInputElement).checked })
-                    }
-                  />
-                  {t("Reduce motion & animations")}
-                </label>
+              <div class="section-box">
+                <strong>{t("Buttons")}</strong>
+                <div class="check-grid">
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.showImages}
+                      onChange={(e) =>
+                        updateSettings({ showImages: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Show button symbols")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.showButtonBorders}
+                      onChange={(e) =>
+                        updateSettings({ showButtonBorders: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Show button borders")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.soundFeedback}
+                      onChange={(e) =>
+                        updateSettings({ soundFeedback: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Play click sound on press")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.reducedMotion}
+                      onChange={(e) =>
+                        updateSettings({ reducedMotion: (e.target as HTMLInputElement).checked })
+                      }
+                    />
+                    {t("Reduce motion & animations")}
+                  </label>
+                </div>
               </div>
-
-              <div class="section-box" style={{ marginTop: '10px' }}>
+              <div class="section-box">
                 <strong>{t("Settings file")}</strong>
-                <p class="hint" style={{ margin: '2px 0 8px' }}>
-                  {t("Save your settings to a file or load them back. The source code is on GitHub.")}
+                <p class="hint">
+                  {t("Save your settings to a file or load them back.")}
                 </p>
-                <div class="inline-row" style={{ gap: '8px', flexWrap: 'wrap' }}>
+                <div class="inline-row">
                   <button
                     type="button"
                     class="btn secondary sm"
@@ -1292,16 +1311,18 @@ export function SettingsModal() {
                       }}
                     />
                   </label>
-                  <a
-                    href="https://github.com/bridgeaac/core"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn secondary sm"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    {t("View on GitHub")}
-                  </a>
-                  {!isStoreApp() && (
+                  {!storeApp && (
+                    <a
+                      href="https://github.com/bridgeaac/core"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn secondary sm"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      {t("View on GitHub")}
+                    </a>
+                  )}
+                  {!storeApp && (
                     <a
                       href="https://github.com/bridgeaac/core/releases/latest"
                       target="_blank"
@@ -1314,7 +1335,7 @@ export function SettingsModal() {
                   )}
                 </div>
               </div>
-              <p class="hint" style={{ marginTop: '14px' }}>
+              <p class="hint">
                 {t("Picture credits: BridgeAAC symbols are original and MIT licensed.")}{' '}
                 <a href="https://mulberrysymbols.org" target="_blank" rel="noopener noreferrer">
                   {t("Mulberry Symbols")}
@@ -1332,16 +1353,16 @@ export function SettingsModal() {
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("PIN lock")}</strong>
-                <p class="hint" style={{ margin: '4px 0 10px' }}>
+                <p class="hint">
                   {t("Require a PIN before opening Edit Mode, Vocabularies, or Settings.")}{' '}
                   {s.pin ? t("A PIN is currently set.") : t("No PIN is set.")}
                 </p>
                 <form
                   class="inline-row"
-                  style={{ flexWrap: 'wrap', alignItems: 'flex-end' }}
+                  style={{ alignItems: 'flex-end' }}
                   onSubmit={(e) => void handleSavePin(e)}
                 >
-                  <label class="field" style={{ maxWidth: '280px' }}>
+                  <label class="field" style={{ flex: '1 1 200px', maxWidth: '280px' }}>
                     <span>{s.pin ? t("New PIN (leave blank to remove)") : t("New PIN")}</span>
                     <input
                       type="password"
@@ -1355,9 +1376,8 @@ export function SettingsModal() {
                     {s.pin ? (newPin.trim() ? t("Change PIN") : t("Remove PIN")) : t("Set PIN")}
                   </button>
                 </form>
-                <p class="hint" style={{ margin: '8px 0 0', lineHeight: 1.5 }}>
-                  {t("This keeps the board from being changed by accident. It isn't")}{' '}
-                  <strong>{t("encryption")}</strong>{t(". Someone with full access to this browser could still get around it, so keep a screen lock on the device too.")}
+                <p class="hint">
+                  {t("The PIN keeps the board from being changed by accident. It isn't encryption, so keep a screen lock on the device too.")}
                 </p>
               </div>
 
@@ -1366,144 +1386,98 @@ export function SettingsModal() {
               {!storeApp && <DistrictSection />}
 
               {!storeApp && (
-              <div class="section-box">
-                <strong>{t("Online features")}</strong>
-                <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginTop: '8px' }}>
-                  <input
-                    type="checkbox"
-                    checked={s.onlineSpeech}
-                    onChange={(e) => {
-                      const on = (e.target as HTMLInputElement).checked;
-                      setOnlineSpeech(on);
-                    }}
-                  />
-                  <span class="hint">
-                    <strong>{t("Online speech")}</strong>{t(". What's spoken goes to Google's text-to-speech service.")}
-                  </span>
-                </label>
-              </div>
+                <div class="section-box">
+                  <strong>{t("Online features")}</strong>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.onlineSpeech}
+                      onChange={(e) => setOnlineSpeech((e.target as HTMLInputElement).checked)}
+                    />
+                    <span>
+                      <strong>{t("Online speech")}</strong>{t(". What's spoken goes to Google's text-to-speech service.")}
+                    </span>
+                  </label>
+                </div>
               )}
 
               <div class="section-box">
-                <strong>{t("Your data")}</strong>
-                <p class="hint" style={{ margin: '4px 0 8px', lineHeight: 1.5 }}>
+                <strong>{t("Your privacy")}</strong>
+                <p class="hint">
                   {storeApp
-                    ? t("No accounts, no analytics, no tracking. Boards, photos, moods, planner tasks and notes stay on this device unless you export them. The app only goes online to update itself and download voices you pick.")
+                    ? t("No accounts, no ads, no analytics and no tracking. Boards, photos, moods, planner tasks and notes stay on this device unless you export them. BridgeAAC only goes online when you download a voice. Updates come from the App Store.")
                     : t("No accounts, no analytics, no tracking. Boards, photos, moods, planner tasks and notes stay on this device unless you export them. The app only goes online to update itself and download voices you pick, plus online speech if you turn it on.")}
                 </p>
-                <div class="inline-row" style={{ gap: '8px', flexWrap: 'wrap' }}>
-                  <a
-                    href="https://bridgeaac.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn secondary sm"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    {t("Website (bridgeaac.org)")}
-                  </a>
-                  <a
-                    href="mailto:support@bridgeaac.org?subject=BridgeAAC%20help"
-                    class="btn secondary sm"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    {t("Support (support@bridgeaac.org)")}
-                  </a>
-                  <a
-                    href="https://github.com/BridgeAAC/core/blob/main/DISCLAIMER.md"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn secondary sm"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    {t("Legal & Disclaimer")}
-                  </a>
-                  <a
-                    href="https://bridgeaac.org/privacy.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn secondary sm"
-                    style={{ textDecoration: 'none' }}
-                  >
+                <div class="link-row">
+                  <a href="https://bridgeaac.org/privacy.html" target="_blank" rel="noopener noreferrer" class="btn secondary sm">
                     {t("Privacy Policy")}
                   </a>
-                  {!confirmErase && (
+                  <a href="https://bridgeaac.org/terms.html" target="_blank" rel="noopener noreferrer" class="btn secondary sm">
+                    {t("Terms of Use")}
+                  </a>
+                  <a href="https://bridgeaac.org" target="_blank" rel="noopener noreferrer" class="btn secondary sm">
+                    {t("Website")}
+                  </a>
+                </div>
+              </div>
+
+              <div class="section-box contact-card">
+                <strong>{t("Help and contact")}</strong>
+                <p class="hint">
+                  {t("Found a bug, stuck on setup, or need a board laid out a certain way? Email us and we'll help.")}
+                </p>
+                <span class="contact-address">{SUPPORT_EMAIL}</span>
+                <div class="link-row">
+                  <a href={`mailto:${SUPPORT_EMAIL}?subject=BridgeAAC%20help`} class="btn primary sm">
+                    {t("Email Support")}
+                  </a>
+                  <button type="button" class="btn secondary sm" onClick={copySupportEmail}>
+                    {t("Copy Address")}
+                  </button>
+                </div>
+              </div>
+
+              <div class="section-box">
+                <strong>{t("Disclaimer")}</strong>
+                <p class="hint">
+                  {t("BridgeAAC is communication software, not an FDA-approved medical device. It does not provide medical or clinical advice and has no emergency call (911) connectivity. Provided \"AS IS\" without warranty of any kind.")}
+                </p>
+              </div>
+
+              <div class="section-box">
+                <strong>{t("Erase all data")}</strong>
+                <p class="hint">
+                  {t("This deletes every board, photo, note and saved voice on this device. It can't be undone. Export anything you want to keep first.")}
+                </p>
+                {confirmErase ? (
+                  <div class="link-row">
+                    <button type="button" class="btn secondary sm" onClick={() => setConfirmErase(false)}>
+                      {t("Cancel")}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn danger sm"
+                      onClick={async () => {
+                        await resetAllLocalData();
+                        resetSettings();
+                        window.location.reload();
+                      }}
+                    >
+                      {t("Erase Everything")}
+                    </button>
+                  </div>
+                ) : (
+                  <div class="link-row">
                     <button type="button" class="btn danger sm" onClick={() => setConfirmErase(true)}>
                       {t("Erase All Local Data")}
                     </button>
-                  )}
-                </div>
-                {confirmErase && (
-                  <div class="alert-box error" style={{ marginTop: '10px' }}>
-                    <p style={{ margin: '0 0 8px' }}>
-                      {t("This deletes every board, photo, note and saved voice on this device. It can't be undone. Export anything you want to keep first.")}
-                    </p>
-                    <div class="inline-row" style={{ gap: '8px' }}>
-                      <button type="button" class="btn secondary sm" onClick={() => setConfirmErase(false)}>
-                        {t("Cancel")}
-                      </button>
-                      <button
-                        type="button"
-                        class="btn danger sm"
-                        onClick={async () => {
-                          await resetAllLocalData();
-                          resetSettings();
-                          window.location.reload();
-                        }}
-                      >
-                        {t("Erase Everything")}
-                      </button>
-                    </div>
                   </div>
                 )}
-              </div>
-
-              <div
-                class="section-box"
-                style={{
-                  marginTop: '12px',
-                  background: 'var(--bg-msg)',
-                  borderLeft: '4px solid #22c55e',
-                }}
-              >
-                <strong>{t("Need help?")}</strong>
-                <p class="hint" style={{ margin: '4px 0 8px' }}>
-                  {t("Found a bug, stuck on setup, or need a board laid out a certain way? Email and I'll help.")}
-                </p>
-                <a
-                  href="mailto:support@bridgeaac.org?subject=BridgeAAC%20help"
-                  class="btn primary sm"
-                  style={{ textDecoration: 'none', display: 'inline-block' }}
-                >
-                  {t("✉️ Contact: support@bridgeaac.org")}
-                </a>
-              </div>
-
-              <div
-                class="section-box"
-                style={{
-                  marginTop: '8px',
-                  fontSize: '0.8rem',
-                  color: 'var(--fg-muted)',
-                  lineHeight: '1.4',
-                }}
-              >
-                <strong>{t("Disclaimer")}</strong>
-                <p style={{ margin: '4px 0' }}>
-                  {t("BridgeAAC is communication software, not an FDA-approved medical device. It does not provide medical or clinical advice and has no emergency call (911) connectivity. Provided \"AS IS\" without warranty of any kind.")}
-                </p>
-                <a
-                  href="https://github.com/BridgeAAC/core/blob/main/DISCLAIMER.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--accent)', textDecoration: 'underline' }}
-                >
-                  {t("View Full Legal & Limitation of Liability Terms (DISCLAIMER.md)")}
-                </a>
               </div>
             </div>
           )}
 
-          <div class="modal-footer" style={{ marginTop: '16px' }}>
+          <div class="modal-footer">
             <button
               type="button"
               class="btn secondary"

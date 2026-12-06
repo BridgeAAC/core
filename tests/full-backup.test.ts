@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStarterVocabulary } from '../src/data/starter';
 import { createRecoveryCode, isSecureBackup, normalizeRecoveryCode, openBackup, sealBackup } from '../src/io/secureBackup';
 import type { Vocabulary } from '../src/model';
-import { PBKDF2_ITERATIONS } from '../src/store/secure';
+import { PBKDF2_ITERATIONS, bytesToB64, deriveEncryptionKey } from '../src/store/secure';
 
 const CODE = createRecoveryCode();
 
@@ -47,6 +47,34 @@ describe('sealed file', () => {
       await expect(openBackup(bad, CODE), `byte ${at}`).rejects.toBeInstanceOf(Error);
     }
     for (const len of [0, 10, 21, 60, sealed.length - 1]) await expect(openBackup(sealed.slice(0, len), CODE)).rejects.toBeInstanceOf(Error);
+  });
+
+  it('uses AES-256-GCM with a PBKDF2-HMAC-SHA-512 key', async () => {
+    const sealed = await sealBackup(new Uint8Array(4), CODE);
+    const text = new TextDecoder('latin1').decode(sealed);
+    expect(text).toContain('"v":2');
+    expect(text).toContain('"alg":"AES-256-GCM"');
+    expect(text).toContain('"kdf":"PBKDF2-SHA512"');
+  });
+
+  it('still opens backups made before the SHA-512 change', async () => {
+    const plain = new TextEncoder().encode('old backup');
+    const dk = await deriveEncryptionKey(normalizeRecoveryCode(CODE)!, undefined, 600_000, 'PBKDF2-SHA256');
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const header = { v: 1, alg: 'AES-256-GCM', kdf: 'PBKDF2-SHA256', iter: dk.iter, salt: bytesToB64(dk.salt), iv: bytesToB64(iv) };
+    const magic = new TextEncoder().encode('BRIDGEAAC-BACKUP\n');
+    const json = new TextEncoder().encode(JSON.stringify(header));
+    const prefix = new Uint8Array(magic.length + 4 + json.length);
+    prefix.set(magic);
+    new DataView(prefix.buffer).setUint32(magic.length, json.length);
+    prefix.set(json, magic.length + 4);
+    const body = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: prefix }, dk.key, plain));
+    const file = new Uint8Array(prefix.length + body.length);
+    file.set(prefix);
+    file.set(body, prefix.length);
+    expect(new TextDecoder().decode(await openBackup(file, CODE))).toBe('old backup');
+    const mislabeled = new TextDecoder('latin1').decode(file).replace('"v":1', '"v":2');
+    await expect(openBackup(Uint8Array.from(mislabeled, (c) => c.charCodeAt(0)), CODE)).rejects.toMatchObject({ reason: 'format' });
   });
 
   it('refuses a file that asks for absurd or weak key settings', async () => {

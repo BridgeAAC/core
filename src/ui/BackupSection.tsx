@@ -79,28 +79,28 @@ export function BackupSection() {
       .catch(() => undefined);
 
   return (
-    <div class="section-box" style={{ marginTop: '10px' }} data-testid="backup-section">
+    <div class="section-box" data-testid="backup-section">
       <strong>{t('Encrypted backup')}</strong>
-      <p class="hint" style={{ margin: '2px 0 8px', lineHeight: 1.5 }}>
+      <p class="hint">
         {t('Saves everything in one locked file: boards, photos, recordings, phrases, planner, moods, About me, notes and settings. Keep it in your own iCloud Drive, Google Drive or on a USB drive, and open it on any device to bring your boards there.')}
       </p>
 
       {draft ? (
-        <div role="group" aria-label={t('Your recovery code')}>
-          <p style={{ margin: '0 0 6px' }}>
+        <div class="backup-draft" role="group" aria-label={t('Your recovery code')}>
+          <p>
             <strong>{t('Your recovery code')}</strong>
           </p>
           <code class="recovery-code" data-testid="recovery-code">
             {draft}
           </code>
-          <p class="hint" style={{ margin: '6px 0' }}>
+          <p class="hint">
             {t('Write this down and keep it somewhere safe, away from the device. Without it nobody can open your backups, not even BridgeAAC.')}
           </p>
           <label class="check-label">
             <input type="checkbox" checked={wroteDown} onChange={(e) => setWroteDown((e.target as HTMLInputElement).checked)} />
             {t('I saved my recovery code')}
           </label>
-          <div class="inline-row" style={{ gap: '8px', flexWrap: 'wrap', marginTop: '8px' }}>
+          <div class="inline-row">
             <button type="button" class="btn secondary sm" onClick={() => setDraft(null)}>
               {t('Cancel')}
             </button>
@@ -115,13 +115,13 @@ export function BackupSection() {
       ) : !loaded ? null : (
         <>
           {code && (
-            <p class="hint" style={{ margin: '0 0 8px' }} role="status">
+            <p class="hint" role="status">
               {busy
                 ? t('Making your backup…')
                 : t('Last backup: {0}', lastAt ? new Date(lastAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : t('Not yet'))}
             </p>
           )}
-          <div class="inline-row" style={{ gap: '8px', flexWrap: 'wrap' }}>
+          <div class="inline-row">
             {code ? (
               <button type="button" class="btn sm" disabled={busy} onClick={() => void backUp(code)}>
                 {t('Back up now')}
@@ -148,7 +148,7 @@ export function BackupSection() {
             )}
           </div>
           {code && show && (
-            <p style={{ margin: '8px 0 0' }}>
+            <p>
               <code class="recovery-code">{code}</code>
             </p>
           )}

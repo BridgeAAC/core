@@ -1,6 +1,15 @@
 import { t } from '../i18n/t';
-export const PBKDF2_ITERATIONS = 600_000;
-const HASH_PREFIX = 'pbkdf2-sha256';
+export const PBKDF2_ITERATIONS = 210_000;
+export const KDF = 'PBKDF2-SHA512';
+const HASH_PREFIX = 'pbkdf2-sha512';
+const LEGACY_HASH_PREFIX = 'pbkdf2-sha256';
+
+type KdfHash = 'SHA-512' | 'SHA-256';
+export type KdfName = 'PBKDF2-SHA512' | 'PBKDF2-SHA256';
+
+function hashOf(kdf: KdfName): KdfHash {
+  return kdf === 'PBKDF2-SHA256' ? 'SHA-256' : 'SHA-512';
+}
 
 function subtle(): SubtleCrypto | undefined {
   try {
@@ -49,16 +58,21 @@ export function b64ToBytes(b64: string): Uint8Array {
   return out;
 }
 
-async function pbkdf2Bits(secret: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
+async function pbkdf2Bits(
+  secret: string,
+  salt: Uint8Array,
+  iterations: number,
+  hash: KdfHash = 'SHA-512',
+): Promise<Uint8Array> {
   const sc = subtle();
   if (!sc) throw new Error(t("Web Crypto is unavailable in this browser."));
   const base = await sc.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, [
     'deriveBits',
   ]);
   const bits = await sc.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: salt as BufferSource, iterations },
+    { name: 'PBKDF2', hash, salt: salt as BufferSource, iterations },
     base,
-    256,
+    hash === 'SHA-512' ? 512 : 256,
   );
   return new Uint8Array(bits);
 }
@@ -71,12 +85,15 @@ function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
 }
 
 export function isHashedSecret(stored: string | undefined | null): boolean {
-  return typeof stored === 'string' && stored.startsWith(HASH_PREFIX + '$');
+  return (
+    typeof stored === 'string' &&
+    (stored.startsWith(HASH_PREFIX + '$') || stored.startsWith(LEGACY_HASH_PREFIX + '$'))
+  );
 }
 
 export function secretNeedsRehash(stored: string | undefined | null): boolean {
   if (!stored) return false;
-  if (!isHashedSecret(stored)) return true;
+  if (!stored.startsWith(HASH_PREFIX + '$')) return true;
   return Number(stored.split('$')[1]) < PBKDF2_ITERATIONS;
 }
 
@@ -106,7 +123,8 @@ export async function verifySecret(entered: string, stored: string | undefined |
     try {
       const salt = b64ToBytes(parts[2]);
       const expected = b64ToBytes(parts[3]);
-      const actual = await pbkdf2Bits(entered, salt, iterations);
+      const hash: KdfHash = parts[0] === LEGACY_HASH_PREFIX ? 'SHA-256' : 'SHA-512';
+      const actual = await pbkdf2Bits(entered, salt, iterations, hash);
       return constantTimeEqual(actual, expected);
     } catch {
       return false;
@@ -124,9 +142,9 @@ export async function verifySecret(entered: string, stored: string | undefined |
 }
 
 export interface EncryptedEnvelope {
-  v: 1;
+  v: 1 | 2;
   alg: 'AES-GCM';
-  kdf: 'PBKDF2-SHA256';
+  kdf: KdfName;
   iter: number;
   salt: string;
   iv: string;
@@ -137,7 +155,7 @@ export function isEncryptedEnvelope(x: unknown): x is EncryptedEnvelope {
   return (
     !!x &&
     typeof x === 'object' &&
-    (x as EncryptedEnvelope).v === 1 &&
+    ((x as EncryptedEnvelope).v === 1 || (x as EncryptedEnvelope).v === 2) &&
     (x as EncryptedEnvelope).alg === 'AES-GCM' &&
     typeof (x as EncryptedEnvelope).ct === 'string'
   );
@@ -147,12 +165,18 @@ export interface DerivedKey {
   key: CryptoKey;
   salt: Uint8Array;
   iter: number;
+  kdf: KdfName;
+}
+
+export function keyNeedsUpgrade(dk: DerivedKey): boolean {
+  return dk.kdf !== KDF || dk.iter < PBKDF2_ITERATIONS;
 }
 
 export async function deriveEncryptionKey(
   passcode: string,
   salt: Uint8Array = randomBytes(16),
   iter = PBKDF2_ITERATIONS,
+  kdf: KdfName = KDF,
 ): Promise<DerivedKey> {
   const sc = subtle();
   if (!sc) throw new Error(t("Web Crypto is unavailable in this browser."));
@@ -160,13 +184,13 @@ export async function deriveEncryptionKey(
     'deriveKey',
   ]);
   const key = await sc.deriveKey(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: salt as BufferSource, iterations: iter },
+    { name: 'PBKDF2', hash: hashOf(kdf), salt: salt as BufferSource, iterations: iter },
     base,
     { name: 'AES-GCM', length: 256 },
     false,
     ['encrypt', 'decrypt'],
   );
-  return { key, salt, iter };
+  return { key, salt, iter, kdf };
 }
 
 export async function encryptJson(value: unknown, dk: DerivedKey): Promise<EncryptedEnvelope> {
@@ -176,9 +200,9 @@ export async function encryptJson(value: unknown, dk: DerivedKey): Promise<Encry
   const pt = new TextEncoder().encode(JSON.stringify(value));
   const ct = await sc.encrypt({ name: 'AES-GCM', iv: iv as BufferSource }, dk.key, pt);
   return {
-    v: 1,
+    v: dk.kdf === KDF ? 2 : 1,
     alg: 'AES-GCM',
-    kdf: 'PBKDF2-SHA256',
+    kdf: dk.kdf,
     iter: dk.iter,
     salt: bytesToB64(dk.salt),
     iv: bytesToB64(iv),
@@ -193,7 +217,8 @@ export async function decryptJsonWithPasscode<T>(
   const sc = subtle();
   if (!sc) return null;
   try {
-    const dk = await deriveEncryptionKey(passcode, b64ToBytes(env.salt), env.iter);
+    const kdf: KdfName = env.v === 1 || env.kdf === 'PBKDF2-SHA256' ? 'PBKDF2-SHA256' : KDF;
+    const dk = await deriveEncryptionKey(passcode, b64ToBytes(env.salt), env.iter, kdf);
     const pt = await sc.decrypt(
       { name: 'AES-GCM', iv: b64ToBytes(env.iv) as BufferSource },
       dk.key,
