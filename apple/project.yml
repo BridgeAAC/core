@@ -11,6 +11,7 @@ targets:
     sources:
       - path: ../Sources/BridgeAAC/BridgeAACApp.swift
       - path: ../Sources/BridgeAAC/ContentView.swift
+      - path: ../Sources/BridgeAAC/NativeFeatures.swift
       - path: ../Sources/BridgeAAC/PrivacyInfo.xcprivacy
         buildPhase: resources
       - path: ../Sources/BridgeAAC/Resources/WebBundle

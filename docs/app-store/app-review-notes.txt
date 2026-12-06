@@ -14,6 +14,15 @@ BridgeAAC is a free augmentative and alternative communication (AAC) app. It giv
 - Import (optional): a sample board is at https://bridgeaac.org/samples/snack-time.obf. Save it to Files, then open it with BridgeAAC (or tap the vocabulary name at the top of the screen, then Import a board).
 - Settings > Privacy > Erase All Local Data deletes everything on the device.
 
+HOW IT USES iOS
+The whole app ships inside the binary and works with no network connection. It's built around iOS features that a website can't use:
+- Speech: Apple's AVSpeechSynthesizer voices, including the user's own Personal Voice (Settings > Speech > "Use my Personal Voice"), plus the bundled offline Piper engine.
+- Siri and Shortcuts: "Say a phrase with BridgeAAC" speaks one of the user's saved phrases without opening the app. There are also "Speak with BridgeAAC" for any text and "Type with BridgeAAC", which opens the keyboard. All three appear in the Shortcuts app and can be put on the Action button.
+- Home Screen quick actions: touch and hold the app icon to say one of the top three saved phrases, or open the keyboard.
+- iPad keyboard and menu bar: Board menu with Speak (Command-Return), Clear Message (Command-K), Home (Shift-Command-H), Back (Command-[), Keyboard (Command-T) and Phrases (Shift-Command-P).
+- Files and share sheet: board files open from Files, Mail or AirDrop, and exports go through the share sheet.
+- Haptics on every button tap, and camera or photo library pictures for buttons.
+
 3. EXTERNAL SERVICES
 The app has no login, payment, analytics, advertising or AI services. Speech is made on the device by Apple's AVSpeechSynthesizer or by the bundled offline Piper engine. The app only goes online for:
 - Natural voice downloads, only when the user taps Download: voice model data files from BridgeAAC's server (voices.bridgeaac.org), with Hugging Face, jsDelivr and cdnjs as backups. These are voice data (neural network weights), not code. The speech engine itself ships inside the app binary and is never downloaded.

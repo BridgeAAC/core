@@ -34,6 +34,7 @@ import { Board } from './Board';
 import { KeyboardModal } from './KeyboardModal';
 import { lazyView, preloadViews } from './lazy';
 
+import { initNativeBridge } from '../native';
 const ButtonEditorModal = lazyView(() => import('./ButtonEditorModal').then((m) => m.ButtonEditorModal));
 const VocabModal = lazyView(() => import('./VocabModal').then((m) => m.VocabModal));
 const PagesModal = lazyView(() => import('./PagesModal').then((m) => m.PagesModal));
@@ -278,6 +279,7 @@ export function App() {
         toast(t("Couldn't read \"{0}\". Try picking it again.", name), 'error');
       }
     };
+    initNativeBridge();
     try {
       anyWin.webkit?.messageHandlers?.bridgeSwift?.postMessage?.({ action: 'ready' });
     } catch {}

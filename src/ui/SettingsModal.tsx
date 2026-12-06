@@ -1,5 +1,5 @@
 import { availableLocales, languageLabel, t } from '../i18n/t';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   resetSettings,
   setSettingsPin,
@@ -47,6 +47,7 @@ const BOARD_LANGUAGE_CHANGED: Record<LangCode, string> = {
   tl: 'Nasa Tagalog na ang board. Ang mga button na ginawa mo ay mananatili ang mga salita.',
 };
 import { isStoreApp } from '../platform';
+import { personalVoiceStatus, requestPersonalVoice } from '../native';
 import { saveFile } from '../io/save';
 import { BackupSection } from './BackupSection';
 import { DistrictSection } from './DistrictSection';
@@ -102,6 +103,24 @@ export function SettingsModal() {
       setSavingPin(false);
     }
   }
+
+  const [personalVoice, setPersonalVoice] = useState(personalVoiceStatus);
+  const personalVoiceAsked = useRef(false);
+
+  useEffect(() => {
+    function onVoicesChanged() {
+      setPersonalVoice(personalVoiceStatus());
+      void listVoices().then((list) => {
+        setVoices(list);
+        if (!personalVoiceAsked.current) return;
+        personalVoiceAsked.current = false;
+        const personal = list.find((v) => v.name.endsWith('(Personal Voice)'));
+        if (personal) updateSettings({ voiceURI: personal.uri });
+      });
+    }
+    window.addEventListener('bridge-voices-changed', onVoicesChanged);
+    return () => window.removeEventListener('bridge-voices-changed', onVoicesChanged);
+  }, []);
 
   useEffect(() => {
     void listVoices().then(setVoices);
@@ -308,6 +327,35 @@ export function SettingsModal() {
                   })}
                 </select>
               </label>
+
+              {personalVoice && personalVoice !== 'unsupported' && (
+                <div class="personal-voice">
+                  {personalVoice === 'notDetermined' && (
+                    <>
+                      <p class="hint">{t("If you made a Personal Voice on this device, BridgeAAC can speak with it.")}</p>
+                      <button
+                        type="button"
+                        class="sm-btn"
+                        onClick={() => {
+                          personalVoiceAsked.current = true;
+                          requestPersonalVoice();
+                        }}
+                      >
+                        {t("Use my Personal Voice")}
+                      </button>
+                    </>
+                  )}
+                  {personalVoice === 'denied' && (
+                    <p class="hint">{t("To use your Personal Voice, turn on BridgeAAC in Settings > Accessibility > Personal Voice.")}</p>
+                  )}
+                  {personalVoice === 'authorized' &&
+                    (voices.some((v) => v.name.endsWith('(Personal Voice)')) ? (
+                      <p class="hint">{t("Your Personal Voice is in the voice list.")}</p>
+                    ) : (
+                      <p class="hint">{t("No Personal Voice yet. Make one in Settings > Accessibility > Personal Voice, then come back.")}</p>
+                    ))}
+                </div>
+              )}
 
               <div class="inline-row">
                 <label class="field" style={{ flex: 1 }}>

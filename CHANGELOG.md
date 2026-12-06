@@ -34,6 +34,11 @@
 
 ### iPhone and iPad
 
+- **Personal Voice:** if you made a Personal Voice on your device, Settings → Speech → "Use my Personal Voice" lets BridgeAAC speak with it.
+- **Siri and Shortcuts:** "Say a phrase with BridgeAAC" speaks a saved phrase without opening the app. "Speak with BridgeAAC" says any text, and "Type with BridgeAAC" opens the keyboard. They can also go on the Action button.
+- **Quick actions:** touch and hold the app icon to say one of your top three saved phrases, or open the keyboard.
+- **iPad keyboard and menu bar:** a Board menu with Speak (⌘↩), Clear Message (⌘K), Home (⇧⌘H), Back (⌘[), Keyboard (⌘T) and Phrases (⇧⌘P). ⌘, opens Settings.
+- Pinch zoom and link previews are off, so the board no longer zooms or pops up previews by accident.
 - The offline speech engine now ships inside the app. Only voice data is ever downloaded, never code.
 - The App Store version no longer shows links to other platforms or beta programs, and hides the school district and online speech settings, which aren't available there yet.
 - New sample board for trying an import: [snack-time.obf](https://bridgeaac.org/samples/snack-time.obf).

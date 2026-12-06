@@ -452,7 +452,9 @@ export async function listVoices(timeoutMs = 800): Promise<VoiceInfo[]> {
     native = sortVoices(
       swiftVoices.map((v: any) => ({
         uri: `swift:${v.identifier || v.uri}`,
-        name: `${v.name}${v.quality === 3 ? " (Premium)" : v.quality === 2 ? " (Enhanced)" : ""} (Apple Native)`,
+        name: v.personal
+          ? `${v.name} (Personal Voice)`
+          : `${v.name}${v.quality === 3 ? " (Premium)" : v.quality === 2 ? " (Enhanced)" : ""} (Apple Native)`,
         lang: v.lang || 'en-US',
         local: true,
         default: !!v.default,

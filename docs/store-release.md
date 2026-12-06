@@ -64,6 +64,11 @@ Before the first upload, register the bundle ID `org.bridgeaac.app` at developer
 - Exports (.ce, .obz, .bridge, settings backups and caregiver notes) open the iOS share sheet, so they can go to Files, AirDrop or Mail.
 - Links to websites open in Safari.
 - Board files opened from the Files app or another app are imported directly.
+- Personal Voice: Settings > Speech shows "Use my Personal Voice". After the user allows it, their Personal Voice is selected.
+- Siri and Shortcuts (App Intents in `Sources/BridgeAAC/NativeFeatures.swift`): "Say a Saved Phrase", "Speak Text" and "Open the Keyboard". The two speaking actions use the Apple voice the app last spoke with, and work without opening the app.
+- Home Screen quick actions: the top three saved phrases and Keyboard.
+- iPad menu bar and keyboard shortcuts: a Board menu (Speak, Clear Message, Home, Back, Keyboard, Phrases) and Command-comma for Settings. Menu titles follow the app's language.
+- Link previews, pinch zoom and swipe navigation of the web view are off.
 
 ## Testing before a release
 

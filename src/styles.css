@@ -2350,3 +2350,14 @@ a.btn {
   user-select: all;
   -webkit-user-select: all;
 }
+
+.personal-voice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.personal-voice .hint {
+  margin: 0;
+}

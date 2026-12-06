@@ -526,12 +526,19 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
     private var audioPlayer: AVAudioPlayer?
     private var activeSpeechId: Int = 0
     private var pendingFiles: [(name: String, path: String)] = []
-    private var isWebReady = false
+    var isWebReady = false
+    var pendingCommands: [(name: String, argument: String?)] = []
+    @Published var labels: [String: String] = [:]
+
+    static let shared = BridgeNativeCoordinator()
 
     override init() {
         super.init()
         synthesizer.delegate = self
         configureAudioSession()
+        #if os(iOS)
+        labels = NativeStore.labels
+        #endif
     }
 
     private func configureAudioSession() {
@@ -553,11 +560,12 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
                 "name": v.name,
                 "lang": v.language,
                 "quality": v.quality.rawValue,
+                "personal": v.voiceTraits.contains(.isPersonalVoice),
                 "default": v.language == AVSpeechSynthesisVoice.currentLanguageCode()
             ]
         }
         #if os(iOS)
-        let pickerFlag = " window.__bridgeNativePicker = true;"
+        let pickerFlag = " window.__bridgeNativePicker = true; window.__bridgePersonalVoice = '\(Self.personalVoiceStatus())'; document.documentElement.classList.add('native-app');"
         #else
         let pickerFlag = ""
         #endif
@@ -615,6 +623,19 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
                 }
                 pendingFiles.removeAll()
             }
+            #if os(iOS)
+            flushPendingCommands()
+            #endif
+
+        case "phrases":
+            #if os(iOS)
+            receivePhrases(body)
+            #endif
+
+        case "requestPersonalVoice":
+            #if os(iOS)
+            requestPersonalVoice()
+            #endif
 
         case "speak":
             let id = body["id"] as? Int ?? 0
@@ -696,8 +717,14 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
 
         case "haptic":
             #if os(iOS)
-            let generator = UIImpactFeedbackGenerator(style: .light)
-            generator.impactOccurred()
+            switch body["style"] as? String {
+            case "success":
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case "medium":
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            default:
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            }
             #endif
 
         default:
@@ -865,7 +892,7 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
         return p == "fil" ? "tl" : p
     }
 
-    private static func bestVoice(for lang: String) -> AVSpeechSynthesisVoice? {
+    static func bestVoice(for lang: String) -> AVSpeechSynthesisVoice? {
         let wanted = lang.replacingOccurrences(of: "_", with: "-").lowercased()
         let prefix = languagePrefix(lang)
         let candidates = AVSpeechSynthesisVoice.speechVoices().filter { voice in
@@ -916,6 +943,11 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
         utterance.rate = min(max(scaledRate, AVSpeechUtteranceMinimumSpeechRate), AVSpeechUtteranceMaximumSpeechRate)
         utterance.pitchMultiplier = min(max(pitch, 0.5), 2.0)
         utterance.volume = min(max(volume, 0.0), 1.0)
+        #if os(iOS)
+        NativeStore.voiceIdentifier = utterance.voice?.identifier
+        NativeStore.language = lang
+        NativeStore.rate = rate
+        #endif
         synthesizer.speak(utterance)
     }
 
@@ -1140,6 +1172,9 @@ private func createConfiguredWebView(coordinator: BridgeNativeCoordinator) -> WK
     webView.scrollView.isScrollEnabled = false
     webView.scrollView.bounces = false
     webView.scrollView.contentInsetAdjustmentBehavior = .never
+    webView.scrollView.pinchGestureRecognizer?.isEnabled = false
+    webView.allowsLinkPreview = false
+    webView.allowsBackForwardNavigationGestures = false
     webView.isOpaque = false
     webView.backgroundColor = UIColor(red: 221/255, green: 227/255, blue: 238/255, alpha: 1.0)
     #endif

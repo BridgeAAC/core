@@ -5,7 +5,10 @@ import UniformTypeIdentifiers
 @main
 #endif
 struct BridgeAACApp: App {
-    @StateObject private var bridgeCoordinator = BridgeNativeCoordinator()
+    #if os(iOS)
+    @UIApplicationDelegateAdaptor(BridgeAppDelegate.self) private var appDelegate
+    #endif
+    @StateObject private var bridgeCoordinator = BridgeNativeCoordinator.shared
 
     var body: some Scene {
         WindowGroup {
@@ -15,5 +18,10 @@ struct BridgeAACApp: App {
                     bridgeCoordinator.handleIncomingFile(url: url)
                 }
         }
+        #if os(iOS)
+        .commands {
+            BoardCommands(coordinator: bridgeCoordinator)
+        }
+        #endif
     }
 }
