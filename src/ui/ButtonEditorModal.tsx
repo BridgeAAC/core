@@ -4,7 +4,8 @@ import type { Action, Button, ImageRef } from '../model';
 import { clipboardButton, editTarget, movingButton, toast, undo, vocab } from '../state';
 import { addPage, deleteButton, newButton, saveButton, uid } from '../edit';
 import { EMOJI_GROUPS, SWATCHES, WORD_CLASS } from '../data/palette';
-import { ensureButtonImage, resolveIconForButton, searchSymbols } from '../data/icons';
+import { ensureButtonImage, resolveIconForButton, searchSymbols, symbolSearchTerms } from '../data/icons';
+import { mulberryLabel, mulberryUrl, searchMulberry } from '../data/mulberry';
 import { putAssets } from '../store/db';
 import { ButtonPicture } from './ButtonPicture';
 
@@ -34,6 +35,7 @@ export function ButtonEditorModal() {
   const [newPageName, setNewPageName] = useState('');
   const symbolTerm = (symbolQuery || draft.label || '').trim();
   const symbolHits = useMemo(() => (picTab === 'symbols' && symbolTerm ? searchSymbols(symbolTerm) : []), [picTab, symbolTerm]);
+  const mulberryHits = useMemo(() => (picTab === 'symbols' && symbolTerm ? searchMulberry(symbolSearchTerms(symbolTerm)) : []), [picTab, symbolTerm]);
 
   function close() {
     editTarget.value = null;
@@ -385,22 +387,46 @@ export function ButtonEditorModal() {
                       placeholder={t("Search symbols (e.g. eat, happy)")}
                       aria-label={t("Search symbols")}
                     />
-                    {symbolHits.length > 0 ? (
-                      <div class="symbol-grid">
-                        {symbolHits.map((id) => (
-                          <button
-                            key={id}
-                            type="button"
-                            class={`symbol-item ${draft.image === `svg:bs-${id}` ? 'selected' : ''}`}
-                            onClick={() => setDraft({ ...draft, image: `svg:bs-${id}` })}
-                            title={id}
-                            aria-label={id}
-                          >
-                            <ButtonPicture image={`svg:bs-${id}`} alt={id} />
-                          </button>
-                        ))}
-                      </div>
-                    ) : (
+                    {symbolHits.length > 0 && (
+                      <>
+                        <div class="symbol-source">{t("BridgeAAC symbols")}</div>
+                        <div class="symbol-grid">
+                          {symbolHits.map((id) => (
+                            <button
+                              key={id}
+                              type="button"
+                              class={`symbol-item ${draft.image === `svg:bs-${id}` ? 'selected' : ''}`}
+                              onClick={() => setDraft({ ...draft, image: `svg:bs-${id}` })}
+                              title={id}
+                              aria-label={id}
+                            >
+                              <ButtonPicture image={`svg:bs-${id}`} alt={id} />
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    {mulberryHits.length > 0 && (
+                      <>
+                        <div class="symbol-source">{t("Mulberry Symbols")}</div>
+                        <div class="symbol-grid">
+                          {mulberryHits.map((name) => (
+                            <button
+                              key={name}
+                              type="button"
+                              class={`symbol-item ${draft.image === `mulberry:${name}` ? 'selected' : ''}`}
+                              onClick={() => setDraft({ ...draft, image: `mulberry:${name}` })}
+                              title={mulberryLabel(name)}
+                              aria-label={mulberryLabel(name)}
+                            >
+                              <img src={mulberryUrl(name)} alt="" loading="lazy" draggable={false} />
+                            </button>
+                          ))}
+                        </div>
+                        <p class="hint symbol-credit">{t("Mulberry Symbols by Steve Lee, CC BY-SA 4.0.")}</p>
+                      </>
+                    )}
+                    {symbolHits.length === 0 && mulberryHits.length === 0 && (
                       <p class="hint" style={{ margin: '8px 0 0' }}>
                         {symbolTerm ? t("No matching symbols. Try another word, or use an emoji or a photo.") : t("Type a word to find a picture.")}
                       </p>

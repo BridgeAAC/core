@@ -1267,7 +1267,15 @@ export function SettingsModal() {
                 </div>
               </div>
               <p class="hint" style={{ marginTop: '14px' }}>
-                {t("Picture credits: BridgeAAC symbols are original and MIT licensed. Emoji pictures come from the font on your device.")}
+                {t("Picture credits: BridgeAAC symbols are original and MIT licensed.")}{' '}
+                <a href="https://mulberrysymbols.org" target="_blank" rel="noopener noreferrer">
+                  {t("Mulberry Symbols")}
+                </a>{' '}
+                {t("by Steve Lee are licensed under")}{' '}
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">
+                  CC BY-SA 4.0
+                </a>
+                {t(". Emoji pictures come from the font on your device.")}
               </p>
             </div>
           )}

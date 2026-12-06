@@ -9,6 +9,7 @@ This is the complete list of outside addresses the BridgeAAC app can contact, wh
 After the app is installed or first loaded, using it with default settings makes **no network requests**, except:
 
 - **Updates.** The web app checks `bridgeaac.org` for a new version when it's opened online. The app store versions update through the app store.
+- **Mulberry pictures in the web app.** The web app downloads a Mulberry Symbols picture from `bridgeaac.org` the first time a board uses it, then keeps it on the device. The installed apps include every Mulberry picture, so they never download them.
 
 Tapping buttons, building messages and speaking are fully offline. Boards, settings, notes and voices are stored on the device.
 
@@ -17,6 +18,7 @@ Tapping buttons, building messages and speaking are fully offline. Boards, setti
 | Address | Feature | Default | When | What is sent |
 |---|---|---|---|---|
 | `bridgeaac.org` | Loading and updating the web app | On (web app only) | When the web app is opened online | A normal page request. No account or identifier. |
+| `bridgeaac.org` (`/app/mulberry/`) | Mulberry Symbols pictures | On (web app only) | The first time a board shows a picture, then kept on the device | The name of the picture file |
 | `bridgeaac.org` (`/api/tts`) | Online speech relay | **Off** (website and desktop only; not in app store versions) | Only when an online voice is chosen and speaking | The words being spoken and the language. The relay forwards them to Google without your IP address and keeps nothing. |
 | `translate.googleapis.com` | Online speech, through the relay | **Off** | Contacted by the relay server, never by the device | The words being spoken and the language |
 | `voices.bridgeaac.org` | Natural voice downloads | Only when you tap Download | Once per voice | The name of the voice file |
@@ -37,7 +39,7 @@ These open in the browser when someone taps them. The app doesn't contact them o
 
 ## Not network addresses
 
-`www.w3.org` and `schema.org` appear in the code as names inside SVG and structured data. Nothing is downloaded from them.
+`www.w3.org` and `schema.org` appear in the code as names inside SVG and structured data, and `mulberrysymbols.org` is written into exported boards as the Mulberry Symbols license credit. Nothing is downloaded from them.
 
 ## Desktop app
 

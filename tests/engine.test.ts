@@ -30,7 +30,9 @@ import { SUPPORTED_LANGUAGES } from '../src/i18n';
 import { firstFreeCell, newButton, occupancy, saveButton, searchButtons } from '../src/edit';
 import { vocab as vocabSignal } from '../src/state';
 import { replaceRetiredPictures, isRetiredPicture } from '../src/data/retired-pictures';
-import { searchSymbols } from '../src/data/icons';
+import { searchSymbols, symbolSearchTerms } from '../src/data/icons';
+import { isMulberrySymbol, mulberryForWord, mulberryUrl, searchMulberry } from '../src/data/mulberry';
+import { resolveImageSync } from '../src/store/assets';
 
 describe('message engine', () => {
   it('inserts text with automatic spacing and capitalization', () => {
@@ -647,6 +649,28 @@ describe('starter vocabulary & edit operations', () => {
     expect(v.description).toBeUndefined();
     expect(replaceRetiredPictures(v)).toBe(false);
     expect(isRetiredPicture('url:https://example.org/arasaac.png')).toBe(false);
+  });
+
+  it('falls back to Mulberry Symbols when there is no BridgeAAC symbol', () => {
+    expect(resolveIconForButton('dog')).toMatch(/^svg:bs-/);
+    const name = mulberryForWord('acorn');
+    expect(name).toBeDefined();
+    expect(isMulberrySymbol(name!)).toBe(true);
+    expect(resolveIconForButton('acorn')).toBe(`mulberry:${name}`);
+    expect(mulberryForWord('swing')).toBeDefined();
+    expect(mulberryUrl('swing_,_to')).toMatch(/mulberry\/swing_%2C_to\.svg$/);
+    expect(resolveImageSync('mulberry:acorn')).toEqual({ kind: 'src', url: mulberryUrl('acorn') });
+  });
+
+  it('searches Mulberry Symbols by English and French names, without letters or rated symbols', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    expect(searchMulberry(symbolSearchTerms('acorn'))[0]).toBe('acorn');
+    expect(searchMulberry(['chien'])).toContain('dog');
+    expect(searchMulberry(['vagina'])).toEqual([]);
+    expect(searchMulberry(['a']).length).toBeGreaterThan(0);
+    expect(searchMulberry(['apple']).every((n) => n.length > 1)).toBe(true);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
   });
 
   it('searches the built-in symbols offline', () => {

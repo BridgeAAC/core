@@ -65,7 +65,7 @@ The service is designed to help districts meet FERPA, COPPA and common state stu
 
 BridgeAAC Cloud only uses pictures and voices that districts are allowed to use:
 
-- **Pictures:** the dashboard uses BridgeAAC's own 770+ symbols (MIT License) and pictures your staff upload. No third-party symbol library is used, so there's nothing extra to license.
+- **Pictures:** the dashboard uses BridgeAAC's own 770+ symbols (MIT License) and pictures your staff upload. Tablets also include Mulberry Symbols (CC BY-SA 4.0), which allow use in schools and paid services with credit, so there's nothing extra to license.
 - **Voices:** voices with non-commercial or unclear licenses are turned off automatically on district tablets. District tablets use voices that allow any use, plus the tablet's own built-in voices.
 
 ## Devices

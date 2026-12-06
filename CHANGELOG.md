@@ -7,6 +7,7 @@
 - **ARASAAC is no longer part of BridgeAAC.** ARASAAC pictograms are licensed for non-commercial use only. The "ARASAAC Core 50" starting board, online ARASAAC symbol search and "Add ARASAAC pictures" are gone, and the app no longer contacts `arasaac.org`.
 - Boards that already had ARASAAC pictures get the matching BridgeAAC symbol the next time they're opened. Buttons with no match show their label badge, and you can pick a new picture in the Button Editor. A board named "ARASAAC Core 50" is renamed "Core 50". On district tablets the change syncs like any other edit.
 - ARASAAC pictures saved on the device are deleted.
+- **Mulberry Symbols:** more than 3,200 Mulberry Symbols by Steve Lee (CC BY-SA 4.0) are now part of the app. When a word has no BridgeAAC symbol, its Mulberry symbol is used automatically, and they show up in symbol search. The installed apps include them all; the web app downloads each one from bridgeaac.org the first time it's needed and then keeps it.
 - New **Symbols** tab in the Button Editor. It searches BridgeAAC's own symbols on the device, starting from the button's label, so nothing is sent anywhere. The "Symbol search" switch in Settings → Privacy is gone, since there's nothing left to turn on.
 
 ### Security

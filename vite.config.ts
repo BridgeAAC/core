@@ -6,6 +6,7 @@ import type { Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { buildSite, docForPath, fillPage, renderDoc, renderWikiPage, wikiNameForPath } from './scripts/site-build.mjs';
+import { ensureMulberry } from './scripts/fetch-mulberry.mjs';
 
 const base = process.env.BASE_PATH ?? './';
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -14,6 +15,16 @@ const publicDir = resolve(root, 'public');
 const webOut = resolve(root, 'dist');
 const sharedIcons = ['icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const appVersion: string = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;
+
+function mulberryPlugin(): Plugin {
+  return {
+    name: 'bridgeaac-mulberry',
+    async buildStart() {
+      if (process.env.VITEST) return;
+      await ensureMulberry();
+    },
+  };
+}
 
 function localeCoveragePlugin(): Plugin {
   const id = 'virtual:locale-coverage';
@@ -195,6 +206,7 @@ export default defineConfig(({ mode }) => {
     ),
   },
   plugins: [
+    mulberryPlugin(),
     ...(native ? [] : [sitePlugin()]),
     localeCoveragePlugin(),
     bridgeTtsPlugin(),
@@ -269,7 +281,19 @@ export default defineConfig(({ mode }) => {
               navigateFallbackAllowlist: [/^\/app(\/|$)/],
               navigateFallbackDenylist: [/\.[a-zA-Z0-9]+$/],
             }),
+        globIgnores: ['**/mulberry/**'],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/mulberry/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'mulberry-symbols',
+              expiration: { maxEntries: 4000 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
     }),
   ],

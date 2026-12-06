@@ -22,7 +22,7 @@ import {
   summarize,
   type VocabSummary,
 } from './store/db';
-import { playAsset, stopAudio } from './store/assets';
+import { playAsset, preloadMulberryForVocabulary, stopAudio } from './store/assets';
 import { replaceRetiredPictures } from './data/retired-pictures';
 import { backspace, deleteWord, insertText } from './engine/message';
 import {
@@ -223,6 +223,7 @@ export async function openVocab(id: ID): Promise<void> {
     }
   }
   predictor.observeVocabulary(labels);
+  whenIdle(() => void preloadMulberryForVocabulary(v));
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;

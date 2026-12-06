@@ -6,7 +6,17 @@ BridgeAAC's own code and its original symbols are MIT licensed (see [LICENSE](LI
 
 ## Pictures
 
-Every picture BridgeAAC ships is its own original work under the MIT License. Emoji are drawn by the font on your device; BridgeAAC doesn't include an emoji image set. BridgeAAC doesn't include, download or link to ARASAAC pictograms or any other third-party symbol library.
+BridgeAAC's own symbols are original work under the MIT License. Emoji are drawn by the font on your device; BridgeAAC doesn't include an emoji image set. BridgeAAC doesn't use ARASAAC pictograms.
+
+### Mulberry Symbols
+
+Mulberry Symbols by Steve Lee are licenced under the Creative Commons Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details.
+
+- License: [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commercial use is allowed with credit.
+- Copyright 2018-2026 Steve Lee, originally created by Garry Paxton. Source: [github.com/mulberrysymbols/mulberry-symbols](https://github.com/mulberrysymbols/mulberry-symbols), release 3.6.1.
+- BridgeAAC includes the symbols unmodified, apart from leaving out the country maps and the few symbols Mulberry marks as rated. The symbol pictures and the index of their names in `src/data/mulberry/` stay under CC BY-SA 4.0; BridgeAAC's MIT License doesn't cover them.
+- **Share-alike:** if you change a Mulberry symbol and share it, share your version under CC BY-SA 4.0 too.
+- Boards exported in Open Board format mark each Mulberry picture with this license.
 
 ## Voices
 

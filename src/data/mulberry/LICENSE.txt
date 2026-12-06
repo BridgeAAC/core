@@ -1,0 +1,13 @@
+Mulberry Symbols
+================
+
+Mulberry Symbols by Steve Lee are licenced under the Creative Commons
+Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details.
+
+Copyright 2018-2026 Steve Lee. Originally created by Garry Paxton.
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Source: https://github.com/mulberrysymbols/mulberry-symbols (release v3.6.1)
+
+BridgeAAC includes the symbols unmodified. The symbol pictures and this
+index of their names stay under CC BY-SA 4.0. They are not covered by
+BridgeAAC's MIT License.

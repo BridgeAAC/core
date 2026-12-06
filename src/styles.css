@@ -1476,6 +1476,24 @@ a.btn {
   cursor: pointer;
 }
 
+.symbol-source {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.symbol-credit {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+}
+
+.symbol-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .symbol-item .btn-svg-wrap {
   width: 100%;
   height: 100%;

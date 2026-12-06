@@ -1,12 +1,38 @@
 import { signal } from '@preact/signals';
 import { getAsset } from './db';
-import type { ImageRef } from '../model';
+import type { ImageRef, Vocabulary } from '../model';
+import { ensureButtonImage } from '../data/icons';
+import { mulberryUrl } from '../data/mulberry';
 
 export type ResolvedImage = { kind: 'emoji'; text: string } | { kind: 'src'; url: string } | null;
 
 const urlCache = new Map<string, string>();
 const pending = new Map<string, Promise<string | undefined>>();
 export const assetsVersion = signal(0);
+
+const warmedMulberry = new Set<string>();
+
+export async function preloadMulberryForVocabulary(v: Vocabulary): Promise<void> {
+  if (typeof fetch === 'undefined' || typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return;
+  const names = new Set<string>();
+  for (const p of v.pages) {
+    for (const b of p.buttons) {
+      const refs = [ensureButtonImage(b), ...Object.values(b.variants ?? {}).map((x) => x?.image)];
+      for (const ref of refs) {
+        if (ref?.startsWith('mulberry:') && !warmedMulberry.has(ref)) names.add(ref.slice(9));
+      }
+    }
+  }
+  const list = [...names];
+  for (let i = 0; i < list.length; i += 8) {
+    await Promise.allSettled(
+      list.slice(i, i + 8).map(async (name) => {
+        const res = await fetch(mulberryUrl(name));
+        if (res.ok) warmedMulberry.add(`mulberry:${name}`);
+      }),
+    );
+  }
+}
 
 export function resolveImageSync(ref: ImageRef | undefined): ResolvedImage | 'loading' {
   if (!ref) return null;
@@ -19,6 +45,8 @@ export function resolveImageSync(ref: ImageRef | undefined): ResolvedImage | 'lo
       return { kind: 'emoji', text: value };
     case 'url':
       return { kind: 'src', url: value };
+    case 'mulberry':
+      return { kind: 'src', url: mulberryUrl(value) };
     case 'img': {
       const cached = urlCache.get(value);
       return cached ? { kind: 'src', url: cached } : 'loading';

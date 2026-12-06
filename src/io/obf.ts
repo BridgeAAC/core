@@ -37,13 +37,30 @@ interface ObfButton {
   actions?: string[];
 }
 
+interface ObfLicense {
+  type: string;
+  copyright_notice_url?: string;
+  source_url?: string;
+  author_name?: string;
+  author_url?: string;
+}
+
 interface ObfImage {
   id: string | number;
   url?: string;
   data?: string;
   path?: string;
   content_type?: string;
+  license?: ObfLicense;
 }
+
+const MULBERRY_LICENSE: ObfLicense = {
+  type: 'CC BY-SA 4.0',
+  copyright_notice_url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  source_url: 'https://mulberrysymbols.org',
+  author_name: 'Steve Lee (Mulberry Symbols)',
+  author_url: 'https://mulberrysymbols.org',
+};
 
 interface ObfSound {
   id: string | number;
@@ -549,6 +566,7 @@ export function exportObz(vocab: Vocabulary, assetsById: Map<string, AssetBlob>)
             path: zipImgPath,
             content_type: blob.mime,
             data: `data:${blob.mime};base64,${bytesToBase64(blob.data)}`,
+            ...(aid.includes(':mulberry:') ? { license: MULBERRY_LICENSE } : {}),
           });
         }
       } else if (b.image?.startsWith('url:')) {

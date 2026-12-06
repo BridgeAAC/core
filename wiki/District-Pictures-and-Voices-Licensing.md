@@ -13,11 +13,13 @@ The free BridgeAAC app is non-commercial: it's free, with no ads. Some picture s
 | Picture source | Free app | BridgeAAC Cloud dashboard | District tablets |
 |---|---|---|---|
 | **BridgeAAC symbols** (770+, MIT License) | ✅ | ✅ Searched and shown | ✅ |
+| **Mulberry Symbols** (3,200+, CC BY-SA 4.0) | ✅ | Shown on tablets | ✅ |
 | **Photos staff or families upload** | ✅ | ✅ | ✅ |
 
 - **BridgeAAC's own symbols** are MIT licensed, so districts can use, print and share them freely. Symbol search in the dashboard runs in the browser, so search words never leave the computer.
 - **Uploaded photos** belong to whoever took them. Only upload pictures you have the right to use. Tablets remove hidden location data before uploading.
-- **No third-party symbol libraries.** BridgeAAC used to offer ARASAAC pictograms, which are licensed for non-commercial use only. They were removed in December 2026. When a tablet opens a board that still has an old ARASAAC picture, it swaps in the matching BridgeAAC symbol and syncs the change.
+- **Mulberry Symbols** by Steve Lee are licensed under CC BY-SA 4.0, which allows any use, including in schools and paid services, as long as they're credited and changed symbols are shared under the same license. The app credits them in Settings, and exported boards mark each one.
+- **No non-commercial symbol libraries.** BridgeAAC used to offer ARASAAC pictograms, which are licensed for non-commercial use only. They were removed in December 2026. When a tablet opens a board that still has an old ARASAAC picture, it swaps in the matching BridgeAAC symbol and syncs the change.
 
 ## Voices
 

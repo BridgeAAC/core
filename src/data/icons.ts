@@ -1,6 +1,7 @@
 import type { Action, Button, ImageRef } from '../model';
 import { VOCAB_TRANSLATIONS } from './multilingual';
 import { getSymbolSvg, SYMBOL_ALIASES, SYMBOLS, symbolIdForWord } from './symbols';
+import { mulberryForWord } from './mulberry';
 
 let reverseMultilingualMap: Map<string, string> | null = null;
 function getReverseMultilingualMap(): Map<string, string> {
@@ -1233,6 +1234,10 @@ export function resolveIconForButton(
     if (hit) return hit;
     if (COLOR_SWATCH_MAP[key]) return `badge:color:${COLOR_SWATCH_MAP[key]}`;
   }
+  for (const key of keys) {
+    const name = mulberryForWord(key);
+    if (name) return `mulberry:${name}`;
+  }
 
   if (/^-[a-z']+$/i.test(trimmed)) {
     return `badge:gram:${trimmed}`;
@@ -1262,6 +1267,10 @@ export function resolveIconForButton(
     .map((w) => Array.from(w)[0]?.toUpperCase() ?? '')
     .join('');
   return `badge:word:${initials || Array.from(trimmed).slice(0, 2).join('').toUpperCase()}`;
+}
+
+export function symbolSearchTerms(query: string): string[] {
+  return candidateKeys(query);
 }
 
 export function searchSymbols(query: string, limit = 48): string[] {

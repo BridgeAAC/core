@@ -25,6 +25,7 @@ The app works the same in every region. The interface and starter vocabularies a
 5. REGULATION AND THIRD-PARTY MATERIAL
 BridgeAAC is communication software, not a medical device. It makes no diagnostic or treatment claims, and the app and website state that it doesn't replace a speech-language pathologist (https://bridgeaac.org/terms). Third-party material is used under its licenses, with credit in Settings and at https://github.com/BridgeAAC/core/blob/main/THIRD-PARTY-NOTICES.md:
 - Voices: Piper voice models under their published licenses (public domain, CC0, CC BY 4.0, CC BY-NC-SA 4.0 and others), listed with their sources.
-- The app's own code and its 770+ built-in symbols are original and MIT licensed.
+- The app's own code and its 1,200+ built-in symbols are original and MIT licensed.
+- Mulberry Symbols by Steve Lee: CC BY-SA 4.0, which allows commercial use with credit. They ship inside the app, and the credit is in Settings.
 
 Contact: hello@kashcotton.com

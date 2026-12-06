@@ -22,6 +22,7 @@ They leave the device only when you export a file yourself (`.bridge`, `.obz`, `
 | Feature | Default | What is sent | Sent to |
 | :--- | :---: | :--- | :--- |
 | **Online Natural voices** ("Online Natural (US/UK English)") | **Off** | The text being spoken | Google's text-to-speech service, directly or through the bridgeaac.org `/api/tts` proxy |
+| Mulberry Symbols pictures (web app only) | On, for boards that use them | The name of the picture file, the first time it's shown | The bridgeaac.org web host |
 | Piper neural voice downloads | Only when you tap Download | The name of the voice model | The voice CDN, or the custom mirror you configure |
 | Loading or updating the web app | On (web/PWA) | Standard web requests for the app's files | The bridgeaac.org web host |
 

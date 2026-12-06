@@ -38,7 +38,7 @@ Any reference within the Software, documentation, source code, or file filters t
 - **Apple®**, **iPad®**, **iPhone®**, and **iOS®** are registered trademarks of Apple Inc.
 - **BridgeAAC is an independent open-source project and is NOT affiliated with, sponsored by, authorized by, licensed by, or endorsed by PRC-Saltillo, Prentke Romich Company, Inman Innovations, Inc., n2y LLC, Tobii Dynavox, or Apple Inc.**
 - BridgeAAC does **not** bundle, distribute, sell, or copy proprietary commercial vocabularies (such as WordPower™ or commercial symbol sets like SymbolStix® or Mayer-Johnson PCS®). 
-- All starter grids provided with BridgeAAC are independently authored or use BridgeAAC's own original, MIT-licensed symbols and the emoji font on your device.
+- All starter grids provided with BridgeAAC are independently authored or use BridgeAAC's own original, MIT-licensed symbols, Mulberry Symbols (CC BY-SA 4.0), and the emoji font on your device.
 
 ---
 

@@ -1,5 +1,17 @@
 import type { AssetBlob, Vocabulary } from '../model';
 import { ensureButtonImage, getSvgPictogram } from '../data/icons';
+import { mulberryUrl } from '../data/mulberry';
+
+async function pictureMarkup(ref: string): Promise<string | null> {
+  if (ref.startsWith('svg:')) return getSvgPictogram(ref.slice(4));
+  if (!ref.startsWith('mulberry:') || typeof fetch === 'undefined') return null;
+  try {
+    const res = await fetch(mulberryUrl(ref.slice(9)));
+    return res.ok ? await res.text() : null;
+  } catch {
+    return null;
+  }
+}
 
 const SIZE = 300;
 
@@ -50,12 +62,12 @@ export async function embedBuiltInPictures(
   for (const page of copy.pages) {
     for (const b of page.buttons) {
       const ref = ensureButtonImage(b);
-      if (!ref || !ref.startsWith('svg:')) continue;
+      if (!ref || !(ref.startsWith('svg:') || ref.startsWith('mulberry:'))) continue;
       if (!done.has(ref)) {
-        const markup = getSvgPictogram(ref.slice(4));
+        const markup = await pictureMarkup(ref);
         const png = markup ? await rasterizeSvg(markup) : null;
         if (png) {
-          const id = `${vocab.id}:builtin:${ref.slice(4)}`;
+          const id = ref.startsWith('mulberry:') ? `${vocab.id}:mulberry:${ref.slice(9)}` : `${vocab.id}:builtin:${ref.slice(4)}`;
           assets.set(id, { id, vocabId: vocab.id, kind: 'image', mime: 'image/png', data: png });
           done.set(ref, id);
         } else {

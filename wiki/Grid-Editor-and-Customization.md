@@ -62,7 +62,7 @@ If a button shows the wrong picture, open it in the Button Editor and choose a d
 
 ### Method 1: Symbol Search
 1. In the Button Editor, open the **Symbols** tab. It starts with symbols that match the button's label.
-2. Type any word (e.g., `drink`, `swing`, `school`, `dog`). Words in the app's other languages work for the starter vocabulary too.
+2. Type any word (e.g., `drink`, `swing`, `school`, `dog`). Results show BridgeAAC's own symbols first, then more than 3,200 [Mulberry Symbols](https://mulberrysymbols.org) by Steve Lee (CC BY-SA 4.0). Words in the app's other languages work for the starter vocabulary too, and French names work for Mulberry.
 3. Tap a symbol to use it. Search runs on the device, so nothing is sent anywhere and it works offline.
 
 ### Method 2: Custom Photo Upload

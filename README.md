@@ -88,8 +88,9 @@ BridgeWords is new and hasn't been studied in published research. Communicators 
 
 ### Pictures
 - **1,200+ original symbols**, drawn for BridgeAAC and released under the MIT License, so boards work without an internet connection and can be printed and shared freely.
+- **3,200+ [Mulberry Symbols](https://mulberrysymbols.org)** by Steve Lee (CC BY-SA 4.0), included in the app and used automatically when a word has no BridgeAAC symbol.
 - Offline symbol search in the button editor, emoji, and your own photos.
-- No third-party symbol libraries with restrictive licenses are included.
+- Every symbol set is licensed for any use, including in schools. Non-commercial libraries such as ARASAAC aren't used.
 
 ### Speech
 - **Natural neural voices (Piper)** that run on the device after a one-time download, in English (US and UK), Spanish, French, German, Portuguese, Italian, Arabic and Chinese. Voices download from BridgeAAC's own server and are checked against fixed checksums.
@@ -248,7 +249,7 @@ Pull requests are welcome, including ones made with AI tools. Please read **[CON
 
 ## License and legal
 
-- **License:** the code and built-in symbols are released under the **[MIT License](LICENSE)**, provided as-is with no warranty. Voices and libraries are credited in **[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)**.
+- **License:** the code and BridgeAAC's own symbols are released under the **[MIT License](LICENSE)**, provided as-is with no warranty. Mulberry Symbols by Steve Lee are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Voices, pictures and libraries are credited in **[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)**.
 - **Not a medical device:** BridgeAAC is communication software. It isn't FDA-cleared and doesn't replace a speech-language pathologist. See **[DISCLAIMER.md](DISCLAIMER.md)**.
 - **No emergency calling:** BridgeAAC can't contact 911 or other emergency services. Make sure the person using it always has another way to get help.
 - **Trademarks:** BridgeAAC™ and its logo are trademarks of Darcy Cotton; the MIT License covers the code, not the name (see **[TRADEMARKS.md](TRADEMARKS.md)**). WordPower™ is a trademark of Inman Innovations, Inc. and SymbolStix® is a trademark of n2y LLC. File formats are named only to describe compatibility with backups people already own. BridgeAAC isn't affiliated with PRC-Saltillo, Inman Innovations, n2y, Tobii Dynavox, Apple or Google.
