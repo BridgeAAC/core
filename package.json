@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "8.0.2",
-    "@capacitor/core": "9.0.0",
+    "@capacitor/core": "9.1.0",
     "@diffusionstudio/vits-web": "^1.0.3",
     "@preact/preset-vite": "^2.10.6",
     "@preact/signals": "^2.11.4",
@@ -44,7 +44,7 @@
     "fflate": "^0.8.3",
     "jsqr": "1.4.0",
     "mespeak": "^2.0.2",
-    "preact": "^11.1.0",
+    "preact": "^11.3.0",
     "sql.js": "^1.17.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
