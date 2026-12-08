@@ -94,7 +94,7 @@ jobs:
           fi
 
       - name: Upload Desktop Installers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           path: |
@@ -200,14 +200,14 @@ jobs:
           fi
 
       - name: Upload Android APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: BridgeAAC-Android
           path: BridgeAAC-android.apk
           if-no-files-found: error
 
       - name: Upload Private Google Play AAB Bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: BridgeAAC-GooglePlay-AAB
           path: BridgeAAC-android.aab
