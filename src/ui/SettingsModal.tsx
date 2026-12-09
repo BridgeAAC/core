@@ -27,8 +27,10 @@ import {
   listVoices,
   NEURAL_OFFLINE_MODELS,
   precacheVocabularyAudio,
+  previewVoice,
   removeNeuralVoice,
   setVoiceMirrorUrl,
+  stopVoicePreview,
   unlockAudio,
   voiceAllowed,
   type VoiceInfo,
@@ -74,6 +76,7 @@ export function SettingsModal() {
   const [downloadingModel, setDownloadingModel] = useState<{ id: string; pct: number } | null>(
     null,
   );
+  const [previewingUri, setPreviewingUri] = useState<string | null>(null);
   const [pronWord, setPronWord] = useState('');
   const [pronSoundsLike, setPronSoundsLike] = useState('');
   const [mirrorUrl, setMirrorUrlState] = useState<string>(() => getVoiceMirrorUrl());
@@ -135,7 +138,10 @@ export function SettingsModal() {
       });
     }
     window.addEventListener('bridge-voices-changed', onVoicesChanged);
-    return () => window.removeEventListener('bridge-voices-changed', onVoicesChanged);
+    return () => {
+      stopVoicePreview();
+      window.removeEventListener('bridge-voices-changed', onVoicesChanged);
+    };
   }, []);
 
   useEffect(() => {
@@ -193,6 +199,26 @@ export function SettingsModal() {
     } finally {
       setPrecacheProgress(null);
     }
+  }
+
+  function togglePreviewVoice(uri: string, lang?: string) {
+    if (previewingUri === uri) {
+      stopVoicePreview();
+      setPreviewingUri(null);
+      return;
+    }
+    setPreviewingUri(uri);
+    previewVoice(uri, {
+      lang,
+      rate: s.rate,
+      pitch: s.pitch,
+      volume: s.volume,
+      onEnd: () => setPreviewingUri((cur) => (cur === uri ? null : cur)),
+      onError: () => {
+        setPreviewingUri((cur) => (cur === uri ? null : cur));
+        toast(t("Preview couldn't play. Check your connection or try another voice."), 'info');
+      },
+    });
   }
 
   async function handleDownloadNeural(modelId: string, voiceURI: string, label: string) {
@@ -726,10 +752,10 @@ export function SettingsModal() {
                               <button
                                 type="button"
                                 class="btn secondary sm"
-                                onClick={() => speakText(t("Hello, this is my voice in Bridge A A C."))}
+                                onClick={() => togglePreviewVoice(m.voiceURI, m.lang)}
                                 title={t("Preview voice sound")}
                               >
-                                {t("Test")}
+                                {previewingUri === m.voiceURI ? t("Stop") : t("Test")}
                               </button>
                               <button
                                 type="button"
@@ -741,16 +767,26 @@ export function SettingsModal() {
                               </button>
                             </>
                           ) : (
-                            <button
-                              type="button"
-                              class="btn secondary sm"
-                              disabled={!!downloadingModel}
-                              onClick={() =>
-                                void handleDownloadNeural(m.modelId, m.voiceURI, m.name)
-                              }
-                            >
-                              {t("Download ({0})", m.sizeLabel)}
-                            </button>
+                            <>
+                              <button
+                                type="button"
+                                class="btn secondary sm"
+                                onClick={() => togglePreviewVoice(m.voiceURI, m.lang)}
+                                title={t("Preview voice sound")}
+                              >
+                                {previewingUri === m.voiceURI ? t("Stop") : t("Preview")}
+                              </button>
+                              <button
+                                type="button"
+                                class="btn secondary sm"
+                                disabled={!!downloadingModel}
+                                onClick={() =>
+                                  void handleDownloadNeural(m.modelId, m.voiceURI, m.name)
+                                }
+                              >
+                                {t("Download ({0})", m.sizeLabel)}
+                              </button>
+                            </>
                           )}
                         </div>
                       </div>

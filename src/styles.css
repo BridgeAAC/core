@@ -1895,12 +1895,228 @@ a.btn {
   max-width: 860px;
 }
 
-.pageset-layout-body {
+.pageset-modal.pageset-voice {
+  max-width: 740px;
+}
+
+.pageset-layout-body,
+.pageset-voice-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 4px 24px 16px;
+}
+
+.voice-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.voice-picker-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voice-picker-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.voice-picker-heading {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--card-fg);
+}
+
+.voice-picker-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.voice-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voice-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card-bg, #ffffff);
+  border: 1.5px solid var(--border-subtle, #e2e8f0);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+
+.voice-card:hover {
+  border-color: var(--accent, #3b82f6);
+}
+
+.voice-card.selected {
+  border-color: var(--accent, #3b82f6);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.voice-card-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.voice-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.voice-card-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--card-fg);
+}
+
+.voice-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--bg-sunken);
+  color: var(--text-dim);
+  border: 1px solid var(--border-subtle);
+}
+
+.voice-pill.ready {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.3);
+}
+
+.voice-card-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+
+.voice-progress {
+  margin-top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.voice-progress-fill {
+  height: 100%;
+  background: var(--accent, #2563eb);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.voice-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.voice-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--btn-default-bg);
+  color: var(--btn-default-fg);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.voice-action-btn:hover:not(:disabled) {
+  border-color: var(--accent, #3b82f6);
+}
+
+.voice-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.voice-preview-btn.playing {
+  border-color: var(--accent, #2563eb);
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent, #2563eb);
+}
+
+.voice-use-btn.active {
+  background: var(--accent, #2563eb);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.voice-use-btn.downloading {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.voice-show-more {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  color: var(--accent, #2563eb);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.voice-show-more:hover {
+  text-decoration: underline;
+}
+
+.voice-picker-empty {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 580px) {
+  .pageset-voice-body {
+    padding: 4px 16px 14px;
+  }
+  .voice-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .voice-card-actions {
+    justify-content: flex-end;
+  }
 }
 
 .pageset-layout-body .layout-picker {

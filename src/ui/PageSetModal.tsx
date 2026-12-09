@@ -1,6 +1,8 @@
 import { useRef, useState } from 'preact/hooks';
 import { t } from '../i18n/t';
 import { LayoutChoices } from './LayoutPicker';
+import { VoicePicker } from './VoicePicker';
+import { stopVoicePreview } from '../engine/speech';
 import { installStarter, openVocab, panel, toast, vocab } from '../state';
 import { updateSettings } from '../settings';
 import { PAGE_SETS, starterName, type PageSetSize } from '../data/starter';
@@ -23,19 +25,26 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
   const uiPref = settings.value.uiLanguage;
   const ps = PAGESET_STRINGS[uiPref && uiPref !== 'auto' ? normalizeLangCode(uiPref) : selectedLocale];
   const [installing, setInstalling] = useState(false);
-  const [step, setStep] = useState<'board' | 'layout'>('board');
+  const [step, setStep] = useState<'board' | 'voice' | 'layout'>('board');
   const installed = useRef<{ size: PageSetSize; locale: LangCode; id: string } | null>(null);
 
   function handleBack() {
+    stopVoicePreview();
     if (isOnboarding) {
       updateSettings({ onboarded: true });
     }
     panel.value = null;
   }
 
-  function finishLayout() {
+  function finishOnboarding() {
+    stopVoicePreview();
     updateSettings({ onboarded: true });
     panel.value = null;
+  }
+
+  function goToStep(next: 'board' | 'voice' | 'layout') {
+    stopVoicePreview();
+    setStep(next);
   }
 
   async function handleNext() {
@@ -51,7 +60,7 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
       installed.current = { size: selectedSize, locale: selectedLocale, id };
       await openVocab(id);
       if (isOnboarding) {
-        setStep('layout');
+        setStep('voice');
         return;
       }
       updateSettings({ onboarded: true });
@@ -64,9 +73,41 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
     }
   }
 
+  if (step === 'voice') {
+    return (
+      <div class="modal-backdrop pageset-backdrop" onClick={finishOnboarding}>
+        <div
+          class="modal-card pageset-modal pageset-voice"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Choose a voice")}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div class="pageset-header">
+            <h1 class="pageset-title">{t("Choose a voice")}</h1>
+            <p class="pageset-subtitle">
+              {t("Preview voices and pick one that feels right. You can change your voice or adjust its speed any time in Settings.")}
+            </p>
+          </div>
+          <div class="pageset-voice-body">
+            <VoicePicker locale={selectedLocale} />
+          </div>
+          <div class="pageset-footer">
+            <button type="button" class="pageset-btn pageset-btn-back" onClick={() => goToStep('board')}>
+              {ps.back}
+            </button>
+            <button type="button" class="pageset-btn pageset-btn-next pageset-btn-continue" onClick={() => goToStep('layout')}>
+              {ps.next}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (step === 'layout') {
     return (
-      <div class="modal-backdrop pageset-backdrop" onClick={finishLayout}>
+      <div class="modal-backdrop pageset-backdrop" onClick={finishOnboarding}>
         <div
           class="modal-card pageset-modal pageset-layout"
           role="dialog"
@@ -84,10 +125,10 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
             <LayoutChoices />
           </div>
           <div class="pageset-footer">
-            <button type="button" class="pageset-btn pageset-btn-back" onClick={() => setStep('board')}>
+            <button type="button" class="pageset-btn pageset-btn-back" onClick={() => goToStep('voice')}>
               {ps.back}
             </button>
-            <button type="button" class="pageset-btn pageset-btn-next pageset-btn-continue" onClick={finishLayout}>
+            <button type="button" class="pageset-btn pageset-btn-next pageset-btn-continue" onClick={finishOnboarding}>
               {t("Start")}
             </button>
           </div>

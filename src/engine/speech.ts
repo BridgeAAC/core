@@ -1983,3 +1983,148 @@ export function stopSpeaking(): void {
 export function isSpeaking(): boolean {
   return session !== undefined;
 }
+
+export function isNoveltyVoice(v: VoiceInfo): boolean {
+  return NOVELTY_VOICES.test(v.name);
+}
+
+export const VOICE_PREVIEW_SAMPLES: Record<string, string> = {
+  en: 'Hi! I want to play outside. Can you help me?',
+  es: 'Hola. Quiero jugar afuera. ¿Me puedes ayudar?',
+  fr: 'Bonjour ! Je veux jouer dehors. Tu peux m’aider ?',
+  de: 'Hallo! Ich möchte draußen spielen. Kannst du mir helfen?',
+  pt: 'Oi! Eu quero brincar lá fora. Você pode me ajudar?',
+  it: 'Ciao! Voglio giocare fuori. Mi puoi aiutare?',
+  ar: 'مرحبا! أريد أن ألعب في الخارج. هل يمكنك مساعدتي؟',
+  zh: '你好！我想去外面玩。你能帮我吗？',
+  hi: 'नमस्ते! मैं बाहर खेलना चाहता हूँ। क्या आप मेरी मदद कर सकते हैं?',
+  tl: 'Kumusta! Gusto kong maglaro sa labas. Pwede mo ba akong tulungan?',
+};
+
+export function sampleTextForLang(lang?: string): string {
+  const code = (lang || 'en').replace(/_/g, '-').toLowerCase().split('-')[0].replace('fil', 'tl');
+  return VOICE_PREVIEW_SAMPLES[code] ?? VOICE_PREVIEW_SAMPLES.en;
+}
+
+export function neuralVoicePreviewUrl(modelIdOrUri: string): string {
+  const id = modelIdOrUri.startsWith('bridge:piper-')
+    ? modelIdOrUri.slice('bridge:piper-'.length)
+    : modelIdOrUri;
+  const base = (import.meta as any).env?.BASE_URL ?? './';
+  return `${base}voice-previews/${encodeURIComponent(id)}.mp3`;
+}
+
+let activePreviewAudio: HTMLAudioElement | null = null;
+let activePreviewCleanup: (() => void) | null = null;
+
+export function stopVoicePreview(): void {
+  if (activePreviewCleanup) {
+    const cleanup = activePreviewCleanup;
+    activePreviewCleanup = null;
+    cleanup();
+  }
+  if (activePreviewAudio) {
+    try {
+      activePreviewAudio.pause();
+      activePreviewAudio.src = '';
+    } catch {}
+    activePreviewAudio = null;
+  }
+  stopSpeaking();
+}
+
+export function previewVoice(
+  uri: string,
+  opts: {
+    lang?: string;
+    rate?: number;
+    pitch?: number;
+    volume?: number;
+    onStart?: () => void;
+    onEnd?: () => void;
+    onError?: () => void;
+  } = {},
+): void {
+  stopVoicePreview();
+  unlockAudio();
+
+  const lang = opts.lang || 'en-US';
+  const rate = opts.rate ?? 1;
+  const pitch = opts.pitch ?? 1;
+  const volume = opts.volume ?? 1;
+
+  if (uri.startsWith('bridge:piper-')) {
+    const modelId = uri.slice('bridge:piper-'.length);
+    const speakInstalled = () => {
+      speak(sampleTextForLang(lang), {
+        settings: { voiceURI: uri, rate, pitch, volume, muted: false },
+        lang,
+        onStart: opts.onStart,
+        onEnd: () => opts.onEnd?.(),
+      });
+    };
+
+    if (typeof Audio !== 'undefined') {
+      const audio = new Audio(neuralVoicePreviewUrl(modelId));
+      audio.volume = Math.max(0, Math.min(1, volume));
+      audio.playbackRate = Math.max(0.5, Math.min(2, rate));
+      activePreviewAudio = audio;
+      let finished = false;
+      const done = (notifyEnd: boolean) => {
+        if (finished) return;
+        finished = true;
+        if (activePreviewAudio === audio) activePreviewAudio = null;
+        if (activePreviewCleanup === cancel) activePreviewCleanup = null;
+        if (notifyEnd) opts.onEnd?.();
+      };
+      const cancel = () => {
+        done(false);
+        try {
+          audio.pause();
+          audio.src = '';
+        } catch {}
+      };
+      activePreviewCleanup = cancel;
+      audio.onplay = () => {
+        if (!finished) opts.onStart?.();
+      };
+      audio.onended = () => done(true);
+      audio.onerror = () => {
+        if (finished) return;
+        done(false);
+        if (getCachedDownloadedNeuralVoices().includes(modelId)) {
+          speakInstalled();
+        } else {
+          opts.onError?.();
+          opts.onEnd?.();
+        }
+      };
+      void audio.play().catch(() => {
+        if (finished) return;
+        done(false);
+        if (getCachedDownloadedNeuralVoices().includes(modelId)) {
+          speakInstalled();
+        } else {
+          opts.onError?.();
+          opts.onEnd?.();
+        }
+      });
+      return;
+    }
+
+    if (getCachedDownloadedNeuralVoices().includes(modelId)) {
+      speakInstalled();
+    } else {
+      opts.onError?.();
+      opts.onEnd?.();
+    }
+    return;
+  }
+
+  speak(sampleTextForLang(lang), {
+    settings: { voiceURI: uri, rate, pitch, volume, muted: false },
+    lang,
+    onStart: opts.onStart,
+    onEnd: () => opts.onEnd?.(),
+  });
+}

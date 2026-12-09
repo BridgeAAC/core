@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { NEURAL_OFFLINE_MODELS } from '../src/engine/speech';
+import {
+  NEURAL_OFFLINE_MODELS,
+  isNoveltyVoice,
+  neuralVoicePreviewUrl,
+  sampleTextForLang,
+} from '../src/engine/speech';
 
 const root = resolve(__dirname, '..');
 const manifest = readFileSync(resolve(root, 'voices-server/files.tsv'), 'utf8')
@@ -46,5 +51,28 @@ describe('voice server manifest', () => {
     for (const m of NEURAL_OFFLINE_MODELS) {
       expect(licenses.includes(m.modelId), m.modelId).toBe(true);
     }
+  });
+
+  it('ships an MP3 preview clip for every Piper voice', () => {
+    for (const m of NEURAL_OFFLINE_MODELS) {
+      const clip = resolve(root, `public/voice-previews/${m.modelId}.mp3`);
+      expect(existsSync(clip), m.modelId).toBe(true);
+      expect(statSync(clip).size, m.modelId).toBeGreaterThan(2000);
+      expect(neuralVoicePreviewUrl(m.voiceURI)).toContain(`voice-previews/${m.modelId}.mp3`);
+    }
+  });
+});
+
+describe('voice preview helpers', () => {
+  it('picks a sample phrase matching the language', () => {
+    expect(sampleTextForLang('es-MX')).toContain('Hola');
+    expect(sampleTextForLang('fr-FR')).toContain('Bonjour');
+    expect(sampleTextForLang('fil-PH')).toContain('Kumusta');
+    expect(sampleTextForLang('en-US')).toContain('Hi!');
+  });
+
+  it('filters out novelty voices', () => {
+    expect(isNoveltyVoice({ uri: 'x', name: 'Zarvox', lang: 'en-US', local: true, default: false })).toBe(true);
+    expect(isNoveltyVoice({ uri: 'y', name: 'Samantha', lang: 'en-US', local: true, default: false })).toBe(false);
   });
 });
