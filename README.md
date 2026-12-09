@@ -72,10 +72,39 @@ Changes in each version are listed in **[CHANGELOG.md](CHANGELOG.md)**.
 | <img src="docs/images/04-mood-tracker-analytics.png" alt="The mood check-in screen with a coping tip and mood history" width="100%" /> | <img src="docs/images/05-gamified-learning.png" alt="The sentence builder game" width="100%" /> |
 | *Log how you feel, tap a coping phrase, and check past check-ins.* | *Sentence builder and emotion matching games that speak every tile.* |
 
-| Speech settings | On a phone |
+| Modeling | Start small |
 | :---: | :---: |
-| <img src="docs/images/06-offline-voices-customization.png" alt="Speech settings with downloadable Piper voices" width="100%" /> | <img src="docs/images/iphone-board.png" alt="The board on an iPhone" width="42%" /> |
-| *Pick a voice, download Piper voices for offline use, and adjust speed and pitch.* | *The same board on an iPhone.* |
+| <img src="site/images/tour/06-modeling.jpg" alt="Modeling mode, with the word want lit up on the board and the message bar left empty" width="100%" /> | <img src="site/images/tour/07-start-small.jpg" alt="The board with most buttons hidden, leaving I, you, want, go, like, eat, play, more, help, yes and no" width="100%" /> |
+| *Show words on the person's own board. Taps light up and speak, but stay out of their message.* | *Hide buttons and bring them back as words are learned. Every word stays in the same place.* |
+
+| Word use log | Speech settings |
+| :---: | :---: |
+| <img src="site/images/tour/08-word-log.jpg" alt="The word use log with totals, a chart of words used each day, and the most used words" width="100%" /> | <img src="docs/images/06-offline-voices-customization.png" alt="Speech settings with downloadable Piper voices" width="100%" /> |
+| *An optional log of which words get used, kept on the device. Shown here with sample data.* | *Download natural Piper voices once and they speak offline from then on.* |
+
+<div align="center">
+  <img src="docs/images/iphone-board.png" alt="The board on an iPhone, with the message I want more" width="32%" />
+  <p><em>The same board on a phone, with the tools in one row.</em></p>
+</div>
+
+### Five layouts
+
+Same board, same words, same places. Only the controls around it move. Change it any time in **Settings → Display**.
+
+| Standard | Picture message |
+| :---: | :---: |
+| <img src="site/images/layouts/classic.jpg" alt="The standard layout, with the toolbar across the top, the message bar and Speak below it, and the board underneath" width="100%" /> | <img src="site/images/layouts/strip.jpg" alt="The picture message layout, where the message I want to play shows a picture above each word" width="100%" /> |
+| *The BridgeAAC layout: the toolbar and message at the top.* | *Each word in the message shows its picture, in a larger message bar. Helpful for people who are still learning to read.* |
+
+| Toolbar at the bottom | Side controls |
+| :---: | :---: |
+| <img src="site/images/layouts/tabs.jpg" alt="The toolbar at the bottom layout, with the message bar at the top and the tools along the bottom edge" width="100%" /> | <img src="site/images/layouts/rail.jpg" alt="The side controls layout, with Speak, Word, Letter, Clear, Save and Show in a column to the right of the board" width="100%" /> |
+| *The message at the top, and Home, Back and the other tools in a bar along the bottom.* | *Speak, Delete and Clear in a column beside the board, so the message bar and the buttons get more room.* |
+
+<div align="center">
+  <img src="site/images/layouts/focus.jpg" alt="The focus layout, with only Home, Back, the message, Speak, Word, Clear and a menu button above the board" width="49%" />
+  <p><strong>Focus</strong><br /><em>Only Home, Back, the message, Speak, Delete and Clear. Everything else is in the More menu.</em></p>
+</div>
 
 ---
 
