@@ -150,7 +150,8 @@ export async function importBridge(
         variants,
       };
     });
-    return { ...p, buttons };
+    const scene = p.scene ? { ...p.scene, image: remapImageRef(p.scene.image, idMap) ?? p.scene.image } : undefined;
+    return scene ? { ...p, buttons, scene } : { ...p, buttons };
   });
 
   const now = Date.now();

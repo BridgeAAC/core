@@ -13,7 +13,7 @@ const LAST_KEY = 'backup.lastAt';
 const LINEAGE_KEY = 'backup.lineage';
 const LINEAGE_MAX = 200;
 
-const VALUE_KEYS = ['about_me_profile', 'planner_reward_goal', 'predictor'] as const;
+const VALUE_KEYS = ['about_me_profile', 'planner_reward_goal', 'predictor', 'usageLog'] as const;
 const ID_LIST_KEYS = ['planner_tasks', 'mood_logs', 'soundboard_custom'] as const;
 const TEXT_LIST_KEYS = ['savedMessages', 'history'] as const;
 const NOTE_KEYS = ['caregiver_notes', 'caregiver_notes_enc', 'caregiver_passcode', 'caregiver_notes_open'] as const;

@@ -20,6 +20,33 @@ Research consistently demonstrates that individuals learn to use AAC the same wa
 3. **Never Force Hands ("Hand-Under-Hand" vs "Hand-Over-Hand")**: Never physically grab a communicator's hand or force their finger onto a button. Hand-over-hand pressure can cause tactile defensiveness and prompt dependence. Instead, model the word on the screen where they can observe.
 4. **Respond to All Communication**: Even if a tap seems accidental, treat it as meaningful communication. If the user taps `STOP`, stop what you are doing and say: *"You said STOP, so I stopped."* This teaches the power of cause and effect.
 
+### Modeling mode
+Tap **Model** (the hand) in the toolbar. In the Focus layout it's in the **More** menu. While modeling is on:
+
+- Each button you tap lights up in purple and speaks, but **nothing goes into the communicator's message**, so you never erase or change what they were saying.
+- Folders, Home and Back still work, so you can show the whole path to a word (`FOOD` &rarr; `APPLE`).
+- A purple bar under the toolbar says modeling is on. Tap **Stop modeling** when you're done.
+- If the word use log is on, modeled words are counted separately from the communicator's own words.
+
+Not sure where a word lives? Use **Find Word** &rarr; **Guide Me**, and BridgeAAC highlights each button on the way.
+
+### Hide words and show them as they're learned
+Starting with a few words and showing more over time keeps a board from being overwhelming, without moving anything:
+
+1. Tap **Edit**, then **Show & hide**.
+2. Tap any button to hide it, and tap it again to show it. Hidden buttons look faded in Edit mode and leave a blank space on the board, so every other button stays exactly where it was.
+3. **Hide all words** hides everything on the page except folders and controls such as Back, Clear and Speak. **Show all** brings every button on the page back.
+4. Tap **Done hiding**. Every change can be undone with **Undo**.
+
+### Track progress with the word use log
+Settings &rarr; **Privacy** &rarr; **Word use log**. Turn on **Keep a word use log**, then tap **Open word use report** at any time:
+
+- Pick the **last 7, 30 or 90 days**, or **All**.
+- See **words used**, **different words**, **days with use**, **messages spoken** and **words modeled by a partner**, a bar for each day, and every word or phrase ranked by use.
+- **Export CSV** saves a spreadsheet (date, word, used, modeled) for progress notes or IEP data.
+
+What's counted: taps on board buttons (including photo scene spots) and quick phrases, and each time the message is spoken. Typing on the keyboard isn't counted. The log is off unless you turn it on, never leaves the device unless you export it, is kept for about 13 months, is included in encrypted backups, and is deleted by **Erase all data** or **Clear log**.
+
 ---
 
 ## 2. Classroom Device Management & Locking
@@ -34,6 +61,12 @@ To ensure the device remains a true communication tool rather than a toy, keep B
 5. In Guided Access options, disable the hardware volume and sleep buttons if necessary.
 6. The student cannot exit the app, switch to web browsers, or access other apps.
 
+### Lock button positions
+People get fast on a board by learning where each word lives. Settings &rarr; **Privacy** &rarr; **Lock button positions** stops buttons from being moved, resized or changing grid size, even in Edit mode. You can still add buttons in empty spaces, change words and pictures, and hide or show buttons. Turn it off when you really need to rearrange a page.
+
+### Show only the toolbar buttons that are needed
+Settings &rarr; **Display** &rarr; **Toolbar buttons**. Turn off buttons the student doesn't use, such as Vocabularies, Tools or Install, or tap **Just the basics**. Fewer buttons means fewer accidental taps and less to look at. Settings always stays, and **Edit the board** in the same section opens Edit mode if the Edit button is hidden. Add a PIN so it stays that way.
+
 ### BridgeAAC App PIN Protection
 1. In BridgeAAC, tap **Settings** (gear icon) &rarr; **Privacy** tab.
 2. In the **New PIN** box, enter a code known only to parents and staff, then tap **Set PIN**.
@@ -42,7 +75,22 @@ To ensure the device remains a true communication tool rather than a toy, keep B
 
 ---
 
-## 3. Creating Custom Lesson & Routine Boards
+## 3. Quick Phrases, Lesson Boards & Photo Scenes
+
+### Quick phrases
+Settings &rarr; **Display** &rarr; **Quick phrases** &rarr; **Show quick phrases** puts a row of urgent phrases above the board on every page and in every layout: **Stop**, **Help**, **I need a break**, **Bathroom**, **Yes** and **No** to start. Tapping one speaks it immediately without changing the message. Edit, reorder, add (up to 8) or remove phrases in the same place.
+
+### Photo scenes
+A photo scene is a page made from a real photo, such as the classroom, the kitchen or a family picture, with spots that speak when tapped. They work well for young children and for people who connect better with real places than with grids.
+
+1. Tap the page name &rarr; **All Pages** &rarr; **+ Add Photo Scene**, and pick a photo. If you type a name in the box first, the page gets that name. In Edit mode, a button linking to the new page is added to the page you were on.
+2. BridgeAAC opens the scene in Edit mode. **Drag across the photo** to draw a spot, then fill in its label and what it says, like any button.
+3. Drag a spot to move it, or drag its blue corner to resize it. Tap a spot to change it or delete it.
+4. Tap **Done**. Tapping a spot now speaks it and adds it to the message, or opens a page if you set it up as a folder.
+
+Spots work with modeling, show & hide, switch and partner scanning (each spot lights up in turn), the word use log, printing, `.bridge` backups and district sync. Page settings can change the photo (spots stay where they are) or turn the scene into an ordinary grid page. Other AAC apps open a scene as a grid of its spots.
+
+### Creating Custom Lesson & Routine Boards
 
 Classrooms often have recurring activities (Morning Circle, Cooking Class, Science Lab, Recess):
 
@@ -77,11 +125,17 @@ AAC devices are prone to being dropped, submerged in water, or lost. **Never let
 Technology can fail, batteries run out, and devices cannot go into swimming pools or bathtubs. Every AAC user should have a **low-tech printed paper backup**:
 
 ### How to Print Your Board:
-1. Open BridgeAAC on a tablet or desktop computer.
-2. Navigate to your Home page (or any critical sub-page).
-3. Use your browser's Print feature (`Ctrl+P` on Windows/Linux, `Cmd+P` on macOS, or Share &rarr; Print on iPad).
-4. Select **Landscape** orientation and ensure background graphics are enabled.
-5. Print the page, laminate it with plastic, and store it in the communicator's backpack or wheelchair pouch.
+1. Open the page you want to print.
+2. Tap **Find Word** (the page name) &rarr; **All Pages** &rarr; **Print**. You can also tap **Vocabularies** &rarr; **Print** next to the open board.
+3. Choose **This page** or **Every page**. Every page prints Home first, then the other pages, each on its own sheet with the buttons in the same places as on screen.
+4. Choose **Landscape** or **Portrait**, and whether to show pictures and page names.
+5. Tap **Print**. To keep a file or email it, choose **Save as PDF** in the print window.
+6. Laminate the pages and keep them in the communicator's backpack or wheelchair pouch.
+
+Printing works in web browsers, in the Windows, Mac and Linux apps, and in the iPhone and iPad app. The Android app can't print yet: open [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome on the same tablet, or on a computer, to print.
+
+### Partner-assisted scanning with the device
+For a communicator who can't touch the screen or use a switch, the device can still be theirs. Set Settings &rarr; **Access** &rarr; **Access Method** to **Partner-Assisted Scanning**. The partner taps **Next one** to light up each row and reads it aloud, and taps **Yes, this one** when the communicator signals yes in whatever way you've agreed on (a look, a sound, a nod). Then the same happens for the buttons in that row. See [Motor Access & Switch Scanning](Motor-Access-and-Switch-Scanning#5-partner-assisted-scanning).
 
 ---
 

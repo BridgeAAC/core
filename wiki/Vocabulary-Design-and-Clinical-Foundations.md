@@ -59,7 +59,13 @@ BridgeWords has full vocabularies in English, Spanish, French, German, Portugues
 Communication partners modeling on the device (often called *aided language modeling* or *aided language input*) is one of the most consistently supported practices in AAC research. BridgeAAC includes tools that make modeling easier:
 
 - **Find a Word** searches the whole vocabulary and shows the exact path from Home to any word. Its **guide** highlights each button step by step, so a partner can model a word they haven't memorized yet, or teach the path to the communicator.
-- **Hidden buttons** let a team reveal vocabulary gradually while keeping every button in its place, so motor patterns stay the same as words are added.
+- **Modeling mode** lets a partner tap words on the communicator's own board to show them. Taps light up and speak, but never change the communicator's message.
+- **Show & hide** lets a team reveal vocabulary gradually while keeping every button in its place, so motor patterns stay the same as words are added. **Lock button positions** keeps learned places from being moved by accident.
+- The **word use log** (off unless turned on, kept on the device) shows which words the communicator used and which a partner modeled, by day, with a CSV export for progress notes.
+- **Photo scenes** turn a photo into a page with spots that speak, for communicators who connect better with real places and people than with grids.
+- **Partner-assisted scanning** lets a partner step through rows and buttons for someone who can't touch the screen or use a switch.
+- **Quick phrases** keep urgent messages like "Stop", "Help" and "I need a break" on screen on every page.
+- **Printing** turns any board into a paper communication book with the same button positions, for times the device can't go.
 - **Edit mode** with 60-step undo lets an SLP adjust a board during a session without losing work.
 - **Switch scanning, dwell, hold time and repeat filters** support communicators with motor access needs. See [Motor Access & Switch Scanning](Motor-Access-and-Switch-Scanning).
 

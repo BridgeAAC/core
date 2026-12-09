@@ -561,7 +561,7 @@ describe('starter vocabulary & edit operations', () => {
     expect(occ[2][0]).toBeNull();
 
     const free = firstFreeCell({ ...colorsPage, rows: 3 });
-    expect(free).toEqual({ row: 2, col: 0 });
+    expect(free).toEqual({ row: 1, col: 6 });
     const nb = newButton(2, 0, { label: 'Teal' });
     expect(nb.label).toBe('Teal');
     expect(nb.row).toBe(2);

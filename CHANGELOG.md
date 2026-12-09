@@ -13,12 +13,44 @@
 
 ### Easier to use
 
+- **Back button on the board:** every page of a new starter board, except Home, has a Back button in the top-left corner. Because it's a button on the board, switch scanning reaches it. Core 50 uses a Mulberry arrow for it. To add one to an existing board, go to Edit → Page settings → Back button, for one page or for every page that doesn't have one. The Back button goes in the top-left corner, or in the first empty space if that corner is taken.
+- **Setup asks for a layout** after you pick a starting board.
+- **Layouts:** Settings → Display → Layout has five ways to arrange the screen. Boards, words and settings don't change.
+  - **Standard:** the BridgeAAC layout.
+  - **Picture message:** each word in the message shows its picture, in a larger message bar.
+  - **Toolbar at the bottom:** Home, Back and the other tools sit in a bar along the bottom.
+  - **Side controls:** Speak, Delete and Clear sit in a column beside the board.
+  - **Focus:** only Home, Back, the message, Speak, Delete and Clear, with everything else in a More menu.
+  - **Show a picture with each word in the message:** works with any layout. Words take the picture from their button on the board, or from BridgeAAC's symbols when no button has one.
 - **Show:** a new button on the message bar shows your message in big text, filling the screen, so someone across the table or in a noisy room can read it. **Flip** turns it upside down for the person facing you.
 - **Now and Next** in the Planner: big cards show the current activity and the one after it. Tap them to hear "Now …, then …", and tap **Done** to move on. Reordering, removing and adding activities now sit behind **Edit Plan**, so the everyday view is just the list.
 - **Settings** is laid out in clear cards with even spacing on every tab. Speech starts with the voice, then what happens when speaking, then the advanced voice options. Display is grouped into Look, Language, Size and spacing, and Buttons.
 - **Privacy** has one Help and contact card, with Email Support and Copy Address for devices with no mail account set up, plus links to the Privacy Policy and Terms of Use.
 - **Soundboard:** every tile is one big button that speaks when tapped. A small + adds the phrase to the message bar. Categories are easier to tap.
 - **Tools:** the extra theme menu is gone (it's in Settings → Display). About me's Speak buttons no longer wrap, and caregiver notes are filtered from the Saved notes card.
+
+### Phones and tablets
+
+- **Message buttons:** Speak, Word, Letter, Clear, Save and Show fit in one row with the icon above the word, and Speak is the biggest. Nothing is cut off on small phones.
+- **Word suggestions** fit the screen instead of running off the edge.
+- **Button labels** shrink to fit their button, so long words like "Questions" and "Keyboard" show in full instead of being cut short. Two-word labels wrap onto two lines.
+- **Sideways phones:** each button shows its picture beside the word, so pictures are bigger.
+- **Panels** (Settings, Phrases, Tools, Keyboard, Vocabularies and the rest) slide up from the bottom and use the full width, and their tabs stay on one row. The bottom of each panel clears the iPhone home bar.
+- **Phrases** shows two tiles per row, **Now and Next** sits side by side with a full-width Done button, and the on-screen keyboard's bottom row fits.
+- **Edit mode:** the edit buttons stay in one row that you can swipe.
+- **Tablets:** the toolbar shows icons only between phone and laptop widths, so it stays on one line.
+
+### For families, teachers and therapists
+
+- **Modeling:** tap **Model** in the toolbar, or in the More menu in the Focus layout, and a partner can show words on the person's own board. Each tap lights up the button and speaks it, but doesn't add anything to the message. Folders, Home and Back still work, so you can show the whole path to a word. A purple bar shows that modeling is on, and **Stop modeling** turns it off.
+- **Word use log:** Settings → Privacy → Word use log. When it's on, it counts which board buttons and quick phrases are used each day, how many messages are spoken, and which words a partner modeled. The report shows the last 7, 30 or 90 days, or everything: words used, different words, days with use, a bar for each day, and every word ranked by use. **Export CSV** saves it for progress notes. It's off unless you turn it on, it stays on the device, it's kept for about 13 months, and it's in encrypted backups. Typing on the keyboard isn't counted.
+- **Hide words and show them over time:** in Edit mode, tap **Show & hide**, then tap any button to hide or show it. Hidden buttons leave a blank space, so every other button stays where it was. **Hide all words** hides everything except folders and controls, so you can start small and show words as they're learned.
+- **Print boards:** Pages → All Pages → **Print**, or **Print** in Vocabularies. Print this page or every page as a paper communication book, one page per sheet, with buttons in the same places as on screen. Choose landscape or portrait, with or without pictures and page names. Works in browsers, on Windows, Mac and Linux, and on iPhone and iPad. The Android app can't print yet; use the web app in Chrome.
+- **Lock button positions:** Settings → Privacy. When it's on, buttons can't be moved or resized and grids can't change size, so the places a person has learned stay the same. You can still add buttons in empty spaces, change words and pictures, and hide or show buttons.
+- **Quick phrases:** Settings → Display → Quick phrases. A row of urgent phrases stays on screen on every page and in every layout. Tapping one speaks it right away without changing the message. It starts with Stop, Help, I need a break, Bathroom, Yes and No, and you can change, reorder, add (up to 8) and remove them.
+- **Choose which toolbar buttons show:** Settings → Display → Toolbar buttons. Turn off any button in the top bar or the message bar, and word suggestions too, so the screen only has what the person uses. **Just the basics** keeps Home, Back, Keyboard, Phrases, Edit, Speak, Delete word, Clear and suggestions. **Show everything** brings it all back. It works in every layout, including the Focus layout's More menu. Nothing is deleted. Settings is never hidden. Edit comes back while you're editing, so you can always finish, and **Edit the board** in the same section opens Edit mode when its button is hidden. Speak can only be hidden when tapping the message bar speaks the message.
+- **Photo scenes:** Pages → All Pages → **+ Add Photo Scene** makes a page from a photo, such as the kitchen, a classroom or a family picture. In Edit mode, drag across the photo to draw a spot, then pick what it says, like any button. Drag a spot to move it, or its corner to resize it. Spots work with modeling, hiding, scanning, the word use log, printing, `.bridge` backups and district sync. In other apps, a scene opens as a grid of its spots. Page settings can change the photo or turn the scene into a grid page.
+- **Partner-assisted scanning:** Settings → Access → Access Method → Partner-Assisted Scanning, for someone who can't touch the screen or use a switch. A partner taps **Next one** to light up one row (or button) at a time and reads it aloud, and taps **Yes, this one** when the person signals yes. **Back one** and **Start over** are there too. Turn on "The device says each button" to have the app say each one instead.
 
 ### Security
 

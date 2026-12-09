@@ -100,6 +100,11 @@ BridgeWords is new and hasn't been studied in published research. Communicators 
 
 ### Access
 - **Motor access:** hold time, repeat filtering, activate on release, dwell selection for eye-gaze and head tracking, and 1-switch or 2-switch scanning.
+- **Partner-assisted scanning** for people who can't touch the screen or use a switch: a partner steps through rows and buttons and taps **Yes** when the person signals.
+- **Photo scenes:** turn a photo into a page with spots that speak.
+- **Toolbar buttons:** hide any toolbar button the person doesn't use, or pick **Just the basics**. Settings always stays.
+- **Quick phrases:** a row of urgent phrases (Stop, Help, I need a break…) that stays on screen on every page.
+- **Five layouts**, from the standard BridgeAAC screen to a picture message bar, a bottom toolbar, side controls and a minimal Focus layout.
 - **Themes:** light, dark, high contrast and a low-glare **Calm** theme for sensory comfort, plus a dyslexia-friendly font.
 - **PIN lock** so boards and settings aren't changed by accident.
 
@@ -107,6 +112,10 @@ BridgeWords is new and hasn't been studied in published research. Communicators 
 - Visual daily planner with spoken steps and star rewards, quick-phrase soundboard, mood check-ins with coping phrases, and sentence-building and emotion games.
 - **About Me** communication passport (allergies, triggers, calming strategies, emergency contacts).
 - **Caregiver Notes**, encrypted on the device with AES-256-GCM when a passcode is set.
+- **Modeling:** a partner taps words on the person's own board to show them, without adding them to the message.
+- **Word use log** (off unless turned on): words used per day, words a partner modeled, and a CSV export for progress notes. It stays on the device.
+- **Hide words and show them over time** without moving any other button, and **lock button positions** so learned places stay the same.
+- **Print** any page or the whole board as a paper communication book.
 
 ### Bringing existing boards
 - Full **Open Board Format** (`.obf`, `.obz`) import and export.
@@ -146,7 +155,7 @@ BridgeAAC is built for kids, so it collects as little as possible:
 - **Every connection is listed and tested.** **[docs/network.md](docs/network.md)** lists every address the app can contact, when, and what it sends, and an automated test fails if the code ever contacts an address that isn't on that list. Online voices always go through BridgeAAC's relay, so Google never sees your IP address. You can check it yourself: load the app, turn on airplane mode, and keep using it.
 - **Encryption:** caregiver notes and encrypted backups use AES-256-GCM with keys from PBKDF2-HMAC-SHA-512 (210,000 rounds), the symmetric algorithms the NSA's CNSA 2.0 suite lists for resisting quantum computers. PIN checks take the same time whether they're right or wrong.
 - **Locked-down app:** the website and desktop app use a strict Content Security Policy. Desktop windows are sandboxed, and the online voice relay only answers BridgeAAC itself.
-- **Checked code:** every change runs type checks, 180+ automated tests and CodeQL security scanning, and Dependabot keeps dependencies up to date.
+- **Checked code:** every change runs type checks, 220+ automated tests and CodeQL security scanning, and Dependabot keeps dependencies up to date.
 
 Found a security problem? Please follow **[SECURITY.md](SECURITY.md)** instead of opening a public issue.
 

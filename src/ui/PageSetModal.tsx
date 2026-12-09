@@ -1,4 +1,6 @@
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
+import { t } from '../i18n/t';
+import { LayoutChoices } from './LayoutPicker';
 import { installStarter, openVocab, panel, toast, vocab } from '../state';
 import { updateSettings } from '../settings';
 import { PAGE_SETS, starterName, type PageSetSize } from '../data/starter';
@@ -21,7 +23,8 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
   const uiPref = settings.value.uiLanguage;
   const ps = PAGESET_STRINGS[uiPref && uiPref !== 'auto' ? normalizeLangCode(uiPref) : selectedLocale];
   const [installing, setInstalling] = useState(false);
-
+  const [step, setStep] = useState<'board' | 'layout'>('board');
+  const installed = useRef<{ size: PageSetSize; locale: LangCode; id: string } | null>(null);
 
   function handleBack() {
     if (isOnboarding) {
@@ -30,13 +33,27 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
     panel.value = null;
   }
 
+  function finishLayout() {
+    updateSettings({ onboarded: true });
+    panel.value = null;
+  }
+
   async function handleNext() {
     if (installing) return;
     setInstalling(true);
     try {
       const chosen = PAGE_SETS.find((p) => p.size === selectedSize) ?? PAGE_SETS[1];
-      const id = await installStarter(selectedLocale, selectedSize);
+      const prior = installed.current;
+      const id =
+        prior && prior.size === selectedSize && prior.locale === selectedLocale
+          ? prior.id
+          : await installStarter(selectedLocale, selectedSize);
+      installed.current = { size: selectedSize, locale: selectedLocale, id };
       await openVocab(id);
+      if (isOnboarding) {
+        setStep('layout');
+        return;
+      }
       updateSettings({ onboarded: true });
       toast(ps.loaded(starterName(selectedSize, selectedLocale), chosen.grid), 'success');
       panel.value = null;
@@ -45,6 +62,38 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
     } finally {
       setInstalling(false);
     }
+  }
+
+  if (step === 'layout') {
+    return (
+      <div class="modal-backdrop pageset-backdrop" onClick={finishLayout}>
+        <div
+          class="modal-card pageset-modal pageset-layout"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Choose a layout")}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div class="pageset-header">
+            <h1 class="pageset-title">{t("Choose a layout")}</h1>
+            <p class="pageset-subtitle">
+              {t("This sets where the message, Speak and the other controls go. You can change it any time in Settings, under Display.")}
+            </p>
+          </div>
+          <div class="pageset-layout-body">
+            <LayoutChoices />
+          </div>
+          <div class="pageset-footer">
+            <button type="button" class="pageset-btn pageset-btn-back" onClick={() => setStep('board')}>
+              {ps.back}
+            </button>
+            <button type="button" class="pageset-btn pageset-btn-next pageset-btn-continue" onClick={finishLayout}>
+              {t("Start")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (

@@ -1,4 +1,4 @@
-import type { Action, Button, ButtonStyle, ButtonVariant, ImageRef, Page } from '../model';
+import type { Action, Button, ButtonStyle, ButtonVariant, Hotspot, ImageRef, Page } from '../model';
 import {
   BOARD_ID_RE,
   type BoardGridValue,
@@ -33,11 +33,22 @@ interface BridgeExt {
   image?: string;
   label?: string;
   message?: string;
+  hotspot?: Hotspot;
 }
 
 interface BridgeMetaExt {
   bg?: string;
   name?: string;
+  scene?: string;
+}
+
+export const SCENE_IMAGE_KEY: ElementKey = 'image:scene';
+
+function cleanHotspot(h: unknown): Hotspot | undefined {
+  if (!h || typeof h !== 'object') return undefined;
+  const { x, y, w, h: hh } = h as Record<string, unknown>;
+  const ok = [x, y, w, hh].every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1);
+  return ok ? { x: x as number, y: y as number, w: w as number, h: hh as number } : undefined;
 }
 
 const UPLOADABLE = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
@@ -207,6 +218,7 @@ export function pageToElements(page: Page, ctx: EncodeContext): ElementMap {
   const metaExt: BridgeMetaExt = stripUndefined({
     bg: page.bg && !color(page.bg) ? page.bg : undefined,
     name: page.name.length > MAX_LABEL ? page.name : undefined,
+    scene: page.scene ? (toSyncImageRef(page.scene.image, ctx) ?? 'local') : undefined,
   });
   const meta: BoardMetaValue = stripUndefined({
     name: page.name.slice(0, MAX_LABEL) || 'Board',
@@ -217,6 +229,8 @@ export function pageToElements(page: Page, ctx: EncodeContext): ElementMap {
   out.set('meta', meta);
   const grid: BoardGridValue = { rows: clampSpan(page.rows), columns: clampSpan(page.cols) };
   out.set('grid', grid);
+  const sceneImage = page.scene ? imageElement(page.scene.image, ctx) : null;
+  if (sceneImage) out.set(SCENE_IMAGE_KEY, sceneImage);
 
   for (const b of page.buttons) {
     const img = imageElement(b.image, ctx);
@@ -235,6 +249,7 @@ export function pageToElements(page: Page, ctx: EncodeContext): ElementMap {
       image: syncRef && (!img || !syncRef.startsWith('blob:')) ? syncRef : undefined,
       label: b.label.length > MAX_LABEL ? b.label : undefined,
       message: b.message && b.message.length > MAX_VOCALIZATION ? b.message : undefined,
+      hotspot: b.hotspot,
     });
     const value: ButtonValue = stripUndefined({
       label: b.label ? b.label.slice(0, MAX_LABEL) : undefined,
@@ -308,6 +323,7 @@ export function elementsToPage(
         rowSpan: v.row_span ?? 1,
         colSpan: v.col_span ?? 1,
         hidden: v.hidden || undefined,
+        hotspot: cleanHotspot(ext.hotspot),
       }),
     );
   }
@@ -322,9 +338,17 @@ export function elementsToPage(
     return a.row - b.row || a.col - b.col || (a.id < b.id ? -1 : 1);
   });
 
+  const sceneEl = elements.get(SCENE_IMAGE_KEY) as ImageValue | undefined;
+  let sceneImage: ImageRef | undefined = metaExt.scene === 'local' ? undefined : fromSyncImageRef(metaExt.scene, ctx);
+  if (!sceneImage && metaExt.scene && sceneEl) {
+    sceneImage = sceneEl.sha256 ? `img:${ctx.assetIdForHash(sceneEl.sha256)}` : sceneEl.url ? `url:${sceneEl.url}` : undefined;
+  }
+  if (!sceneImage && metaExt.scene && previous?.scene) sceneImage = previous.scene.image;
+
   return stripUndefined({
     id: decodeId(boardId),
     name: metaExt.name ?? meta.name,
+    scene: sceneImage ? { image: sceneImage } : undefined,
     rows: grid?.rows ?? previous?.rows ?? 6,
     cols: grid?.columns ?? previous?.cols ?? 8,
     bg: meta.background_color ?? metaExt.bg,

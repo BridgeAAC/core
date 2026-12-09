@@ -51,10 +51,18 @@ function toButton(pageKey: string, idx: number, item: Item, row: number, col: nu
   };
 }
 
-function grid(key: string, name: string, cols: number, defKind: Kind, specs: (string | Item | null)[], opts: { rows?: number; big?: boolean } = {}): Page {
-  const rows = opts.rows ?? Math.max(1, Math.ceil(specs.length / cols));
+const BACK_ITEM: Item = { l: 'Back', img: 'svg:ctrl-back', k: 'control', a: [{ type: 'back' }] };
+
+function grid(key: string, name: string, cols: number, defKind: Kind, specs: (string | Item | null)[], opts: { rows?: number; big?: boolean; back?: boolean } = {}): Page {
+  let list = specs;
+  if (opts.back) {
+    const before = Math.ceil(specs.length / cols);
+    list = [BACK_ITEM, ...specs];
+    if (!opts.rows && Math.ceil(list.length / cols) > before) cols += 1;
+  }
+  const rows = opts.rows ?? Math.max(1, Math.ceil(list.length / cols));
   const buttons: Button[] = [];
-  specs.forEach((s, i) => {
+  list.forEach((s, i) => {
     if (s === null) return;
     const item = typeof s === 'string' ? it(s, defKind) : s;
     buttons.push(toButton(key, i, item, Math.floor(i / cols), i % cols, opts.big));
@@ -264,6 +272,7 @@ function toMulberryPage(page: Page): Page {
   return {
     ...page,
     buttons: page.buttons.map((b) => {
+      if (b.actions.some((a) => a.type === 'back')) return { ...b, image: 'mulberry:left' };
       if (b.image?.startsWith('mulberry:')) return b;
       const name = mulberryFor(b.label);
       return { ...b, image: name ? `mulberry:${name}` : undefined };
@@ -473,21 +482,21 @@ export function createStarterVocabulary(
     'who|🧑', 'what|❔', 'where|📍', 'when|🕒', 'why|🤔', 'how|🛠️',
     'which', 'how much|💲', 'how many|🔢', 'what time|⏰', 'what is that|👉|what is that?', 'where is|🔎|where is',
     'can I|🙋|can I', 'can you|🫵|can you', 'do you|🫵|do you', 'is it|❓|is it', 'will you|🫵|will you', 'are you|🫵|are you',
-  ]);
+  ], { back: true });
 
   const social = grid('social', 'Social', 6, 'social', [
     'hi|👋', 'hello|👋', 'bye|👋', 'good morning|🌅', 'good night|🌙', 'how are you|🙂|how are you?',
     'please|🙏', 'thank you|🙏', "you're welcome|😊", 'sorry|😔', 'excuse me|🙋', 'okay|👌',
     'yes|👍', 'no|🙅|no', 'maybe|🤷', "I don't know|🤷|I don't know", 'wait|✋', 'my turn|👈|my turn',
     'your turn|👉|your turn', 'nice to meet you|🤝', "I'm fine|🙂|I'm fine", 'I love you|❤️', 'congratulations|🎉', 'I agree|👍',
-  ]);
+  ], { back: true });
 
   const people = grid('people', 'People', 6, 'pronoun', [
     'mom|👩', 'dad|👨', 'brother|👦', 'sister|👧', 'grandma|👵', 'grandpa|👴',
     'baby|👶', 'friend|🧑‍🤝‍🧑', 'teacher|👩‍🏫', 'doctor|🧑‍⚕️', 'nurse|🧑‍⚕️', 'helper|🙋',
     'boy|👦', 'girl|👧', 'man|👨', 'woman|👩', 'family|👪', 'everybody|👥',
     'aunt|👩', 'uncle|👨', 'cousin|🧒', 'neighbor|🏘️', 'therapist|🧑‍⚕️', 'driver|🚌',
-  ]);
+  ], { back: true });
 
   const food = grid('food', 'Food & Drink', 7, 'food', [
     'water|💧', 'juice|🧃', 'milk|🥛', 'coffee|☕', 'tea|🍵', 'soda|🥤', 'smoothie|🥤',
@@ -497,7 +506,7 @@ export function createStarterVocabulary(
     'pasta|🍝', 'rice|🍚', 'soup|🍜', 'cereal|🥣', 'sandwich|🥪', 'salad|🥗', 'fruit|🍇',
     'cookie|🍪', 'ice cream|🍦', 'cake|🍰', 'chocolate|🍫', 'candy|🍬', 'spoon|🥄', 'fork|🍴',
     'cup|🥤', 'plate|🍽️', 'bowl|🥣', 'napkin|🧻', 'more|➕|more', 'all done|✅|all done',
-  ]);
+  ], { back: true });
 
   const feelings = grid('feelings', 'Feelings & Needs', 6, 'feeling', [
     'happy|😊', 'sad|😢', 'angry|😠', 'scared|😨', 'tired|😴', 'sick|🤒',
@@ -505,14 +514,14 @@ export function createStarterVocabulary(
     'silly|🤪', 'calm|😌', 'frustrated|😤', 'confused|😕', 'upset|😞', 'love|❤️',
     'hot|🥵', 'cold|🥶', 'hungry|😋', 'thirsty|🥤', 'sleepy|😪', 'dizzy|😵',
     'headache|🤕|my head hurts', 'stomach ache|🤢|my stomach hurts', 'need bathroom|🚽|I need to use the bathroom', 'need medicine|💊|I need my medicine', 'need a break|⏸️|I need a break', 'need help|🆘|I need help',
-  ]);
+  ], { back: true });
 
   const places = grid('places', 'Places', 6, 'place', [
     'home|🏠', 'school|🏫', 'bathroom|🚽', 'bedroom|🛏️', 'kitchen|🍳', 'living room|🛋️',
     'outside|🌳', 'park|🏞️', 'playground|🛝', 'store|🏪', 'restaurant|🍽️', 'hospital|🏥',
     'work|💼', 'church|⛪', 'library|📚', 'beach|🏖️', 'car|🚗', 'bus|🚌',
     "doctor's office|🏥", 'pool|🏊', 'zoo|🦁', 'movies|🎬', "friend's house|🏡", 'bed|🛏️',
-  ]);
+  ], { back: true });
 
   const time = grid('time', 'Time', 6, 'time', [
     'now|⏱️', 'later|🕒', 'soon', 'today|📅', 'tomorrow|➡️', 'yesterday|⬅️',
@@ -521,35 +530,36 @@ export function createStarterVocabulary(
     'Sunday', 'week|🗓️', 'minute|⏳', 'hour|🕐', 'again|🔁', 'first',
     { l: 'What time is it?', e: '⏰', k: 'control', a: [{ type: 'speakTime' }] },
     { l: "Today's date", e: '📅', k: 'control', a: [{ type: 'speakDate' }] },
-  ]);
+  ], { back: true });
 
   const numbers = grid('numbers', 'Numbers', 7, 'number', [
     ...Array.from({ length: 21 }, (_, i) => `${i}`),
     '30', '40', '50', '60', '70', '80', '90', '100',
     { ...folder('Colors', '🎨', 'colors'), k: 'folder' },
-  ]);
+  ], { back: true });
 
   const colorDefs: [string, string, string][] = [
     ['red', '#ef5350', '#ffffff'], ['orange', '#ffa726', '#111111'], ['yellow', '#ffee58', '#111111'], ['green', '#66bb6a', '#111111'],
     ['blue', '#42a5f5', '#111111'], ['purple', '#ab47bc', '#ffffff'], ['pink', '#f48fb1', '#111111'], ['brown', '#8d6e63', '#ffffff'],
     ['black', '#212121', '#ffffff'], ['white', '#ffffff', '#111111'], ['gray', '#9e9e9e', '#111111'], ['gold', '#ffd54f', '#111111'],
   ];
+  const colorButtons: Button[] = colorDefs.map(([name, bg, fg], i) => ({
+    id: `colors-${i}`,
+    label: name,
+    image: `badge:color:${bg}`,
+    style: { bg, fg, border: '#555555', borderWidth: 2, bold: true, labelOnTop: false, fontScale: 1.1 },
+    actions: [],
+    row: Math.floor((i + 1) / 7),
+    col: (i + 1) % 7,
+    rowSpan: 1,
+    colSpan: 1,
+  }));
   const colors: Page = {
     id: 'colors',
     name: 'Colors',
     rows: 2,
-    cols: 6,
-    buttons: colorDefs.map(([name, bg, fg], i) => ({
-      id: `colors-${i}`,
-      label: name,
-      image: `badge:color:${bg}`,
-      style: { bg, fg, border: '#555555', borderWidth: 2, bold: true, labelOnTop: false, fontScale: 1.1 },
-      actions: [],
-      row: Math.floor(i / 6),
-      col: i % 6,
-      rowSpan: 1,
-      colSpan: 1,
-    })),
+    cols: 7,
+    buttons: [toButton('colors-back', 0, BACK_ITEM, 0, 0, true), ...colorButtons],
   };
 
   const quick = grid(
@@ -583,7 +593,7 @@ export function createStarterVocabulary(
       phrase('I love you', '❤️', 'I love you.', 'social'),
       phrase('Good job', '🌟', 'Good job!', 'social'),
     ],
-    { big: true },
+    { big: true, back: true },
   );
 
   const now = Date.now();

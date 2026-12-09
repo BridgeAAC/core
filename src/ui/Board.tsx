@@ -9,13 +9,25 @@ import {
   editTarget,
   form,
   mode,
+  modeledTap,
   movingButton,
   resolveButton,
+  revealMode,
   speakText,
   toast,
 } from '../state';
 import { settings } from '../settings';
-import { moveButton, occupancy, pasteButton, planMove, transferButton } from '../edit';
+import {
+  addHotspot,
+  moveButton,
+  occupancy,
+  pasteButton,
+  planMove,
+  setButtonsHidden,
+  setHotspot,
+  transferButton,
+} from '../edit';
+import { orderedHotspots, SceneView } from './SceneView';
 import { readableText } from '../data/palette';
 import { Scanner, type ScanLevel } from '../engine/scan';
 import { getAudioContext, unlockAudio } from '../engine/speech';
@@ -48,6 +60,24 @@ interface DropTarget {
   rowSpan: number;
   colSpan: number;
   ok: boolean;
+}
+
+function textEms(text: string): number {
+  let ems = 0;
+  for (const ch of text) {
+    if ('iljtfr.,\'!|:;'.includes(ch)) ems += 0.33;
+    else if ('mwMW'.includes(ch)) ems += 0.86;
+    else if (ch >= 'A' && ch <= 'Z') ems += 0.68;
+    else if (ch.charCodeAt(0) > 0x2e7f) ems += 1;
+    else ems += 0.57;
+  }
+  return ems;
+}
+
+function labelFitChars(label: string): string {
+  const text = (label || '').trim();
+  const longest = text.split(/\s+/).reduce((m, w) => Math.max(m, textEms(w)), 0);
+  return Math.max(3, longest + 0.3).toFixed(2);
 }
 
 export function Board() {
@@ -89,21 +119,21 @@ export function Board() {
   }, [isEdit]);
 
   useEffect(() => {
-    if (!page || isEdit || cfg.access !== 'scan') {
+    if (!page || isEdit || (cfg.access !== 'scan' && cfg.access !== 'partner')) {
       scannerRef.current?.stop();
       setScanHighlightIds(new Set());
       return;
     }
 
-    const visibleTargets = page.buttons
+    const isScene = !!page.scene;
+    const partner = cfg.access === 'partner';
+    const visibleTargets = (isScene ? orderedHotspots(page) : page.buttons)
       .filter((b) => !resolveButton(b, activeForm).hidden)
-      .map((b) => ({
-        id: b.id,
-        row: b.row,
-        col: b.col,
-        rowSpan: b.rowSpan,
-        colSpan: b.colSpan,
-      }));
+      .map((b, i) =>
+        isScene
+          ? { id: b.id, row: i, col: 0, rowSpan: 1, colSpan: 1 }
+          : { id: b.id, row: b.row, col: b.col, rowSpan: b.rowSpan, colSpan: b.colSpan },
+      );
 
     if (!scannerRef.current) {
       scannerRef.current = new Scanner({
@@ -132,14 +162,14 @@ export function Board() {
     }
 
     scannerRef.current.setTargets(visibleTargets, {
-      pattern: cfg.scanPattern,
-      mode: cfg.scanMode,
+      pattern: isScene ? 'linear' : cfg.scanPattern,
+      mode: partner ? 'step' : cfg.scanMode,
       intervalMs: cfg.scanIntervalMs,
       firstDelayMs: cfg.scanFirstDelayMs,
-      maxLoops: cfg.scanLoops,
+      maxLoops: partner ? 0 : cfg.scanLoops,
     });
 
-    if (cfg.scanMode === 'auto') {
+    if (!partner && cfg.scanMode === 'auto') {
       scannerRef.current.start();
     }
 
@@ -164,6 +194,7 @@ export function Board() {
   }, [
     page?.id,
     page?.buttons,
+    page?.scene,
     isEdit,
     cfg.access,
     cfg.scanPattern,
@@ -348,6 +379,10 @@ export function Board() {
   }
 
   function handleEditTap(b: Button) {
+    if (revealMode.value) {
+      setButtonsHidden(page!.id, [b.id], !b.hidden);
+      return;
+    }
     const mv = movingButton.value;
     if (mv) {
       if (mv.buttonId === b.id) {
@@ -386,6 +421,7 @@ export function Board() {
     const dx = e.clientX - d.startX;
     const dy = e.clientY - d.startY;
     if (!d.active) {
+      if (revealMode.value || cfg.lockPositions) return;
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
       d.active = true;
       setDraggingId(b.id);
@@ -423,6 +459,93 @@ export function Board() {
     if (!moveButton(page!.id, b.id, target.row, target.col)) {
       toast(t("That spot doesn't fit this button. Try an empty space."), 'error');
     }
+  }
+
+  const modeledId = modeledTap.value?.id ?? null;
+  const partnerMode = cfg.access === 'partner' && !isEdit;
+
+  const switchBar = cfg.access === 'scan' && !isEdit && (
+    <div class="switch-bar" role="region" aria-label={t("Switch scanning controls")}>
+      <button
+        type="button"
+        class="switch-pad select-pad"
+        onClick={() => scannerRef.current?.select()}
+      >
+        {t("Switch 1: Select ({0})", cfg.switchSelectKeys.join(', '))}
+      </button>
+      {cfg.scanMode === 'step' && (
+        <button
+          type="button"
+          class="switch-pad next-pad"
+          onClick={() => scannerRef.current?.next()}
+        >
+          {t("Switch 2: Step Next ({0})", cfg.switchNextKeys.join(', '))}
+        </button>
+      )}
+    </div>
+  );
+
+  const partnerBar = partnerMode && (
+    <div class="partner-bar" role="region" aria-label={t("Partner-assisted scanning")}>
+      <button
+        type="button"
+        class="partner-pad partner-back"
+        onClick={() => scannerRef.current?.previous()}
+        disabled={scanHighlightIds.size === 0}
+      >
+        {t("Back one")}
+      </button>
+      <button type="button" class="partner-pad partner-next" onClick={() => scannerRef.current?.next()}>
+        {scanHighlightIds.size === 0 ? t("Start") : t("Next one")}
+      </button>
+      <button
+        type="button"
+        class="partner-pad partner-yes"
+        onClick={() => scannerRef.current?.select()}
+        disabled={scanHighlightIds.size === 0}
+      >
+        {t("Yes, this one")}
+      </button>
+      <button
+        type="button"
+        class="partner-pad partner-reset"
+        onClick={() => scannerRef.current?.stop()}
+        disabled={scanHighlightIds.size === 0}
+      >
+        {t("Start over")}
+      </button>
+    </div>
+  );
+
+  if (page.scene) {
+    return (
+      <main class="board-wrap scene-wrap" style={{ backgroundColor: page.bg || undefined }}>
+        <SceneView
+          page={page}
+          isEdit={isEdit}
+          locked={cfg.lockPositions || revealMode.value}
+          scanIds={scanHighlightIds}
+          scanLevel={scanLevel}
+          modeledId={modeledId}
+          handlers={{
+            onDown: handlePointerDown,
+            onUp: handlePointerUp,
+            onEnter: handlePointerEnter,
+            onLeave: handlePointerLeave,
+            onActivate: handleTriggerButton,
+            onEditTap: handleEditTap,
+            onDraw: (spot) => {
+              if (revealMode.value) return;
+              const id = addHotspot(page.id, spot);
+              if (id) editTarget.value = { pageId: page.id, buttonId: id };
+            },
+            onSpotChange: (b, spot) => setHotspot(page.id, b.id, spot),
+          }}
+        />
+        {switchBar}
+        {partnerBar}
+      </main>
+    );
   }
 
   const occ = isEdit ? occupancy(page) : null;
@@ -582,6 +705,7 @@ export function Board() {
                 movingButton.value?.buttonId === b.id ? 'is-moving' : '',
                 draggingId === b.id ? 'is-dragging' : '',
                 dwellBtnId === b.id ? 'dwell-active' : '',
+                modeledId === b.id ? 'is-modeled' : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
@@ -600,7 +724,7 @@ export function Board() {
               <span
                 class="btn-label"
                 style={{
-                  fontSize: `clamp(0.68rem, ${(((16.5 / Math.max(4, page.cols)) * fontScale)).toFixed(2)}vw, ${((page.cols <= 5 ? 1.15 : page.cols <= 7 ? 1.05 : 0.96) * fontScale).toFixed(2)}rem)`,
+                  fontSize: `max(8.5px, min(clamp(0.68rem, ${(((16.5 / Math.max(4, page.cols)) * fontScale)).toFixed(2)}vw, ${((page.cols <= 5 ? 1.15 : page.cols <= 7 ? 1.05 : 0.96) * fontScale).toFixed(2)}rem), calc(100cqi / ${labelFitChars(resolved.label)})))`,
                   fontWeight: st.bold === false ? 600 : 700,
                   fontStyle: st.italic ? 'italic' : undefined,
                   textDecoration: st.underline ? 'underline' : undefined,
@@ -619,6 +743,7 @@ export function Board() {
         })}
 
         {isEdit &&
+          !revealMode.value &&
           emptyCells.map(({ row, col }) => {
             const moving = movingButton.value;
             const clip = clipboardButton.value;
@@ -677,26 +802,8 @@ export function Board() {
         )}
       </div>
 
-      {cfg.access === 'scan' && !isEdit && (
-        <div class="switch-bar" role="region" aria-label={t("Switch scanning controls")}>
-          <button
-            type="button"
-            class="switch-pad select-pad"
-            onClick={() => scannerRef.current?.select()}
-          >
-            {t("Switch 1: Select ({0})", cfg.switchSelectKeys.join(', '))}
-          </button>
-          {cfg.scanMode === 'step' && (
-            <button
-              type="button"
-              class="switch-pad next-pad"
-              onClick={() => scannerRef.current?.next()}
-            >
-              {t("Switch 2: Step Next ({0})", cfg.switchNextKeys.join(', '))}
-            </button>
-          )}
-        </div>
-      )}
+      {switchBar}
+      {partnerBar}
     </main>
   );
 }

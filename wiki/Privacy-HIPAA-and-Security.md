@@ -12,8 +12,9 @@ The following are stored only in the device's local storage (IndexedDB, localSto
 - The message bar, phrase history and anything typed or spoken, **with online speech left off** (the default; see section 2)
 - Mood logs, planner tasks, the "About Me" profile and Caregiver Notes
 - Settings, including the PIN, which is stored as a salted hash
+- The **word use log**, if you turn it on (it's off by default): for each day, which board buttons and quick phrases were used, which words a partner modeled, and how many messages were spoken. It's kept for about 13 months, is included in encrypted backups, and is deleted by **Clear log** or **Erase all data**. It leaves the device only if you tap **Export CSV**, and CSV files aren't encrypted.
 
-They leave the device only when you export a file yourself (`.bridge`, `.obz`, `.ce`, `.txt` or a settings backup). Exported files are **not encrypted**, so store and share them carefully.
+They leave the device only when you export a file yourself (`.bridge`, `.obz`, `.ce`, `.txt`, a word use `.csv` or a settings backup) or print a board. Exported files are **not encrypted**, so store and share them carefully.
 
 ---
 

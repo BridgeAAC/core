@@ -715,6 +715,9 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
             presentFilePicker()
             #endif
 
+        case "print":
+            printPage(landscape: (body["orientation"] as? String) != "portrait")
+
         case "haptic":
             #if os(iOS)
             switch body["style"] as? String {
@@ -1005,10 +1008,43 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
             completionHandler: nil
         )
     }
+
+    func finishPrint() {
+        webView?.callAsyncJavaScript(
+            "if (window.__bridgePrintDone) { window.__bridgePrintDone(); }",
+            arguments: [:],
+            in: nil,
+            in: .page,
+            completionHandler: nil
+        )
+    }
 }
 
 #if os(iOS)
 extension BridgeNativeCoordinator: UIDocumentPickerDelegate {
+    func printPage(landscape: Bool) {
+        guard let webView = webView else {
+            finishPrint()
+            return
+        }
+        let controller = UIPrintInteractionController.shared
+        let info = UIPrintInfo(dictionary: nil)
+        info.outputType = .general
+        info.jobName = "BridgeAAC"
+        info.orientation = landscape ? .landscape : .portrait
+        controller.printInfo = info
+        controller.printFormatter = webView.viewPrintFormatter()
+        let done: UIPrintInteractionController.CompletionHandler = { [weak self] _, _, _ in
+            self?.finishPrint()
+        }
+        if UIDevice.current.userInterfaceIdiom == .pad, let view = topViewController()?.view {
+            let anchor = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+            controller.present(from: anchor, in: view, animated: true, completionHandler: done)
+        } else {
+            controller.present(animated: true, completionHandler: done)
+        }
+    }
+
     func presentFilePicker() {
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
         picker.delegate = self
@@ -1101,6 +1137,24 @@ struct ContentView: UIViewRepresentable {
 }
 #elseif os(macOS)
 extension BridgeNativeCoordinator {
+    func printPage(landscape: Bool) {
+        guard let webView = webView,
+              let info = NSPrintInfo.shared.copy() as? NSPrintInfo else {
+            finishPrint()
+            return
+        }
+        info.orientation = landscape ? .landscape : .portrait
+        info.topMargin = 28
+        info.bottomMargin = 28
+        info.leftMargin = 28
+        info.rightMargin = 28
+        let operation = webView.printOperation(with: info)
+        operation.view?.frame = webView.bounds
+        operation.showsPrintPanel = true
+        operation.run()
+        finishPrint()
+    }
+
     func saveExportedFile(name: String, data: Data) {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = (name as NSString).lastPathComponent

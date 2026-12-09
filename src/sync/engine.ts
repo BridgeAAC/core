@@ -102,6 +102,7 @@ const opKey = (board: string, key: string) => `${board}|${key}`;
 
 function imageRefs(page: Page): string[] {
   const out: string[] = [];
+  if (page.scene?.image.startsWith('img:')) out.push(page.scene.image.slice(4));
   for (const b of page.buttons) {
     if (b.image?.startsWith('img:')) out.push(b.image.slice(4));
     for (const v of Object.values(b.variants ?? {})) if (v?.image?.startsWith('img:')) out.push(v.image.slice(4));

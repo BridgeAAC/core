@@ -276,6 +276,11 @@ export function VocabModal() {
                           {t("Open")}
                         </button>
                       )}
+                      {isCurrent && (
+                        <button type="button" class="sm-btn" onClick={() => (panel.value = 'print')}>
+                          {t("Print")}
+                        </button>
+                      )}
                       <button
                         type="button"
                         class="sm-btn"

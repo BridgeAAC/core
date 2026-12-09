@@ -3,6 +3,7 @@ import { useMemo, useState } from 'preact/hooks';
 import type { Button, ID, Page, Vocabulary } from '../model';
 import {
   currentPage,
+  enterEditMode,
   goHome,
   gotoPage,
   mode,
@@ -10,9 +11,20 @@ import {
   toast,
   vocab,
 } from '../state';
+import { putAssets } from '../store/db';
+import { Icon } from './Icon';
 import {
+  addBackButtons,
   addPage,
+  addScenePage,
+  firstFreeCell,
+  newButton,
+  saveButton,
+  setSceneImage,
+  uid,
+  backButtonSpot,
   deletePage,
+  hasBackButton,
   duplicatePage,
   resizePage,
   searchButtons,
@@ -20,6 +32,7 @@ import {
   setPageProps,
 } from '../edit';
 import { guidedPath, type GuidedStep } from './Board';
+import { resolveActiveLang, ui } from '../i18n';
 
 function computeShortestPaths(v: Vocabulary): Map<ID, GuidedStep[]> {
   const paths = new Map<ID, GuidedStep[]>();
@@ -75,6 +88,33 @@ export function PagesModal() {
 
   function close() {
     panel.value = null;
+  }
+
+  async function addScene(file: File | undefined) {
+    if (!file || !v) return;
+    const image = await storePhoto(v.id, file);
+    if (!image) return;
+    const name = newPageTitle.trim() || t("Photo scene");
+    const id = addScenePage(name, image);
+    if (mode.value === 'edit' && cur && !cur.scene) {
+      const spot = firstFreeCell(cur);
+      if (spot) {
+        saveButton(
+          cur.id,
+          newButton(spot.row, spot.col, {
+            label: name,
+            image,
+            style: { bg: '#80cbc4', border: '#3d968e', bold: true },
+            actions: [{ type: 'navigate', pageId: id }],
+          }),
+        );
+      }
+    }
+    setNewPageTitle('');
+    gotoPage(id);
+    close();
+    if (mode.value !== 'edit') enterEditMode();
+    toast(t("Drag across the photo to draw a spot that speaks."), 'info', undefined, 7000);
   }
 
   function startGuide(page: Page, button: Button) {
@@ -248,6 +288,22 @@ export function PagesModal() {
                 >
                   {t("+ Add Page")}
                 </button>
+                <label class="btn secondary sm" style={{ cursor: 'pointer' }}>
+                  <Icon name="photo" size={16} /> {t("+ Add Photo Scene")}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const input = e.target as HTMLInputElement;
+                      void addScene(input.files?.[0]);
+                      input.value = '';
+                    }}
+                  />
+                </label>
+                <button type="button" class="btn secondary sm" onClick={() => (panel.value = 'print')}>
+                  <Icon name="print" size={16} /> {t("Print")}
+                </button>
               </div>
 
               <div class="page-list">
@@ -263,7 +319,9 @@ export function PagesModal() {
                           {p.hidden && <span class="source-tag">{t("Hidden")}</span>}
                         </div>
                         <div class="vocab-meta">
-                          {t("{0}×{1} grid, {2} buttons", p.cols, p.rows, p.buttons.length)}
+                          {p.scene
+                            ? t("Photo scene, {0} spots", p.buttons.filter((b) => b.hotspot).length)
+                            : t("{0}×{1} grid, {2} buttons", p.cols, p.rows, p.buttons.length)}
                         </div>
                       </div>
                       <div class="vocab-actions">
@@ -377,6 +435,9 @@ export function PageSettingsModal() {
             />
           </label>
 
+          {pg.scene ? (
+            <SceneSection pageId={pg.id} />
+          ) : (
           <div class="inline-row" style={{ marginTop: '12px' }}>
             <label class="field" style={{ flex: 1 }}>
               <span>{t("Columns (1-30)")}</span>
@@ -399,6 +460,7 @@ export function PageSettingsModal() {
               />
             </label>
           </div>
+          )}
 
           <label class="field" style={{ marginTop: '12px' }}>
             <span>{t("Page Background Color")}</span>
@@ -421,6 +483,8 @@ export function PageSettingsModal() {
             </div>
           </label>
 
+          {!pg.scene && <BackButtonSection pageId={pg.id} />}
+
           <div class="modal-footer" style={{ marginTop: '16px' }}>
             <button type="button" class="btn secondary" onClick={close}>
               {t("Cancel")}
@@ -430,6 +494,115 @@ export function PageSettingsModal() {
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  );
+}
+
+function BackButtonSection({ pageId }: { pageId: ID }) {
+  const v = vocab.value;
+  const page = v?.pages.find((p) => p.id === pageId);
+  if (!v || !page) return null;
+  const label = ui(resolveActiveLang(v.locale)).back;
+  const isHome = v.homePageId === page.id;
+  const missing = v.pages.filter((p) => p.id !== v.homePageId && !p.scene && !hasBackButton(p));
+  const canAddHere = !isHome && !hasBackButton(page) && !!backButtonSpot(page);
+
+  function report(added: ID[], full: ID[]) {
+    const names = full.map((id) => v!.pages.find((p) => p.id === id)?.name ?? id).join(', ');
+    if (added.length === 1) toast(t("Added a Back button."), 'success');
+    else if (added.length > 1) toast(t("Added a Back button to {0} pages.", added.length), 'success');
+    if (full.length) toast(t("No empty space for a Back button on: {0}. Make room on those pages, then try again.", names), 'error', undefined, 9000);
+  }
+
+  let status: string;
+  if (isHome) status = t("This is the home page, so it doesn't need a Back button.");
+  else if (hasBackButton(page)) status = t("This page has a Back button.");
+  else if (backButtonSpot(page)) status = t("This page has no Back button. One will go in the top-left corner, or the first empty space.");
+  else status = t("This page has no Back button, and no empty space for one.");
+
+  return (
+    <div class="section-box" style={{ marginTop: '16px' }}>
+      <strong>{t("Back button")}</strong>
+      <p class="hint">{t("A Back button on the board can be reached with switch scanning. Keeping it in the same place on every page makes it easier to find.")}</p>
+      <p class="hint">{status}</p>
+      {(canAddHere || missing.length > 0) && (
+      <div class="inline-row" style={{ flexWrap: 'wrap', gap: '8px' }}>
+        {canAddHere && (
+          <button type="button" class="sm-btn" onClick={() => {
+            const r = addBackButtons([page.id], label);
+            report(r.added, r.full);
+          }}>
+            {t("Add to this page")}
+          </button>
+        )}
+        {missing.length > 0 && (
+          <button type="button" class="sm-btn" onClick={() => {
+            const r = addBackButtons(missing.map((p) => p.id), label);
+            report(r.added, r.full);
+          }}>
+            {t("Add to every page without one ({0})", missing.length)}
+          </button>
+        )}
+      </div>
+      )}
+    </div>
+  );
+}
+
+export async function storePhoto(vocabId: ID, file: File): Promise<string | null> {
+  const assetId = `${vocabId}:img:${uid('u')}`;
+  const ok = await putAssets([
+    { id: assetId, vocabId, kind: 'image', mime: file.type || 'image/jpeg', data: new Uint8Array(await file.arrayBuffer()) },
+  ]);
+  if (!ok) {
+    toast(t("Couldn't save the photo on this device."), 'error');
+    return null;
+  }
+  return `img:${assetId}`;
+}
+
+function SceneSection({ pageId }: { pageId: ID }) {
+  const v = vocab.value;
+  const page = v?.pages.find((p) => p.id === pageId);
+  if (!v || !page?.scene) return null;
+  const spots = page.buttons.filter((b) => b.hotspot).length;
+  return (
+    <div class="section-box" style={{ marginTop: '16px' }}>
+      <strong>{t("Photo scene")}</strong>
+      <p class="hint">
+        {t("This page is a photo with {0} spots. In Edit mode, drag across the photo to add a spot, and tap a spot to change what it says.", spots)}
+      </p>
+      <div class="inline-row" style={{ flexWrap: 'wrap', gap: '8px' }}>
+        <label class="sm-btn" style={{ cursor: 'pointer' }}>
+          {t("Change photo")}
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            style={{ display: 'none' }}
+            onChange={async (e) => {
+              const input = e.target as HTMLInputElement;
+              const file = input.files?.[0];
+              input.value = '';
+              if (!file) return;
+              const image = await storePhoto(v.id, file);
+              if (image) {
+                setSceneImage(page.id, image);
+                toast(t("Photo changed. The spots stayed where they were."), 'success');
+              }
+            }}
+          />
+        </label>
+        <button
+          type="button"
+          class="sm-btn"
+          onClick={() => {
+            setSceneImage(page.id, null);
+            toast(t("This page is a grid now. Its spots became buttons."), 'success');
+          }}
+        >
+          {t("Turn into a grid page")}
+        </button>
       </div>
     </div>
   );

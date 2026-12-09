@@ -3,6 +3,7 @@ import { useMemo, useState } from 'preact/hooks';
 import type { Action, Button, ImageRef } from '../model';
 import { clipboardButton, editTarget, movingButton, toast, undo, vocab } from '../state';
 import { addPage, deleteButton, newButton, saveButton, uid } from '../edit';
+import { settings } from '../settings';
 import { EMOJI_GROUPS, SWATCHES, WORD_CLASS } from '../data/palette';
 import { ensureButtonImage, resolveIconForButton, searchSymbols, symbolSearchTerms } from '../data/icons';
 import { mulberryLabel, mulberryUrl } from '../data/mulberry';
@@ -518,6 +519,7 @@ export function ButtonEditorModal() {
                   />
                   {t("Hidden button")}
                 </label>
+                {!page.scene && !settings.value.lockPositions && (
                 <div class="span-controls">
                   <label>
                     {t("Cols:")}
@@ -550,6 +552,7 @@ export function ButtonEditorModal() {
                     />
                   </label>
                 </div>
+                )}
               </div>
             </div>
           </div>
@@ -583,6 +586,7 @@ export function ButtonEditorModal() {
                 >
                   {t("Copy")}
                 </button>
+                {!page.scene && !settings.value.lockPositions && (
                 <button
                   type="button"
                   class="btn secondary"
@@ -598,6 +602,7 @@ export function ButtonEditorModal() {
                 >
                   {t("Move")}
                 </button>
+                )}
               </div>
             )}
             <div class="footer-right">

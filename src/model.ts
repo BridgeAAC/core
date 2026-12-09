@@ -48,6 +48,17 @@ export interface ButtonVariant {
   hidden?: boolean;
 }
 
+export interface Hotspot {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface Scene {
+  image: ImageRef;
+}
+
 export interface Button {
   id: ID;
   label: string;
@@ -62,6 +73,7 @@ export interface Button {
   rowSpan: number;
   colSpan: number;
   hidden?: boolean;
+  hotspot?: Hotspot;
 }
 
 export interface Page {
@@ -72,6 +84,7 @@ export interface Page {
   bg?: Color;
   buttons: Button[];
   hidden?: boolean;
+  scene?: Scene;
 }
 
 export type VocabSourceKind = 'builtin' | 'user' | 'ce' | 'obf' | 'bridge';

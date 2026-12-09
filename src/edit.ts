@@ -1,6 +1,7 @@
-import type { Button, ButtonStyle, ID, Page, Vocabulary } from './model';
+import type { Button, ButtonStyle, Hotspot, ID, ImageRef, Page, Vocabulary } from './model';
 import { commit, currentPage, gotoPage, pageId, vocab } from './state';
 import { randomToken } from './store/secure';
+import { WORD_CLASS } from './data/palette';
 
 export function uid(prefix = 'x'): string {
   return `${prefix}_${randomToken(12)}`;
@@ -352,4 +353,122 @@ export function searchButtons(query: string, limit = 60): { page: Page; button: 
     }
   }
   return out;
+}
+
+export function hasBackButton(page: Page): boolean {
+  return page.buttons.some((b) => b.actions.some((a) => a.type === 'back'));
+}
+
+export function backButtonSpot(page: Page): { row: number; col: number } | null {
+  const occ = occupancy(page);
+  if (page.rows > 0 && page.cols > 0 && !occ[0][0]) return { row: 0, col: 0 };
+  return firstFreeCell(page);
+}
+
+export function addBackButtons(pageIds: ID[], label: string): { added: ID[]; full: ID[] } {
+  const v = vocab.value;
+  const added: ID[] = [];
+  const full: ID[] = [];
+  if (!v) return { added, full };
+  const wanted = new Set(pageIds);
+  const pages = v.pages.map((p) => {
+    if (!wanted.has(p.id) || p.id === v.homePageId || p.scene || hasBackButton(p)) return p;
+    const spot = backButtonSpot(p);
+    if (!spot) {
+      full.push(p.id);
+      return p;
+    }
+    added.push(p.id);
+    const swatch = WORD_CLASS.control;
+    const button = newButton(spot.row, spot.col, {
+      label,
+      image: 'svg:ctrl-back',
+      actions: [{ type: 'back' }],
+      style: { bg: swatch.bg, border: swatch.border, bold: true, borderWidth: 2, labelOnTop: false },
+    });
+    return { ...p, buttons: [button, ...p.buttons] };
+  });
+  if (!added.length) return { added, full };
+  commit(() => ({ ...v, pages }));
+  return vocab.value === v ? { added: [], full } : { added, full };
+}
+
+const CONTROL_ACTIONS = new Set(['navigate', 'back', 'home', 'clear', 'backspace', 'deleteWord', 'speakWindow', 'keyboard']);
+
+export function isWordButton(b: Button): boolean {
+  return !b.actions.some((a) => CONTROL_ACTIONS.has(a.type));
+}
+
+export function setButtonsHidden(pId: ID, ids: ID[], hidden: boolean): number {
+  const wanted = new Set(ids);
+  let changed = 0;
+  commit((v) =>
+    mapPage(v, pId, (p) => {
+      const buttons = p.buttons.map((b) => {
+        if (!wanted.has(b.id) || !!b.hidden === hidden) return b;
+        changed++;
+        return { ...b, hidden: hidden || undefined };
+      });
+      return changed ? { ...p, buttons } : p;
+    }),
+  );
+  return changed;
+}
+
+export function clampHotspot(h: Hotspot): Hotspot {
+  const round = (n: number) => Math.round(n * 10000) / 10000;
+  const w = Math.max(0.02, Math.min(1, h.w));
+  const hh = Math.max(0.02, Math.min(1, h.h));
+  const x = Math.max(0, Math.min(1 - w, h.x));
+  const y = Math.max(0, Math.min(1 - hh, h.y));
+  return { x: round(x), y: round(y), w: round(w), h: round(hh) };
+}
+
+export function addScenePage(name: string, image: ImageRef): ID {
+  const id = uid('p');
+  commit((v) => ({
+    ...v,
+    pages: [...v.pages, { id, name: name || 'Scene', rows: 3, cols: 4, buttons: [], scene: { image } }],
+  }));
+  return id;
+}
+
+export function setSceneImage(pId: ID, image: ImageRef | null): void {
+  commit((v) =>
+    mapPage(v, pId, (p) => {
+      if (image) return { ...p, scene: { image } };
+      if (!p.scene) return p;
+      const { scene: _scene, ...rest } = p;
+      return { ...rest, buttons: p.buttons.map(({ hotspot: _h, ...b }) => b) };
+    }),
+  );
+}
+
+export function addHotspot(pId: ID, spot: Hotspot, partial: Partial<Button> = {}): ID | null {
+  const page = vocab.value?.pages.find((p) => p.id === pId);
+  if (!page) return null;
+  const free = firstFreeCell(page);
+  const rows = free ? page.rows : Math.min(30, page.rows + 1);
+  const cell = free ?? (rows > page.rows ? { row: page.rows, col: 0 } : null);
+  if (!cell) return null;
+  const button = newButton(cell.row, cell.col, {
+    label: '',
+    style: { bg: '#ffffff', border: '#9aa6ad', borderWidth: 2, bold: true, labelOnTop: true },
+    actions: [{ type: 'insert' }],
+    ...partial,
+    hotspot: clampHotspot(spot),
+  });
+  commit((v) => mapPage(v, pId, (p) => ({ ...p, rows, buttons: [...p.buttons, button] })));
+  return vocab.value?.pages.find((p) => p.id === pId)?.buttons.some((b) => b.id === button.id) ? button.id : null;
+}
+
+export function setHotspot(pId: ID, buttonId: ID, spot: Hotspot): void {
+  const next = clampHotspot(spot);
+  commit((v) =>
+    mapPage(v, pId, (p) => {
+      const cur = p.buttons.find((b) => b.id === buttonId)?.hotspot;
+      if (cur && cur.x === next.x && cur.y === next.y && cur.w === next.w && cur.h === next.h) return p;
+      return { ...p, buttons: p.buttons.map((b) => (b.id === buttonId ? { ...b, hotspot: next } : b)) };
+    }),
+  );
 }

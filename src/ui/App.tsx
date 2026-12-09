@@ -30,7 +30,8 @@ import {
   verifySecret,
 } from '../store/secure';
 import { getLanguageInfo, isBuiltInLanguage, resolveActiveLang } from '../i18n';
-import { TopBar } from './TopBar';
+import { EditToolbar, FocusBar, MessageControls, MessageDisplay, ModelingBanner, NavRow, PredictionStrip, TopBar } from './TopBar';
+import { QuickBar } from './QuickPhrases';
 import { Board } from './Board';
 import { KeyboardModal } from './KeyboardModal';
 import { lazyView, preloadViews } from './lazy';
@@ -46,6 +47,8 @@ const RestoreModal = lazyView(() => import('./RestoreModal').then((m) => m.Resto
 const ToolsModal = lazyView(() => import('./ToolsModal').then((m) => m.ToolsModal));
 const ShowTextView = lazyView(() => import('./ShowText').then((m) => m.ShowText));
 const InstallModal = lazyView(() => import('./InstallModal').then((m) => m.InstallModal));
+const UsageModal = lazyView(() => import('./UsageModal').then((m) => m.UsageModal));
+const PrintModal = lazyView(() => import('./PrintModal').then((m) => m.PrintModal));
 const PageSetModal = lazyView<{ isOnboarding?: boolean }>(() => import('./PageSetModal').then((m) => m.PageSetModal));
 
 function PinModal() {
@@ -171,6 +174,81 @@ const FONT_STACKS: Record<string, string> = {
   serif: "Georgia, 'Iowan Old Style', 'Palatino Linotype', Cambria, serif, 'Apple Color Emoji'",
   mono: "ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace, 'Apple Color Emoji'",
 };
+
+function AppLayout() {
+  const s = settings.value;
+  const layout = s.layout || 'classic';
+  const pictures = layout === 'strip' || !!s.messageSymbols;
+  const openVocabs = () => requireUnlock(() => (panel.value = 'vocabs'));
+
+  if (layout === 'tabs') {
+    return (
+      <>
+        <header class="topbar">
+          <EditToolbar />
+          <div class="message-bar">
+            <MessageDisplay pictures={pictures} />
+            <MessageControls />
+          </div>
+          <PredictionStrip />
+        </header>
+        <ModelingBanner />
+        <QuickBar />
+        <Board />
+        <footer class="bottombar">
+          <NavRow onQuickImport={openVocabs} placement="bottom" />
+        </footer>
+      </>
+    );
+  }
+
+  if (layout === 'rail') {
+    return (
+      <>
+        <header class="topbar">
+          <NavRow onQuickImport={openVocabs} />
+          <EditToolbar />
+          <div class="message-bar">
+            <MessageDisplay pictures={pictures} />
+          </div>
+          <PredictionStrip />
+        </header>
+        <ModelingBanner />
+        <QuickBar />
+        <div class="layout-body">
+          <Board />
+          <aside class="control-rail">
+            <MessageControls orientation="column" />
+          </aside>
+        </div>
+      </>
+    );
+  }
+
+  if (layout === 'focus') {
+    return (
+      <>
+        <header class="topbar">
+          <FocusBar onQuickImport={openVocabs} pictures={pictures} />
+          <EditToolbar />
+          <PredictionStrip />
+        </header>
+        <ModelingBanner />
+        <QuickBar />
+        <Board />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <TopBar onQuickImport={openVocabs} pictures={pictures} />
+      <ModelingBanner />
+      <QuickBar />
+      <Board />
+    </>
+  );
+}
 
 export function App() {
   const s = settings.value;
@@ -333,9 +411,8 @@ export function App() {
   }
 
   return (
-    <div class="app-shell">
-      <TopBar onQuickImport={() => requireUnlock(() => (panel.value = 'vocabs'))} />
-      <Board />
+    <div class="app-shell" data-layout={s.layout || 'classic'}>
+      <AppLayout />
 
       {panel.value === 'vocabs' && <VocabModal />}
       {panel.value === 'pages' && <PagesModal />}
@@ -344,6 +421,8 @@ export function App() {
       {panel.value === 'messages' && <MessagesModal />}
       {panel.value === 'tools' && <ToolsModal />}
       {panel.value === 'help' && <InstallModal />}
+      {panel.value === 'usage' && <UsageModal />}
+      {panel.value === 'print' && <PrintModal />}
       {showText.value && <ShowTextView />}
       {(!s.onboarded || panel.value === 'pageset') && (
         <PageSetModal isOnboarding={!s.onboarded} />

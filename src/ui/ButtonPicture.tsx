@@ -50,7 +50,7 @@ function renderBadgeSvg(spec: string) {
   );
 }
 
-export function ButtonPicture({ image, alt = '' }: { image?: ImageRef; alt?: string }) {
+export function ButtonPicture({ image, alt = '', eager = false }: { image?: ImageRef; alt?: string; eager?: boolean }) {
   void assetsVersion.value;
 
   const [asyncUrl, setAsyncUrl] = useState<string | undefined>(undefined);
@@ -141,7 +141,7 @@ export function ButtonPicture({ image, alt = '' }: { image?: ImageRef; alt?: str
       class="btn-img"
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
       draggable={false}
       onError={() => setImgError(true)}
     />

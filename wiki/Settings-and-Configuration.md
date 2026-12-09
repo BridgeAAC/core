@@ -42,11 +42,32 @@ The **Touch & Scanning** tab configures motor filters and assistive switch contr
 - **Scan Speed (`0.5s` to `5.0s`)**: Customizes scanning progression pace for automatic timer mode.
 - **Audio Prompts / Beeps**: Plays an auditory click or spoken cue when advancing across scan groups.
 
+### Partner-Assisted Scanning
+Set **Access Method** to **Partner-Assisted Scanning** when a communication partner steps through the board for someone who can't touch the screen or use a switch. Large **Start/Next one**, **Yes, this one**, **Back one** and **Start over** buttons appear under the board. Options: **Scan Pattern**, **Scan Highlight Color**, and **The device says each button as it lights up**. See [Partner-Assisted Scanning](Motor-Access-and-Switch-Scanning#5-partner-assisted-scanning).
+
 ---
 
 ## 3. Display & Visual Ergonomics
 
 The **Display** tab tailors the visual appearance to accommodate cortical visual impairment (CVI), low vision, or sensory sensitivities.
+
+### Layout
+Five ways to arrange the screen: **Standard**, **Picture message**, **Toolbar at the bottom**, **Side controls** and **Focus**. **Show a picture with each word in the message** works with any layout. Boards, words and settings don't change when you switch.
+
+### Toolbar buttons
+Turn off any button the person doesn't need, so the screen stays calm and there's less to tap by mistake. Hidden buttons only leave the toolbar. Nothing is deleted, and the choice applies in every layout, including the **More** menu in the Focus layout.
+
+- **Top bar:** Home, Back, Page name and word finder, Vocabularies, Keyboard, Phrases, Tools, Model, Edit and Install. **Settings** can't be hidden.
+- **Message bar:** Speak, Delete last word, Delete last letter, Clear, Save message to phrases, Show message in large text, and Word suggestions.
+- **Just the basics** hides the finder, Vocabularies, Tools, Model, Install, Delete last letter, Save and Show. **Show everything** brings every button back.
+
+Safety rules:
+- **Edit** always comes back while you're in Edit mode, so you can finish. If Edit is hidden, **Edit the board** in this section opens Edit mode.
+- **Speak** can only be hidden when **Speak sentence when message bar is tapped** is on (Speech tab). Then tapping the message bar speaks the message.
+- Set a PIN on the **Privacy** tab so these choices can't be undone by accident.
+
+### Quick phrases
+**Show quick phrases** adds a row of urgent phrases above the board on every page and in every layout. Tapping one speaks it right away without changing the message. It starts with Stop, Help, I need a break, Bathroom, Yes and No. Type in a box to change a phrase, use the arrows to reorder, **×** to remove, and **Add** for a new one (up to 8, 40 characters each). **Use the starting phrases** brings back the original six.
 
 | Feature | Range / Options | Purpose |
 | :--- | :---: | :--- |
@@ -75,6 +96,12 @@ The **Privacy** tab provides administrator security to prevent accidental vocabu
    - Tapping the **Settings** gear icon.
 4. When a communicator attempts to access an administrative feature, a secure PIN keypad modal appears requiring the passcode.
 5. To turn the lock off, open **Settings** &rarr; **Privacy**, leave **New PIN** blank and tap **Remove PIN**.
+
+### Lock button positions
+**Settings** &rarr; **Privacy** &rarr; **Lock button positions**. When it's on, buttons can't be dragged, moved, resized or sent to another page, page grids can't change size, and photo scene spots can't be moved or resized. Adding buttons in empty spaces, changing words and pictures, and hiding or showing buttons still work. A **Positions locked** label shows in the Edit toolbar.
+
+### Word use log
+**Settings** &rarr; **Privacy** &rarr; **Word use log** &rarr; **Keep a word use log** counts the board buttons and quick phrases used each day, which words a partner modeled, and how many messages were spoken. **Open word use report** shows totals, a bar for each day and every word ranked by use, for the last 7, 30 or 90 days or all time, with **Export CSV** and **Clear log**. It's off by default, stays on the device, is kept for about 13 months and is included in encrypted backups.
 
 ---
 

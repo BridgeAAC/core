@@ -94,3 +94,31 @@ BridgeAAC switch scanning works with any Bluetooth, USB, or accessibility switch
 2. In BridgeAAC, open **Settings** &rarr; **Access**.
 3. Toggle **Switch Scanning** to **ON**.
 4. Tap **Test Switch Input**: Press your physical switch to verify that BridgeAAC receives the event and illuminates the on-screen switch test indicator.
+
+---
+
+## 5. Partner-Assisted Scanning
+
+Partner-assisted scanning is for communicators who can't touch the screen, use a pointer or press a switch, but can signal "yes" in some reliable way: a look, a sound, a nod, a smile or a hand movement. A communication partner does the stepping, and the communicator does the choosing.
+
+### Setting It Up
+1. Open **Settings** &rarr; **Access**.
+2. Set **Access Method** to **Partner-Assisted Scanning**.
+3. Pick a **Scan Pattern** (Row then Column is a good start) and a **Scan Highlight Color**.
+4. Optional: turn on **The device says each button as it lights up**, so the app reads each choice aloud instead of the partner.
+
+### Using It
+A bar with four large buttons appears under the board:
+
+| Button | What it does |
+| :--- | :--- |
+| **Start** / **Next one** | Lights up the first row, then each following row (or button) in turn. Read each one aloud. |
+| **Yes, this one** | Chooses what's lit. Choosing a row moves on to the buttons in that row; choosing a button speaks it or opens its folder, just like a tap. |
+| **Back one** | Goes back to the previous row or button, if you went past it. |
+| **Start over** | Clears the highlight so you can begin again. |
+
+- Agree on the "yes" signal before you start, and give the communicator time to respond to each choice.
+- If you reach the end of a row without a "yes", **Next one** returns to the rows.
+- On a **photo scene**, each spot lights up in turn.
+- The communicator can still touch the screen directly at any time.
+- Combine it with **Modeling** to show where words are, and with the **word use log** to see which words the communicator chose. Words chosen this way are counted as the communicator's own.

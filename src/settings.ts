@@ -6,6 +6,11 @@ export type ScanPatternSetting = 'linear' | 'row-column' | 'column-row';
 export type FontFamilySetting = 'system' | 'rounded' | 'dyslexic' | 'serif' | 'mono';
 export type LabelPositionSetting = 'auto' | 'top' | 'bottom';
 export type ColorCodingSetting = 'default' | 'pastel' | 'vivid' | 'monochrome';
+export type LayoutSetting = 'classic' | 'strip' | 'tabs' | 'rail' | 'focus';
+export const LAYOUT_IDS: readonly LayoutSetting[] = ['classic', 'strip', 'tabs', 'rail', 'focus'];
+export type AccessSetting = 'touch' | 'scan' | 'partner';
+export const QUICK_PHRASES_MAX = 8;
+export const QUICK_PHRASE_LENGTH = 40;
 
 export interface Settings {
   voiceURI: string;
@@ -20,7 +25,7 @@ export interface Settings {
   autoCapitalize: boolean;
   highlightSpoken: boolean;
   pronunciations: Record<string, string>;
-  access: 'touch' | 'scan';
+  access: AccessSetting;
   holdMs: number;
   ignoreRepeatMs: number;
   activateOnRelease: boolean;
@@ -35,6 +40,13 @@ export interface Settings {
   switchSelectKeys: string[];
   switchNextKeys: string[];
   theme: ThemeSetting;
+  layout: LayoutSetting;
+  messageSymbols: boolean;
+  quickBar: boolean;
+  quickPhrases: string[];
+  lockPositions: boolean;
+  usageLog: boolean;
+  hiddenTools: string[];
   fontFamily: FontFamilySetting;
   accentColor: string;
   buttonRadius: number;
@@ -84,6 +96,13 @@ export const DEFAULT_SETTINGS: Settings = {
   switchSelectKeys: ['Space'],
   switchNextKeys: ['Enter'],
   theme: 'auto',
+  layout: 'classic',
+  messageSymbols: false,
+  quickBar: false,
+  quickPhrases: [],
+  lockPositions: false,
+  usageLog: false,
+  hiddenTools: [],
   fontFamily: 'system',
   accentColor: '#2563eb',
   buttonRadius: 12,
@@ -151,10 +170,11 @@ export function resetSettings(): void {
 }
 
 const CHOICES: Partial<Record<keyof Settings, readonly string[]>> = {
-  access: ['touch', 'scan'],
+  access: ['touch', 'scan', 'partner'],
   scanPattern: ['linear', 'row-column', 'column-row'],
   scanMode: ['auto', 'step'],
   theme: ['auto', 'light', 'dark', 'calm', 'contrast'],
+  layout: LAYOUT_IDS,
   fontFamily: ['system', 'rounded', 'dyslexic', 'serif', 'mono'],
   labelPosition: ['auto', 'top', 'bottom'],
   colorCoding: ['default', 'pastel', 'vivid', 'monochrome'],

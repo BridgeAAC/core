@@ -98,11 +98,31 @@ Every button can execute one or multiple actions in sequence:
 
 Tap **Page Settings** while in Edit Mode to manage grid structure:
 
-- **Grid Dimensions (`Cols x Rows`)**: Set grid dimensions from `1x1` up to `12x12`.
+- **Grid Dimensions (`Cols x Rows`)**: Set grid dimensions from `1x1` up to `30x30`.
   - Common therapeutic sizes: `3x3` (9 buttons for emerging communicators), `4x4` (16 buttons), `6x6` (36 buttons), `8x10` (80 buttons for robust vocabulary).
-  - **Grid Resizing Protection**: If you shrink a grid from 6x6 to 4x4, off-grid buttons are **not lost**. They are preserved in memory and reappear if the grid is restored.
+  - **Shrinking a grid** removes the buttons that no longer fit. Tap **Undo** right away to get them back.
 - **New Page**: Create a new blank page or duplicate an existing template.
 - **Set as Home**: Designate any page as the initial root landing board.
+- **Back button**: add a Back button to this page, or to every page that doesn't have one.
+
+### Photo Scenes
+A photo scene is a page made from a photo with spots that speak, instead of a grid.
+
+1. Tap the page name &rarr; **All Pages** &rarr; **+ Add Photo Scene** and pick a photo (PNG, JPEG, WebP or GIF).
+2. In Edit mode, **drag across the photo** to draw a spot. The Button Editor opens so you can set its label, what it says, its picture and its action, like any button.
+3. **Drag a spot** to move it, or drag its **blue corner** to resize it. **Tap a spot** to edit or delete it.
+4. **Page settings** on a scene has **Change photo** (spots stay where they are) and **Turn into a grid page** (spots become ordinary buttons).
+
+Behind each scene is a small grid that holds its spots, so other AAC apps that open an exported board show the spots as a grid.
+
+### Show & Hide Words
+Tap **Show & hide** in the Edit toolbar, then tap buttons to hide or show them. Hidden buttons leave a blank space on the board, so nothing else moves. **Hide all words** hides everything except folders and controls; **Show all** brings back every button on the page. Tap **Done hiding** when you're finished.
+
+### Lock Button Positions
+When **Settings &rarr; Privacy &rarr; Lock button positions** is on, buttons can't be dragged, moved or resized, grids can't change size, and photo scene spots stay put. **Move** and the size controls are hidden in the Button Editor. Everything else still works.
+
+### Printing
+**All Pages &rarr; Print** prints this page or every page as a paper communication book, one page per sheet, with buttons in the same places as on screen. Choose landscape or portrait, pictures on or off, and page names on or off. Hidden buttons print as blank spaces.
 
 ---
 

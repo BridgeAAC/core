@@ -18,7 +18,7 @@ The database has no place for these, and the server rejects any upload that cont
 - IP addresses (stored), location, advertising IDs, serial numbers, MAC addresses or browser details
 - staff contacts, rosters, calendars, files or directory data
 
-Speech is made on the tablet and never leaves it. The "About me" page, caregiver notes, the planner and moods also stay on the tablet.
+Speech is made on the tablet and never leaves it. The "About me" page, caregiver notes, the planner, moods and the word use log also stay on the tablet.
 
 **This list is enforced by a test.** The test fails if the database ever gains a field that isn't documented in the data inventory. Collecting something new can't happen by accident.
 
@@ -37,7 +37,7 @@ Name and email from the district's sign-in service, role, when they last signed 
 - Health from check-ins: platform, operating system version, app version, battery level, charging, voice type, whether the voice works offline, changes waiting to upload, and last check-in time.
 
 ### Boards (district education records)
-Board sets, boards, buttons, the history of changes, published versions, and pictures added to buttons.
+Board sets, boards, buttons, the history of changes, published versions, and pictures added to buttons and photo scenes.
 
 Boards are made by staff and families, so they **can** contain personal information by accident, such as a button that says "My name is …" or a photo of the student. BridgeAAC treats all board content as **district education records**:
 

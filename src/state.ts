@@ -40,6 +40,15 @@ import { putAssets } from './store/db';
 import { isSecureBackup } from './io/secureBackup';
 import { randomToken } from './store/secure';
 import type { ImportResult } from './model';
+import { movedButtonCount } from './positions';
+import {
+  emptyLog,
+  pruneLog,
+  recordSpoken,
+  recordWord,
+  sanitizeLog,
+  type UsageLog,
+} from './usage';
 
 
 effect(() => {
@@ -56,7 +65,9 @@ export type Panel =
   | 'tools'
   | 'help'
   | 'pageSettings'
-  | 'pageset';
+  | 'pageset'
+  | 'usage'
+  | 'print';
 
 export const vocabList = signal<VocabSummary[]>([]);
 export const vocab = signal<Vocabulary | null>(null);
@@ -81,6 +92,10 @@ export const mode = signal<'use' | 'edit'>('use');
 export const panel = signal<Panel>(null);
 export const keyboardOpen = signal(false);
 export const showText = signal<string | null>(null);
+export const modeling = signal(false);
+export const modeledTap = signal<{ id: string; at: number } | null>(null);
+export const revealMode = signal(false);
+export const usageLog = signal<UsageLog>(emptyLog());
 export const booted = signal(false);
 export const fatalError = signal<string | null>(null);
 
@@ -153,11 +168,13 @@ function schedulePredictorSave(): void {
 export async function boot(): Promise<void> {
   try {
     void requestPersistentStorage();
-    const [pd, saved, hist] = await Promise.all([
+    const [pd, saved, hist, usage] = await Promise.all([
       kvGet<PredictorData>('predictor'),
       kvGet<string[]>('savedMessages'),
       kvGet<string[]>('history'),
+      kvGet<UsageLog>('usageLog'),
     ]);
+    if (usage) usageLog.value = sanitizeLog(usage);
     if (pd) {
       try {
         predictor = Predictor.fromJSON(pd);
@@ -320,6 +337,10 @@ export function commit(fn: (v: Vocabulary) => Vocabulary): void {
   const blocked = editGuard?.(v, next);
   if (blocked) {
     toast(blocked, 'error');
+    return;
+  }
+  if (settings.value.lockPositions && movedButtonCount(v, next) > 0) {
+    toast(t("Button positions are locked. To move buttons, turn off \"Lock button positions\" in Settings → Privacy."), 'error', undefined, 7000);
     return;
   }
   undoStack.push(v);
@@ -516,6 +537,7 @@ export function speakMessage(): void {
   stopAllSpeech();
   isMessageSpeaking = true;
   pushHistory(text);
+  logSpoken();
   speakText(text, {
     highlight: true,
     onDone: () => {
@@ -578,10 +600,76 @@ export function clearHistory(): void {
   void kvSet('history', []);
 }
 
+let usageSaveTimer: ReturnType<typeof setTimeout> | undefined;
+function scheduleUsageSave(): void {
+  clearTimeout(usageSaveTimer);
+  usageSaveTimer = setTimeout(() => {
+    const log = usageLog.value;
+    pruneLog(log);
+    void kvSet('usageLog', log);
+  }, 1200);
+}
+
+export function logUse(text: string, modeled = false): void {
+  if (!settings.value.usageLog) return;
+  const log = usageLog.value;
+  if (!recordWord(log, text, modeled)) return;
+  usageLog.value = { ...log };
+  scheduleUsageSave();
+}
+
+function logSpoken(): void {
+  if (!settings.value.usageLog) return;
+  const log = usageLog.value;
+  recordSpoken(log);
+  usageLog.value = { ...log };
+  scheduleUsageSave();
+}
+
+export function clearUsageLog(): void {
+  clearTimeout(usageSaveTimer);
+  usageLog.value = emptyLog();
+  void kvSet('usageLog', usageLog.value);
+}
+
+export function speakQuickPhrase(text: string): void {
+  const clean = text.trim();
+  if (!clean) return;
+  stopAllSpeech();
+  speakText(clean);
+  logUse(clean, modeling.value);
+}
+
 export function activateButton(b: Button): void {
   const r = resolveButton(b);
   if (r.hidden) return;
+  if (modeling.value) {
+    modelButton(r, b);
+    return;
+  }
   runActions(r, b);
+}
+
+function modelButton(r: ResolvedButton, b: Button): void {
+  const at = Date.now();
+  modeledTap.value = { id: b.id, at };
+  setTimeout(() => {
+    if (modeledTap.value?.at === at) modeledTap.value = null;
+  }, 900);
+  const actions = r.actions.filter((a) => a.type !== 'unsupported');
+  const defaultText = (r.message ?? r.label) || '';
+  const speakAction = actions.find((a): a is Extract<Action, { type: 'speak' }> => a.type === 'speak');
+  const insertAction = actions.find((a): a is Extract<Action, { type: 'insert' }> => a.type === 'insert');
+  const word = insertAction ? (insertAction.text ?? defaultText) : actions.length === 0 ? defaultText : '';
+  const said = speakAction ? (speakAction.text ?? r.pronunciation ?? defaultText) : word ? (r.pronunciation ?? word) : '';
+  if (said.trim()) speakText(said);
+  if (word.trim()) logUse(word, true);
+  for (const a of actions) {
+    if (a.type === 'navigate') gotoPage(a.pageId);
+    else if (a.type === 'back') goBack();
+    else if (a.type === 'home') goHome();
+    else if (a.type === 'playSound') void playAsset(a.assetId, settings.value.volume);
+  }
 }
 
 export function runActions(r: ResolvedButton, _source?: Button): void {
@@ -602,6 +690,7 @@ export function runActions(r: ResolvedButton, _source?: Button): void {
         if (text) {
           insertIntoMessage(text, { attach: a.attach, noSpace: a.noSpace });
           inserted += text;
+          logUse(text);
         }
         break;
       }
@@ -722,6 +811,7 @@ export function enterEditMode(): void {
 
 export function exitEditMode(): void {
   mode.value = 'use';
+  revealMode.value = false;
   editTarget.value = null;
   movingButton.value = null;
   void flushSave();

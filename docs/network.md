@@ -24,7 +24,7 @@ Tapping buttons, building messages and speaking are fully offline. Boards, setti
 | `voices.bridgeaac.org` | Natural voice downloads | Only when you tap Download | Once per voice | The name of the voice file |
 | `huggingface.co`, `raw.githubusercontent.com`, `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `unpkg.com` | Backup sources for voice downloads | Only when you tap Download | Only if the voice server can't be reached | The name of the voice or engine file |
 | A voice server you set | Self-hosted voice downloads | **Off** | When you tap Download, if set in **Settings → Speech → Voice download server** | The name of the voice file |
-| Your school district's BridgeAAC Cloud server, and its picture storage | School district sync | **Off** until an adult with the PIN joins a district | While joined | Boards, pictures added to buttons, and tablet health (battery, app version, whether the offline voice is ready). Never speech, messages, phrase history, sounds, the About Me page or caregiver notes. |
+| Your school district's BridgeAAC Cloud server, and its picture storage | School district sync | **Off** until an adult with the PIN joins a district | While joined | Boards, pictures added to buttons and photo scenes, and tablet health (battery, app version, whether the offline voice is ready). Never speech, messages, phrase history, the word use log, sounds, the About Me page or caregiver notes. |
 | `github.com` | Desktop and Android downloads | Only when tapped | When you choose to download an installer | A normal download request |
 
 ## Website-only

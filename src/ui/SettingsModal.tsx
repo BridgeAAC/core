@@ -1,10 +1,15 @@
 import { availableLocales, languageLabel, t } from '../i18n/t';
+import { LayoutPicker } from './LayoutPicker';
+import { QuickPhrasesSettings } from './QuickPhrases';
+import { ToolbarSettings } from './ToolbarSettings';
+import { Icon } from './Icon';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   resetSettings,
   setSettingsPin,
   settings,
   updateSettings,
+  type AccessSetting,
   type ColorCodingSetting,
   type FontFamilySetting,
   type LabelPositionSetting,
@@ -810,16 +815,63 @@ export function SettingsModal() {
                   value={s.access}
                   onChange={(e) =>
                     updateSettings({
-                      access: (e.target as HTMLSelectElement).value as 'touch' | 'scan',
+                      access: (e.target as HTMLSelectElement).value as AccessSetting,
                     })
                   }
                 >
                   <option value="touch">{t("Direct Touch / Mouse / Dwell")}</option>
                   <option value="scan">{t("Switch Scanning")}</option>
+                  <option value="partner">{t("Partner-Assisted Scanning")}</option>
                 </select>
               </div>
 
-              {s.access === 'touch' ? (
+              {s.access === 'partner' && (
+                <div class="section-box">
+                  <strong>{t("Partner-assisted scanning")}</strong>
+                  <p class="hint">
+                    {t("For someone who can't touch the screen or use a switch. A partner taps Next to light up one row or button at a time and reads it aloud. When the person signals yes, with a look, a sound, a nod or any sign you agree on, the partner taps \"Yes, this one\".")}
+                  </p>
+                  <p class="hint">
+                    {t("Rows light up first, then the buttons in the chosen row. On a photo scene, each spot lights up in turn.")}
+                  </p>
+                  <div class="inline-row">
+                    <label class="field" style={{ flex: 1 }}>
+                      <span>{t("Scan Pattern")}</span>
+                      <select
+                        value={s.scanPattern}
+                        onChange={(e) =>
+                          updateSettings({
+                            scanPattern: (e.target as HTMLSelectElement).value as ScanPatternSetting,
+                          })
+                        }
+                      >
+                        <option value="row-column">{t("Row then Column")}</option>
+                        <option value="column-row">{t("Column then Row")}</option>
+                        <option value="linear">{t("Linear (Button by Button)")}</option>
+                      </select>
+                    </label>
+                    <label class="field" style={{ flex: 1 }}>
+                      <span>{t("Scan Highlight Color")}</span>
+                      <input
+                        type="color"
+                        value={s.scanColor || '#f59e0b'}
+                        onInput={(e) => updateSettings({ scanColor: (e.target as HTMLInputElement).value })}
+                        style={{ height: '38px', width: '100%', padding: '2px', cursor: 'pointer' }}
+                      />
+                    </label>
+                  </div>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.auditoryScanning}
+                      onChange={(e) => updateSettings({ auditoryScanning: (e.target as HTMLInputElement).checked })}
+                    />
+                    {t("The device says each button as it lights up, so the partner doesn't have to read it")}
+                  </label>
+                </div>
+              )}
+
+              {s.access === 'partner' ? null : s.access === 'touch' ? (
                 <div class="section-box">
                   <strong>{t("Touch timing")}</strong>
                   <div class="inline-row">
@@ -1007,6 +1059,9 @@ export function SettingsModal() {
 
           {tab === 'display' && (
             <div class="settings-section">
+              <LayoutPicker />
+              <ToolbarSettings />
+              <QuickPhrasesSettings />
               <div class="section-box">
                 <strong>{t("Look")}</strong>
                 <div class="settings-grid">
@@ -1379,6 +1434,41 @@ export function SettingsModal() {
                 <p class="hint">
                   {t("The PIN keeps the board from being changed by accident. It isn't encryption, so keep a screen lock on the device too.")}
                 </p>
+              </div>
+
+              <div class="section-box">
+                <strong>{t("Lock button positions")}</strong>
+                <p class="hint">
+                  {t("Learning where words live is how people get fast on a board. When this is on, buttons can't be moved or resized, and grids can't change size. You can still add buttons in empty spaces, change words and pictures, and hide or show buttons.")}
+                </p>
+                <label class="check-label">
+                  <input
+                    type="checkbox"
+                    checked={s.lockPositions}
+                    onChange={(e) => updateSettings({ lockPositions: (e.target as HTMLInputElement).checked })}
+                  />
+                  <Icon name="lock" size={16} /> {t("Lock button positions")}
+                </label>
+              </div>
+
+              <div class="section-box">
+                <strong>{t("Word use log")}</strong>
+                <p class="hint">
+                  {t("Counts which buttons are used each day, for progress notes and therapy goals. It's off unless you turn it on, and it never leaves this device unless you export it.")}
+                </p>
+                <label class="check-label">
+                  <input
+                    type="checkbox"
+                    checked={s.usageLog}
+                    onChange={(e) => updateSettings({ usageLog: (e.target as HTMLInputElement).checked })}
+                  />
+                  {t("Keep a word use log")}
+                </label>
+                <div class="link-row">
+                  <button type="button" class="btn secondary sm" onClick={() => (panel.value = 'usage')}>
+                    <Icon name="chart" size={16} /> {t("Open word use report")}
+                  </button>
+                </div>
               </div>
 
               <BackupSection />

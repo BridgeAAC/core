@@ -44,7 +44,7 @@ Families, teachers, therapists and schools can all use the free app without Brid
 BridgeAAC Cloud is designed so a district never has to give it a student's identity.
 
 - **No student names or accounts.** Students never sign in or make an account. A tablet is known by a label such as "Room 104 – Tablet 3" and a random ID.
-- **Only what's needed.** The district server receives boards, pictures added to buttons, and tablet health such as battery level. **Speech, messages, and the "About me" page always stay on the tablet.**
+- **Only what's needed.** The district server receives boards, pictures added to buttons and photo scenes, and tablet health such as battery level. **Speech, messages, the word use log and the "About me" page always stay on the tablet.**
 - **No ads, tracking, analytics or data sales.** BridgeAAC Cloud has no advertising, tracking pixels or analytics tools, and it never sells or shares data for marketing.
 - **No AI.** BridgeAAC Cloud uses no generative AI and sends no data to AI companies. The voices run on the tablet itself.
 - **Each district is walled off.** Every table in the database has row-level security, so one district's data can't be read by another, even through a bug in the app's code.
