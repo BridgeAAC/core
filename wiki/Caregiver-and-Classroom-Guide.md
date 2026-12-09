@@ -28,6 +28,8 @@ Tap **Model** (the hand) in the toolbar. In the Focus layout it's in the **More*
 - A purple bar under the toolbar says modeling is on. Tap **Stop modeling** when you're done.
 - If the word use log is on, modeled words are counted separately from the communicator's own words.
 
+![Modeling mode, with want lit up and the message bar left empty](images/modeling.jpg)
+
 Not sure where a word lives? Use **Find Word** &rarr; **Guide Me**, and BridgeAAC highlights each button on the way.
 
 ### Hide words and show them as they're learned
@@ -38,12 +40,16 @@ Starting with a few words and showing more over time keeps a board from being ov
 3. **Hide all words** hides everything on the page except folders and controls such as Back, Clear and Speak. **Show all** brings every button on the page back.
 4. Tap **Done hiding**. Every change can be undone with **Undo**.
 
+![A board with most words hidden and the rest in their usual places](images/start-small.jpg)
+
 ### Track progress with the word use log
 Settings &rarr; **Privacy** &rarr; **Word use log**. Turn on **Keep a word use log**, then tap **Open word use report** at any time:
 
 - Pick the **last 7, 30 or 90 days**, or **All**.
 - See **words used**, **different words**, **days with use**, **messages spoken** and **words modeled by a partner**, a bar for each day, and every word or phrase ranked by use.
 - **Export CSV** saves a spreadsheet (date, word, used, modeled) for progress notes or IEP data.
+
+![The word use report, shown with sample data](images/word-log.jpg)
 
 What's counted: taps on board buttons (including photo scene spots) and quick phrases, and each time the message is spoken. Typing on the keyboard isn't counted. The log is off unless you turn it on, never leaves the device unless you export it, is kept for about 13 months, is included in encrypted backups, and is deleted by **Erase all data** or **Clear log**.
 

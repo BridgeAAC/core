@@ -30,20 +30,49 @@ BridgeAAC provides a modern, touch-first communication system engineered to run 
 
 ## Visual Tour
 
-| Communication Board | Calm Sensory Mode |
+| Communication board | Calm theme |
 | :---: | :---: |
-| ![Communication Board](images/01-communication-board.png) | ![Calm Sensory Mode](images/02-calm-sensory-mode.png) |
-| *High-contrast, Fitzgerald Key color-coded communication board with intelligent predictive word suggestions.* | *Soft pastel sensory mode designed to eliminate glare and prevent visual fatigue or overload.* |
+| ![Communication Board](images/01-communication-board.png) | ![Calm theme](images/02-calm-sensory-mode.png) |
+| *BridgeWords 60 with word suggestions and the message bar. Colors follow word type.* | *Lower glare and softer colors for people who find bright screens hard.* |
 
-| Daily Visual Planner | Mood Tracking & Analytics |
+| Planner | Moods |
 | :---: | :---: |
 | ![Daily Planner](images/03-daily-planner-rewards.png) | ![Mood Tracking](images/04-mood-tracker-analytics.png) |
-| *Drag-and-drop routines with spoken task guidance, star rewards, and visual milestone goals.* | *Emotion check-ins with immediate coping cards, single-tap requests, and caregiver trend charts.* |
+| *A visual daily schedule with spoken steps and star rewards.* | *Log how you feel, tap a coping phrase, and look back at past check-ins.* |
 
-| Gamified Skill Learning | Speech & Offline Customization |
+| Games | Natural voices |
 | :---: | :---: |
-| ![Gamified Learning](images/05-gamified-learning.png) | ![Voice & Settings](images/06-offline-voices-customization.png) |
-| *Sentence Builder and Emotion Match games designed to build syntax and social-emotional understanding.* | *Integrated voice manager with downloadable neural voices, pitch/rate controls, and pre-caching.* |
+| ![Learning games](images/05-gamified-learning.png) | ![Voice settings](images/06-offline-voices-customization.png) |
+| *Sentence builder and emotion matching games that speak every tile.* | *Download a natural voice once and it speaks offline from then on.* |
+
+| Modeling | Start small |
+| :---: | :---: |
+| ![Modeling mode](images/modeling.jpg) | ![A board with most buttons hidden](images/start-small.jpg) |
+| *Taps light up and speak, but stay out of the communicator's message.* | *Hide buttons and bring them back as words are learned. Every word stays in the same place.* |
+
+| Word use log | On a phone |
+| :---: | :---: |
+| ![The word use log](images/word-log.jpg) | ![The board on an iPhone](images/phone-board.jpg) |
+| *An optional log of which words get used, kept on the device. Shown with sample data.* | *The same board on a phone, with the tools in one row.* |
+
+### Five layouts
+
+Same board, same words, same places. Only the controls around it move.
+
+| Standard | Picture message |
+| :---: | :---: |
+| ![The standard layout](images/layout-classic.jpg) | ![The picture message layout](images/layout-strip.jpg) |
+| *The BridgeAAC layout: the toolbar and message at the top.* | *Each word in the message shows its picture, in a larger message bar.* |
+
+| Toolbar at the bottom | Side controls |
+| :---: | :---: |
+| ![The toolbar at the bottom layout](images/layout-tabs.jpg) | ![The side controls layout](images/layout-rail.jpg) |
+| *Home, Back and the other tools in a bar along the bottom.* | *Speak, Delete and Clear in a column beside the board.* |
+
+| Focus |
+| :---: |
+| ![The focus layout](images/layout-focus.jpg) |
+| *Only Home, Back, the message, Speak, Delete and Clear. Everything else is in the More menu.* |
 
 ### Built-in Symbols
 

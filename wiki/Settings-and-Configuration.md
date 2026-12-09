@@ -54,6 +54,21 @@ The **Display** tab tailors the visual appearance to accommodate cortical visual
 ### Layout
 Five ways to arrange the screen: **Standard**, **Picture message**, **Toolbar at the bottom**, **Side controls** and **Focus**. **Show a picture with each word in the message** works with any layout. Boards, words and settings don't change when you switch.
 
+| Standard | Picture message |
+| :---: | :---: |
+| ![The standard layout](images/layout-classic.jpg) | ![The picture message layout](images/layout-strip.jpg) |
+| *The BridgeAAC layout: the toolbar and message at the top.* | *Each word in the message shows its picture, in a larger message bar.* |
+
+| Toolbar at the bottom | Side controls |
+| :---: | :---: |
+| ![The toolbar at the bottom layout](images/layout-tabs.jpg) | ![The side controls layout](images/layout-rail.jpg) |
+| *Home, Back and the other tools in a bar along the bottom.* | *Speak, Delete and Clear in a column beside the board.* |
+
+| Focus |
+| :---: |
+| ![The focus layout](images/layout-focus.jpg) |
+| *Only Home, Back, the message, Speak, Delete and Clear. Everything else is in the More menu.* |
+
 ### Toolbar buttons
 Turn off any button the person doesn't need, so the screen stays calm and there's less to tap by mistake. Hidden buttons only leave the toolbar. Nothing is deleted, and the choice applies in every layout, including the **More** menu in the Focus layout.
 

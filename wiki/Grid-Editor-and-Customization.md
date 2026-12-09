@@ -118,6 +118,8 @@ Behind each scene is a small grid that holds its spots, so other AAC apps that o
 ### Show & Hide Words
 Tap **Show & hide** in the Edit toolbar, then tap buttons to hide or show them. Hidden buttons leave a blank space on the board, so nothing else moves. **Hide all words** hides everything except folders and controls; **Show all** brings back every button on the page. Tap **Done hiding** when you're finished.
 
+![A board with most words hidden and the rest in their usual places](images/start-small.jpg)
+
 ### Lock Button Positions
 When **Settings &rarr; Privacy &rarr; Lock button positions** is on, buttons can't be dragged, moved or resized, grids can't change size, and photo scene spots stay put. **Move** and the size controls are hidden in the Button Editor. Everything else still works.
 
