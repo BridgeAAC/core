@@ -1,0 +1,43 @@
+name: Contributor License Agreement
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened, closed, synchronize]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+  statuses: write
+
+jobs:
+  cla:
+    name: CLA signed
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+        (github.event.comment.body == 'recheck' ||
+         github.event.comment.body == 'I have read the BridgeAAC Contributor License Agreement, and I agree to it.'))
+    steps:
+      - name: Check signatures
+        uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          path-to-signatures: signatures/version1/cla.json
+          path-to-document: https://github.com/BridgeAAC/core/blob/main/CLA.md
+          branch: cla-signatures
+          allowlist: kashcotton,dependabot[bot],github-actions[bot]
+          custom-pr-sign-comment: I have read the BridgeAAC Contributor License Agreement, and I agree to it.
+          custom-notsigned-prcomment: >-
+            Thank you for contributing to BridgeAAC. Before this pull request can be merged,
+            each person who made a commit in it needs to sign the
+            [Contributor License Agreement](https://github.com/BridgeAAC/core/blob/main/CLA.md) once.
+            To sign, read it and post the comment below. If you're under 18, a parent or guardian also
+            needs to send the consent form in Schedule A to support@bridgeaac.org.
+          custom-allsigned-prcomment: Everyone in this pull request has signed the BridgeAAC Contributor License Agreement. Thank you.
+          signed-commit-message: "$contributorName signed the BridgeAAC CLA in #$pullRequestNo"
+          create-file-commit-message: Start the BridgeAAC CLA signature record

@@ -26,7 +26,7 @@ What they wrote or changed:
 
 How I checked their work:
 
-## Sign-off
+## Contributor License Agreement
 
-- [ ] Every commit is signed off (`git commit -s`), as described in [CONTRIBUTING.md](../CONTRIBUTING.md).
+- [ ] I have signed the [Contributor License Agreement](../CLA.md), or I'm signing it in a comment on this pull request.
 - [ ] I have the right to share everything in this change under the MIT License.

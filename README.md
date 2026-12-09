@@ -235,7 +235,7 @@ Schools, clinics or anyone else can host the voice files themselves. Run the `vo
 
 ### Contributing
 
-Pull requests are welcome, including ones made with AI tools. Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** first: it covers sign-off (DCO), testing, and what to say about AI help in your pull request.
+Pull requests are welcome, including ones made with AI tools. Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** first: it covers the [Contributor License Agreement](CLA.md), testing, and what to say about AI help in your pull request.
 
 ---
 

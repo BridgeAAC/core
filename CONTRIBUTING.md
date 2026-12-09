@@ -32,29 +32,21 @@ Small autocomplete suggestions, such as finishing a line, don't need a disclosur
 
 Pull requests that hide AI use, or that weren't tested, may be closed.
 
-## License of contributions
+## Contributor License Agreement
 
-By sending a contribution, you agree that it is licensed under the [MIT License](LICENSE), the same as the rest of BridgeAAC.
+Before your first pull request can be merged, you need to sign the [BridgeAAC Contributor License Agreement](CLA.md). You only sign once, and it covers everything you contribute.
 
-## Developer Certificate of Origin
+- You keep the copyright in your work, and it's licensed to everyone under the [MIT License](LICENSE), like the rest of BridgeAAC.
+- You promise the work is yours to share, and you say where anything that isn't yours came from.
+- To sign, post this comment on your pull request:
 
-Every commit must be signed off. A sign-off is one line at the end of the commit message:
+  ```
+  I have read the BridgeAAC Contributor License Agreement, and I agree to it.
+  ```
 
-```
-Signed-off-by: Your Name <you@example.com>
-```
-
-`git commit -s` adds it for you. Signing off means you certify the following, from the [Developer Certificate of Origin 1.1](https://developercertificate.org):
-
-> By making a contribution to this project, I certify that:
->
-> (a) The contribution was created in whole or in part by me and I have the right to submit it under the open source license indicated in the file; or
->
-> (b) The contribution is based upon previous work that, to the best of my knowledge, is covered under an appropriate open source license and I have the right under that license to submit that work with modifications, whether created in whole or in part by me, under the same open source license (unless I am permitted to submit under a different license), as indicated in the file; or
->
-> (c) The contribution was provided directly to me by some other person who certified (a), (b) or (c) and I have not modified it.
->
-> (d) I understand and agree that this project and the contribution are public and that a record of the contribution (including all personal information I submit with it, including my sign-off) is maintained indefinitely and may be redistributed consistent with this project or the open source license(s) involved.
+  A check on the pull request turns green once you've signed.
+- **Under 18?** A parent or guardian also needs to fill in [Schedule A](CLA.md#schedule-a-parent-or-guardian-consent) and email it to support@bridgeaac.org. It's kept private.
+- **Contributing for an employer, school district or other organization?** The organization signs the [Entity Contributor License Agreement](CLA-ENTITY.md) instead.
 
 ## Name and logo
 
