@@ -56,6 +56,15 @@ Changes in each version are listed in **[CHANGELOG.md](CHANGELOG.md)**.
 ## Screenshots
 
 <div align="center">
+  <img src="docs/images/screenshots.webp" alt="A slideshow of BridgeAAC screenshots: the BridgeWords 60 board on an iPad and a phone, the five layouts (Standard, Picture message, Toolbar at the bottom, Side controls and Focus), modeling, a board with most buttons hidden, the calm theme, the planner, moods, games, the word use log and natural voices" width="100%" />
+</div>
+
+<details>
+<summary><strong>See every screenshot</strong></summary>
+
+<br />
+
+<div align="center">
   <img src="docs/images/01-communication-board.png" alt="The BridgeWords 60 board on an iPad, with a message in the message bar" width="92%" />
   <p><em>BridgeWords 60 with word suggestions and the message bar. Colors follow word type.</em></p>
 </div>
@@ -87,7 +96,7 @@ Changes in each version are listed in **[CHANGELOG.md](CHANGELOG.md)**.
   <p><em>The same board on a phone, with the tools in one row.</em></p>
 </div>
 
-### Five layouts
+#### Five layouts
 
 Same board, same words, same places. Only the controls around it move. Change it any time in **Settings → Display**.
 
@@ -105,6 +114,8 @@ Same board, same words, same places. Only the controls around it move. Change it
   <img src="site/images/layouts/focus.jpg" alt="The focus layout, with only Home, Back, the message, Speak, Word, Clear and a menu button above the board" width="49%" />
   <p><strong>Focus</strong><br /><em>Only Home, Back, the message, Speak, Delete and Clear. Everything else is in the More menu.</em></p>
 </div>
+
+</details>
 
 ---
 
