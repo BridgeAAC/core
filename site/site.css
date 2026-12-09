@@ -562,6 +562,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tour-item h3 { margin: 16px 0 0; }
 .tour-item h3 + p { margin-top: 4px; }
 .tour-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 24px; gap: 24px; margin-top: 40px; }
+.layouts { max-width: 1040px; margin: 0 auto; }
+.layout-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.layout-tabs button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.layout-tabs button:hover { background: var(--bg-alt); }
+.layout-tabs button[aria-selected="true"] { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+.layout-tabs button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.layout-panel { margin: 0; }
+.layout-panel + .layout-panel { margin-top: 40px; }
+.layouts.is-tabbed .layout-panel + .layout-panel { margin-top: 0; }
+.layout-panel .shot { display: block; }
+.layout-panel figcaption { max-width: 680px; margin: 16px auto 0; color: var(--dim); font-size: 1.05rem; text-align: center; }
+.layout-panel figcaption strong { color: var(--ink); }
+.layout-tabs[hidden] { display: none; }
 
 .langs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: 14px; gap: 14px; }
 .langs li { display: flex; flex-direction: column; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
@@ -626,6 +639,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .tour-main { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .tour-phone { max-width: 240px; }
   .tour-grid { margin-top: 28px; }
+  .layout-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -20px 18px; padding: 2px 20px; scrollbar-width: none; }
+  .layout-tabs::-webkit-scrollbar { display: none; }
+  .layout-tabs button { flex: none; }
   .vocab { padding: 22px; }
   .page-head { padding-top: 40px; }
   .page-body { padding-bottom: 60px; }

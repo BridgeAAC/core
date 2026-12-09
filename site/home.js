@@ -136,4 +136,36 @@
     window.addEventListener('resize', sync);
     sync();
   }
+
+  var layouts = document.querySelector('[data-layouts]');
+  if (layouts) {
+    var tabs = layouts.querySelectorAll('[role="tab"]');
+    var pick = function (index, focus) {
+      for (var i = 0; i < tabs.length; i++) {
+        var on = i === index;
+        tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        tabs[i].tabIndex = on ? 0 : -1;
+        document.getElementById(tabs[i].getAttribute('aria-controls')).hidden = !on;
+      }
+      if (focus) tabs[index].focus();
+    };
+    for (var t = 0; t < tabs.length; t++) {
+      (function (index) {
+        tabs[index].addEventListener('click', function () { pick(index, false); });
+        tabs[index].addEventListener('keydown', function (e) {
+          var to = -1;
+          if (e.key === 'ArrowRight') to = (index + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') to = (index - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') to = 0;
+          else if (e.key === 'End') to = tabs.length - 1;
+          if (to < 0) return;
+          e.preventDefault();
+          pick(to, true);
+        });
+      })(t);
+    }
+    layouts.querySelector('[role="tablist"]').hidden = false;
+    layouts.classList.add('is-tabbed');
+    pick(0, false);
+  }
 })();
