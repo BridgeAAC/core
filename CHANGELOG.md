@@ -77,7 +77,9 @@
 ### Website
 
 - bridgeaac.org is now a website about BridgeAAC, and the web app moved to **[bridgeaac.org/app](https://bridgeaac.org/app/)**.
-- Nothing changes for people who already use it. Opening bridgeaac.org on a device you've used BridgeAAC on, or from your home screen, goes straight to the app, with all your boards, voices and settings. It still works offline.
+- Nothing changes for people who already use it. Opening BridgeAAC from your home screen or as an installed app goes straight to the app, with all your boards, voices and settings. It still works offline. In a regular browser tab, bridgeaac.org now always shows the website, even after you've used the app; **Open the app** at the top goes to it.
+- **[Resources for families](https://bridgeaac.org/resources/):** how to get and pay for a communication device (school, Medicaid, Medicare, insurance, early intervention and vocational rehabilitation), device makers' funding teams, grants for families, help and advocacy groups, the free assistive technology program in every U.S. state and territory, and where to start in the UK, Canada, Australia, Ireland and New Zealand.
+- **[A letter about BridgeAAC](https://bridgeaac.org/resources/letter/):** a signed letter explaining what BridgeAAC is, who makes it and why, for families and professionals to send to schools, grant programs and organizations. It can be printed or downloaded as a PDF.
 
 ### iPhone and iPad
 

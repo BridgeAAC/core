@@ -19,7 +19,6 @@ function store(init: Record<string, string> = {}) {
 
 function run(opts: { path?: string; search?: string; local?: Record<string, string>; session?: Record<string, string>; standalone?: boolean; displayMode?: string }) {
   let target: string | null = null;
-  const session = store(opts.session);
   const ctx = {
     location: {
       pathname: opts.path ?? '/',
@@ -32,11 +31,11 @@ function run(opts: { path?: string; search?: string; local?: Record<string, stri
     navigator: { standalone: opts.standalone },
     window: { matchMedia: (q: string) => ({ matches: !!opts.displayMode && q.includes(opts.displayMode) }) },
     localStorage: store(opts.local),
-    sessionStorage: session,
+    sessionStorage: store(opts.session),
     document: { documentElement: { style: {} as Record<string, string> } },
   };
   vm.runInNewContext(source, ctx);
-  return { target, siteFlag: session.getItem('bridgeaac-site') };
+  return { target };
 }
 
 describe('bridgeaac.org redirect to the app', () => {
@@ -44,33 +43,28 @@ describe('bridgeaac.org redirect to the app', () => {
     expect(run({}).target).toBeNull();
   });
 
-  it('opens the app for someone who already used it', () => {
-    expect(run({ local: { 'bridgeaac.settings': '{}' }, search: '?x=1' }).target).toBe('/app/?x=1');
+  it('shows the website in a browser even after the app was used', () => {
+    expect(run({ local: { 'bridgeaac.settings.v2': '{}' }, search: '?x=1' }).target).toBeNull();
+  });
+
+  it('shows the website in a full-screen browser window', () => {
+    expect(run({ local: { 'bridgeaac.settings.v2': '{}' }, displayMode: 'fullscreen' }).target).toBeNull();
   });
 
   it('opens the app from an iPhone or iPad home screen', () => {
-    expect(run({ standalone: true }).target).toBe('/app/');
+    expect(run({ standalone: true, search: '?x=1' }).target).toBe('/app/?x=1');
   });
 
   it('opens the app from an installed app window', () => {
     expect(run({ displayMode: 'standalone' }).target).toBe('/app/');
+    expect(run({ displayMode: 'window-controls-overlay' }).target).toBe('/app/');
   });
 
-  it('keeps showing the website once someone is browsing it', () => {
-    expect(run({ local: { 'bridgeaac.settings': '{}' }, session: { 'bridgeaac-site': '1' } }).target).toBeNull();
-  });
-
-  it('shows the website for /?home', () => {
-    expect(run({ local: { 'bridgeaac.settings': '{}' }, search: '?home' }).target).toBeNull();
+  it('shows the website for /?home, even in the installed app', () => {
+    expect(run({ standalone: true, search: '?home' }).target).toBeNull();
   });
 
   it('never redirects from other website pages', () => {
-    const r = run({ path: '/about/', local: { 'bridgeaac.settings': '{}' }, standalone: true });
-    expect(r.target).toBeNull();
-    expect(r.siteFlag).toBe('1');
-  });
-
-  it('ignores storage from other sites', () => {
-    expect(run({ local: { theme: 'dark' } }).target).toBeNull();
+    expect(run({ path: '/about/', standalone: true }).target).toBeNull();
   });
 });

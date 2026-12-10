@@ -731,3 +731,35 @@ html[data-contrast="high"] .news-card, html[data-contrast="high"] .facts-grid li
 .reader-current { background: #fff1a6; color: #101a33; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 @media print { .reader-launch, .reader-panel { display: none !important; } }
 @media (max-width: 380px) { .reader-launch .reader-word { display: none; } }
+
+.state-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 16px; }
+.state-pick select { font: inherit; padding: 10px 12px; min-width: 240px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.state-table tr { scroll-margin-top: 96px; }
+.state-table tr:target, .state-table tr.is-picked { background: var(--action-tint); }
+.state-table th[scope="row"] { white-space: nowrap; background: transparent; }
+@media (max-width: 640px) { .state-table th[scope="row"] { white-space: normal; } }
+
+.letter { padding: 56px 64px; background: #fff; color: #101a33; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); font-size: 1.05rem; line-height: 1.6; }
+.letter p, .letter li { color: #101a33; }
+.letter h2 { margin: 28px 0 8px; font-size: 1.15rem; color: #101a33; }
+.letter ul { margin: 0 0 16px; padding-left: 1.3em; list-style: disc; }
+.letter ul li::marker { color: #1d4ed8; }
+.letter li { margin-bottom: 6px; }
+.letter-head { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; margin-bottom: 28px; border-bottom: 2px solid #1d4ed8; }
+.letter-head p { margin: 0; }
+.letter-org { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.letter-contact { color: #475569 !important; font-size: 0.98rem; }
+.letter-date { margin-bottom: 20px; }
+.letter-close { margin-top: 28px; }
+.letter-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+.letter-sign p { margin: 0; }
+.letter-name { font-weight: 700; font-size: 1.1rem; padding-top: 10px; border-top: 1px solid #94a3b8; }
+@media (max-width: 640px) { .letter { padding: 28px 22px; } .letter-sign { grid-template-columns: 1fr; } }
+@media print {
+  .letter-page .skip, .letter-page header.top, .letter-page .footer, .letter-page .letter-tools { display: none !important; }
+  .letter-page .page-body { padding: 0 !important; max-width: none !important; }
+  .letter { border: 0; box-shadow: none; border-radius: 0; padding: 0; font-size: 11pt; line-height: 1.45; }
+  .letter h2 { font-size: 12pt; margin: 14pt 0 4pt; break-after: avoid; }
+  .letter-sign { break-inside: avoid; }
+  @page { margin: 0.75in; }
+}

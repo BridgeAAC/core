@@ -28,6 +28,12 @@
 /about/
   Content-Type: text/html; charset=utf-8
 
+/resources/
+  Content-Type: text/html; charset=utf-8
+
+/resources/letter/
+  Content-Type: text/html; charset=utf-8
+
 /try/
   Content-Type: text/html; charset=utf-8
 
