@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS fetch
+FROM alpine:3.25 AS fetch
 RUN apk add --no-cache curl ca-certificates
 WORKDIR /build
 COPY files.tsv fetch.sh ./
