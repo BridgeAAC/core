@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { t } from '../i18n/t';
 import { getLanguageInfo, type LangCode } from '../i18n';
 import { settings, updateSettings } from '../settings';
@@ -20,11 +20,12 @@ import { Icon } from './Icon';
 
 interface VoicePickerProps {
   locale: LangCode;
+  keepShownVoice?: boolean;
 }
 
-const INITIAL_DEVICE_VOICES = 8;
+const INITIAL_DEVICE_VOICES = 3;
 
-export function VoicePicker({ locale }: VoicePickerProps) {
+export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps) {
   const s = settings.value;
   const langInfo = getLanguageInfo(locale);
   const [voices, setVoices] = useState<VoiceInfo[]>([]);
@@ -32,6 +33,10 @@ export function VoicePicker({ locale }: VoicePickerProps) {
   const [playingUri, setPlayingUri] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<{ id: string; pct: number } | null>(null);
   const [showAllDevice, setShowAllDevice] = useState(false);
+  const [showAllNeural, setShowAllNeural] = useState(false);
+  const mounted = useRef(true);
+  const shownVoice = useRef('');
+  const pendingDownload = useRef(false);
 
   useEffect(() => {
     let alive = true;
@@ -45,18 +50,16 @@ export function VoicePicker({ locale }: VoicePickerProps) {
       if (alive) setStoredModels(ids);
     });
     const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
-    if (synth) {
-      if (typeof synth.addEventListener === 'function') {
-        synth.addEventListener('voiceschanged', refresh);
-      } else {
-        synth.onvoiceschanged = refresh;
-      }
-    }
+    synth?.addEventListener?.('voiceschanged', refresh);
+    window.addEventListener('bridge-voices-changed', refresh);
     return () => {
       alive = false;
+      mounted.current = false;
       stopVoicePreview();
-      if (synth && typeof synth.removeEventListener === 'function') {
-        synth.removeEventListener('voiceschanged', refresh);
+      synth?.removeEventListener?.('voiceschanged', refresh);
+      window.removeEventListener('bridge-voices-changed', refresh);
+      if (keepShownVoice && !pendingDownload.current && !settings.value.voiceURI && shownVoice.current) {
+        updateSettings({ voiceURI: shownVoice.current });
       }
     };
   }, []);
@@ -73,11 +76,17 @@ export function VoicePicker({ locale }: VoicePickerProps) {
     const filtered = voices.filter(
       (v) =>
         !v.uri.startsWith('bridge:') &&
+        v.local &&
         sameLanguage(v.lang, langInfo.bcp47) &&
         !isNoveltyVoice(v),
     );
     return filtered.sort((a, b) => voiceQuality(b, langInfo.bcp47) - voiceQuality(a, langInfo.bcp47));
   }, [voices, langInfo.bcp47]);
+
+  const visibleNeural = showAllNeural
+    ? neuralForLang
+    : neuralForLang.filter((m) => !m.personalOnly || storedModels.includes(m.modelId) || s.voiceURI === m.voiceURI);
+  const hiddenNeural = neuralForLang.length - visibleNeural.length;
 
   const visibleDeviceVoices = showAllDevice
     ? deviceForLang
@@ -89,6 +98,7 @@ export function VoicePicker({ locale }: VoicePickerProps) {
     if (installedNeural) return installedNeural.voiceURI;
     return deviceForLang[0]?.uri ?? '';
   }, [s.voiceURI, neuralForLang, storedModels, deviceForLang]);
+  shownVoice.current = effectiveDefaultUri;
 
   function togglePreview(uri: string, lang?: string) {
     if (playingUri === uri) {
@@ -117,18 +127,23 @@ export function VoicePicker({ locale }: VoicePickerProps) {
     stopVoicePreview();
     setPlayingUri(null);
     setDownloading({ id: modelId, pct: 2 });
+    const before = settings.value.voiceURI;
+    pendingDownload.current = true;
     const ok = await downloadNeuralVoice(
       modelId,
-      (pct) => setDownloading({ id: modelId, pct }),
+      (pct) => {
+        if (mounted.current) setDownloading({ id: modelId, pct });
+      },
       vocab.value,
     );
-    setDownloading(null);
+    pendingDownload.current = false;
+    if (mounted.current) setDownloading(null);
     if (ok) {
       const updated = await getDownloadedNeuralVoices();
-      setStoredModels(updated);
-      updateSettings({ voiceURI });
+      if (mounted.current) setStoredModels(updated);
+      if (settings.value.voiceURI === before) updateSettings({ voiceURI });
       toast(t("{0} is ready to use.", name), 'success');
-      togglePreview(voiceURI, langInfo.bcp47);
+      if (mounted.current) togglePreview(voiceURI, langInfo.bcp47);
     } else {
       toast(t("Voice download failed. Check your connection and try again."), 'error');
     }
@@ -151,7 +166,7 @@ export function VoicePicker({ locale }: VoicePickerProps) {
             </p>
           </div>
           <div class="voice-picker-list">
-            {neuralForLang.map((m) => {
+            {visibleNeural.map((m) => {
               const isInstalled = storedModels.includes(m.modelId);
               const isSelected = effectiveDefaultUri === m.voiceURI;
               const isPlaying = playingUri === m.voiceURI;
@@ -219,6 +234,11 @@ export function VoicePicker({ locale }: VoicePickerProps) {
               );
             })}
           </div>
+          {(hiddenNeural > 0 || showAllNeural) && (
+            <button type="button" class="voice-show-more" onClick={() => setShowAllNeural((v) => !v)}>
+              {showAllNeural ? t("Show fewer natural voices") : t("Show {0} more natural voices", hiddenNeural)}
+            </button>
+          )}
         </section>
       )}
 

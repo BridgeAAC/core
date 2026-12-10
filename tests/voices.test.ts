@@ -4,6 +4,8 @@ import { resolve } from 'node:path';
 import {
   NEURAL_OFFLINE_MODELS,
   isNoveltyVoice,
+  pickVoice,
+  systemVoiceAllowed,
   neuralVoicePreviewUrl,
   sampleTextForLang,
 } from '../src/engine/speech';
@@ -74,5 +76,22 @@ describe('voice preview helpers', () => {
   it('filters out novelty voices', () => {
     expect(isNoveltyVoice({ uri: 'x', name: 'Zarvox', lang: 'en-US', local: true, default: false })).toBe(true);
     expect(isNoveltyVoice({ uri: 'y', name: 'Samantha', lang: 'en-US', local: true, default: false })).toBe(false);
+  });
+});
+
+describe('automatic voice choice', () => {
+  const local = { uri: 'samantha', name: 'Samantha', lang: 'en-US', local: true, default: true };
+  const online = { uri: 'google-us', name: 'Google US English', lang: 'en-US', local: false, default: false };
+
+  it('skips online system voices unless online speech is on or the voice was chosen', () => {
+    expect(systemVoiceAllowed(local, undefined, false)).toBe(true);
+    expect(systemVoiceAllowed(online, undefined, false)).toBe(false);
+    expect(systemVoiceAllowed(online, undefined, true)).toBe(true);
+    expect(systemVoiceAllowed(online, 'google-us', false)).toBe(true);
+  });
+
+  it('picks the on-device voice when online voices are filtered out', () => {
+    const allowed = [local, online].filter((v) => systemVoiceAllowed(v, undefined, false));
+    expect(pickVoice(allowed, undefined, 'en-US')?.uri).toBe('samantha');
   });
 });

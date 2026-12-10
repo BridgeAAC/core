@@ -366,7 +366,7 @@ export function SettingsModal() {
                                 : t(" [online — turn on below first]")
                               : voice.local
                                 ? t(" [offline]")
-                                : ''}
+                                : t(" [online — uses the internet]")}
                         </option>
                       );
                     })}

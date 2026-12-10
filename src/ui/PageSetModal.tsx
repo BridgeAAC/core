@@ -90,7 +90,7 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
             </p>
           </div>
           <div class="pageset-voice-body">
-            <VoicePicker locale={selectedLocale} />
+            <VoicePicker locale={selectedLocale} keepShownVoice />
           </div>
           <div class="pageset-footer">
             <button type="button" class="pageset-btn pageset-btn-back" onClick={() => goToStep('board')}>

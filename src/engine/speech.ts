@@ -538,6 +538,10 @@ export function sameLanguage(a?: string, b?: string): boolean {
   return pa === pb;
 }
 
+export function systemVoiceAllowed(v: VoiceInfo, chosenURI: string | undefined, onlineAllowed: boolean): boolean {
+  return v.local || onlineAllowed || v.uri === chosenURI;
+}
+
 export function pickVoice(
   voices: VoiceInfo[],
   voiceURI?: string,
@@ -1854,7 +1858,14 @@ export function speak(text: string, opts: SpeakOptions): void {
     return;
   }
 
-  const wanted = pickVoice(nativeVoices.map(toInfo), settings.voiceURI, opts.lang);
+  const allowedVoices = isMockSynth
+    ? nativeVoices
+    : nativeVoices.filter((v) => systemVoiceAllowed(toInfo(v), settings.voiceURI, onlineSpeechAllowed));
+  if (allowedVoices.length === 0 && nativeVoices.length > 0) {
+    void runFallbackAudioSpeech(chunks, processed, text, opts, me);
+    return;
+  }
+  const wanted = pickVoice(allowedVoices.map(toInfo), settings.voiceURI, opts.lang);
   const voice = wanted ? nativeVoices.find((v) => v.voiceURI === wanted.uri) : undefined;
   const langMismatch =
     !isMockSynth &&
