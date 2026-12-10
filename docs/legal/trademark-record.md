@@ -72,7 +72,7 @@ Save each as a dated PDF or screenshot in a private folder, and add new ones as 
 
 ## Use in commerce
 
-A U.S. registration needs the mark to be used "in commerce", or a bona fide intent to use it if the application is filed on an intent-to-use basis. BridgeAAC is given away for free, and Ko-fi donations don't unlock anything. Whether free distribution across state lines counts as use in commerce depends on the facts, and courts have decided it both ways. The Class 9 application was filed under Section 1(a), based on current use. A later Class 42 application can be filed under intent to use (Section 1(b)) to cover BridgeAAC Cloud, which is planned as a paid service.
+A U.S. registration needs the mark to be used "in commerce", or a bona fide intent to use it if the application is filed on an intent-to-use basis. BridgeAAC is given away for free, and donations (made through Hack Club's HCB, the project's fiscal sponsor) don't unlock anything. Whether free distribution across state lines counts as use in commerce depends on the facts, and courts have decided it both ways. The Class 9 application was filed under Section 1(a), based on current use. A later Class 42 application can be filed under intent to use (Section 1(b)) to cover BridgeAAC Cloud, which is planned as a paid service.
 
 ## Who files
 

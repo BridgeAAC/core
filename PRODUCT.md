@@ -51,7 +51,7 @@ BridgeAAC is a free AAC (augmentative and alternative communication) app. The us
 
 - Name: BridgeAAC. Logo: `public/icon.svg`. Trademarks owned by Darcy Cotton.
 - Voice: plain, warm, honest, short sentences. No overstated claims (no staff, certifications or outcomes that don't exist).
-- Contact: hello@kashcotton.com. Donations through Ko-fi (ko-fi.com/kashcotton), never required.
+- Contact: hello@kashcotton.com. Donations through HCB (hcb.hackclub.com/donations/start/bridgeaac), never required. Fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499.
 
 ## Evidence on Hand
 

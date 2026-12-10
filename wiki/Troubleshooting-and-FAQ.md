@@ -75,6 +75,8 @@ Find clear answers to setup, speech audio, AAC Backup file migrations, and acces
 **BridgeAAC is 100% free and open-source under the MIT License.**
 There are no subscription fees, no locked "pro" features, no in-app purchases, no advertisements, and no tracking. It was built by a 15-year-old developer for his 16-year-old sister who needed an affordable AAC device, and is dedicated to communicators and families everywhere.
 
+BridgeAAC is fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit. Donations are never required, but if you'd like to help cover app store fees and hosting, you can [donate through HCB](https://hcb.hackclub.com/donations/start/bridgeaac). Donations are tax-deductible in the U.S. to the extent the law allows.
+
 ---
 
 ### Q: I am an autism parent or educator with an urgent issue or bug. How can I get immediate support?

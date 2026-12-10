@@ -218,6 +218,8 @@ Step-by-step guides, including setting up a dedicated communication tablet, are 
 ### Who runs BridgeAAC
 BridgeAAC is built and maintained by **Kash Cotton** and operated by **Darcy Cotton**, Kash's parent, as individuals in California. Darcy Cotton holds the BridgeAAC name and logo (see [TRADEMARKS.md](TRADEMARKS.md)) and is responsible for the project's legal agreements, including the [Terms of Use](https://bridgeaac.org/terms) and [Privacy Policy](https://bridgeaac.org/privacy).
 
+BridgeAAC is fiscally sponsored by **The Hack Foundation** (doing business as [Hack Club](https://hackclub.com/hcb/)), a 501(c)(3) nonprofit, EIN 81-2908499. Hack Club holds and manages the money donated to the project through [HCB](https://hcb.hackclub.com/bridgeaac).
+
 Development happens in public. Every change runs through automated tests and security scanning before it is deployed. Outside contributions, translations and bug reports are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ### Commitments
@@ -227,13 +229,13 @@ Development happens in public. Every change runs through automated tests and sec
 - Third-party material is used only under licenses that allow it, and is credited in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ### How money is used
-BridgeAAC has no investors and no revenue from the app. Donations go toward the costs of keeping it free and available:
+BridgeAAC has no investors and no revenue from the app. Donations are held by Hack Club on the project's behalf and go toward the costs of keeping it free and available:
 
 - Apple Developer Program and Google Play developer accounts, required to publish in the app stores
 - Hardware for building and testing on Apple and Android devices
 - Hosting for the website and the natural-voice download server, and the domain
 
-You can support the project at **[ko-fi.com/kashcotton](https://ko-fi.com/kashcotton)**.
+**[Donate through HCB](https://hcb.hackclub.com/donations/start/bridgeaac)**. Donations are tax-deductible in the U.S. to the extent the law allows, and the project's account is at [hcb.hackclub.com/bridgeaac](https://hcb.hackclub.com/bridgeaac).
 
 ### School districts
 A separate service, **BridgeAAC Cloud**, is in development to help school districts manage boards across many student tablets from a web dashboard. It is a distinct product, not part of this repository, and it doesn't change the free app: families, teachers and therapists keep every feature at no cost. Details are in **[DISTRICTS.md](DISTRICTS.md)** and at [bridgeaac.org/districts](https://bridgeaac.org/districts).

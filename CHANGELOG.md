@@ -67,6 +67,9 @@
 - New natural voices that allow any use: "LJ" and "kristin" (US English, female, public domain), "joe" (US English, male, CC0) and "paola" (Italian, female, CC0).
 - The "amy", "hfc female", "hfc male", "riccardo", "kareem" and "huayan" voices stay in the free app for personal use. Their licenses are non-commercial or unclear, so they're turned off on devices that join a school district. If one of them was selected, the device switches to its default voice.
 - Voices now download from BridgeAAC's own server, `voices.bridgeaac.org`, so a tablet doesn't need to contact a third party. Hugging Face and public CDNs are used only if it can't be reached. Every file on the server is pinned to an exact checksum.
+- **Setup asks for a voice.** After you pick a starting board, you can listen to each natural voice before downloading it, and to the best voices already on the device. Previews of the natural voices play instantly from short clips that come with the app. The voice you see selected is the one that's saved.
+- **Preview** buttons in Settings → Speech play a voice before you download it.
+- When no voice is picked, BridgeAAC now chooses one that runs on the device. Before, Chrome and Edge could choose an online voice such as "Google US English" or "Microsoft … Online", which sends what's said to Google or Microsoft. Online system voices are now labeled in the voice list, and only used if you pick one or turn on online speech.
 
 ### Website
 
@@ -93,6 +96,7 @@
 ### Legal
 
 - New [Terms of Use](https://bridgeaac.org/terms), trademark guidelines, third-party notices and contribution guidelines, including how AI-assisted contributions are accepted.
+- BridgeAAC is now fiscally sponsored by The Hack Foundation (doing business as Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499. Donations go through [HCB](https://hcb.hackclub.com/donations/start/bridgeaac) instead of Ko-fi and are tax-deductible in the U.S. to the extent the law allows. The Terms of Use, README and website say so.
 
 ## 1.1.1 (December 2026)
 

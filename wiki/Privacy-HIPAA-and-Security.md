@@ -23,6 +23,7 @@ They leave the device only when you export a file yourself (`.bridge`, `.obz`, `
 | Feature | Default | What is sent | Sent to |
 | :--- | :---: | :--- | :--- |
 | **Online Natural voices** ("Online Natural (US/UK English)") | **Off** | The text being spoken | Google's text-to-speech service, directly or through the bridgeaac.org `/api/tts` proxy |
+| **Online system voices** (such as "Google US English" in Chrome or "Microsoft … Online" in Edge) | **Off**, used only if you pick one; Settings labels them as online | The text being spoken, sent by the browser | The browser maker's speech service |
 | Mulberry Symbols pictures (web app only) | On, for boards that use them | The name of the picture file, the first time it's shown | The bridgeaac.org web host |
 | Piper neural voice downloads | Only when you tap Download | The name of the voice model | The voice CDN, or the custom mirror you configure |
 | Loading or updating the web app | On (web/PWA) | Standard web requests for the app's files | The bridgeaac.org web host |
@@ -84,7 +85,10 @@ The full source is MIT-licensed and open to audit at [github.com/BridgeAAC/core]
 
 ---
 
-## 7. Reporting a security or privacy issue
+## 7. Donations
+The app never asks for money and can't take a payment. Donations are made on the website through [HCB](https://hcb.hackclub.com/donations/start/bridgeaac), run by The Hack Foundation (Hack Club), BridgeAAC's fiscal sponsor and a 501(c)(3) nonprofit. HCB collects the payment details, so BridgeAAC never sees card numbers. HCB may show BridgeAAC a donor's name, email address and amount, which are used only for records and to say thank you.
+
+## 8. Reporting a security or privacy issue
 
 - **Contact**: [support@bridgeaac.org](mailto:support@bridgeaac.org?subject=Security%20Vulnerability%20Report%20-%20BridgeAAC)
 - **GitHub private reporting**: [Report a vulnerability](https://github.com/BridgeAAC/core/security/advisories/new)

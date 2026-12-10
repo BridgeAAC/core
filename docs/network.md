@@ -35,7 +35,7 @@ Tapping buttons, building messages and speaking are fully offline. Boards, setti
 
 ## Links that only open when tapped
 
-These open in the browser when someone taps them. The app doesn't contact them on its own: `github.com` (source code, releases, disclaimer), `creativecommons.org`, `opensource.org`, `ko-fi.com`, `apps.apple.com`, `testflight.apple.com`.
+These open in the browser when someone taps them. The app doesn't contact them on its own: `github.com` (source code, releases, disclaimer), `creativecommons.org`, `opensource.org`, `hcb.hackclub.com`, `hackclub.com`, `apps.apple.com`, `testflight.apple.com`.
 
 ## Not network addresses
 

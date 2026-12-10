@@ -25,8 +25,8 @@ colors:
   footer-line: "#26314f"
   footer-link: "#c8d6ff"
   footer-focus: "#ffe873"
-  kofi: "#c4352b"
-  kofi-hover: "#a62c23"
+  donate: "#c4352b"
+  donate-hover: "#a62c23"
   outline-light-edge: "rgba(255, 255, 255, 0.45)"
   pill-ink: "#1d3f75"
   callout-link: "#163f9e"
@@ -310,15 +310,15 @@ components:
     rounded: "{rounded.button}"
     padding: "0 26px"
     height: "52px"
-  button-kofi:
-    backgroundColor: "{colors.kofi}"
+  button-donate:
+    backgroundColor: "{colors.donate}"
     textColor: "#ffffff"
     typography: "{typography.label-button}"
     rounded: "{rounded.button}"
     padding: "0 26px 0 18px"
     height: "52px"
-  button-kofi-hover:
-    backgroundColor: "{colors.kofi-hover}"
+  button-donate-hover:
+    backgroundColor: "{colors.donate-hover}"
     textColor: "#ffffff"
   button-row:
     typography: "{typography.label-nav}"
@@ -521,7 +521,7 @@ components:
     rounded: "{rounded.tool}"
     padding: "0 14px"
     height: "46px"
-  kofi-box:
+  donate-box:
     backgroundColor: "{colors.bg-alt}"
     textColor: "{colors.body}"
     rounded: "{rounded.panel}"
@@ -563,7 +563,7 @@ The base is a cool white neutral with one navy for action, one green for speech,
 - **Speech Green** (speak): the Speak button and the round check marks in the hero facts and showcase lists. **Deep Speech Green** (speak-hover) is its hover. It is the site's "yes, this works" color.
 
 ### Support
-- **Ko-fi Red** (kofi) with **Deep Ko-fi Red** (kofi-hover): the Ko-fi donation button, with white text and a white-backed heart symbol. It is reserved for that one button, which appears in the homepage support section and the download page's Ko-fi box. On the dark call-to-action band, the Ko-fi link is an outline-light button instead (white text, a border of white at 45% via outline-light-edge, turning solid white on hover).
+- **Donate Red** (donate) with **Deep Donate Red** (donate-hover): the donation button, with white text and a white-backed heart symbol. It is reserved for that one button, which appears in the homepage support section and the download page's Donate box. On the dark call-to-action band, the donation link is an outline-light button instead (white text, a border of white at 45% via outline-light-edge, turning solid white on hover).
 
 ### Tertiary
 The Fitzgerald word-type sets. Each has a **fill**, a strong **edge** and a pale **tint**. On the site, word cards, chips and icon tiles use the tint as the background and the edge as a 2px border. The full fills are kept as tokens for parity with the app but are not drawn directly on the homepage.
@@ -602,7 +602,7 @@ Under `prefers-color-scheme: dark`, the neutrals swap to the dark set: dark-bg, 
 
 **The Constant Cards Rule.** Word-type tints, edges and Board Ink are the same in light and dark mode. Only the page around them changes.
 
-**The Separate Status Rule.** Form errors and successes use their own Error Red and Success Green, only as bold text on the status line. Ko-fi Red appears only on the Ko-fi button. Neither replaces a word-type color.
+**The Separate Status Rule.** Form errors and successes use their own Error Red and Success Green, only as bold text on the status line. Donate Red appears only on the Donate button. Neither replaces a word-type color.
 
 ## Typography
 
@@ -630,7 +630,7 @@ Under `prefers-color-scheme: dark`, the neutrals swap to the dark set: dark-bg, 
 - **Label / Pill** (700, 0.9rem): status pills.
 - **Label / Callout** (800, 0.95rem, 0.01em): callout titles.
 - **Label / Side** (0.95rem, bold, Ink, sentence case): group titles in the help sidebar.
-- **Body / Small** (400, 0.98rem): tables, the help sidebar, download row notes, form status and the help source line. The small print under the Ko-fi button uses Fine.
+- **Body / Small** (400, 0.98rem): tables, the help sidebar, download row notes, form status and the help source line. The small print under the Donate button uses Fine.
 - **Code** (`ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`, 0.9em inline; **Code Block** 0.85rem with 1.45 line-height): code in prose only.
 - **Fine** (400, 0.95rem): the footer disclaimer.
 
@@ -686,7 +686,7 @@ Corners are soft and consistent. The demo panel has 20px corners. Cards, screens
 - **Small:** 42px tall, 18px padding (12px below 380px), 10px corners. Used for "Open the app" in the top bar.
 - **Light:** a white fill with navy text, turning pale blue on hover. Used only on the dark call-to-action band.
 - **Outline light:** transparent, white text and a 2px white border at 45%, turning solid white on hover. It is the second action on the call-to-action band.
-- **Ko-fi:** Ko-fi Red with white text, 18px left padding and a 28px heart symbol on an 8px-corner white tile. It darkens to Deep Ko-fi Red on hover and is used only for the Ko-fi link.
+- **Donate:** Donate Red with white text, 18px left padding and a 28px heart symbol on an 8px-corner white tile. It darkens to Deep Donate Red on hover and is used only for the donation link.
 - **Row buttons:** inside a button row (download steps and rows) buttons shrink to 46px tall, 1rem and 18px padding.
 - **Motion:** background, border and color ease over 0.2s.
 - **Focus:** a 3px Link Blue outline offset 3px, shown only for keyboard focus (`:focus` with a `:focus:not(:focus-visible)` reset for older browsers). In the footer the outline is Focus Yellow.
@@ -737,10 +737,10 @@ The signature component: a real picture board that speaks in the browser.
 - Native `details` rows between 1px hairlines. Each summary is 700 1.12rem Heading Ink with a 24px Dim Slate chevron that turns 180 degrees when open, over 0.25s. Both the WebKit and standard markers are hidden.
 
 ### Support section
-- A homepage section in two columns (1.3 to 1, 48px gap, stacking at 1080px). The main column has a social-tint heart icon tile, an h2, a lead, a check list of costs, the Ko-fi button and small print (0.95rem Dim Slate, 14px above). The side column is a Mist card (1px hairline, 16px corners, 28px padding) with a 1.25rem heading and a list of free ways to help, each led by a bold Heading Ink phrase.
+- A homepage section in two columns (1.3 to 1, 48px gap, stacking at 1080px). The main column has a social-tint heart icon tile, an h2, a lead, a check list of costs, the Donate button with a secondary "See where the money goes" button beside it, and small print (0.95rem Dim Slate, 14px above). The side column is a Mist card (1px hairline, 16px corners, 28px padding) with a 1.25rem heading and a list of free ways to help, each led by a bold Heading Ink phrase.
 
 ### Call-to-action band
-- A Footer Navy band just above the footer on the homepage. It is centered, with 80px top padding (60px on phones), 56px bottom padding and a Footer Seam rule below. It holds a Footer Ink h2, a 1.25rem line, the light button and the outline-light Ko-fi button. Focus rings are Focus Yellow.
+- A Footer Navy band just above the footer on the homepage. It is centered, with 80px top padding (60px on phones), 56px bottom padding and a Footer Seam rule below. It holds a Footer Ink h2, a 1.25rem line, the light button and the outline-light Donate button. Focus rings are Focus Yellow.
 
 ### Prose
 - The article column for subpages and help guides, max 760px. Paragraphs and lists have 16px below them, lists are indented 24px with discs or numbers, and bold text is Heading Ink. Prose headings get 84px scroll margin. Rules are 1px hairlines with 40px around them. Images have a 1px hairline and 12px corners.
@@ -761,7 +761,7 @@ The signature component: a real picture board that speaks in the browser.
 - **Download rows:** Surface White rows with a 1px hairline, 16px corners and 18px 22px padding, 12px apart. Each has a title and a Dim Slate Body / Small note on the left and a button row on the right, stacking on phones.
 - **Beta notice:** a people-tint box with a 1px people edge, 12px corners, 16px 20px padding and Notice Brown text.
 - **Join form:** a flexible email input (at least 220px wide, 46px tall, 2px Strong Hairline turning Link Blue on focus, 10px corners, 1rem) next to a button. A hidden honeypot field catches spam, and a status line sits below.
-- **Ko-fi box:** a Mist panel (1px hairline, 16px corners, 22px 24px padding, 56px above) with a short paragraph and the Ko-fi button, wrapping on narrow screens.
+- **Donate box:** a Mist panel (1px hairline, 16px corners, 22px 24px padding, 56px above) with a short paragraph and the Donate button, wrapping on narrow screens.
 
 ### Footer
 - Footer Navy with safe-area bottom padding, shared by every page through the footer partial. On the homepage it follows the call-to-action band. It has 8px top padding, then four link columns 40px down (two on phones, one below 380px), each headed by a 1rem Footer Ink h2, then the fine-print disclaimer.

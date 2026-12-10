@@ -384,9 +384,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .btn-outline-light { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.45); }
 .btn-outline-light:hover { border-color: #ffffff; }
-.btn-kofi { background: #c4352b; color: #ffffff; padding-left: 18px; }
-.btn-kofi:hover { background: #a62c23; }
-.btn-kofi img { width: 28px; height: 28px; margin-right: 10px; padding: 3px; background: #ffffff; border-radius: 8px; }
+.btn-donate { background: #c4352b; color: #ffffff; padding-left: 18px; }
+.btn-donate:hover { background: #a62c23; }
+.btn-donate img { width: 28px; height: 28px; margin-right: 10px; padding: 3px; background: #ffffff; border-radius: 8px; }
 .small-print { margin-top: 14px; font-size: 0.95rem; color: var(--dim); }
 
 .support { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-gap: 48px; gap: 48px; align-items: start; }
@@ -503,9 +503,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .join-status { min-height: 1.5em; margin: 10px 0 0; color: var(--dim); font-size: 0.98rem; }
 .join-status.ok { color: #1b6b1f; font-weight: 700; }
 .join-status.err { color: #b3261e; font-weight: 700; }
-.kofi-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 56px; padding: 22px 24px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 16px; }
-.kofi-box p { flex: 1 1 340px; margin: 0 20px 0 0; }
-.kofi-box .btn { margin: 12px 0 0; }
+.donate-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 56px; padding: 22px 24px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 16px; }
+.donate-box p { flex: 1 1 340px; margin: 0 20px 0 0; }
+.donate-box .btn { margin: 12px 0 0; }
 
 .notfound { min-height: 60vh; display: flex; align-items: center; padding: 80px 0; }
 .notfound img { width: 96px; height: 96px; margin-bottom: 20px; }
@@ -648,7 +648,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .help-in { padding-bottom: 60px; }
   .step-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .dl-list li { display: block; }
-  .kofi-box p { margin-right: 0; }
+  .donate-box p { margin-right: 0; }
   .demo { padding: 14px; border-radius: 16px; }
   .strip { flex-wrap: wrap; }
   .strip-tools { flex-direction: row; width: 100%; margin: 8px 0 0; }
