@@ -34,6 +34,15 @@
 /resources/letter/
   Content-Type: text/html; charset=utf-8
 
+/resources/near/
+  Content-Type: text/html; charset=utf-8
+
+/resources/near/data/*
+  Cache-Control: public, max-age=86400
+
+/resources/near/data/places.tsv
+  Content-Type: text/plain; charset=utf-8
+
 /try/
   Content-Type: text/html; charset=utf-8
 

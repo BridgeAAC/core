@@ -23,7 +23,8 @@
     <h1>Resources for families</h1>
     <p class="lead">Getting a communication device, paying for one, and finding help near you. BridgeAAC is free, but a tablet or a dedicated speech device still costs money, and the right system should fit the person. These are the places that can help.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#local">Find help in your state</a>
+      <a class="btn btn-primary" href="/resources/near/">Find help near you</a>
+      <a class="btn btn-secondary" href="#local">Help in your state</a>
       <a class="btn btn-secondary" href="/resources/letter/">Our letter for organizations</a>
     </div>
   </div>
@@ -34,7 +35,7 @@
     <p class="callout-title">Where to start</p>
     <ol>
       <li><strong>Get an AAC evaluation</strong> from a speech-language pathologist (SLP). Almost every funding source asks for one, and it helps you pick the right system.</li>
-      <li><strong>Try before you buy.</strong> Your state's assistive technology program lends devices for free, so you can try a few at home. <a href="#local">Find yours below</a>.</li>
+      <li><strong>Try before you buy.</strong> Your state's assistive technology program lends devices for free, so you can try a few at home. <a href="/resources/near/">Find yours by city or ZIP code</a>.</li>
       <li><strong>Pick who pays:</strong> school, insurance or Medicaid, a device maker's funding team, or a grant. Many families use more than one.</li>
     </ol>
   </div>
@@ -98,6 +99,14 @@
   </ul>
 
   <h2 id="local">Help in your state</h2>
+  <form class="near-form" action="/resources/near/" method="get" role="search">
+    <label for="near-q-home"><strong>Find help near your city, town or ZIP code</strong></label>
+    <div class="near-field">
+      <div class="near-combo"><input id="near-q-home" name="q" type="text" inputmode="search" autocomplete="off" placeholder="For example: Tulsa, OK or 60614" /></div>
+      <button class="btn btn-primary" type="submit">Find help</button>
+    </div>
+    <p class="near-hint">Every U.S. city, town and ZIP code: your state program, the nearest AAC clinics we've checked, and local searches.</p>
+  </form>
   <p>Every U.S. state and territory has a federally funded assistive technology program. They're free. Most lend devices so you can try them at home, show you devices in person, help you find funding, and pass on used equipment. Some offer low-interest loans.</p>
   <div class="state-pick">
     <label for="state-select"><strong>Your state or territory</strong></label>
