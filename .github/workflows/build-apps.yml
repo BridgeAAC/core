@@ -331,7 +331,7 @@ jobs:
           done
 
       - name: Publish or Update GitHub Release with App Downloads
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'latest' }}
           target_commitish: ${{ github.sha }}
