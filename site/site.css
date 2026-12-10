@@ -793,5 +793,14 @@ html[data-contrast="high"] .news-card, html[data-contrast="high"] .facts-grid li
   .letter { border: 0; box-shadow: none; border-radius: 0; padding: 0; font-size: 11pt; line-height: 1.45; }
   .letter h2 { font-size: 12pt; margin: 14pt 0 4pt; break-after: avoid; }
   .letter-sign { break-inside: avoid; }
+  .letter-compact { font-size: 10.5pt; line-height: 1.38; }
+  .letter-compact .letter-head { padding-bottom: 10pt; margin-bottom: 14pt; }
+  .letter-compact .letter-date { margin-bottom: 10pt; }
+  .letter-compact p { margin-bottom: 7pt; }
+  .letter-compact h2 { margin: 11pt 0 3pt; }
+  .letter-compact ul { margin-bottom: 7pt; }
+  .letter-compact li { margin-bottom: 2pt; }
+  .letter-compact .letter-close { margin-top: 12pt; }
+  .letter-compact .letter-sign { margin-top: 22pt; }
   @page { margin: 0.75in; }
 }

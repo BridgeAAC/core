@@ -81,6 +81,7 @@
 - **[Resources for families](https://bridgeaac.org/resources/):** how to get and pay for a communication device (school, Medicaid, Medicare, insurance, early intervention and vocational rehabilitation), device makers' funding teams, grants for families, help and advocacy groups, the free assistive technology program in every U.S. state and territory, and where to start in the UK, Canada, Australia, Ireland and New Zealand.
 - **[Find help near you](https://bridgeaac.org/resources/near/):** type any U.S. city, town or ZIP code (about 32,000 places and 33,000 ZIP codes from the Census Bureau) to see your state's free assistive technology program, the nearest of 59 AAC clinics and regional centers we checked, map searches for speech therapy, children's hospitals, early intervention and disability services, and the national finders for SLPs, Parent Centers and legal help. The search runs in the browser.
 - **[A letter about BridgeAAC](https://bridgeaac.org/resources/letter/):** a signed letter explaining what BridgeAAC is, who makes it and why, for families and professionals to send to schools, grant programs and organizations. It can be printed or downloaded as a PDF.
+- **[A letter for SLPs and teachers](https://bridgeaac.org/resources/letter/professionals/):** a signed letter for speech-language pathologists, teachers and AAC teams covering where BridgeAAC fits, how the vocabulary is built, modeling, data and access tools, working with existing systems, privacy and limits. Also printable or downloadable as a PDF.
 
 ### iPhone and iPad
 

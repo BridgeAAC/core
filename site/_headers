@@ -34,6 +34,9 @@
 /resources/letter/
   Content-Type: text/html; charset=utf-8
 
+/resources/letter/professionals/
+  Content-Type: text/html; charset=utf-8
+
 /resources/near/
   Content-Type: text/html; charset=utf-8
 
