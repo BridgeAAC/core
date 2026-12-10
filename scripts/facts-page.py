@@ -9,7 +9,7 @@ sections = [
     ("What is BridgeAAC?",
      "BridgeAAC is a free augmentative and alternative communication (AAC) app. People who can't rely on speech tap picture buttons or type to build a message, and the app speaks it out loud. It's for children and adults with autism, cerebral palsy, apraxia, Down syndrome, ALS, stroke, aphasia and other conditions that affect speech. It is open source under the MIT License."),
     ("Is BridgeAAC really free?",
-     "Yes. BridgeAAC has no price, ads, subscriptions, in-app purchases or paid version, and every feature is included for everyone. Donations are optional and never unlock anything. BridgeAAC is fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499. A separate paid service for school districts, BridgeAAC Cloud, is in development; it adds tools for managing many tablets and never removes anything from the free app."),
+     "Yes. BridgeAAC has no price, ads, subscriptions, in-app purchases or paid version, and every feature is included for everyone. Donations are optional and never unlock anything. BridgeAAC is fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499 (<a href='/donate/'>how to donate</a>). A separate paid service for school districts, BridgeAAC Cloud, is in development; it adds tools for managing many tablets and never removes anything from the free app."),
     ("Who makes BridgeAAC?",
      "Kash Cotton, a 15-year-old developer in California, designs and builds it. He started it because his 16-year-old sister uses an iPad to communicate, and AAC apps cost far too much. Darcy Cotton, Kash's parent, operates the project. It is an independent project, not a company."),
     ("Which devices does BridgeAAC run on?",
