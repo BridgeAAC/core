@@ -34,7 +34,7 @@ Key facts, as of December 9, 2026:
 - [Privacy, HIPAA and security](https://bridgeaac.org/help/privacy-hipaa-and-security/)
 - [Resources for families](https://bridgeaac.org/resources/): paying for a device, grants, help in every state
 - [Find AAC help near you](https://bridgeaac.org/resources/near/)
-- [Donate](https://bridgeaac.org/donate/): tax-deductible gifts through The Hack Foundation (Hack Club), EIN 81-2908499; fiscal sponsorship letter, W-9 and check details
+- [Donate](https://bridgeaac.org/donate/): tax-deductible gifts through The Hack Foundation (Hack Club), EIN 81-2908499; fiscal sponsorship letter, and W-9 and check details on request
 - [For school districts](https://bridgeaac.org/districts)
 - [Source code](https://github.com/BridgeAAC/core)
 - [Changelog](https://github.com/BridgeAAC/core/blob/main/CHANGELOG.md)
