@@ -1,0 +1,39 @@
+# BridgeAAC
+
+> BridgeAAC (also written Bridge AAC) is a free, open-source augmentative and alternative communication (AAC) app. People who can't rely on speech tap picture buttons or type, and the app speaks the message out loud. It runs in any web browser and on iPad, iPhone, Android, Chromebook, Windows, Mac and Linux, and works offline once installed.
+
+Key facts, as of December 9, 2026:
+
+- Cost: free. No ads, subscriptions, in-app purchases or paid version. Every feature is included. Donations are optional and go through The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499.
+- Who makes it: Kash Cotton, a 15-year-old developer in California whose sister uses AAC, builds it. Darcy Cotton, Kash's parent, operates the project. It is an independent project, not a company.
+- Availability: the web, Windows, Mac and Linux versions are available to everyone. iPhone and iPad: in App Store review, with a public TestFlight beta. Android: Google Play beta plus an installable APK.
+- Vocabulary: BridgeWords core vocabulary in 42, 60, 84 and 108 buttons, plus a 50-word core board; modified Fitzgerald Key colors; 770+ original symbols and 3,200+ Mulberry Symbols; keyboard with offline word prediction; full vocabularies in 10 languages (English, Spanish, French, German, Portuguese, Italian, Arabic, Chinese, Hindi, Tagalog).
+- Imports: Open Board Format (.obf, .obz) and .ce, .c4v and .wf backups from some commercial AAC apps.
+- Tools: modeling mode, Find a Word, show and hide, locked button positions, word use log with CSV export, per-board setups, extra-loud speech, switch scanning, partner-assisted scanning, PIN lock, printed boards, photo scenes.
+- Offline: tapping, building messages and speaking work without internet. Natural voices run on the device after a one-time download.
+- Privacy: no accounts, ads, analytics or trackers. Boards, messages and notes stay on the device. Every outside address the app can contact is listed at https://bridgeaac.org/network/ and enforced by an automated test.
+- Online speech: off by default and not in the App Store version. Before November 13, 2026, speech could fall back to Google's online speech when no on-device voice was installed; an outside source-code review found this and it was fixed on November 13, 2026.
+- Symbol search: runs on the device. Online ARASAAC search became opt-in on November 13, 2026, and ARASAAC was removed on December 5, 2026.
+- PIN: stored as a salted hash since November 13, 2026 (now PBKDF2-SHA512, 210,000 iterations). It is an access lock, not encryption.
+- Caregiver notes: encrypted on the device with AES-256-GCM when a notes passcode is set, since November 13, 2026.
+- HIPAA: not certified as HIPAA compliant; no Business Associate Agreements. Earlier documentation overstated this and was corrected on November 13, 2026.
+- Audits: no outside security audit or certification. The code is public.
+- Limits: not a medical device; BridgeWords is new and hasn't been studied in published research; support is by email and GitHub, with no phone support. A speech-language pathologist should lead the choice of AAC system.
+
+## Main pages
+
+- [BridgeAAC facts](https://bridgeaac.org/facts/): straight, dated answers on cost, devices, privacy, security and HIPAA
+- [Home](https://bridgeaac.org/): what BridgeAAC is
+- [About](https://bridgeaac.org/about/): features and FAQ
+- [Download](https://bridgeaac.org/try/): every device
+- [Open the web app](https://bridgeaac.org/app/)
+- [Every network connection](https://bridgeaac.org/network/)
+- [Privacy policy](https://bridgeaac.org/privacy)
+- [Help and guides](https://bridgeaac.org/help/)
+- [Vocabulary design and clinical foundations](https://bridgeaac.org/help/vocabulary-design-and-clinical-foundations/)
+- [Privacy, HIPAA and security](https://bridgeaac.org/help/privacy-hipaa-and-security/)
+- [Resources for families](https://bridgeaac.org/resources/): paying for a device, grants, help in every state
+- [Find AAC help near you](https://bridgeaac.org/resources/near/)
+- [For school districts](https://bridgeaac.org/districts)
+- [Source code](https://github.com/BridgeAAC/core)
+- [Changelog](https://github.com/BridgeAAC/core/blob/main/CHANGELOG.md)

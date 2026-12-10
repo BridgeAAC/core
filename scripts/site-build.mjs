@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, cpSync, rmSync, statSync } from 'node:fs';
 import { resolve, join, dirname, relative, sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 
@@ -23,6 +24,23 @@ export function fillPage(html) {
       return out;
     })
     .replace(/<!-- site:footer -->/g, () => partial('footer'));
+}
+
+function lastChanged(file) {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: root, encoding: 'utf8' }).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+function breadcrumbs(items) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 export const pageSlug = (name) => (name === 'Home' ? '' : name.toLowerCase());
@@ -127,10 +145,11 @@ function pageTitle(md, name) {
 }
 
 function describe(md) {
-  const para = md
+  const paras = md
     .split(/\n\s*\n/)
     .map((p) => p.trim())
-    .find((p) => p && !/^(#|>|!|\||-{3,}|```|<|\*\s|-\s|\d+\.)/.test(p));
+    .filter((p) => p && !/^(#|>|!|\||-{3,}|```|<|\*\s|-\s|\d+\.)/.test(p) && !/^\[[^\]]*\]\([^)]*\)$/.test(p));
+  const para = paras.find((p) => p.length >= 60 && !p.endsWith(':')) ?? paras[0];
   if (!para) return 'BridgeAAC help and guides.';
   const text = para.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
   return text.length > 158 ? `${text.slice(0, 155).replace(/\s+\S*$/, '')}...` : text;
@@ -197,6 +216,11 @@ export function renderWikiPage(name) {
     body,
     github: `${wikiRepoUrl}/${name === 'Home' ? '' : name}`,
     source: `${wikiSourceUrl}/${name}.md`,
+    jsonld: breadcrumbs(
+      name === 'Home'
+        ? [['BridgeAAC', 'https://bridgeaac.org/'], ['Help', `https://bridgeaac.org${href}`]]
+        : [['BridgeAAC', 'https://bridgeaac.org/'], ['Help', 'https://bridgeaac.org/help/'], [title, `https://bridgeaac.org${href}`]],
+    ),
   };
   return fillPage(template.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k] ?? ''));
 }
@@ -232,6 +256,7 @@ export function renderDoc(route) {
     nav: doc.nav,
     body,
     source: `${repoBlob}/${doc.file}`,
+    jsonld: breadcrumbs([['BridgeAAC', 'https://bridgeaac.org/'], [title, `https://bridgeaac.org${route}`]]),
   };
   return fillPage(template.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k] ?? ''));
 }
@@ -279,9 +304,17 @@ export function buildSite(outDir) {
   } catch {}
   if (sitemapXml !== null) {
     const urls = pages
-      .map((name) => `  <url><loc>https://bridgeaac.org${pageHref(name)}</loc><priority>${name === 'Home' ? '0.8' : '0.5'}</priority></url>`)
+      .map((name) => {
+        const date = lastChanged(`wiki/${name}.md`);
+        return `  <url><loc>https://bridgeaac.org${pageHref(name)}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}<priority>${name === 'Home' ? '0.8' : '0.5'}</priority></url>`;
+      })
       .join('\n');
-    const docUrls = Object.keys(docPages).map((r) => `  <url><loc>https://bridgeaac.org${r}</loc><priority>0.5</priority></url>`).join('\n');
+    const docUrls = Object.keys(docPages)
+      .map((r) => {
+        const date = lastChanged(docPages[r].file);
+        return `  <url><loc>https://bridgeaac.org${r}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}<priority>0.5</priority></url>`;
+      })
+      .join('\n');
     writeFileSync(sitemap, sitemapXml.replace('</urlset>', `${urls}\n${docUrls}\n</urlset>`));
   }
   if (existsSync(resolve(wikiDir, 'images'))) cpSync(resolve(wikiDir, 'images'), resolve(outDir, 'help', 'images'), { recursive: true });
