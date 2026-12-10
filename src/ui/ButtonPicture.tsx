@@ -50,6 +50,21 @@ function renderBadgeSvg(spec: string) {
   );
 }
 
+const SAFE_IMAGE_PROTOCOLS = new Set(['https:', 'http:', 'blob:', 'data:']);
+
+export function safeImageSrc(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  let url: URL;
+  try {
+    url = new URL(raw, typeof location !== 'undefined' ? location.href : 'https://bridgeaac.org/');
+  } catch {
+    return undefined;
+  }
+  if (!SAFE_IMAGE_PROTOCOLS.has(url.protocol)) return undefined;
+  if (url.protocol === 'data:' && !/^data:image\/[a-z0-9.+-]+[;,]/i.test(url.href)) return undefined;
+  return url.href;
+}
+
 export function ButtonPicture({ image, alt = '', eager = false }: { image?: ImageRef; alt?: string; eager?: boolean }) {
   void assetsVersion.value;
 
@@ -113,7 +128,7 @@ export function ButtonPicture({ image, alt = '', eager = false }: { image?: Imag
     );
   }
 
-  const src = sync === 'loading' ? asyncUrl : asyncUrl || sync.url;
+  const src = safeImageSrc(sync === 'loading' ? asyncUrl : asyncUrl || sync.url);
   if (!src || imgError) {
     const fallbackRef = alt ? resolveIconForButton(alt) : undefined;
     if (fallbackRef?.startsWith('svg:')) {
