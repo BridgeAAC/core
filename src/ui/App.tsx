@@ -30,7 +30,7 @@ import {
   verifySecret,
 } from '../store/secure';
 import { getLanguageInfo, isBuiltInLanguage, resolveActiveLang } from '../i18n';
-import { EditToolbar, FocusBar, MessageControls, MessageDisplay, ModelingBanner, NavRow, PredictionStrip, TopBar } from './TopBar';
+import { EditToolbar, FocusBar, MessageControls, MessageDisplay, LowVolumeBanner, ModelingBanner, NavRow, PredictionStrip, TopBar } from './TopBar';
 import { QuickBar } from './QuickPhrases';
 import { Board } from './Board';
 import { KeyboardModal } from './KeyboardModal';
@@ -193,6 +193,7 @@ function AppLayout() {
           <PredictionStrip />
         </header>
         <ModelingBanner />
+        <LowVolumeBanner />
         <QuickBar />
         <Board />
         <footer class="bottombar">
@@ -214,6 +215,7 @@ function AppLayout() {
           <PredictionStrip />
         </header>
         <ModelingBanner />
+        <LowVolumeBanner />
         <QuickBar />
         <div class="layout-body">
           <Board />
@@ -234,6 +236,7 @@ function AppLayout() {
           <PredictionStrip />
         </header>
         <ModelingBanner />
+        <LowVolumeBanner />
         <QuickBar />
         <Board />
       </>
@@ -244,6 +247,7 @@ function AppLayout() {
     <>
       <TopBar onQuickImport={openVocabs} pictures={pictures} />
       <ModelingBanner />
+      <LowVolumeBanner />
       <QuickBar />
       <Board />
     </>

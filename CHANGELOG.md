@@ -62,6 +62,8 @@
 - Online speech now always goes through BridgeAAC's relay. Before, if the relay failed, the device could contact Google's speech service directly, which showed Google your IP address. Now it uses an offline voice instead.
 - New: [docs/network.md](docs/network.md) lists every address the app can contact, when and what it sends, and a test fails if the code ever contacts an address that isn't listed. The privacy policy now also lists the GitHub and unpkg backup sources for voice downloads, and the website's Android beta form.
 
+- **Each board keeps its own setup:** for a therapist or teacher who works with several people on one device. Give each person their own board (Vocabularies → **Rename** names it after them). When you switch boards, their layout, voice, speed, volume, toolbar buttons, quick phrases, access method and scanning, and button and text sizes switch too. Settings starts with a **Board** menu for switching quickly, so it sits behind the PIN if one is set. Turn off "Each board keeps its own setup" to use one setup for every board. A board with no saved setup starts from the current one. Setups are in encrypted backups.
+
 ### Voices
 
 - New natural voices that allow any use: "LJ" and "kristin" (US English, female, public domain), "joe" (US English, male, CC0) and "paola" (Italian, female, CC0).
@@ -69,6 +71,7 @@
 - Voices now download from BridgeAAC's own server, `voices.bridgeaac.org`, so a tablet doesn't need to contact a third party. Hugging Face and public CDNs are used only if it can't be reached. Every file on the server is pinned to an exact checksum.
 - **Setup asks for a voice.** After you pick a starting board, you can listen to each natural voice before downloading it, and to the best voices already on the device. Previews of the natural voices play instantly from short clips that come with the app. The voice you see selected is the one that's saved.
 - **Preview** buttons in Settings → Speech play a voice before you download it.
+- **Extra-loud speech:** Settings → Speech. Makes the natural voices and the built-in voice much louder (about 8 dB in our tests) without clipping, for noisy rooms and caregivers across the room. It can't go past the device volume, and voices that come from the device itself can't be boosted. Settings says so when one of those is selected.
 - When no voice is picked, BridgeAAC now chooses one that runs on the device. Before, Chrome and Edge could choose an online voice such as "Google US English" or "Microsoft … Online", which sends what's said to Google or Microsoft. Online system voices are now labeled in the voice list, and only used if you pick one or turn on online speech.
 
 ### Website
@@ -78,6 +81,7 @@
 
 ### iPhone and iPad
 
+- **Low volume warning:** when the device volume is below 30%, often because the iPad was turned down for schoolwork, a bar on the board says so and asks you to turn it up. It goes away when the volume goes up, or tap **Dismiss**. Settings → Speech shows the device volume too.
 - **Personal Voice:** if you made a Personal Voice on your device, Settings → Speech → "Use my Personal Voice" lets BridgeAAC speak with it.
 - **Siri and Shortcuts:** "Say a phrase with BridgeAAC" speaks a saved phrase without opening the app. "Speak with BridgeAAC" says any text, and "Type with BridgeAAC" opens the keyboard. They can also go on the Action button.
 - **Quick actions:** touch and hold the app icon to say one of your top three saved phrases, or open the keyboard.

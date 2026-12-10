@@ -11,6 +11,7 @@ import {
   FORM_DEFAULT,
 } from './model';
 import { settings } from './settings';
+import { boardSetupFor, rememberBoardSetup, sameSetup, setupFromSettings } from './boardSetup';
 import {
   kvGet,
   kvSet,
@@ -31,6 +32,7 @@ import {
   speak as ttsSpeak,
   stopSpeaking,
   unlockAudio,
+  voiceAllowed,
   warmupOfflineVoice,
 } from './engine/speech';
 import { Predictor, type PredictorData } from './engine/predict';
@@ -218,11 +220,22 @@ export async function refreshVocabList(): Promise<void> {
   vocabList.value = await listVocabs();
 }
 
-export async function openVocab(id: ID): Promise<void> {
+effect(() => {
+  const s = settings.value;
+  const v = vocab.value;
+  if (!v || !s.boardSetups) return;
+  rememberBoardSetup(v.id, s);
+});
+
+export async function openVocab(id: ID): Promise<boolean> {
   if (savePending) await flushSave();
   const v = await loadVocab(id);
   if (!v) throw new Error(t("That vocabulary could not be found."));
+  const saved = settings.value.boardSetups ? boardSetupFor(v.id) : null;
+  if (saved?.voiceURI && !voiceAllowed(saved.voiceURI)) saved.voiceURI = '';
+  const setupChanged = !!saved && !sameSetup(setupFromSettings({ ...settings.value, ...saved }), setupFromSettings(settings.value));
   batch(() => {
+    if (saved) settings.value = { ...settings.value, ...saved };
     vocab.value = v;
     pageId.value = v.homePageId;
     backStack.value = [];
@@ -241,6 +254,7 @@ export async function openVocab(id: ID): Promise<void> {
   }
   predictor.observeVocabulary(labels);
   whenIdle(() => void preloadMulberryForVocabulary(v));
+  return setupChanged;
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -472,6 +486,7 @@ function speechSettings() {
     rate: s.rate,
     pitch: s.pitch,
     volume: s.volume,
+    loud: s.loudSpeech,
     muted: s.muted,
   };
 }

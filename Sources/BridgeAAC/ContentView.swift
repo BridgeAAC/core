@@ -528,6 +528,9 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
     private var pendingFiles: [(name: String, path: String)] = []
     var isWebReady = false
     var pendingCommands: [(name: String, argument: String?)] = []
+    #if os(iOS)
+    private var volumeObservation: NSKeyValueObservation?
+    #endif
     @Published var labels: [String: String] = [:]
 
     static let shared = BridgeNativeCoordinator()
@@ -625,6 +628,7 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
             }
             #if os(iOS)
             flushPendingCommands()
+            startVolumeWatch()
             #endif
 
         case "phrases":
@@ -995,6 +999,31 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
             emitSpeechEvent(type: "end")
         }
     }
+
+    #if os(iOS)
+    private func startVolumeWatch() {
+        let session = AVAudioSession.sharedInstance()
+        if volumeObservation == nil {
+            volumeObservation = session.observe(\.outputVolume, options: [.new]) { [weak self] _, change in
+                guard let level = change.newValue else { return }
+                Task { @MainActor in
+                    self?.sendDeviceVolume(level)
+                }
+            }
+        }
+        sendDeviceVolume(session.outputVolume)
+    }
+
+    private func sendDeviceVolume(_ level: Float) {
+        webView?.callAsyncJavaScript(
+            "if (window.__bridgeOnDeviceVolume) { window.__bridgeOnDeviceVolume(level); }",
+            arguments: ["level": Double(level)],
+            in: nil,
+            in: .page,
+            completionHandler: nil
+        )
+    }
+    #endif
 
     private func emitSpeechEvent(type: String, charIndex: Int? = nil, charLength: Int? = nil) {
         var payload: [String: Any] = ["id": activeSpeechId, "type": type]

@@ -17,6 +17,7 @@ export interface Settings {
   rate: number;
   pitch: number;
   volume: number;
+  loudSpeech: boolean;
   muted: boolean;
   speakButtons: boolean;
   speakOnTapWindow: boolean;
@@ -64,6 +65,7 @@ export interface Settings {
   uiLanguage: string;
   pin: string;
   onlineSpeech: boolean;
+  boardSetups: boolean;
   useDeviceKeyboard?: boolean;
   onboarded: boolean;
 }
@@ -73,6 +75,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rate: 1,
   pitch: 1,
   volume: 1,
+  loudSpeech: false,
   muted: false,
   speakButtons: true,
   speakOnTapWindow: true,
@@ -120,6 +123,7 @@ export const DEFAULT_SETTINGS: Settings = {
   uiLanguage: 'auto',
   pin: '',
   onlineSpeech: false,
+  boardSetups: true,
   onboarded: false,
 };
 

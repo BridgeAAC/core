@@ -95,7 +95,8 @@ In **Settings** &rarr; **Speech**, you can customize every aspect of the spoken 
 
 - **Speech Rate (`0.5x – 2.0x`)**: Adjust how fast sentences are spoken. A slower rate (0.8x) is recommended for early communicators or individuals with auditory processing needs.
 - **Pitch (`0.5 – 1.5`)**: Modify the pitch of the voice to match the age and personality of the user (e.g., higher pitch for a young child).
-- **Volume (`0% – 100%`)**: Set the master audio gain for BridgeAAC.
+- **Volume (`10% – 100%`)**: BridgeAAC's speech volume. It can't be louder than the device volume.
+- **Extra-loud speech**: makes the natural voices and the built-in voice much louder without clipping. Voices from the device itself (Tier 3) can't be boosted, so pick a natural voice if you need it loud.
 - **Auto-Speak Button Tap**:
   - **Enabled**: Every button tapped speaks immediately aloud *and* adds the word to the message bar.
   - **Disabled**: Buttons only add words to the message bar silently; the user taps the message bar or **Speak** button when they are ready to say the full sentence.
@@ -116,6 +117,12 @@ Certain family names, nicknames, medical terminology, and brand names are mispro
 ---
 
 ## 6. Troubleshooting Audio Issues
+
+### Too quiet for caregivers to hear
+1. **Turn up the device volume.** Tablets are often turned down for schoolwork or videos. In the BridgeAAC app on iPhone and iPad, a yellow bar on the board warns when the device volume is below 30%.
+2. **Turn on Extra-loud speech** in Settings → Speech, and use a natural voice or the built-in voice.
+3. **Each board keeps its own volume.** If the board was switched, check Settings → Speech on that board.
+4. For a large room, a small Bluetooth speaker helps more than any setting.
 
 ### iPad / iPhone is Silent
 1. **Check Hardware Mute Switch**: On iPads with a physical switch, verify it is not switched to mute (orange indicator hidden). On newer iPads, open the iOS Control Center and verify the Bell icon (Silent Mode) is turned off.

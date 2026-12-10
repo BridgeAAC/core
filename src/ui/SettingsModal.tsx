@@ -37,7 +37,7 @@ import {
 } from '../engine/speech';
 import { schoolDevice } from '../schoolDevice';
 import { resetAllLocalData, ttsCacheClear, ttsCacheCount } from '../store/db';
-import { commit, panel, speakText, toast, vocab } from '../state';
+import { commit, openVocab, panel, speakText, toast, vocab, vocabList } from '../state';
 import { getLanguageInfo, isBuiltInLanguage, normalizeLangCode, SUPPORTED_LANGUAGES, type LangCode } from '../i18n';
 import { translateVocabulary } from '../data/multilingual';
 
@@ -54,7 +54,7 @@ const BOARD_LANGUAGE_CHANGED: Record<LangCode, string> = {
   tl: 'Nasa Tagalog na ang board. Ang mga button na ginawa mo ay mananatili ang mga salita.',
 };
 import { isStoreApp } from '../platform';
-import { personalVoiceStatus, requestPersonalVoice } from '../native';
+import { deviceVolume, personalVoiceStatus, requestPersonalVoice } from '../native';
 import { saveFile } from '../io/save';
 import { BackupSection } from './BackupSection';
 import { DistrictSection } from './DistrictSection';
@@ -294,6 +294,45 @@ export function SettingsModal() {
         </div>
 
         <div class="modal-body">
+          <div class="section-box board-switch">
+            {vocabList.value.length > 1 && (
+              <label class="field">
+                <span>{t("Board")}</span>
+                <select
+                  aria-label={t("Board")}
+                  value={v?.id ?? ''}
+                  onChange={async (e) => {
+                    const id = (e.target as HTMLSelectElement).value;
+                    const item = vocabList.value.find((l) => l.id === id);
+                    if (!item || id === v?.id) return;
+                    const changed = await openVocab(id);
+                    toast(
+                      changed ? t("Switched to \"{0}\" and its setup", item.name) : t("Switched to \"{0}\"", item.name),
+                      'info',
+                    );
+                  }}
+                >
+                  {vocabList.value.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label class="check-label">
+              <input
+                type="checkbox"
+                checked={s.boardSetups}
+                onChange={(e) => updateSettings({ boardSetups: (e.target as HTMLInputElement).checked })}
+              />
+              {t("Each board keeps its own setup")}
+            </label>
+            <p class="hint">
+              {t("Layout, voice, volume, toolbar, access and button sizes switch with the board. When one device is shared, give each person their own board.")}
+            </p>
+          </div>
+
           <div class="tab-strip">
             <button
               type="button"
@@ -443,6 +482,21 @@ export function SettingsModal() {
                     />
                   </label>
                 </div>
+
+                <label class="check-label">
+                  <input
+                    type="checkbox"
+                    checked={s.loudSpeech}
+                    onChange={(e) => updateSettings({ loudSpeech: (e.target as HTMLInputElement).checked })}
+                  />
+                  {t("Extra-loud speech")}
+                </label>
+                <p class="hint">
+                  {s.loudSpeech && s.voiceURI && !s.voiceURI.startsWith('bridge:')
+                    ? t("This voice comes from the device and can't go louder than the device volume. Extra-loud works with natural voices and the built-in voice.")
+                    : t("Makes natural voices and the built-in voice louder and easier to hear in a noisy room. It can't go past the device volume, so keep that turned up.")}
+                  {deviceVolume.value !== null && ` ${t("Device volume: {0}%", Math.round(deviceVolume.value * 100))}`}
+                </p>
 
                 <div class="inline-row">
                   <button

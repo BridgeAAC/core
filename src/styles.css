@@ -3491,6 +3491,42 @@ a.btn {
   min-width: 0;
 }
 
+.vocab-rename {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.vocab-rename input {
+  min-width: 0;
+  width: 11em;
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.volume-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: #fef3c7;
+  color: #451a03;
+  font-size: 0.92rem;
+  border-bottom: 1px solid #fcd34d;
+}
+
+.volume-banner > span {
+  flex: 1;
+  min-width: 0;
+}
+
+html[data-theme='dark'] .volume-banner {
+  background: #451a03;
+  color: #fef3c7;
+  border-bottom-color: #92400e;
+}
+
 html[data-theme='dark'] .modeling-banner {
   background: #2e1065;
   color: #ede9fe;

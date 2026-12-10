@@ -1,4 +1,4 @@
-import { effect } from '@preact/signals';
+import { effect, signal } from '@preact/signals';
 import { t, uiLang } from './i18n/t';
 import {
   clearMessage,
@@ -15,6 +15,17 @@ import {
 } from './state';
 
 type Handler = { postMessage(msg: unknown): void };
+
+export const LOW_DEVICE_VOLUME = 0.3;
+export const deviceVolume = signal<number | null>(null);
+export const lowVolumeDismissed = signal(false);
+
+export function setDeviceVolume(level: unknown): void {
+  if (typeof level !== 'number' || !Number.isFinite(level)) return;
+  const clean = Math.max(0, Math.min(1, level));
+  if (clean >= LOW_DEVICE_VOLUME) lowVolumeDismissed.value = false;
+  deviceVolume.value = clean;
+}
 
 function handler(): Handler | undefined {
   return (window as any).webkit?.messageHandlers?.bridgeSwift;
@@ -65,6 +76,7 @@ export function initNativeBridge(): void {
   const w = window as any;
   w.__bridgeCommand = (name: string, arg?: string) => runNativeCommand(name, arg ?? '');
   w.__bridgeVoicesChanged = () => window.dispatchEvent(new Event('bridge-voices-changed'));
+  w.__bridgeOnDeviceVolume = (level: unknown) => setDeviceVolume(level);
   effect(() => {
     uiLang();
     const labels = {

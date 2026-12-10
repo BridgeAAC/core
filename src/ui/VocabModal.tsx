@@ -1,6 +1,7 @@
 import { t } from '../i18n/t';
 import { useRef, useState } from 'preact/hooks';
 import {
+  flushSave,
   importBoardFile,
   installStarter,
   openVocab,
@@ -26,6 +27,8 @@ import { embedBuiltInPictures } from '../io/embed';
 import { SUPPORTED_LANGUAGES, type LangCode } from '../i18n';
 import type { ImportResult } from '../model';
 import { saveFile } from '../io/save';
+import { forgetBoardSetup } from '../boardSetup';
+import { renameVocabulary } from '../edit';
 
 function downloadBytes(filename: string, bytes: Uint8Array, mime = 'application/octet-stream') {
   return saveFile(filename, bytes, mime);
@@ -48,6 +51,23 @@ export function VocabModal() {
   const [newLocale, setNewLocale] = useState<LangCode>('en');
   const [starterLocale, setStarterLocale] = useState<LangCode>('en');
   const [dragOver, setDragOver] = useState(false);
+  const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
+
+  async function saveName() {
+    if (!renaming) return;
+    const name = renaming.name.trim();
+    setRenaming(null);
+    if (!name) return;
+    if (renaming.id === active?.id) {
+      renameVocabulary(name);
+      await flushSave();
+    } else {
+      const v = await loadVocab(renaming.id);
+      if (!v || v.name === name) return;
+      await saveVocab({ ...v, name, updatedAt: Date.now() });
+      await refreshVocabList();
+    }
+  }
 
   function close() {
     panel.value = null;
@@ -252,7 +272,38 @@ export function VocabModal() {
                   <div key={item.id} class={`vocab-row ${isCurrent ? 'current' : ''}`}>
                     <div class="vocab-info">
                       <div class="vocab-title">
-                        <strong>{item.name}</strong>
+                        {renaming?.id === item.id ? (
+                          <form
+                            class="vocab-rename"
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void saveName();
+                            }}
+                          >
+                            <input
+                              type="text"
+                              aria-label={t("Board name")}
+                              value={renaming.name}
+                              maxLength={80}
+                              ref={(el) => el?.focus()}
+                              onInput={(e) => setRenaming({ id: item.id, name: (e.target as HTMLInputElement).value })}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Escape') {
+                                  e.stopPropagation();
+                                  setRenaming(null);
+                                }
+                              }}
+                            />
+                            <button type="submit" class="btn primary sm">
+                              {t("Save")}
+                            </button>
+                            <button type="button" class="sm-btn" onClick={() => setRenaming(null)}>
+                              {t("Cancel")}
+                            </button>
+                          </form>
+                        ) : (
+                          <strong>{item.name}</strong>
+                        )}
                         <span class={`source-tag tag-${item.kind}`}>{item.kind}</span>
                         {isCurrent && <span class="active-pill">{t("Active")}</span>}
                       </div>
@@ -268,8 +319,11 @@ export function VocabModal() {
                           type="button"
                           class="btn primary sm"
                           onClick={async () => {
-                            await openVocab(item.id);
-                            toast(t("Switched to \"{0}\"", item.name), 'info');
+                            const changed = await openVocab(item.id);
+                            toast(
+                              changed ? t("Switched to \"{0}\" and its setup", item.name) : t("Switched to \"{0}\"", item.name),
+                              'info',
+                            );
                             close();
                           }}
                         >
@@ -281,6 +335,14 @@ export function VocabModal() {
                           {t("Print")}
                         </button>
                       )}
+                      <button
+                        type="button"
+                        class="sm-btn"
+                        onClick={() => setRenaming({ id: item.id, name: item.name })}
+                        title={t("Name it after the person who uses it")}
+                      >
+                        {t("Rename")}
+                      </button>
                       <button
                         type="button"
                         class="sm-btn"
@@ -312,6 +374,7 @@ export function VocabModal() {
                           onClick={async () => {
                             await deleteVocab(item.id);
                             forgetAssetsWithPrefix(`${item.id}:`);
+                            forgetBoardSetup(item.id);
                             await refreshVocabList();
                             if (isCurrent && vocabList.value[0]) {
                               await openVocab(vocabList.value[0].id);

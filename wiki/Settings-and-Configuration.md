@@ -6,6 +6,20 @@ To open Settings, tap the **Settings** gear icon in the top navigation bar. If a
 
 ---
 
+## Each board keeps its own setup
+
+At the top of Settings, the **Board** menu switches boards, and **Each board keeps its own setup** is on by default. When one device is shared, for example by a therapist who works with several people, give each person their own board and name it after them (Vocabularies → **Rename**). Switching boards then also switches:
+
+- Voice, speed, pitch, volume and extra-loud speech
+- Layout, toolbar buttons and quick phrases
+- Access method, touch timing and switch scanning
+- Theme, colors, fonts, and button, picture and text sizes
+- What happens when speaking (speak each button, clear after speaking, return Home)
+
+The PIN, language, online speech, word use log and pronunciations stay the same for every board. A board with no saved setup starts from the current one. Turn the setting off to use one setup for every board.
+
+---
+
 ## 1. Speech & Voice Settings
 
 The **Speech & Voice** tab governs how BridgeAAC vocalizes words and sentences.
@@ -15,7 +29,8 @@ The **Speech & Voice** tab governs how BridgeAAC vocalizes words and sentences.
 | **Voice Selection** | System, Piper Neural, meSpeak | Choose between system TTS voices, built-in instant offline voices, or downloaded Piper neural models. |
 | **Speech Rate** | `0.5x` to `2.0x` (default `1.0x`) | Adjusts the speaking speed. Slower speeds (0.8x–0.9x) assist emergent communicators with auditory processing. |
 | **Speech Pitch** | `0.5x` to `2.0x` (default `1.0x`) | Customizes voice pitch to match the user's age, gender, or personal preference. |
-| **Volume** | `0%` to `100%` | Controls synthesized speech loudness independently of the device's main system volume. |
+| **Volume** | `10%` to `100%` | BridgeAAC's speech volume. It can't be louder than the device volume, so keep that turned up. On iPhone and iPad, a bar on the board warns when the device volume is below 30%. |
+| **Extra-loud speech** | Toggle (On / Off) | Makes the natural voices and the built-in voice louder and easier to hear in a noisy room. Voices that come from the device itself can't be boosted. |
 | **Highlight Spoken Words** | Toggle (On / Off) | Synchronously highlights the border and background of each button or message bar word as it is being spoken. |
 | **Sensory Calm Voice Mode** | Toggle (On / Off) | Automatically lowers speech volume, reduces pitch variation, and filters audio frequencies for sound-sensitive communicators. |
 | **Pre-Cache Audio for Active Vocab** | One-Click Action | Pre-synthesizes and saves spoken audio clips for every button in the active board into local IndexedDB for zero-latency offline speech. |

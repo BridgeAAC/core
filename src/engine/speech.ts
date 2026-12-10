@@ -15,6 +15,7 @@ export interface SpeechSettings {
   rate: number;
   pitch: number;
   volume: number;
+  loud?: boolean;
   muted?: boolean;
 }
 
@@ -1365,6 +1366,58 @@ function estimateBufferDurationSec(buf: ArrayBuffer, rate: number): number {
   return Math.max(0.4, buf.byteLength / 32000 / Math.max(0.5, rate));
 }
 
+export const LOUD_DRIVE = 3;
+const LOUD_MAX_NORMALIZE = 8;
+
+export function boostWav(buf: ArrayBuffer, drive = LOUD_DRIVE): ArrayBuffer | null {
+  if (buf.byteLength < 44) return null;
+  const view = new DataView(buf);
+  if (view.getUint32(0, true) !== 0x46464952 || view.getUint32(8, true) !== 0x45564157) return null;
+  let format = 0;
+  let bits = 0;
+  let dataStart = -1;
+  let dataLen = 0;
+  let pos = 12;
+  while (pos + 8 <= buf.byteLength) {
+    const id = view.getUint32(pos, true);
+    const size = view.getUint32(pos + 4, true);
+    if (id === 0x20746d66 && pos + 24 <= buf.byteLength) {
+      format = view.getUint16(pos + 8, true);
+      bits = view.getUint16(pos + 22, true);
+    } else if (id === 0x61746164) {
+      dataStart = pos + 8;
+      dataLen = Math.min(size, buf.byteLength - dataStart);
+      break;
+    }
+    pos += 8 + size + (size % 2);
+  }
+  const pcm16 = format === 1 && bits === 16;
+  const float32 = format === 3 && bits === 32;
+  if (dataStart < 0 || (!pcm16 && !float32)) return null;
+  const step = pcm16 ? 2 : 4;
+  const count = Math.floor(dataLen / step);
+  if (count === 0) return null;
+  const out = buf.slice(0);
+  const outView = new DataView(out);
+  const read = (i: number) =>
+    pcm16 ? view.getInt16(dataStart + i * 2, true) / 32768 : view.getFloat32(dataStart + i * 4, true);
+  let peak = 0;
+  for (let i = 0; i < count; i++) {
+    const a = Math.abs(read(i));
+    if (a > peak && Number.isFinite(a)) peak = a;
+  }
+  if (peak < 1e-4) return null;
+  const normalize = Math.min(LOUD_MAX_NORMALIZE, 1 / peak);
+  const ceiling = Math.tanh(drive);
+  for (let i = 0; i < count; i++) {
+    const x = read(i);
+    const y = Number.isFinite(x) ? (Math.tanh(drive * x * normalize) / ceiling) * 0.97 : 0;
+    if (pcm16) outView.setInt16(dataStart + i * 2, Math.round(Math.max(-1, Math.min(1, y)) * 32767), true);
+    else outView.setFloat32(dataStart + i * 4, y, true);
+  }
+  return out;
+}
+
 async function playAudioBufferChunk(
   buf: ArrayBuffer,
   settings: SpeechSettings,
@@ -1375,6 +1428,7 @@ async function playAudioBufferChunk(
   const isWav = audioKind === 'piper-wav' || audioKind === 'mespeak-wav';
   const rate = isMespeak ? 1 : clamp(settings.rate, 0.5, 2.0, 1);
   const volume = clamp(settings.volume, 0, 1, 1);
+  if (settings.loud && isWav) buf = boostWav(buf) ?? buf;
   const swiftHandler = getSwiftHandler();
 
   if (swiftHandler) {
@@ -1457,6 +1511,19 @@ async function playAudioBufferChunk(
           source.connect(warmth);
           warmth.connect(deBuzz);
           deBuzz.connect(gain);
+        } else if (settings.loud && !isWav && typeof ctx.createDynamicsCompressor === 'function') {
+          const drive = ctx.createGain();
+          drive.gain.value = 4;
+          const limiter = ctx.createDynamicsCompressor();
+          limiter.threshold.value = -8;
+          limiter.knee.value = 4;
+          limiter.ratio.value = 20;
+          limiter.attack.value = 0.002;
+          limiter.release.value = 0.2;
+          gain.gain.value = volume * 1.8;
+          source.connect(drive);
+          drive.connect(limiter);
+          limiter.connect(gain);
         } else {
           source.connect(gain);
         }

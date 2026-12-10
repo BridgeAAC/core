@@ -5,6 +5,7 @@ import { BackupError, openBackup, sealBackup } from '../io/secureBackup';
 import { safeUnzip } from '../io/util';
 import type { AssetBlob, Vocabulary } from '../model';
 import { DEFAULT_SETTINGS, sanitizeImportedSettings, settings, type Settings } from '../settings';
+import { cleanBoardSetups, loadBoardSetups, mergeBoardSetups, type BoardSetups } from '../boardSetup';
 import { deleteVocab, getAssetsForVocab, kvGet, kvSet, listVocabs, loadVocab, putAssets, saveVocab } from './db';
 
 const FORMAT = 'bridgeaac-full-1';
@@ -44,6 +45,7 @@ export interface BackupContents {
   assets: AssetBlob[];
   data: Record<string, unknown>;
   settings: Partial<Settings>;
+  boardSetups: BoardSetups;
   lineage: Lineage;
 }
 
@@ -122,6 +124,7 @@ export async function createFullBackup(code: string): Promise<{ bytes: Uint8Arra
   const { pin: _pin, onboarded: _onboarded, ...safe } = settings.value;
   files['data.json'] = [strToU8(JSON.stringify(data)), { level: 6 }];
   files['settings.json'] = [strToU8(JSON.stringify(safe)), { level: 6 }];
+  files['board-setups.json'] = [strToU8(JSON.stringify(loadBoardSetups())), { level: 6 }];
   files['manifest.json'] = [strToU8(JSON.stringify(manifest)), { level: 6 }];
   const bytes = await sealBackup(zipSync(files), code);
   const check = await readFullBackup(bytes, code);
@@ -176,6 +179,7 @@ export async function readFullBackup(bytes: Uint8Array, code: string): Promise<B
       assets,
       data,
       settings: sanitizeImportedSettings(json<unknown>('settings.json')),
+      boardSetups: files['board-setups.json'] ? cleanBoardSetups(json<unknown>('board-setups.json')) : {},
       lineage,
     };
   } catch (err) {
@@ -267,8 +271,10 @@ export async function restoreFullBackup(backup: BackupContents, mode: RestoreMod
     }
     await replaceData(backup.data);
     const { pin, onboarded } = settings.value;
+    mergeBoardSetups(backup.boardSetups, true);
     settings.value = { ...DEFAULT_SETTINGS, ...backup.settings, pin, onboarded };
   } else {
+    mergeBoardSetups(backup.boardSetups, false);
     await mergeData(backup.data);
     const current = local.get((await kvGet<string>('lastVocab')) ?? '');
     const wanted = backup.data.lastVocab;

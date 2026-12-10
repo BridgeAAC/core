@@ -49,6 +49,7 @@ import { ButtonPicture } from './ButtonPicture';
 import { isRunningStandalone } from '../platform';
 import { isWordButton, setButtonsHidden } from '../edit';
 import { toolShown, type ToolId } from '../toolbar';
+import { deviceVolume, LOW_DEVICE_VOLUME, lowVolumeDismissed } from '../native';
 
 const suggestions = computed<string[]>(() => {
   const msg = message.value;
@@ -102,6 +103,23 @@ export function ModelingBanner() {
       </span>
       <button type="button" class="sm-btn" onClick={() => (modeling.value = false)}>
         {t("Stop modeling")}
+      </button>
+    </div>
+  );
+}
+
+export function LowVolumeBanner() {
+  const level = deviceVolume.value;
+  if (level === null || level >= LOW_DEVICE_VOLUME || lowVolumeDismissed.value || settings.value.muted) return null;
+  return (
+    <div class="volume-banner" role="status">
+      <Icon name="speak" size={20} />
+      <span>
+        <strong>{t("Volume is low ({0}%)", Math.round(level * 100))}</strong>{' '}
+        {t("Turn it up with the volume buttons so people can hear.")}
+      </span>
+      <button type="button" class="sm-btn" onClick={() => (lowVolumeDismissed.value = true)}>
+        {t("Dismiss")}
       </button>
     </div>
   );
