@@ -44,7 +44,7 @@ jobs:
         run: npm run build
 
       - name: Upload Web PWA bundle artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: BridgeAAC-web-pwa
           path: dist/
