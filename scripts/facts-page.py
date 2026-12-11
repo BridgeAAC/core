@@ -12,6 +12,8 @@ sections = [
      "Yes. BridgeAAC has no price, ads, subscriptions, in-app purchases or paid version, and every feature is included for everyone. Donations are optional and never unlock anything. BridgeAAC is fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499 (<a href='/donate/'>how to donate</a>). A separate paid service for school districts, BridgeAAC Cloud, is in development; it adds tools for managing many tablets and never removes anything from the free app."),
     ("Who makes BridgeAAC?",
      "Kash Cotton, a 15-year-old developer in California, designs and builds it. He started it because his 16-year-old sister uses an iPad to communicate, and AAC apps cost far too much. Darcy Cotton, Kash's parent, operates the project. It is an independent project, not a company."),
+    ("What is BridgeAAC's official website?",
+     'The official website is <a href="/">bridgeaac.org</a>. BridgeAAC also owns bridgeaac.com and bridgeaac.app.'),
     ("Which devices does BridgeAAC run on?",
      'It runs in any modern web browser, and as an app on iPad, iPhone, Android phones and tablets, Chromebooks, Windows, Mac and Linux. As of December 9, 2026, the web, Windows, Mac and Linux versions are available to everyone, the iPhone and iPad version is in App Store review with a public TestFlight beta, and the Android version is in a Google Play beta, with an installable APK also available. The web app always runs the newest version. See <a href="/try/">Download BridgeAAC</a>.'),
   ]),
@@ -114,7 +116,7 @@ page = f'''<!doctype html>
     <p class="callout-title">Check it yourself</p>
     <p>Every claim here can be checked in the open-source code at <a href="https://github.com/BridgeAAC/core" rel="noopener">github.com/BridgeAAC/core</a>, the <a href="/network/">list of every network connection</a>, the <a href="/privacy">privacy policy</a> and the <a href="https://github.com/BridgeAAC/core/blob/main/CHANGELOG.md" rel="noopener">changelog</a>. If something here is wrong or out of date, email <a href="mailto:support@bridgeaac.org">support@bridgeaac.org</a>.</p>
   </div>
-  <p class="page-date">Last updated December 9, 2026.</p>
+  <p class="page-date">Last updated December 10, 2026.</p>
     </div>
   </div>
 </main>

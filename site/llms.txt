@@ -6,6 +6,7 @@ Key facts, as of December 9, 2026:
 
 - Cost: free. No ads, subscriptions, in-app purchases or paid version. Every feature is included. Donations are optional and go through The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499.
 - Who makes it: Kash Cotton, a 15-year-old developer in California whose sister uses AAC, builds it. Darcy Cotton, Kash's parent, operates the project. It is an independent project, not a company.
+- Official website: https://bridgeaac.org. BridgeAAC also owns bridgeaac.com and bridgeaac.app.
 - Availability: the web, Windows, Mac and Linux versions are available to everyone. iPhone and iPad: in App Store review, with a public TestFlight beta. Android: Google Play beta plus an installable APK.
 - Vocabulary: BridgeWords core vocabulary in 42, 60, 84 and 108 buttons, plus a 50-word core board; modified Fitzgerald Key colors; 770+ original symbols and 3,200+ Mulberry Symbols; keyboard with offline word prediction; full vocabularies in 10 languages (English, Spanish, French, German, Portuguese, Italian, Arabic, Chinese, Hindi, Tagalog).
 - Imports: Open Board Format (.obf, .obz) and .ce, .c4v and .wf backups from some commercial AAC apps.
