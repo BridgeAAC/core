@@ -34,6 +34,9 @@
 /donate/
   Content-Type: text/html; charset=utf-8
 
+/press/
+  Content-Type: text/html; charset=utf-8
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 

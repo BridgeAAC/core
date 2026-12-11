@@ -78,6 +78,7 @@
 
 - bridgeaac.org is now a website about BridgeAAC, and the web app moved to **[bridgeaac.org/app](https://bridgeaac.org/app/)**.
 - Nothing changes for people who already use it. Opening BridgeAAC from your home screen or as an installed app goes straight to the app, with all your boards, voices and settings. It still works offline. In a regular browser tab, bridgeaac.org now always shows the website, even after you've used the app; **Open the app** at the top goes to it.
+- **[Press kit](https://bridgeaac.org/press/):** quick facts, the story, descriptions reporters can use as written, logos, screenshots, past coverage and a media contact.
 - **[Donate](https://bridgeaac.org/donate/):** how individuals and organizations can give, with The Hack Foundation's 501(c)(3) details and EIN, the fiscal sponsorship letter, how to request the W-9 and certificate of status, and how to mail a check.
 - **[BridgeAAC facts](https://bridgeaac.org/facts/):** straight, dated answers about cost, devices, offline use, privacy, the PIN, caregiver notes, HIPAA and audits, including what was fixed after an outside review of the code in November 2026. The site also has an llms.txt summary for AI tools.
 - **Search:** every page has a unique description and a canonical address, help and resource pages have breadcrumbs, the sitemap has real update dates, and the web app points search engines to the home page instead of competing with it.
