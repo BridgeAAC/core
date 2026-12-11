@@ -50,7 +50,7 @@ const suffix =
   /\s+(city and borough|(?:consolidated|unified|metropolitan|metro) government|city|town|village|CDP|borough|municipality|urban county|comunidad|zona urbana|corporation|plantation|township)$/;
 const clean = (name) => name.trim().replace(/\s+\(balance\)$/, '').replace(suffix, '').replace(/^Urban (?=Honolulu$)/, '');
 const alias = (raw, name) => {
-  if (!/government|\(balance\)|County$/.test(raw)) return null;
+  if (!/government|\(balance\)/.test(raw) && !raw.endsWith('County')) return null;
   const first = name.split(/[-/,]/)[0].trim();
   return first && first !== name && !/County$/.test(first) ? first : null;
 };
