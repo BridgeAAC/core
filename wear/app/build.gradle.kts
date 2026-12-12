@@ -11,7 +11,7 @@ android {
         applicationId = "org.bridgeaac.app"
         minSdk = 30
         targetSdk = 36
-        versionCode = 2000001
+        versionCode = (project.findProperty("wearVersionCode") as String?)?.toInt() ?: 2000001
         versionName = "1.1.2"
     }
 
@@ -42,4 +42,8 @@ dependencies {
     implementation("androidx.wear.compose:compose-material:1.7.2")
     implementation("androidx.wear.compose:compose-foundation:1.7.2")
     implementation("androidx.wear:wear-input:1.2.0")
+    implementation("androidx.wear.tiles:tiles:1.6.2")
+    implementation("androidx.wear.protolayout:protolayout:1.4.2")
+    implementation("androidx.concurrent:concurrent-futures:1.3.0")
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
 }

@@ -39,6 +39,8 @@ targets:
   BridgeAACWatch:
     type: application
     platform: watchOS
+    dependencies:
+      - target: BridgeAACWatchWidgets
     sources:
       - path: ../Watch
         excludes:
@@ -59,3 +61,25 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.0"
+  BridgeAACWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: ../WatchWidgets
+        excludes:
+          - Info.plist
+    info:
+      path: ../WatchWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: BridgeAAC
+        CFBundleShortVersionString: "1.1.2"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_NAME: BridgeAACWatchWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: org.bridgeaac.app.watchkitapp.widgets
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        SKIP_INSTALL: YES

@@ -365,6 +365,7 @@ extension BridgeNativeCoordinator {
         let phrases = (body["phrases"] as? [String] ?? []).filter { !$0.isEmpty }
         NativeStore.phrases = phrases
         if let lang = body["lang"] as? String, !lang.isEmpty { NativeStore.language = lang }
+        if let rate = body["rate"] as? Double, rate.isFinite { NativeStore.rate = Float(min(max(rate, 0.4), 2.0)) }
         if let newLabels = body["labels"] as? [String: String] {
             NativeStore.labels = newLabels
             labels = newLabels

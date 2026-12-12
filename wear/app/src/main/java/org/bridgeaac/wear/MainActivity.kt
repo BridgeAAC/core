@@ -46,21 +46,27 @@ import androidx.wear.compose.material.TimeText
 import androidx.wear.compose.material.ToggleChip
 import androidx.wear.compose.material.ToggleChipDefaults
 import androidx.wear.input.RemoteInputIntentHelper
+import com.google.android.gms.wearable.DataClient
+import com.google.android.gms.wearable.DataEvent
+import com.google.android.gms.wearable.DataEventBuffer
+import com.google.android.gms.wearable.DataMapItem
+import com.google.android.gms.wearable.Wearable
+import androidx.wear.tiles.TileService
 
 private const val INPUT_KEY = "text"
 
-private data class CoreWord(@StringRes val label: Int, val color: Color, val dark: Boolean = false)
+data class CoreWord(val key: String, @StringRes val label: Int, val color: Int, val dark: Boolean = false)
 
-private val coreWords = listOf(
-    CoreWord(R.string.yes, Color(0xFF16A34A)),
-    CoreWord(R.string.no, Color(0xFFDC2626)),
-    CoreWord(R.string.help, Color(0xFFF59E0B), dark = true),
-    CoreWord(R.string.stop, Color(0xFFDB2777)),
-    CoreWord(R.string.more, Color(0xFF2563EB)),
-    CoreWord(R.string.bathroom, Color(0xFF0D9488)),
+val coreWords = listOf(
+    CoreWord("yes", R.string.yes, 0xFF16A34A.toInt()),
+    CoreWord("no", R.string.no, 0xFFDC2626.toInt()),
+    CoreWord("help", R.string.help, 0xFFF59E0B.toInt(), dark = true),
+    CoreWord("stop", R.string.stop, 0xFFDB2777.toInt()),
+    CoreWord("more", R.string.more, 0xFF2563EB.toInt()),
+    CoreWord("bathroom", R.string.bathroom, 0xFF0D9488.toInt()),
 )
 
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
     private lateinit var speaker: Speaker
     private lateinit var store: PhraseStore
 
@@ -68,16 +74,80 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         speaker = Speaker(this)
         store = PhraseStore(this)
+        applySettings()
         setContent {
             MaterialTheme {
                 BridgeWatchApp(speaker, store)
             }
+        }
+        sayFrom(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        sayFrom(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        store.reload()
+        applySettings()
+        val client = Wearable.getDataClient(this)
+        client.addListener(this)
+        client.dataItems.addOnSuccessListener { items ->
+            var found = false
+            items.forEach { item ->
+                if (item.uri.path == PhraseSync.PATH) {
+                    PhraseSync.save(this, DataMapItem.fromDataItem(item).dataMap)
+                    found = true
+                }
+            }
+            items.release()
+            if (found) refresh()
+        }
+    }
+
+    override fun onPause() {
+        Wearable.getDataClient(this).removeListener(this)
+        super.onPause()
+    }
+
+    override fun onDataChanged(events: DataEventBuffer) {
+        var changed = false
+        events.forEach { event ->
+            if (event.type == DataEvent.TYPE_CHANGED && event.dataItem.uri.path == PhraseSync.PATH) {
+                PhraseSync.save(this, DataMapItem.fromDataItem(event.dataItem).dataMap)
+                changed = true
+            }
+        }
+        if (changed) {
+            refresh()
+            TileService.getUpdater(this).requestUpdate(CoreWordsTileService::class.java)
         }
     }
 
     override fun onDestroy() {
         speaker.shutdown()
         super.onDestroy()
+    }
+
+    private fun refresh() {
+        store.reload()
+        applySettings()
+    }
+
+    private fun applySettings() {
+        speaker.configure(store.settings.language, store.settings.rate)
+    }
+
+    private fun sayFrom(intent: Intent?) {
+        val text = intent?.getStringExtra(EXTRA_SAY) ?: return
+        intent.removeExtra(EXTRA_SAY)
+        speaker.say(text)
+    }
+
+    companion object {
+        const val EXTRA_SAY = "say"
     }
 }
 
@@ -108,7 +178,7 @@ private fun BridgeWatchApp(speaker: Speaker, store: PhraseStore) {
     val addLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         readInput(result.data)?.let(store::add)
     }
-    val keyboardLabel = stringResource(R.string.keyboard)
+    val keyboardLabel = store.label("keyboard") ?: stringResource(R.string.keyboard)
     val typePhraseLabel = stringResource(R.string.type_phrase)
 
     Scaffold(
@@ -123,12 +193,12 @@ private fun BridgeWatchApp(speaker: Speaker, store: PhraseStore) {
             items(coreWords.chunked(2)) { pair ->
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     pair.forEach { word ->
-                        val label = stringResource(word.label)
+                        val label = store.label(word.key) ?: stringResource(word.label)
                         Chip(
                             modifier = Modifier.weight(1f),
                             onClick = { say(label) },
                             colors = ChipDefaults.chipColors(
-                                backgroundColor = word.color,
+                                backgroundColor = Color(word.color),
                                 contentColor = if (word.dark) Color.Black else Color.White,
                             ),
                             label = {
@@ -152,14 +222,23 @@ private fun BridgeWatchApp(speaker: Speaker, store: PhraseStore) {
                     label = { Text(keyboardLabel) },
                 )
             }
-            item { ListHeader { Text(stringResource(R.string.phrases)) } }
-            items(store.phrases.toList()) { phrase ->
+            item { ListHeader { Text(store.label("phrases") ?: stringResource(R.string.phrases)) } }
+            items(store.synced.toList()) { phrase ->
+                Chip(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { if (!deleting) say(phrase) },
+                    enabled = !deleting,
+                    colors = ChipDefaults.primaryChipColors(),
+                    label = { Text(phrase, maxLines = 3) },
+                )
+            }
+            items(store.local.toList()) { phrase ->
                 Chip(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
                         if (deleting) {
                             store.remove(phrase)
-                            if (store.phrases.isEmpty()) deleting = false
+                            if (store.local.isEmpty()) deleting = false
                         } else {
                             say(phrase)
                         }
@@ -176,7 +255,7 @@ private fun BridgeWatchApp(speaker: Speaker, store: PhraseStore) {
                     label = { Text(stringResource(R.string.add_phrase)) },
                 )
             }
-            if (store.phrases.isNotEmpty()) {
+            if (store.local.isNotEmpty()) {
                 item {
                     ToggleChip(
                         modifier = Modifier.fillMaxWidth(),

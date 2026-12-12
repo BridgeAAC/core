@@ -152,6 +152,7 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+          node scripts/android-native.mjs
           perl -pi -e 's/((?:compileSdkVersion|targetSdkVersion) = )(\d+)/$1 . ($2 < 36 ? 36 : $2)/e' android/variables.gradle
           grep -E "compileSdkVersion|targetSdkVersion" android/variables.gradle
           cp -r resources/android/res/. android/app/src/main/res/
@@ -199,6 +200,25 @@ jobs:
             cp app/build/outputs/apk/debug/app-debug.apk ../BridgeAAC-android.apk
           fi
 
+      - name: Build Wear OS app
+        working-directory: wear
+        run: |
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          WEAR_CODE=$((2000000 + ${{ github.run_number }}))
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+            ./gradlew --no-daemon :app:bundleRelease -PwearVersionCode="$WEAR_CODE" \
+              -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
+              -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+            rm -f "$RUNNER_TEMP/upload.jks"
+            cp app/build/outputs/bundle/release/app-release.aab ../BridgeAAC-wear.aab
+          else
+            ./gradlew --no-daemon :app:assembleDebug -PwearVersionCode="$WEAR_CODE"
+          fi
+
       - name: Upload Android APK
         uses: actions/upload-artifact@v7
         with:
@@ -210,7 +230,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: BridgeAAC-GooglePlay-AAB
-          path: BridgeAAC-android.aab
+          path: |
+            BridgeAAC-android.aab
+            BridgeAAC-wear.aab
           if-no-files-found: ignore
 
       - name: Upload to Google Play internal testing
@@ -222,6 +244,17 @@ jobs:
           packageName: org.bridgeaac.app
           releaseFiles: BridgeAAC-android.aab
           track: internal
+          status: draft
+
+      - name: Upload Wear OS app to Google Play internal testing
+        if: env.PLAY_SERVICE_ACCOUNT_JSON != '' && env.ANDROID_KEYSTORE_BASE64 != '' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: org.bridgeaac.app
+          releaseFiles: BridgeAAC-wear.aab
+          track: wear:internal
           status: draft
 
   build-ios:
@@ -260,17 +293,21 @@ jobs:
           xcodegen generate --spec apple/project.yml
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION_NAME" Watch/Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" Watch/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION_NAME" WatchWidgets/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" WatchWidgets/Info.plist
 
       - name: Build for Simulator
         if: env.UPLOAD != 'true' || env.APP_STORE_CONNECT_KEY == ''
         run: |
           xcodebuild build -project apple/BridgeAAC.xcodeproj -scheme BridgeAAC \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO -quiet
           APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/BridgeAAC.app"
           test -x "$APP/BridgeAAC"
           test -f "$APP/PrivacyInfo.xcprivacy"
           test -f "$APP/WebBundle/index.html"
+          test -x "$APP/Watch/BridgeAACWatch.app/BridgeAACWatch" || { echo "::error::The Apple Watch app was not embedded"; exit 1; }
+          test -d "$APP/Watch/BridgeAACWatch.app/PlugIns/BridgeAACWatchWidgets.appex" || { echo "::error::The watch complication was not embedded"; exit 1; }
           test -f "$APP/Assets.car" || { echo "::error::Assets.car missing, so the app icon was not compiled"; exit 1; }
           /usr/libexec/PlistBuddy -c "Print :CFBundleIconName" "$APP/Info.plist" || { echo "::error::CFBundleIconName missing from the built Info.plist"; exit 1; }
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist"

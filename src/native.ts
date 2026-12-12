@@ -1,5 +1,6 @@
-import { effect, signal } from '@preact/signals';
+import { computed, effect, signal } from '@preact/signals';
 import { t, uiLang } from './i18n/t';
+import { settings } from './settings';
 import {
   clearMessage,
   goBack,
@@ -70,16 +71,38 @@ export function runNativeCommand(name: string, arg = ''): void {
   }
 }
 
-export function initNativeBridge(): void {
-  const h = handler();
-  if (!h) return;
-  const w = window as any;
-  w.__bridgeCommand = (name: string, arg?: string) => runNativeCommand(name, arg ?? '');
-  w.__bridgeVoicesChanged = () => window.dispatchEvent(new Event('bridge-voices-changed'));
-  w.__bridgeOnDeviceVolume = (level: unknown) => setDeviceVolume(level);
-  effect(() => {
-    uiLang();
-    const labels = {
+type WatchPayload = {
+  phrases: string[];
+  lang: string;
+  rate: number;
+  labels: Record<string, string>;
+};
+
+type WearSyncPlugin = { setPhrases(payload: WatchPayload): Promise<void> };
+
+function isAndroidApp(): boolean {
+  const cap = (window as any).Capacitor;
+  return Boolean(cap?.isNativePlatform?.()) && cap?.getPlatform?.() === 'android';
+}
+
+let wearSync: Promise<WearSyncPlugin | null> | null = null;
+
+function wearPlugin(): Promise<WearSyncPlugin | null> {
+  wearSync ??= import('@capacitor/core')
+    .then(({ registerPlugin }) => registerPlugin<WearSyncPlugin>('WearSync'))
+    .catch(() => null);
+  return wearSync;
+}
+
+const speechRate = computed(() => settings.value.rate);
+
+function watchPayload(): WatchPayload {
+  uiLang();
+  return {
+    phrases: savedMessages.value.slice(0, 50),
+    lang: vocab.value?.locale ?? 'en',
+    rate: speechRate.value,
+    labels: {
       board: t('Board'),
       speak: t('Speak'),
       clear: t('Clear Message'),
@@ -95,14 +118,29 @@ export function initNativeBridge(): void {
       stop: t('Stop'),
       more: t('More'),
       bathroom: t('Bathroom'),
-    };
-    try {
-      h.postMessage({
-        action: 'phrases',
-        phrases: savedMessages.value.slice(0, 50),
-        lang: vocab.value?.locale ?? 'en',
-        labels,
+    },
+  };
+}
+
+export function initNativeBridge(): void {
+  const h = handler();
+  if (!h) {
+    if (isAndroidApp()) {
+      effect(() => {
+        const payload = watchPayload();
+        void wearPlugin().then((plugin) => plugin?.setPhrases(payload).catch(() => {}));
       });
+    }
+    return;
+  }
+  const w = window as any;
+  w.__bridgeCommand = (name: string, arg?: string) => runNativeCommand(name, arg ?? '');
+  w.__bridgeVoicesChanged = () => window.dispatchEvent(new Event('bridge-voices-changed'));
+  w.__bridgeOnDeviceVolume = (level: unknown) => setDeviceVolume(level);
+  effect(() => {
+    const payload = watchPayload();
+    try {
+      h.postMessage({ action: 'phrases', ...payload });
     } catch {}
   });
 }
