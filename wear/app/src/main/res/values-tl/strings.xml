@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">Oo</string>
+    <string name="no">Hindi</string>
+    <string name="help">Tulong</string>
+    <string name="stop">Hinto</string>
+    <string name="more">Iba pa</string>
+    <string name="bathroom">Banyo</string>
+    <string name="keyboard">Tipaan</string>
+    <string name="phrases">Parirala</string>
+    <string name="delete">Burahin</string>
+    <string name="type_phrase">Mag-type ng pariralang ise-save...</string>
+    <string name="add_phrase">Idagdag</string>
+</resources>

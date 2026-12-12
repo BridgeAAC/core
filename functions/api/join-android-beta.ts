@@ -84,7 +84,7 @@ async function getGoogleAccessToken(env: Env): Promise<string> {
 export const onRequestPost = async (context: { request: Request; env: Env }) => {
   try {
     const origin = context.request.headers.get('Origin');
-    if (origin && origin !== new URL(context.request.url).origin) {
+    if (!origin || origin !== new URL(context.request.url).origin) {
       return json({ ok: false, error: 'Forbidden' }, 403);
     }
 

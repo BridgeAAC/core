@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+    <string name="help">मदद</string>
+    <string name="stop">रोकें</string>
+    <string name="more">और</string>
+    <string name="bathroom">बाथरूम</string>
+    <string name="keyboard">कीबोर्ड</string>
+    <string name="phrases">वाक्य</string>
+    <string name="delete">हटाएँ</string>
+    <string name="type_phrase">सहेजने के लिए वाक्य लिखें...</string>
+    <string name="add_phrase">जोड़ें</string>
+</resources>

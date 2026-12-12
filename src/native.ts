@@ -89,6 +89,12 @@ export function initNativeBridge(): void {
       phrases: t('Phrases'),
       settings: t('Settings'),
       say: t('Say'),
+      yes: t('Yes'),
+      no: t('No'),
+      help: t('Help'),
+      stop: t('Stop'),
+      more: t('More'),
+      bathroom: t('Bathroom'),
     };
     try {
       h.postMessage({

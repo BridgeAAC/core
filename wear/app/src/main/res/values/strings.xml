@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BridgeAAC</string>
+    <string name="add_phrase">Add</string>
+    <string name="no_voice">This watch has no voice to speak with. Show the screen instead.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="help">Help</string>
+    <string name="stop">Stop</string>
+    <string name="more">More</string>
+    <string name="bathroom">Bathroom</string>
+    <string name="keyboard">Keyboard</string>
+    <string name="phrases">Phrases</string>
+    <string name="delete">Delete</string>
+    <string name="type_phrase">Type a phrase to save...</string>
+</resources>

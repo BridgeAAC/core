@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">是</string>
+    <string name="no">不</string>
+    <string name="help">帮帮我</string>
+    <string name="stop">停止</string>
+    <string name="more">更多</string>
+    <string name="bathroom">厕所</string>
+    <string name="keyboard">键盘</string>
+    <string name="phrases">常用语</string>
+    <string name="delete">删除</string>
+    <string name="type_phrase">输入要保存的短语...</string>
+    <string name="add_phrase">添加</string>
+</resources>

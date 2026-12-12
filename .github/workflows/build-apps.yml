@@ -258,6 +258,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION_NAME" Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" Info.plist
           xcodegen generate --spec apple/project.yml
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION_NAME" Watch/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" Watch/Info.plist
 
       - name: Build for Simulator
         if: env.UPLOAD != 'true' || env.APP_STORE_CONNECT_KEY == ''

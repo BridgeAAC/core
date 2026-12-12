@@ -3,6 +3,7 @@ import SwiftUI
 import UIKit
 import AppIntents
 import AVFoundation
+import WatchConnectivity
 
 enum NativeStore {
     private static var defaults: UserDefaults { .standard }
@@ -34,6 +35,42 @@ enum NativeStore {
 
     static func label(_ key: String, _ fallback: String) -> String {
         labels[key] ?? fallback
+    }
+}
+
+final class WatchLink: NSObject, WCSessionDelegate {
+    static let shared = WatchLink()
+
+    func start() {
+        guard WCSession.isSupported() else { return }
+        WCSession.default.delegate = self
+        WCSession.default.activate()
+    }
+
+    func push() {
+        guard WCSession.isSupported() else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
+        try? session.updateApplicationContext([
+            "phrases": NativeStore.phrases,
+            "lang": NativeStore.language,
+            "rate": Double(NativeStore.rate),
+            "labels": NativeStore.labels,
+        ])
+    }
+
+    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        if activationState == .activated { push() }
+    }
+
+    func sessionWatchStateDidChange(_ session: WCSession) {
+        push()
+    }
+
+    func sessionDidBecomeInactive(_ session: WCSession) {}
+
+    func sessionDidDeactivate(_ session: WCSession) {
+        session.activate()
     }
 }
 
@@ -239,6 +276,14 @@ enum QuickAction {
 final class BridgeAppDelegate: NSObject, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        WatchLink.shared.start()
+        return true
+    }
+
+    func application(
+        _ application: UIApplication,
         configurationForConnecting connectingSceneSession: UISceneSession,
         options: UIScene.ConnectionOptions
     ) -> UISceneConfiguration {
@@ -326,6 +371,7 @@ extension BridgeNativeCoordinator {
         }
         QuickAction.update(phrases: phrases)
         BridgeShortcuts.updateAppShortcutParameters()
+        WatchLink.shared.push()
     }
 
     static func personalVoiceStatus() -> String {

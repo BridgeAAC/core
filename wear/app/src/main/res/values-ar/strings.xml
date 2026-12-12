@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="help">ساعدني</string>
+    <string name="stop">إيقاف</string>
+    <string name="more">المزيد</string>
+    <string name="bathroom">الحمّام</string>
+    <string name="keyboard">لوحة المفاتيح</string>
+    <string name="phrases">عبارات</string>
+    <string name="delete">حذف</string>
+    <string name="type_phrase">اكتب عبارة لحفظها...</string>
+    <string name="add_phrase">إضافة</string>
+</resources>

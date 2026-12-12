@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="help">Aide</string>
+    <string name="stop">Arrêter</string>
+    <string name="more">Plus</string>
+    <string name="bathroom">Toilettes</string>
+    <string name="keyboard">Clavier</string>
+    <string name="phrases">Phrases</string>
+    <string name="delete">Supprimer</string>
+    <string name="type_phrase">Tapez une phrase à enregistrer...</string>
+    <string name="add_phrase">Ajouter</string>
+</resources>

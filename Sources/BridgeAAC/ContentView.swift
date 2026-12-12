@@ -321,7 +321,7 @@ final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
         guard let safeName = safePiperFileName(filename) else { return nil }
         let dirCanonical = directory.standardizedFileURL
         let targetURL = directory.appendingPathComponent(safeName).standardizedFileURL
-        guard targetURL.path.hasPrefix(dirCanonical.path) else { return nil }
+        guard targetURL.path.hasPrefix(dirCanonical.path + "/") else { return nil }
         return targetURL
     }
 
@@ -383,7 +383,7 @@ final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
         ]
         let isAssetRequest = assetExtensions.contains(candidateURL.pathExtension.lowercased())
 
-        if !targetURL.path.hasPrefix(bundleCanonical) || !FileManager.default.fileExists(atPath: targetURL.path, isDirectory: &isDir) || isDir.boolValue {
+        if !targetURL.path.hasPrefix(bundleCanonical + "/") || !FileManager.default.fileExists(atPath: targetURL.path, isDirectory: &isDir) || isDir.boolValue {
             if isAssetRequest {
                 sendStatus(404, url: url, task: urlSchemeTask)
                 return
@@ -614,6 +614,8 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.name == "bridgeSwift",
+              message.frameInfo.isMainFrame,
+              message.frameInfo.securityOrigin.protocol == "bridgeaac",
               let body = message.body as? [String: Any],
               let action = body["action"] as? String else { return }
 
@@ -802,7 +804,7 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
         Task.detached(priority: .userInitiated) { [weak self] in
             var lastError = "Download failed"
             for rawURL in urls {
-                guard let candidateURL = URL(string: rawURL) else { continue }
+                guard let candidateURL = URL(string: rawURL), ["https", "http"].contains(candidateURL.scheme?.lowercased() ?? "") else { continue }
                 for attempt in 0..<3 {
                     do {
                         var request = URLRequest(url: candidateURL)
