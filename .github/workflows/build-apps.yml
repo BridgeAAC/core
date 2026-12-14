@@ -319,9 +319,16 @@ jobs:
           KEY_PATH="$RUNNER_TEMP/AuthKey_$APP_STORE_CONNECT_KEY_ID.p8"
           printf '%s' "$APP_STORE_CONNECT_KEY" > "$KEY_PATH"
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID")
-          xcodebuild archive -project apple/BridgeAAC.xcodeproj -scheme BridgeAAC \
-            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/BridgeAAC.xcarchive" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" "${AUTH[@]}"
+          archive_app() {
+            xcodebuild archive -project apple/BridgeAAC.xcodeproj -scheme BridgeAAC \
+              -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/BridgeAAC.xcarchive" \
+              DEVELOPMENT_TEAM="$APPLE_TEAM_ID" "${AUTH[@]}"
+          }
+          set -o pipefail
+          if ! archive_app 2>&1 | tee "$RUNNER_TEMP/archive.log"; then
+            grep -Eq "error: Build input file cannot be found: .*\.mobileprovision'" "$RUNNER_TEMP/archive.log" || exit 1
+            archive_app
+          fi
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
