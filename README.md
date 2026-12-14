@@ -133,7 +133,7 @@ BridgeWords is new and hasn't been studied in published research. Communicators 
 - Every symbol set is licensed for any use, including in schools. Non-commercial libraries such as ARASAAC aren't used.
 
 ### Speech
-- **Natural neural voices (Piper)** that run on the device after a one-time download, in English (US and UK), Spanish, French, German, Portuguese, Italian, Arabic and Chinese. Voices download from BridgeAAC's own server and are checked against fixed checksums.
+- **Natural neural voices (Piper)** that run on the device after a one-time download, in English (US and UK), Spanish, French, German, Portuguese and Italian. Arabic and Mandarin users can choose a matching system voice when available.
 - A **built-in voice** that works immediately with no download, and support for the device's own system voices.
 - An **audio cache** that prepares every button on a board in advance so taps speak instantly.
 - Optional online voices, off by default, sent through BridgeAAC's relay so Google never sees the user's IP address.
@@ -180,7 +180,7 @@ BridgeAAC has 10 starter vocabularies (11 pages each: Home, Questions, Social, P
 | `hi` | Hindi | हिन्दी | LTR | Yes | Built-in synth + System TTS |
 | `tl` | Tagalog / Filipino | Tagalog | LTR | Yes | Built-in synth + System TTS |
 
-\* Personal use only. These voices are turned off on school district devices because of their licenses; those devices use the other voices or the device's own voices.
+\* New downloads of these six voices are paused while we review permissions. Installed copies remain available on personal devices. Removing one prevents reinstallation while downloads are paused. School devices continue to use the other voices.
 
 **Help translate the menus into your language.** Anyone can add a language or fix a translation on [Weblate](https://hosted.weblate.org/projects/bridgeaac/app-interface/), with no coding. A new language shows up in the app once 80% of it is done. See [docs/translations.md](docs/translations.md).
 

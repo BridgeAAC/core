@@ -1,3 +1,4 @@
+import voiceDownloads from './voice-downloads.json';
 import { kvGet, kvSet, ttsCacheGet, ttsCachePut } from '../store/db';
 import type { Vocabulary } from '../model';
 import { schoolDevice } from '../schoolDevice';
@@ -176,6 +177,16 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     personalOnly: true,
   },
 ];
+
+export function canDownloadNeuralVoice(id: string): boolean {
+  return voiceDownloads.includes(id) && neuralModelAllowed(id);
+}
+
+export function voiceAvailable(uri: string, installed: string[]): boolean {
+  if (!uri.startsWith('bridge:piper-')) return true;
+  const id = uri.slice('bridge:piper-'.length);
+  return neuralModelAllowed(id) && (installed.includes(id) || canDownloadNeuralVoice(id));
+}
 
 export function neuralModelAllowed(modelId: string): boolean {
   const id = modelId.startsWith('bridge:piper-') ? modelId.slice('bridge:piper-'.length) : modelId;
@@ -485,7 +496,8 @@ export async function listVoices(timeoutMs = 800): Promise<VoiceInfo[]> {
       native = [...native, ...webVoices];
     }
   }
-  return [...BUILTIN_VOICES, ...native].filter((v) => voiceAllowed(v.uri));
+  const installed = getCachedDownloadedNeuralVoices();
+  return [...BUILTIN_VOICES, ...native].filter((v) => voiceAvailable(v.uri, installed));
 }
 
 function normLang(l: string): string {
@@ -799,7 +811,7 @@ export async function downloadNeuralVoice(
   onProgress?: (pct: number) => void,
   vocab?: Vocabulary | null,
 ): Promise<boolean> {
-  if (!neuralModelAllowed(modelId)) return false;
+  if (!canDownloadNeuralVoice(modelId)) return false;
   try {
     unlockAudio();
     onProgress?.(2);
@@ -2141,6 +2153,12 @@ export function previewVoice(
         onEnd: () => opts.onEnd?.(),
       });
     };
+
+    if (!canDownloadNeuralVoice(modelId)) {
+      if (voiceAvailable(uri, getCachedDownloadedNeuralVoices())) speakInstalled();
+      else opts.onEnd?.();
+      return;
+    }
 
     if (typeof Audio !== 'undefined') {
       const audio = new Audio(neuralVoicePreviewUrl(modelId));

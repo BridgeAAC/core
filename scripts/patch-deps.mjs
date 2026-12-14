@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 
+const voiceDownloads = JSON.parse(fs.readFileSync('src/engine/voice-downloads.json', 'utf8'));
+
 try {
   const espeakPath = 'node_modules/mespeak/src/ESpeak.js';
   const buf = fs.readFileSync(espeakPath);
@@ -297,8 +299,11 @@ async function D(e) {
   }
 }
 
+const downloadableVoices = new Set(${JSON.stringify(voiceDownloads)});
 async function S(e, m) {
   const fileName = e.split("/").at(-1);
+  const model = fileName.match(/^(.+)[.]onnx(?:[.]json)?$/);
+  if (model && !downloadableVoices.has(model[1])) throw new Error("Voice download unavailable");
   const minBytes = minValidSize(fileName);
   const mime = mimeForName(fileName);
   const candidates = fallbackUrlsFor(e);
@@ -532,6 +537,7 @@ async function f(e, m) {
 }
 
 async function I(e, m) {
+  if (!downloadableVoices.has(e)) throw new Error("Voice download unavailable");
   const n = c[e];
   const runtimeFiles = [\`\${x}.wasm\`, \`\${x}.data\`, \`\${B}ort-wasm-simd.wasm\`];
   const modelFiles = [\`\${u}/\${n}.json\`, \`\${u}/\${n}\`];
@@ -676,8 +682,12 @@ export {
 };
 `;
       fs.writeFileSync(vitsPath, prefix + replacement, 'utf8');
+    } else {
+      throw new Error('Piper download guard was not installed');
     }
-} catch {}
+} catch (error) {
+  throw new Error('Could not configure Piper downloads', { cause: error });
+}
 
 try {
   const vitsPath = 'node_modules/@diffusionstudio/vits-web/dist/vits-web.js';

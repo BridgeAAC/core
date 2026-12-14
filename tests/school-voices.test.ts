@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   NEURAL_OFFLINE_MODELS,
+  canDownloadNeuralVoice,
   downloadNeuralVoice,
+  voiceAvailable,
   listVoices,
   neuralModelAllowed,
   voiceAllowed,
@@ -26,15 +28,36 @@ describe('personal-use voices', () => {
     ]);
   });
 
-  it('offers every voice on a personal device', async () => {
-    for (const m of NEURAL_OFFLINE_MODELS) expect(neuralModelAllowed(m.modelId)).toBe(true);
+  it('offers only reviewed downloads and preserves installed personal voices', async () => {
     const uris = (await listVoices()).map((v) => v.uri);
-    for (const m of NEURAL_OFFLINE_MODELS) expect(uris).toContain(m.voiceURI);
+    expect(open).toHaveLength(10);
+    for (const m of open) {
+      expect(canDownloadNeuralVoice(m.modelId)).toBe(true);
+      expect(uris).toContain(m.voiceURI);
+    }
+    for (const m of personal) {
+      expect(uris).not.toContain(m.voiceURI);
+      expect(voiceAllowed(m.voiceURI)).toBe(true);
+      expect(voiceAvailable(m.voiceURI, [m.modelId])).toBe(true);
+      expect(voiceAvailable(m.voiceURI, [])).toBe(false);
+      expect(await downloadNeuralVoice(m.modelId)).toBe(false);
+      expect(await downloadNeuralVoice(m.voiceURI)).toBe(false);
+    }
+    expect(await downloadNeuralVoice('en_US-lessac-medium')).toBe(false);
+    expect(voiceAvailable('swift:com.apple.voice', [])).toBe(true);
+  });
+
+  it('rejects paused downloads in the underlying loader before fetching files', async () => {
+    const vits = await import('@diffusionstudio/vits-web');
+    for (const m of personal) {
+      await expect(vits.download(m.modelId as Parameters<typeof vits.download>[0])).rejects.toThrow('Voice download unavailable');
+    }
   });
 
   it('turns off personal-use voices on a school device', async () => {
     setSchoolDevice(true);
     for (const m of personal) {
+      expect(voiceAvailable(m.voiceURI, [m.modelId])).toBe(false);
       expect(neuralModelAllowed(m.modelId)).toBe(false);
       expect(neuralModelAllowed(m.voiceURI)).toBe(false);
       expect(voiceAllowed(m.voiceURI)).toBe(false);
