@@ -910,7 +910,7 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
         }
         func score(_ voice: AVSpeechSynthesisVoice) -> Int {
             var s = 0
-            if voice.language.lowercased() == wanted { s += 15 }
+            if voice.language.replacingOccurrences(of: "_", with: "-").lowercased() == wanted { s += 50 }
             switch voice.quality {
             case .premium: s += 40
             case .enhanced: s += 30

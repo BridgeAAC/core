@@ -311,6 +311,8 @@ describe('switch scanning controller', () => {
   });
 });
 
+vi.mock('@diffusionstudio/vits-web', { spy: true });
+
 describe('speech engine', () => {
   const sampleVoices: VoiceInfo[] = [
     { uri: 'es-1', name: 'Spanish', lang: 'es-ES', local: true, default: false },
@@ -323,6 +325,47 @@ describe('speech engine', () => {
     expect(pickVoice(sampleVoices, undefined, 'en_US')?.uri).toBe('en-us');
     expect(pickVoice(sampleVoices, undefined, 'en-AU')?.uri).toBe('en-gb');
     expect(pickVoice(sampleVoices, undefined, 'fr-FR')?.uri).toBe('en-us');
+  });
+
+  it('prefers a local accent over a premium voice in another region and honors explicit choices', () => {
+    const voices = [
+      { uri: 'sa', name: 'Premium', lang: 'ar-SA', local: true, default: true },
+      { uri: 'jo', name: 'Compact', lang: 'ar-JO', local: true, default: false },
+    ];
+    expect(pickVoice(voices, undefined, 'ar_JO')?.uri).toBe('jo');
+    expect(pickVoice(voices, 'sa', 'ar-JO')?.uri).toBe('sa');
+  });
+
+  it.each([
+    ['ar_JO-kareem-medium', 'ar-SA', 'ar-JO', 'بدي مي'],
+    ['zh_CN-huayan-medium', 'zh-TW', 'zh-CN', '我想喝水'],
+    ['it_IT-riccardo-x_low', 'it-CH', 'it-IT', 'Vorrei acqua'],
+    ['en_US-amy-low', 'en-GB', 'en-US', 'I need water'],
+    ['en_US-hfc_male-medium', 'en-GB', 'en-US', 'I need water'],
+    ['en_US-hfc_female-medium', 'en-GB', 'en-US', 'I need water'],
+  ])('keeps the saved region for %s if local synthesis fails on iOS', async (id, lang, expected, text) => {
+    const w = window as any;
+    const previous = w.webkit;
+    const previousCallback = w.__bridgeOnSwiftSpeechEvent;
+    const postMessage = vi.fn();
+    const settings = { voiceURI: 'bridge:piper-' + id, rate: 1, pitch: 1, volume: 1, muted: false };
+    const vits = await import('@diffusionstudio/vits-web');
+    const predict = vi.mocked(vits.predict).mockRejectedValue(new Error('Missing model'));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      w.webkit = { messageHandlers: { bridgeSwift: { postMessage } } };
+      speak(text, { lang, settings });
+      await vi.waitFor(() => expect(postMessage).toHaveBeenCalledWith(expect.objectContaining({
+        action: 'speak', text, lang: expected, voiceIdentifier: undefined,
+      })));
+      expect(settings.voiceURI).toBe('bridge:piper-' + id);
+    } finally {
+      stopSpeaking();
+      w.webkit = previous;
+      w.__bridgeOnSwiftSpeechEvent = previousCallback;
+      predict.mockRestore();
+      warn.mockRestore();
+    }
   });
 
   it('applies pronunciation replacements and maps boundary offsets back to original text', () => {

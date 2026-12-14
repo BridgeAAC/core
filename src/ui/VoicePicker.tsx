@@ -72,6 +72,10 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
     );
   }, [langInfo.bcp47, storedModels, schoolDevice.value]);
 
+  const chosenModel = NEURAL_OFFLINE_MODELS.find((m) => m.voiceURI === s.voiceURI);
+  const preferredLocale = chosenModel && sameLanguage(chosenModel.lang, langInfo.bcp47)
+    ? chosenModel.lang
+    : langInfo.bcp47;
   const deviceForLang = useMemo(() => {
     const filtered = voices.filter(
       (v) =>
@@ -80,8 +84,8 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
         sameLanguage(v.lang, langInfo.bcp47) &&
         !isNoveltyVoice(v),
     );
-    return filtered.sort((a, b) => voiceQuality(b, langInfo.bcp47) - voiceQuality(a, langInfo.bcp47));
-  }, [voices, langInfo.bcp47]);
+    return filtered.sort((a, b) => voiceQuality(b, preferredLocale) - voiceQuality(a, preferredLocale));
+  }, [voices, langInfo.bcp47, preferredLocale]);
 
   const visibleDeviceVoices = showAllDevice
     ? deviceForLang

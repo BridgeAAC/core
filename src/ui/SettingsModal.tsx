@@ -74,6 +74,9 @@ export function SettingsModal() {
   const [storedModels, setStoredModels] = useState<string[]>(() =>
     getCachedDownloadedNeuralVoices(),
   );
+  const missingVoice = NEURAL_OFFLINE_MODELS.find((m) =>
+    m.voiceURI === s.voiceURI && !storedModels.includes(m.modelId) && !canDownloadNeuralVoice(m.modelId),
+  );
   const [downloadingModel, setDownloadingModel] = useState<{ id: string; pct: number } | null>(
     null,
   );
@@ -378,6 +381,11 @@ export function SettingsModal() {
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("Voice")}</strong>
+                {missingVoice && (
+                  <p class="hint" role="status">
+                    {t("{0} is unavailable on this device. Speech may sound different. Preview a voice for {1} before choosing it.", missingVoice.name, missingVoice.lang)}
+                  </p>
+                )}
                 <label class="field">
                   <select aria-label={t("Voice")}
                     value={s.voiceURI}
@@ -386,6 +394,7 @@ export function SettingsModal() {
                     }
                   >
                     <option value="">{t("System Default")}</option>
+                    {missingVoice && <option disabled value={missingVoice.voiceURI}>{missingVoice.name} ({missingVoice.lang})</option>}
                     {voices
                       .filter((voice) => !(storeApp && voice.uri.startsWith('bridge:natural-')) && voiceAvailable(voice.uri, storedModels))
                       .map((voice) => {
