@@ -509,7 +509,7 @@ describe('speech engine', () => {
 
     let lastPct = 0;
     const dlOk = await downloadNeuralVoice(
-      'en_US-amy-low',
+      'en_US-joe-medium',
       (pct) => {
         lastPct = pct;
       },
@@ -518,11 +518,11 @@ describe('speech engine', () => {
     expect(dlOk).toBe(true);
     expect(lastPct).toBe(100);
     const installed = await getDownloadedNeuralVoices();
-    expect(installed).toContain('en_US-amy-low');
+    expect(installed).toContain('en_US-joe-medium');
 
-    await removeNeuralVoice('en_US-amy-low');
+    await removeNeuralVoice('en_US-joe-medium');
     const afterRemove = await getDownloadedNeuralVoices();
-    expect(afterRemove).not.toContain('en_US-amy-low');
+    expect(afterRemove).not.toContain('en_US-joe-medium');
   });
 });
 

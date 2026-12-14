@@ -9,6 +9,7 @@ import {
   getDownloadedNeuralVoices,
   isNoveltyVoice,
   listVoices,
+  voiceAvailable,
   NEURAL_OFFLINE_MODELS,
   previewVoice,
   sameLanguage,
@@ -33,7 +34,6 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
   const [playingUri, setPlayingUri] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<{ id: string; pct: number } | null>(null);
   const [showAllDevice, setShowAllDevice] = useState(false);
-  const [showAllNeural, setShowAllNeural] = useState(false);
   const mounted = useRef(true);
   const shownVoice = useRef('');
   const pendingDownload = useRef(false);
@@ -68,7 +68,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
     return NEURAL_OFFLINE_MODELS.filter(
       (m) =>
         sameLanguage(m.lang, langInfo.bcp47) &&
-        (!schoolDevice.value || !m.personalOnly || storedModels.includes(m.modelId)),
+        voiceAvailable(m.voiceURI, storedModels),
     );
   }, [langInfo.bcp47, storedModels, schoolDevice.value]);
 
@@ -82,11 +82,6 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
     );
     return filtered.sort((a, b) => voiceQuality(b, langInfo.bcp47) - voiceQuality(a, langInfo.bcp47));
   }, [voices, langInfo.bcp47]);
-
-  const visibleNeural = showAllNeural
-    ? neuralForLang
-    : neuralForLang.filter((m) => !m.personalOnly || storedModels.includes(m.modelId) || s.voiceURI === m.voiceURI);
-  const hiddenNeural = neuralForLang.length - visibleNeural.length;
 
   const visibleDeviceVoices = showAllDevice
     ? deviceForLang
@@ -166,7 +161,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
             </p>
           </div>
           <div class="voice-picker-list">
-            {visibleNeural.map((m) => {
+            {neuralForLang.map((m) => {
               const isInstalled = storedModels.includes(m.modelId);
               const isSelected = effectiveDefaultUri === m.voiceURI;
               const isPlaying = playingUri === m.voiceURI;
@@ -234,11 +229,6 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
               );
             })}
           </div>
-          {(hiddenNeural > 0 || showAllNeural) && (
-            <button type="button" class="voice-show-more" onClick={() => setShowAllNeural((v) => !v)}>
-              {showAllNeural ? t("Show fewer natural voices") : t("Show {0} more natural voices", hiddenNeural)}
-            </button>
-          )}
         </section>
       )}
 

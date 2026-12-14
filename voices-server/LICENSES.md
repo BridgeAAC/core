@@ -2,9 +2,9 @@
 
 This server hosts unchanged copies of voice models and speech engine files for the free BridgeAAC app. Every file is listed in `files.tsv` with its source and SHA-256 checksum. Each voice folder also contains the original `MODEL_CARD`.
 
-The voices fall into two groups. Voices in the first table may be used for any purpose, including commercially. Voices in the second table are offered only for personal, non-commercial use in the free app, and the app turns them off on devices managed by a school or district. Nothing here is sold, and no fee is charged to download any file.
+The app offers the ten voices in the first table for download. Dataset licenses and model distribution terms should be checked separately.
 
-## Voices for any use
+## Voices offered for download
 
 Voice models are from [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices), commit `9642c3d66c983be64ac78d7c95eaa30aee17f638`, made for [Piper](https://github.com/rhasspy/piper).
 
@@ -33,9 +33,9 @@ Base models the voices were fine-tuned from:
 | ort-wasm-simd.wasm | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.18.0, Microsoft | MIT |
 | piper_phonemize.wasm, piper_phonemize.data | [@diffusionstudio/piper-wasm](https://github.com/diffusionstudio/piper-wasm) 1.0.0, built from [piper-phonemize](https://github.com/rhasspy/piper-phonemize) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng) | MIT for the package; eSpeak NG is [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html), and its source is at the eSpeak NG link |
 
-## Voices for personal use only
+## Downloads paused in the app
 
-These voices come from the same commit of [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices). Their training data is licensed for non-commercial use, or its license isn't stated. They are hosted unchanged, with their model cards, for personal use in the free BridgeAAC app only. If you hold rights in one of these voices or datasets and want it removed, open an issue at https://github.com/BridgeAAC/core/issues and it will be taken down.
+These voices come from the same commit of [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices). Their training data is licensed for non-commercial use, or its license isn't stated. New downloads of the following six voices are paused pending review. They remain listed here to credit existing installations. School devices continue to block playback. If you hold rights in one of these voices or datasets and want it removed, open an issue at https://github.com/BridgeAAC/core/issues and it will be taken down.
 
 | Voice | Dataset | License |
 |---|---|---|
