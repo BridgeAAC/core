@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { isMulberrySymbol } from '../data/mulberry';
 import type { ImageRef } from '../model';
 import {
   assetsVersion,
@@ -128,7 +129,9 @@ export function ButtonPicture({ image, alt = '', eager = false }: { image?: Imag
     );
   }
 
-  const src = safeImageSrc(sync === 'loading' ? asyncUrl : asyncUrl || sync.url);
+  const src = sync !== 'loading' && image.startsWith('mulberry:') && isMulberrySymbol(image.slice(9))
+    ? sync.url
+    : safeImageSrc(sync === 'loading' ? asyncUrl : sync.url);
   if (!src || imgError) {
     const fallbackRef = alt ? resolveIconForButton(alt) : undefined;
     if (fallbackRef?.startsWith('svg:')) {
