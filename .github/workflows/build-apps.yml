@@ -259,7 +259,7 @@ jobs:
 
   build-ios:
     name: Build iOS App
-    runs-on: macos-latest
+    runs-on: xcode-27
     env:
       APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -270,10 +270,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Select latest Xcode
+      - name: Select Xcode 27
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '27.*'
+
+      - name: Verify iOS SDK
+        run: |
+          xcodebuild -version
+          SDK=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK $SDK"
+          test "${SDK%%.*}" -ge 27
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
