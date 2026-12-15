@@ -2616,14 +2616,43 @@ a.btn {
   margin: 0;
 }
 
-.settings-section .check-grid {
-  gap: 10px 16px;
+.board-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
 }
 
+.board-switch .hint {
+  margin: 0;
+}
+
+.settings-section .check-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 2px 16px;
+}
+
+.board-switch .check-label,
 .settings-section .check-label {
+  display: flex;
   align-items: flex-start;
+  min-height: 44px;
+  padding-block: 12px;
+  gap: 8px;
   font-size: 0.9rem;
-  line-height: 1.35;
+  line-height: max(20px, 1.4em);
+  overflow-wrap: anywhere;
+}
+
+.board-switch .check-label input[type='checkbox'],
+.settings-section .check-label input[type='checkbox'] {
+  margin: 0;
+  margin-block-start: max(0px, (1lh - 20px) / 2);
+  font: inherit;
+}
+
+.settings-section .check-label svg {
+  flex: none;
+  height: 1lh;
 }
 
 .settings-grid {
@@ -4496,7 +4525,7 @@ html[data-theme='contrast'] .quick-chip {
 }
 
 .tool-group .check-grid {
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
   margin-top: 4px;
 }
 
