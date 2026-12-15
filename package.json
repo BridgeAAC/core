@@ -36,25 +36,25 @@
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "8.0.2",
-    "@capacitor/core": "9.1.0",
+    "@capacitor/core": "9.2.0",
     "@diffusionstudio/vits-web": "^1.0.3",
     "@preact/preset-vite": "^2.10.6",
-    "@preact/signals": "^2.11.4",
+    "@preact/signals": "^2.12.0",
     "@types/sql.js": "^1.16.1",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "jsqr": "1.4.0",
     "mespeak": "^2.0.2",
     "preact": "^11.3.0",
     "sql.js": "^1.17.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },
   "devDependencies": {
-    "jsdom": "^31.0.1",
-    "marked": "^18.4.0",
-    "playwright-core": "^1.65.2"
+    "jsdom": "^31.2.0",
+    "marked": "^18.4.1",
+    "playwright-core": "^1.66.0"
   },
   "overrides": {
     "workbox-build": {
