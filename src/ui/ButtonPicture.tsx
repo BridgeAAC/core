@@ -8,6 +8,15 @@ import {
 } from '../store/assets';
 import { getSvgPictogram, resolveIconForButton } from '../data/icons';
 
+function renderPictogram(svg: string, alt: string) {
+  const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  return (
+    <span class="btn-svg-wrap" role="img" aria-label={alt}>
+      <img class="btn-svg" src={src} alt="" draggable={false} />
+    </span>
+  );
+}
+
 function renderBadgeSvg(spec: string) {
   const firstColon = spec.indexOf(':');
   const kind = firstColon >= 0 ? spec.slice(0, firstColon) : 'word';
@@ -99,14 +108,7 @@ export function ButtonPicture({ image, alt = '', eager = false }: { image?: Imag
     const svgMarkup =
       getSvgPictogram(image.slice(4)) ?? (labelRef?.startsWith('svg:') ? getSvgPictogram(labelRef.slice(4)) : null);
     if (svgMarkup) {
-      return (
-        <span
-          class="btn-svg-wrap"
-          role="img"
-          aria-label={alt}
-          dangerouslySetInnerHTML={{ __html: svgMarkup }}
-        />
-      );
+      return renderPictogram(svgMarkup, alt);
     }
   }
 
@@ -137,14 +139,7 @@ export function ButtonPicture({ image, alt = '', eager = false }: { image?: Imag
     if (fallbackRef?.startsWith('svg:')) {
       const svgMarkup = getSvgPictogram(fallbackRef.slice(4));
       if (svgMarkup) {
-        return (
-          <span
-            class="btn-svg-wrap"
-            role="img"
-            aria-label={alt}
-            dangerouslySetInnerHTML={{ __html: svgMarkup }}
-          />
-        );
+        return renderPictogram(svgMarkup, alt);
       }
     }
     return alt ? (
