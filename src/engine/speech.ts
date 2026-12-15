@@ -1,3 +1,4 @@
+import voiceDownloads from './voice-downloads.json';
 import { kvGet, kvSet, ttsCacheGet, ttsCachePut } from '../store/db';
 import type { Vocabulary } from '../model';
 import { schoolDevice } from '../schoolDevice';
@@ -176,6 +177,16 @@ export const NEURAL_OFFLINE_MODELS: NeuralOfflineModelInfo[] = [
     personalOnly: true,
   },
 ];
+
+export function canDownloadNeuralVoice(id: string): boolean {
+  return voiceDownloads.includes(id) && neuralModelAllowed(id);
+}
+
+export function voiceAvailable(uri: string, installed: string[]): boolean {
+  if (!uri.startsWith('bridge:piper-')) return true;
+  const id = uri.slice('bridge:piper-'.length);
+  return neuralModelAllowed(id) && (installed.includes(id) || canDownloadNeuralVoice(id));
+}
 
 export function neuralModelAllowed(modelId: string): boolean {
   const id = modelId.startsWith('bridge:piper-') ? modelId.slice('bridge:piper-'.length) : modelId;
@@ -485,7 +496,8 @@ export async function listVoices(timeoutMs = 800): Promise<VoiceInfo[]> {
       native = [...native, ...webVoices];
     }
   }
-  return [...BUILTIN_VOICES, ...native].filter((v) => voiceAllowed(v.uri));
+  const installed = getCachedDownloadedNeuralVoices();
+  return [...BUILTIN_VOICES, ...native].filter((v) => voiceAvailable(v.uri, installed));
 }
 
 function normLang(l: string): string {
@@ -507,7 +519,7 @@ export function voiceQuality(v: VoiceInfo, lang?: string): number {
   if (lang) {
     const l = normLang(lang);
     const vl = normLang(v.lang);
-    if (vl === l) score += 15;
+    if (vl === l) score += 80;
     else {
       const region = l.split('-')[1];
       const near: Record<string, string[]> = { mx: ['us', '419'], us: ['mx', '419'], au: ['gb', 'nz'], nz: ['au', 'gb'], gb: ['ie', 'au'], ie: ['gb'], in: ['gb'], br: [], cn: ['sg'], sa: ['ae', 'eg'] };
@@ -799,7 +811,7 @@ export async function downloadNeuralVoice(
   onProgress?: (pct: number) => void,
   vocab?: Vocabulary | null,
 ): Promise<boolean> {
-  if (!neuralModelAllowed(modelId)) return false;
+  if (!canDownloadNeuralVoice(modelId)) return false;
   try {
     unlockAudio();
     onProgress?.(2);
@@ -822,29 +834,12 @@ export async function downloadNeuralVoice(
         }
       });
       onProgress?.(90);
+      const model = NEURAL_OFFLINE_MODELS.find((entry) => entry.modelId === modelId);
+      const phrase = sampleTextForLang(model?.lang);
+      const preview = await vits.predict({ text: phrase, voiceId: modelId as any });
+      if (preview.size <= 100) throw new Error('Voice did not produce audio');
       warmedNeuralModels.add(modelId);
-
-      const warmupPhrases = [
-        'Hello, this offline voice is ready to use.',
-        'Hello, this offline voice is now active.',
-        'Hello, this is my voice in Bridge A A C.',
-      ];
-      for (let i = 0; i < warmupPhrases.length; i++) {
-        try {
-          const phrase = warmupPhrases[i];
-          const wavBlob = await vits.predict({
-            text: phrase,
-            voiceId: modelId as any,
-          });
-          const ab = await wavBlob.arrayBuffer();
-          if (ab.byteLength > 100) {
-            const cacheKey = `piper:v2:${modelId}:${phrase.trim().toLowerCase()}`;
-            ttsMp3Cache.set(cacheKey, ab);
-            await ttsCachePut(cacheKey, ab);
-          }
-        } catch {}
-        onProgress?.(92 + Math.round(((i + 1) / warmupPhrases.length) * 7));
-      }
+      onProgress?.(99);
 
       if (vocab) {
         const homePage = vocab.pages.find((p) => p.id === vocab.homePageId) ?? vocab.pages[0];
@@ -1599,6 +1594,58 @@ async function playAudioBufferChunk(
   return null;
 }
 
+function startSwiftSpeech(
+  swiftHandler: NonNullable<ReturnType<typeof getSwiftHandler>>,
+  processed: Processed,
+  opts: SpeakOptions,
+  me: Session,
+  offset: number,
+  onError: () => void,
+): boolean {
+  const { settings } = opts;
+  const reqId = me.id;
+  const w = env();
+  w.__bridgeOnSwiftSpeechEvent = (ev: {
+    id: number;
+    type: 'start' | 'boundary' | 'end' | 'error';
+    charIndex?: number;
+    charLength?: number;
+  }) => {
+    if (ev.id !== reqId || me.cancelled || session !== me) return;
+    if (ev.type === 'start') {
+      if (offset === 0) opts.onStart?.();
+    } else if (ev.type === 'boundary' && typeof ev.charIndex === 'number') {
+      const start = mapStart(processed, offset + ev.charIndex);
+      const end = mapEnd(processed, offset + ev.charIndex + (ev.charLength || 1));
+      opts.onBoundary?.(start, Math.max(1, end - start));
+    } else if (ev.type === 'end') {
+      me.finish(true);
+    } else if (ev.type === 'error') {
+      onError();
+    }
+  };
+  me.stopCleanup = () => {
+    try {
+      swiftHandler.postMessage({ action: 'stop' });
+    } catch {}
+  };
+  try {
+    swiftHandler.postMessage({
+      action: 'speak',
+      id: reqId,
+      text: processed.text.slice(offset),
+      voiceIdentifier: settings.voiceURI?.startsWith('swift:') ? settings.voiceURI.slice('swift:'.length) : undefined,
+      lang: opts.lang || 'en-US',
+      rate: clamp(settings.rate, 0.4, 2.0, 1),
+      pitch: clamp(settings.pitch, 0.5, 2.0, 1),
+      volume: clamp(settings.volume, 0, 1, 1),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function runFallbackAudioSpeech(
   chunks: Chunk[],
   processed: Processed,
@@ -1640,6 +1687,13 @@ async function runFallbackAudioSpeech(
         if (buf) {
           audioKind = 'piper-wav';
         } else {
+          if (me.cancelled || session !== me) return;
+          const swift = getSwiftHandler();
+          const model = NEURAL_OFFLINE_MODELS.find((m) => m.modelId === wantsPiperModel);
+          if (swift && model && !canDownloadNeuralVoice(model.modelId)) {
+            const fallback = { ...opts, lang: model.lang };
+            if (startSwiftSpeech(swift, processed, fallback, me, chunk.offset, () => me.finish(false))) return;
+          }
           buf = await synthesizeOfflineWav(chunk.text, settings, voiceURI, lang);
           audioKind = 'mespeak-wav';
         }
@@ -1872,45 +1926,9 @@ export function speak(text: string, opts: SpeakOptions): void {
     swiftHandler &&
     (wantsSwiftVoice || (!wantsBuiltinVoice && !hasDownloadedNeuralVoice && !settings.voiceURI))
   ) {
-    const reqId = me.id;
-    const w = env();
-    w.__bridgeOnSwiftSpeechEvent = (ev: {
-      id: number;
-      type: 'start' | 'boundary' | 'end' | 'error';
-      charIndex?: number;
-      charLength?: number;
-    }) => {
-      if (ev.id !== reqId || me.cancelled || session !== me) return;
-      if (ev.type === 'start') {
-        opts.onStart?.();
-      } else if (ev.type === 'boundary' && typeof ev.charIndex === 'number') {
-        const start = mapStart(processed, ev.charIndex);
-        const end = mapEnd(processed, ev.charIndex + (ev.charLength || 1));
-        opts.onBoundary?.(start, Math.max(1, end - start));
-      } else if (ev.type === 'end') {
-        me.finish(true);
-      } else if (ev.type === 'error') {
-        void runFallbackAudioSpeech(chunks, processed, text, opts, me);
-      }
-    };
-    me.stopCleanup = () => {
-      try {
-        swiftHandler.postMessage({ action: 'stop' });
-      } catch {}
-    };
-    try {
-      swiftHandler.postMessage({
-        action: 'speak',
-        id: reqId,
-        text: processed.text,
-        voiceIdentifier: wantsSwiftVoice ? settings.voiceURI!.slice('swift:'.length) : undefined,
-        lang: opts.lang || 'en-US',
-        rate: clamp(settings.rate, 0.4, 2.0, 1),
-        pitch: clamp(settings.pitch, 0.5, 2.0, 1),
-        volume: clamp(settings.volume, 0, 1, 1),
-      });
-      return;
-    } catch {}
+    if (startSwiftSpeech(swiftHandler, processed, opts, me, 0, () => {
+      void runFallbackAudioSpeech(chunks, processed, text, opts, me);
+    })) return;
   }
 
   const canUseNative =
@@ -2141,6 +2159,12 @@ export function previewVoice(
         onEnd: () => opts.onEnd?.(),
       });
     };
+
+    if (!canDownloadNeuralVoice(modelId)) {
+      if (voiceAvailable(uri, getCachedDownloadedNeuralVoices())) speakInstalled();
+      else opts.onEnd?.();
+      return;
+    }
 
     if (typeof Audio !== 'undefined') {
       const audio = new Audio(neuralVoicePreviewUrl(modelId));

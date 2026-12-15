@@ -1,3 +1,4 @@
+import voiceDownloads from './src/engine/voice-downloads.json' with { type: 'json' };
 import { defineConfig } from 'vitest/config';
 import { readFileSync, readdirSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -207,6 +208,19 @@ export default defineConfig(({ mode }) => {
   },
   plugins: [
     mulberryPlugin(),
+    {
+      name: 'bridge-voice-previews',
+      writeBundle({ dir }) {
+        if (!dir) return;
+        const previews = resolve(dir, 'voice-previews');
+        if (!existsSync(previews)) return;
+        for (const file of readdirSync(previews)) {
+          if (file.endsWith('.mp3') && !voiceDownloads.includes(file.slice(0, -4))) {
+            rmSync(resolve(previews, file));
+          }
+        }
+      },
+    },
     ...(native ? [] : [sitePlugin()]),
     localeCoveragePlugin(),
     bridgeTtsPlugin(),

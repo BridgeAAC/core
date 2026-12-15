@@ -32,7 +32,8 @@ import {
   setVoiceMirrorUrl,
   stopVoicePreview,
   unlockAudio,
-  voiceAllowed,
+  voiceAvailable,
+  canDownloadNeuralVoice,
   type VoiceInfo,
 } from '../engine/speech';
 import { schoolDevice } from '../schoolDevice';
@@ -73,6 +74,9 @@ export function SettingsModal() {
   const [storedModels, setStoredModels] = useState<string[]>(() =>
     getCachedDownloadedNeuralVoices(),
   );
+  const missingVoice = NEURAL_OFFLINE_MODELS.find((m) =>
+    m.voiceURI === s.voiceURI && !storedModels.includes(m.modelId) && !canDownloadNeuralVoice(m.modelId),
+  );
   const [downloadingModel, setDownloadingModel] = useState<{ id: string; pct: number } | null>(
     null,
   );
@@ -82,6 +86,7 @@ export function SettingsModal() {
   const [mirrorUrl, setMirrorUrlState] = useState<string>(() => getVoiceMirrorUrl());
   const [testingMirror, setTestingMirror] = useState<boolean>(false);
   const [newPin, setNewPin] = useState('');
+  const [confirmRemoval, setConfirmRemoval] = useState<string | null>(null);
   const [confirmErase, setConfirmErase] = useState(false);
   const [savingPin, setSavingPin] = useState(false);
   const storeApp = isStoreApp();
@@ -147,7 +152,10 @@ export function SettingsModal() {
   useEffect(() => {
     void listVoices().then(setVoices);
     void ttsCacheCount().then(setCachedPhrases);
-    void getDownloadedNeuralVoices().then(setStoredModels);
+    void getDownloadedNeuralVoices().then((installed) => {
+      setStoredModels(installed);
+      void listVoices().then(setVoices);
+    });
   }, []);
 
   function close() {
@@ -239,13 +247,18 @@ export function SettingsModal() {
     if (ok) {
       updateSettings({ voiceURI });
       toast(t("Downloaded {0}", label), 'success');
-      speakText(t("Hello, this offline voice is ready to use."));
+      togglePreviewVoice(voiceURI, NEURAL_OFFLINE_MODELS.find((model) => model.modelId === modelId)?.lang);
     } else {
-      toast(t("Couldn't download that voice. Check your connection."), 'error');
+      toast(t("Couldn't set up that voice. Check your connection and available storage, then try again."), 'error');
     }
   }
 
   async function handleRemoveNeural(modelId: string, voiceURI: string) {
+    if (!canDownloadNeuralVoice(modelId) && confirmRemoval !== modelId) {
+      setConfirmRemoval(modelId);
+      return;
+    }
+    setConfirmRemoval(null);
     await removeNeuralVoice(modelId);
     const updated = await getDownloadedNeuralVoices();
     setStoredModels(updated);
@@ -368,6 +381,11 @@ export function SettingsModal() {
             <div class="settings-section">
               <div class="section-box">
                 <strong>{t("Voice")}</strong>
+                {missingVoice && (
+                  <p class="hint" role="status">
+                    {t("{0} is unavailable on this device. Speech may sound different. Preview a voice for {1} before choosing it.", missingVoice.name, missingVoice.lang)}
+                  </p>
+                )}
                 <label class="field">
                   <select aria-label={t("Voice")}
                     value={s.voiceURI}
@@ -376,8 +394,9 @@ export function SettingsModal() {
                     }
                   >
                     <option value="">{t("System Default")}</option>
+                    {missingVoice && <option disabled value={missingVoice.voiceURI}>{missingVoice.name} ({missingVoice.lang})</option>}
                     {voices
-                      .filter((voice) => !(storeApp && voice.uri.startsWith('bridge:natural-')) && voiceAllowed(voice.uri))
+                      .filter((voice) => !(storeApp && voice.uri.startsWith('bridge:natural-')) && voiceAvailable(voice.uri, storedModels))
                       .map((voice) => {
                       const isPiper = voice.uri.startsWith('bridge:piper-');
                       const piperModelId = isPiper ? voice.uri.slice('bridge:piper-'.length) : '';
@@ -735,7 +754,7 @@ export function SettingsModal() {
                   {t("These run on the device and work offline once downloaded.")}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {NEURAL_OFFLINE_MODELS.filter((m) => !schoolDevice.value || !m.personalOnly || storedModels.includes(m.modelId)).map((m) => {
+                  {NEURAL_OFFLINE_MODELS.filter((m) => canDownloadNeuralVoice(m.modelId) || storedModels.includes(m.modelId)).map((m) => {
                     const isInstalled = storedModels.includes(m.modelId);
                     const isBlocked = schoolDevice.value && Boolean(m.personalOnly);
                     const isSelected = s.voiceURI === m.voiceURI;
@@ -767,16 +786,25 @@ export function SettingsModal() {
                           <div class="hint" style={{ margin: 0, fontSize: '0.78rem' }}>
                             {t(m.description)}
                           </div>
-                          {m.personalOnly && (
+                          {!canDownloadNeuralVoice(m.modelId) && (
                             <div class="hint" style={{ margin: 0, fontSize: '0.78rem' }}>
                               {isBlocked
-                                ? t("Turned off on school devices because its license allows personal use only.")
-                                : t("Free for personal use. Turned off on school devices.")}
+                                ? t("Disabled on school devices. This voice cannot currently be downloaded again.")
+                                : t("If you remove this voice, you cannot currently download it again.")}
                             </div>
                           )}
                         </div>
                         <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                          {isDownloading ? (
+                          {confirmRemoval === m.modelId ? (
+                            <>
+                              <button type="button" class="btn secondary sm" onClick={() => setConfirmRemoval(null)}>
+                                {t("Cancel")}
+                              </button>
+                              <button type="button" class="btn danger sm" onClick={() => void handleRemoveNeural(m.modelId, m.voiceURI)}>
+                                {t("Confirm removal")}
+                              </button>
+                            </>
+                          ) : isDownloading ? (
                             <span class="btn secondary sm" style={{ pointerEvents: 'none' }}>
                               {t("Downloading {0}%...", downloadingModel.pct)}
                             </span>

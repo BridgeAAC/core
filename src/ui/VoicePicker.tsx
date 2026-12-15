@@ -9,6 +9,7 @@ import {
   getDownloadedNeuralVoices,
   isNoveltyVoice,
   listVoices,
+  voiceAvailable,
   NEURAL_OFFLINE_MODELS,
   previewVoice,
   sameLanguage,
@@ -33,7 +34,6 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
   const [playingUri, setPlayingUri] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<{ id: string; pct: number } | null>(null);
   const [showAllDevice, setShowAllDevice] = useState(false);
-  const [showAllNeural, setShowAllNeural] = useState(false);
   const mounted = useRef(true);
   const shownVoice = useRef('');
   const pendingDownload = useRef(false);
@@ -68,10 +68,14 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
     return NEURAL_OFFLINE_MODELS.filter(
       (m) =>
         sameLanguage(m.lang, langInfo.bcp47) &&
-        (!schoolDevice.value || !m.personalOnly || storedModels.includes(m.modelId)),
+        voiceAvailable(m.voiceURI, storedModels),
     );
   }, [langInfo.bcp47, storedModels, schoolDevice.value]);
 
+  const chosenModel = NEURAL_OFFLINE_MODELS.find((m) => m.voiceURI === s.voiceURI);
+  const preferredLocale = chosenModel && sameLanguage(chosenModel.lang, langInfo.bcp47)
+    ? chosenModel.lang
+    : langInfo.bcp47;
   const deviceForLang = useMemo(() => {
     const filtered = voices.filter(
       (v) =>
@@ -80,13 +84,8 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
         sameLanguage(v.lang, langInfo.bcp47) &&
         !isNoveltyVoice(v),
     );
-    return filtered.sort((a, b) => voiceQuality(b, langInfo.bcp47) - voiceQuality(a, langInfo.bcp47));
-  }, [voices, langInfo.bcp47]);
-
-  const visibleNeural = showAllNeural
-    ? neuralForLang
-    : neuralForLang.filter((m) => !m.personalOnly || storedModels.includes(m.modelId) || s.voiceURI === m.voiceURI);
-  const hiddenNeural = neuralForLang.length - visibleNeural.length;
+    return filtered.sort((a, b) => voiceQuality(b, preferredLocale) - voiceQuality(a, preferredLocale));
+  }, [voices, langInfo.bcp47, preferredLocale]);
 
   const visibleDeviceVoices = showAllDevice
     ? deviceForLang
@@ -145,7 +144,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
       toast(t("{0} is ready to use.", name), 'success');
       if (mounted.current) togglePreview(voiceURI, langInfo.bcp47);
     } else {
-      toast(t("Voice download failed. Check your connection and try again."), 'error');
+      toast(t("Couldn't set up that voice. Check your connection and available storage, then try again."), 'error');
     }
   }
 
@@ -166,7 +165,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
             </p>
           </div>
           <div class="voice-picker-list">
-            {visibleNeural.map((m) => {
+            {neuralForLang.map((m) => {
               const isInstalled = storedModels.includes(m.modelId);
               const isSelected = effectiveDefaultUri === m.voiceURI;
               const isPlaying = playingUri === m.voiceURI;
@@ -234,11 +233,6 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
               );
             })}
           </div>
-          {(hiddenNeural > 0 || showAllNeural) && (
-            <button type="button" class="voice-show-more" onClick={() => setShowAllNeural((v) => !v)}>
-              {showAllNeural ? t("Show fewer natural voices") : t("Show {0} more natural voices", hiddenNeural)}
-            </button>
-          )}
         </section>
       )}
 
@@ -308,7 +302,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
       {!hasAnyVoice && (
         <div class="voice-picker-empty">
           <p>
-            {t("No extra voices were found on this device for {0}. BridgeAAC will use its built-in offline voice, and you can change it any time in Settings.", langInfo.englishName)}
+            {t("No voice for {0} was found on this device. If your device offers a voice in this language, install it in your system speech settings and reopen BridgeAAC.", langInfo.englishName)}
           </p>
         </div>
       )}

@@ -1059,5 +1059,9 @@
   "🤖 Android (.apk)": "🤖 Android (.apk)",
   "🧩 Sentence Builder": "🧩 كوّن الجملة",
   "🪟 Windows Portable (.exe)": "🪟 Windows المحمول (‎.exe)",
-  "🪟 Windows Setup (.exe)": "🪟 إعداد Windows ‏(‎.exe)"
+  "🪟 Windows Setup (.exe)": "🪟 إعداد Windows ‏(‎.exe)",
+  "Confirm removal": "تأكيد الإزالة",
+  "Disabled on school devices. This voice cannot currently be downloaded again.": "هذا الصوت معطّل على أجهزة المدارس ولا يمكن تنزيله مجددًا حاليًا.",
+  "If you remove this voice, you cannot currently download it again.": "إذا أزلت هذا الصوت، فلن تتمكن من تنزيله مجددًا في الوقت الحالي.",
+  "{0} is unavailable on this device. Speech may sound different. Preview a voice for {1} before choosing it.": "الصوت {0} غير متاح على هذا الجهاز. قد يختلف نطق الكلام. استمع إلى عينة من صوت يطابق {1} قبل اختياره."
 }
