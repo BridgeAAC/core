@@ -1,5 +1,12 @@
 import fs from 'node:fs';
 
+const pinnedFiles = Object.fromEntries(
+  fs.readFileSync('voices-server/files.tsv', 'utf8').trim().split('\n')
+    .map((line) => line.split('\t'))
+    .filter(([, , path]) => /[.](onnx|json|wasm|data)$/.test(path))
+    .map(([sha, size, path, url]) => [path.split('/').at(-1), { sha, size: Number(size), path, url }]),
+);
+
 const voiceDownloads = JSON.parse(fs.readFileSync('src/engine/voice-downloads.json', 'utf8'));
 
 try {
@@ -51,8 +58,8 @@ try {
       const prefix = code.slice(0, markerIndex);
       const replacement = `const IDB_NAME = "bridgeaac_piper_files";
 const IDB_STORE = "files";
+const pinnedFiles = ${JSON.stringify(pinnedFiles)};
 let idbPromise = null;
-const memoryBlobCache = new Map();
 const configJsonCache = new Map();
 const swiftDownloadCallbacks = new Map();
 let swiftDownloadSeq = 0;
@@ -116,6 +123,15 @@ function fallbackUrlsFor(url) {
       customMirror = (localStorage.getItem("bridgeaac.voice_mirror_url") || "").trim();
     }
   } catch {}
+  const pinned = pinnedFiles[fileName];
+  if (pinned) {
+    const mirror = customMirror.replace(/\\/+$/, "");
+    return [...new Set([
+      ...(mirror ? [mirror + "/" + pinned.path, mirror + "/" + fileName] : []),
+      "https://voices.bridgeaac.org/" + pinned.path,
+      pinned.url
+    ])];
+  }
   const mirrors = [customMirror, "https://voices.bridgeaac.org"].filter(Boolean);
   for (const mirror of [...new Set(mirrors.map((m) => m.replace(/\\/+$/, "")))]) {
     if (url.includes("huggingface.co/diffusionstudio/piper-voices/resolve/main/")) {
@@ -171,49 +187,40 @@ function fallbackUrlsFor(url) {
 
 async function p(e, m) {
   const name = e.split("/").at(-1);
-  const ab = m instanceof ArrayBuffer ? m : await m.arrayBuffer();
-  if (ab.byteLength < minValidSize(name)) {
-    throw new Error(\`Downloaded file \${name} is incomplete (\${ab.byteLength} bytes)\`);
-  }
   const mime = mimeForName(name);
-  memoryBlobCache.set(name, new Blob([ab], { type: mime }));
-  if (hasSwiftBridge()) {
-    return;
+  const blob = m instanceof Blob ? m : new Blob([m], { type: mime });
+  if (blob.size < minValidSize(name)) {
+    throw new Error("Incomplete voice file: " + name);
   }
-  let saved = false;
+  if (hasSwiftBridge()) return;
   try {
     const db = await openPiperDb();
+    const bytes = await blob.arrayBuffer();
     await new Promise((resolve, reject) => {
       const tx = db.transaction(IDB_STORE, "readwrite");
-      tx.objectStore(IDB_STORE).put(ab, name);
+      tx.objectStore(IDB_STORE).put(bytes, name);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error);
     });
-    saved = true;
-  } catch (err) {
-    console.warn("[BridgeAAC] IndexedDB write fallback to OPFS:", err);
+    return;
+  } catch (error) {
+    console.warn("Could not save voice in IndexedDB", error);
   }
-  if (!saved && typeof navigator !== "undefined" && navigator.storage?.getDirectory) {
-    try {
-      const o = await (await navigator.storage.getDirectory()).getDirectoryHandle("piper", {
-        create: true
-      });
-      const fh = await o.getFileHandle(name, { create: true });
-      if (typeof fh.createWritable === "function") {
-        const t = await fh.createWritable();
-        await t.write(ab);
-        await t.close();
-      }
-    } catch (n) {
-      console.error(n);
-    }
+  try {
+    const root = await navigator.storage.getDirectory();
+    const dir = await root.getDirectoryHandle("piper", { create: true });
+    const file = await dir.getFileHandle(name, { create: true });
+    const writer = await file.createWritable();
+    await writer.write(blob);
+    await writer.close();
+  } catch (error) {
+    throw new Error("Could not save the voice on this device. Free some storage and try again.", { cause: error });
   }
 }
 
 async function R(e) {
   const o = e.split("/").at(-1);
-  memoryBlobCache.delete(o);
   configJsonCache.delete(o);
   if (hasSwiftBridge()) {
     try {
@@ -244,10 +251,6 @@ async function D(e) {
   const o = e.split("/").at(-1);
   const minBytes = minValidSize(o);
   const mime = mimeForName(o);
-  const mem = memoryBlobCache.get(o);
-  if (mem && mem.size >= minBytes) {
-    return mem;
-  }
   if (hasSwiftBridge()) {
     try {
       const resp = await fetch(\`/__piper_cache__/\${encodeURIComponent(o)}\`);
@@ -255,7 +258,6 @@ async function D(e) {
         const ab = await resp.arrayBuffer();
         if (ab.byteLength >= minBytes) {
           const blob = new Blob([ab], { type: mime });
-          memoryBlobCache.set(o, blob);
           return blob;
         }
       }
@@ -271,32 +273,19 @@ async function D(e) {
     });
     if (val instanceof ArrayBuffer && val.byteLength >= minBytes) {
       const blob = new Blob([val], { type: mime });
-      memoryBlobCache.set(o, blob);
       return blob;
     }
     if (val instanceof Blob && val.size >= minBytes) {
-      const blob = new Blob([await val.arrayBuffer()], { type: mime });
-      memoryBlobCache.set(o, blob);
+      const blob = val;
       return blob;
     }
   } catch {}
-  if (e.match(/huggingface\\.co|jsdelivr\\.net|cloudflare\\.com|unpkg\\.com/)) {
-    try {
-      if (typeof navigator !== "undefined" && navigator.storage?.getDirectory) {
-        const n = await (await navigator.storage.getDirectory()).getDirectoryHandle("piper", {
-          create: true
-        });
-        const file = await (await n.getFileHandle(o)).getFile();
-        if (file && file.size >= minBytes) {
-          const blob = new Blob([await file.arrayBuffer()], { type: mime });
-          memoryBlobCache.set(o, blob);
-          return blob;
-        }
-      }
-    } catch {
-      return;
-    }
-  }
+  try {
+    const root = await navigator.storage.getDirectory();
+    const dir = await root.getDirectoryHandle("piper");
+    const file = await (await dir.getFileHandle(o)).getFile();
+    if (file.size >= minBytes) return file;
+  } catch {}
 }
 
 const downloadableVoices = new Set(${JSON.stringify(voiceDownloads)});
@@ -335,15 +324,32 @@ async function S(e, m) {
         }
       }
     } catch {}
-    if (/\\.(wasm|data)$/.test(fileName)) {
-      throw new Error("Speech engine files ship with the iOS app and are never downloaded");
+    throw new Error("Could not save " + fileName + " using the iOS downloader");
+  }
+  const pinned = pinnedFiles[fileName];
+  async function validate(blob) {
+    if (blob.size < minBytes || (pinned && blob.size !== pinned.size)) {
+      throw new Error("Incomplete download: " + fileName);
     }
+    if (pinned && globalThis.crypto?.subtle) {
+      const hash = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+      const hex = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      if (hex !== pinned.sha) throw new Error("Voice file checksum mismatch: " + fileName);
+    }
+    return blob;
   }
   let lastErr = null;
   for (const targetUrl of candidates) {
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController();
+      let timer;
+      const resetTimer = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => controller.abort(), 20000);
+      };
       try {
-        const n = await fetch(targetUrl);
+        resetTimer();
+        const n = await fetch(targetUrl, { signal: controller.signal });
         if (!n.ok) throw new Error(\`HTTP \${n.status} for \${targetUrl}\`);
         const o = n.body == null ? void 0 : n.body.getReader();
         const a = +(n.headers.get("Content-Length") ?? 0);
@@ -354,14 +360,14 @@ async function S(e, m) {
           }
           m == null || m({ url: e, total: ab.byteLength, loaded: ab.byteLength });
           const blob = new Blob([ab], { type: mime });
-          memoryBlobCache.set(fileName, blob);
-          return blob;
+          return await validate(blob);
         }
         let i = 0;
         const t = [];
         for (;;) {
           const { done: s, value: d } = await o.read();
           if (s) break;
+          resetTimer();
           t.push(d);
           i += d.length;
           m == null || m({ url: e, total: Math.max(a, i), loaded: i });
@@ -370,13 +376,13 @@ async function S(e, m) {
         if (combined.size < minBytes) {
           throw new Error(\`Incomplete download (\${combined.size} bytes)\`);
         }
-        memoryBlobCache.set(fileName, combined);
-        return combined;
+        return await validate(combined);
       } catch (err) {
         lastErr = err;
-        if (attempt < 2) {
-          await new Promise((r) => setTimeout(r, 450 * (attempt + 1)));
-        }
+        if (/^HTTP 4(?!08|29)/.test(String(err.message))) break;
+        if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 450));
+      } finally {
+        clearTimeout(timer);
       }
     }
   }
@@ -446,6 +452,10 @@ async function runPredictOnce(e, m) {
   let y = sessionCache.get(e.voiceId);
   if (!y) {
     try {
+      for (const [voiceId, session] of sessionCache) {
+        sessionCache.delete(voiceId);
+        await session.release();
+      }
       const k = await f(\`\${u}/\${n}\`, m);
       y = await _.InferenceSession.create(await k.arrayBuffer(), { executionProviders: ["wasm"] });
       sessionCache.set(e.voiceId, y);
@@ -579,13 +589,6 @@ async function F(e) {
 
 async function L() {
   const found = new Set();
-  for (const k of memoryBlobCache.keys()) {
-    const s = String(k);
-    if (s.endsWith(".onnx")) {
-      const a = s.slice(0, -5);
-      if (a in c) found.add(a);
-    }
-  }
   if (hasSwiftBridge()) {
     try {
       const resp = await fetch("/__piper_cache__/__list__.json");
@@ -630,12 +633,15 @@ async function L() {
       }
     }
   } catch {}
-  return Array.from(found);
+  const installed = [];
+  for (const modelId of found) {
+    if (await D(c[modelId] + ".json")) installed.push(modelId);
+  }
+  return installed;
 }
 
 async function j() {
   sessionCache.clear();
-  memoryBlobCache.clear();
   configJsonCache.clear();
   if (hasSwiftBridge()) {
     try {

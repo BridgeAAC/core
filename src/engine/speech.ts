@@ -834,29 +834,12 @@ export async function downloadNeuralVoice(
         }
       });
       onProgress?.(90);
+      const model = NEURAL_OFFLINE_MODELS.find((entry) => entry.modelId === modelId);
+      const phrase = sampleTextForLang(model?.lang);
+      const preview = await vits.predict({ text: phrase, voiceId: modelId as any });
+      if (preview.size <= 100) throw new Error('Voice did not produce audio');
       warmedNeuralModels.add(modelId);
-
-      const warmupPhrases = [
-        'Hello, this offline voice is ready to use.',
-        'Hello, this offline voice is now active.',
-        'Hello, this is my voice in Bridge A A C.',
-      ];
-      for (let i = 0; i < warmupPhrases.length; i++) {
-        try {
-          const phrase = warmupPhrases[i];
-          const wavBlob = await vits.predict({
-            text: phrase,
-            voiceId: modelId as any,
-          });
-          const ab = await wavBlob.arrayBuffer();
-          if (ab.byteLength > 100) {
-            const cacheKey = `piper:v2:${modelId}:${phrase.trim().toLowerCase()}`;
-            ttsMp3Cache.set(cacheKey, ab);
-            await ttsCachePut(cacheKey, ab);
-          }
-        } catch {}
-        onProgress?.(92 + Math.round(((i + 1) / warmupPhrases.length) * 7));
-      }
+      onProgress?.(99);
 
       if (vocab) {
         const homePage = vocab.pages.find((p) => p.id === vocab.homePageId) ?? vocab.pages[0];

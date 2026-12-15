@@ -144,7 +144,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
       toast(t("{0} is ready to use.", name), 'success');
       if (mounted.current) togglePreview(voiceURI, langInfo.bcp47);
     } else {
-      toast(t("Voice download failed. Check your connection and try again."), 'error');
+      toast(t("Couldn't set up that voice. Check your connection and available storage, then try again."), 'error');
     }
   }
 
@@ -302,7 +302,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
       {!hasAnyVoice && (
         <div class="voice-picker-empty">
           <p>
-            {t("No extra voices were found on this device for {0}. BridgeAAC will use its built-in offline voice, and you can change it any time in Settings.", langInfo.englishName)}
+            {t("No voice for {0} was found on this device. If your device offers a voice in this language, install it in your system speech settings and reopen BridgeAAC.", langInfo.englishName)}
           </p>
         </div>
       )}

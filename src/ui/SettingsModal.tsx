@@ -247,9 +247,9 @@ export function SettingsModal() {
     if (ok) {
       updateSettings({ voiceURI });
       toast(t("Downloaded {0}", label), 'success');
-      speakText(t("Hello, this offline voice is ready to use."));
+      togglePreviewVoice(voiceURI, NEURAL_OFFLINE_MODELS.find((model) => model.modelId === modelId)?.lang);
     } else {
-      toast(t("Couldn't download that voice. Check your connection."), 'error');
+      toast(t("Couldn't set up that voice. Check your connection and available storage, then try again."), 'error');
     }
   }
 
