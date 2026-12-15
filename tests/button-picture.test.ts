@@ -17,6 +17,24 @@ describe('button picture addresses', () => {
   });
 });
 
+describe('bundled pictograms', () => {
+  it.each([
+    ['svg:pronoun-i', 'I <b>me</b>'],
+    ['url:javascript:void(0)', 'I'],
+  ] as const)('renders %s as an isolated image and preserves its label', (image, alt) => {
+    const root = document.createElement('div');
+    try {
+      render(h(ButtonPicture, { image, alt }), root);
+      expect(root.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe(alt);
+      expect(root.querySelector('svg, b')).toBeNull();
+      const src = root.querySelector('img')?.src ?? '';
+      expect(src).toMatch(/^data:image\/svg\+xml;charset=utf-8,%3Csvg/);
+    } finally {
+      render(null, root);
+    }
+  });
+});
+
 describe('Core 50 on iOS', () => {
   it('renders bundled Mulberry symbols after saving and reopening a board', () => {
     const root = document.createElement('div');
