@@ -25,6 +25,8 @@ BridgeAAC is lightweight and runs in any modern browser, web app container, or d
 
 ---
 
+For early builds, see the [TestFlight and Google Play beta guide](https://bridgeaac.org/beta/).
+
 ## 2. Installation on Apple iPad & iPhone (Recommended for AAC)
 
 [Download BridgeAAC on the App Store](https://apps.apple.com/us/app/bridgeaac/id6835693845) and tap **Get**. If you use BridgeAAC in Safari, export your boards before switching. The apps store data separately.
