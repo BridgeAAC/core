@@ -259,6 +259,8 @@ export async function openVocab(id: ID): Promise<boolean> {
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 let savePending = false;
+let lastBoardWrite = Promise.resolve(true);
+
 let undoStack: Vocabulary[] = [];
 let redoStack: Vocabulary[] = [];
 export const undoDepth = signal(0);
@@ -270,13 +272,19 @@ function scheduleSave(): void {
   saveTimer = setTimeout(() => void flushSave(), 350);
 }
 
+export async function saveBeforeRefresh(): Promise<boolean> {
+  if (savePending) await flushSave();
+  return (await lastBoardWrite) && !savePending;
+}
+
 export async function flushSave(): Promise<void> {
   clearTimeout(saveTimer);
   savePending = false;
   const v = vocab.value;
   if (!v) return;
   try {
-    if (!(await saveVocab(v))) warnNotSaved();
+    lastBoardWrite = saveVocab(v);
+    if (!(await lastBoardWrite)) warnNotSaved();
     const idx = vocabList.value.findIndex((s) => s.id === v.id);
     const next = [...vocabList.value];
     if (idx >= 0) next[idx] = summarize(v);
