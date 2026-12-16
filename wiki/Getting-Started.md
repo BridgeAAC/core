@@ -5,7 +5,7 @@ BridgeAAC is designed to run seamlessly across Apple iPad, iPhone, Mac, Android,
 ![BridgeAAC Interface](images/01-communication-board.png)
 
 > [!NOTE]
-> **No App Store Purchase Necessary**: You can use BridgeAAC immediately on an iPad or iPhone by adding it to your Home Screen from Safari. It installs as a dedicated full-screen app with isolated offline storage.
+> [Download BridgeAAC on the App Store](https://apps.apple.com/us/app/bridgeaac/id6835693845) for free on iPhone and iPad. Use the direct link if BridgeAAC is still missing from search.
 
 ---
 
@@ -15,7 +15,7 @@ BridgeAAC is lightweight and runs in any modern browser, web app container, or d
 
 | Platform | Minimum Requirement | Recommended Hardware |
 | :--- | :--- | :--- |
-| **Apple iPad / iPhone** | iOS / iPadOS 15.0 or later | iPad (9th gen or later), iPad Air, iPad Pro |
+| **Apple iPad / iPhone** | iOS / iPadOS 17+ for the App Store version, 15+ for Safari | iPad (9th gen or later), iPad Air, iPad Pro |
 | **Android** | Android 8.0 (Oreo) or later | Samsung Galaxy Tab A9/S6 Lite, Lenovo Tab M10, Pixel Tablet |
 | **Amazon Fire Tablet** | Fire OS 7 (Silk Browser / Sideloaded APK) | Fire HD 10 (2021 or newer) |
 | **Chromebook** | ChromeOS 100 or later | Any standard Chromebook with touchscreen |
@@ -27,9 +27,9 @@ BridgeAAC is lightweight and runs in any modern browser, web app container, or d
 
 ## 2. Installation on Apple iPad & iPhone (Recommended for AAC)
 
-You do **not** need to purchase an expensive app from the App Store. BridgeAAC runs directly as a standalone Progressive Web App (PWA) with complete offline storage.
+[Download BridgeAAC on the App Store](https://apps.apple.com/us/app/bridgeaac/id6835693845) and tap **Get**. If you use BridgeAAC in Safari, export your boards before switching. The apps store data separately.
 
-### Step 1: Add to Home Screen in Safari
+### Step 1: Add to Home Screen if using Safari
 1. Open **Safari** on your iPad or iPhone.
 2. Navigate to **[https://bridgeaac.org/app](https://bridgeaac.org/app/)**.
 3. Tap the **Share** icon (a square with an upward arrow) in the Safari toolbar.
@@ -57,7 +57,7 @@ Guided Access keeps the iPad locked inside BridgeAAC so the user cannot accident
 
 ## 3. Installation on Android Tablets & Phones
 
-You have two choices on Android: the high-performance Progressive Web App or the standalone native APK installer.
+The [Google Play closed test](https://bridgeaac.org/try/#android) has reached 12 testers. Please stay opted in for 14 consecutive days and keep trying the app. You can also install the web app or download the APK.
 
 ### Method A: Install via Chrome (PWA)
 1. Open **Google Chrome** on your Android device.

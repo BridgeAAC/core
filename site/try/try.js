@@ -1,8 +1,4 @@
 (function () {
-  var BETA_CONFIG = {
-    iosTestflightUrl: 'https://testflight.apple.com/join/YeCD16Zv',
-    androidPlayOptInUrl: '',
-  };
   var targets = ['ios', 'android', 'desktop', 'web'];
 
   function detectPlatform() {
@@ -32,20 +28,6 @@
     });
   }
 
-  function wireLink(id, url, pendingLabel) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    if (url) {
-      el.href = url;
-      el.classList.remove('disabled');
-    } else {
-      el.removeAttribute('href');
-      el.classList.add('disabled');
-      el.setAttribute('aria-disabled', 'true');
-      el.textContent = pendingLabel;
-    }
-  }
-
   function setStatus(el, kind, text) {
     el.className = 'join-status' + (kind ? ' ' + kind : '');
     el.textContent = text;
@@ -72,9 +54,6 @@
   }
 
   function init() {
-    wireLink('iosTestflightBtn', BETA_CONFIG.iosTestflightUrl, 'TestFlight link coming soon');
-    wireLink('androidOptInBtn', BETA_CONFIG.androidPlayOptInUrl, 'Play Store opt-in coming soon');
-
     var form = document.getElementById('androidJoinForm');
     var emailInput = document.getElementById('androidEmail');
     var hpInput = document.getElementById('androidWebsite');
@@ -100,12 +79,14 @@
                 : 'Added! Use step 2 below to become a tester and install from Google Play.'
             );
             emailInput.value = '';
-            var optUrl = data.optInUrl || BETA_CONFIG.androidPlayOptInUrl;
+            var optUrl = data.optInUrl;
             if (optInBtn && optUrl) {
               optInBtn.href = optUrl;
               optInBtn.textContent = 'Opt in on Google Play';
               optInBtn.removeAttribute('aria-disabled');
               optInBtn.classList.remove('disabled');
+            } else {
+              setStatus(statusEl, 'err', 'The Google Play link is unavailable. Please try again later.');
             }
           } else if (status === 0) {
             setStatus(statusEl, 'err', 'Network error. Please check your connection and try again.');
@@ -121,8 +102,13 @@
     var wrap = document.getElementById('devicePanels');
     if (wrap) wrap.classList.add('js-tabs');
 
-    var hash = (window.location.hash || '').replace('#', '').toLowerCase();
-    setActiveTab(targets.indexOf(hash) >= 0 ? hash : detectPlatform(), false);
+    function selectFromHash() {
+      var hash = window.location.hash.slice(1).toLowerCase();
+      if (targets.indexOf(hash) >= 0) setActiveTab(hash, false);
+      else if (!document.querySelector('.panel.active')) setActiveTab(detectPlatform(), false);
+    }
+    selectFromHash();
+    window.addEventListener('hashchange', selectFromHash);
 
     each(document.querySelectorAll('.tab'), function (tab) {
       tab.addEventListener('click', function () {

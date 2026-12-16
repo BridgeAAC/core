@@ -15,7 +15,7 @@ sections = [
     ("What is BridgeAAC's official website?",
      'The official website is <a href="/">bridgeaac.org</a>. BridgeAAC also owns bridgeaac.com and bridgeaac.app.'),
     ("Which devices does BridgeAAC run on?",
-     'It runs in any modern web browser, and as an app on iPad, iPhone, Android phones and tablets, Chromebooks, Windows, Mac and Linux. As of December 9, 2026, the web, Windows, Mac and Linux versions are available to everyone, the iPhone and iPad version is in App Store review with a public TestFlight beta, and the Android version is in a Google Play beta, with an installable APK also available. The web app always runs the newest version. See <a href="/try/">Download BridgeAAC</a>.'),
+     'It runs in any modern web browser, and as an app on iPad, iPhone, Android phones and tablets, Chromebooks, Windows, Mac and Linux. BridgeAAC launched on the <a href="https://apps.apple.com/us/app/bridgeaac/id6835693845">App Store for iPhone and iPad</a> on December 15, 2026. The <a href="/try/#android">Google Play closed test</a> reached 12 testers. The web, Windows, Mac and Linux versions remain available. Android users can also download an APK. The web app always runs the newest version. See <a href="/try/">Download BridgeAAC</a>.'),
   ]),
   ("Features", [
     ("What vocabulary and symbols does it include?",
@@ -106,7 +106,7 @@ page = f'''<!doctype html>
 <main id="main" tabindex="-1">
   <div class="wrap narrow page-head">
     <h1>BridgeAAC facts</h1>
-    <p class="lead">Straight answers about BridgeAAC (also written Bridge AAC), the free AAC app: what it is, who makes it, what it runs on, how it handles privacy and security, and where it falls short. Up to date as of December 9, 2026.</p>
+    <p class="lead">Straight answers about BridgeAAC (also written Bridge AAC), the free AAC app: what it is, who makes it, what it runs on, how it handles privacy and security, and where it falls short. Up to date as of December 15, 2026.</p>
   </div>
   <div class="wrap narrow page-body">
     <div class="prose">

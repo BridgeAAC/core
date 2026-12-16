@@ -57,7 +57,7 @@ Taken from the Git history and GitHub releases of github.com/BridgeAAC/core.
 | November 10, 2026 | First public downloads for Windows, Mac, Linux and Android, under the name BridgeAAC | GitHub release "BridgeAAC Latest Builds" |
 | December 4, 2026 | Version 1.1.1 released on all platforms, including Google Play internal testing and Apple TestFlight | GitHub release v1.1.1 |
 | December 8, 2026 | U.S. trademark application filed for BRIDGEAAC in Class 9, Serial No. 50259084 | USPTO filing receipt; TSDR |
-| [[DATE]] | App Store listing goes live | Screenshot of the listing |
+| December 15, 2026 | BridgeAAC launches on the App Store | [U.S. App Store listing](https://apps.apple.com/us/app/bridgeaac/id6835693845) |
 | [[DATE]] | Google Play listing goes live | Screenshot of the listing |
 
 ## Evidence to save

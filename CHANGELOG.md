@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 (December 15, 2026)
+
+- BridgeAAC is available free on the [App Store for iPhone and iPad](https://apps.apple.com/us/app/bridgeaac/id6835693845). Use the direct link while search catches up.
+- The [Google Play closed test](https://bridgeaac.org/try/#android) reached 12 testers. Please stay opted in for 14 consecutive days and keep using the app.
+- Offline voice downloads retry from a backup source. BridgeAAC checks that a voice can speak before marking it ready.
+
 ## 1.1.2 (December 2026)
 
 ### Pictures
