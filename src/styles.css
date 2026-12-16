@@ -1169,6 +1169,34 @@ input[type='checkbox'] {
   font-size: 0.85rem;
 }
 
+.settings-web-controls .btn.sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 6px;
+}
+
+@media (max-width: 480px) {
+  .settings-web-controls a.btn {
+    width: 44px;
+  }
+
+  .settings-web-controls a span {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .settings-web-controls button svg {
+    display: none;
+  }
+
+  .settings-web-controls button.btn {
+    padding-inline: 6px;
+  }
+}
+
 .btn.primary {
   background: var(--accent);
   color: #ffffff;

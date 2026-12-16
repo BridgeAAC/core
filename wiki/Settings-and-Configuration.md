@@ -6,6 +6,10 @@ To open Settings, tap the **Settings** gear icon in the top navigation bar. If a
 
 ---
 
+## Refresh the web app
+
+In a browser or the installed web app, choose **Settings → Refresh app** while online. BridgeAAC checks for an update and reloads once the latest version is ready. Your saved boards, settings and downloaded voices stay on the device. If there is a message in the sentence bar, you can cancel the refresh to keep it. Closing Settings while the check runs cancels the reload.
+
 ## Each board keeps its own setup
 
 At the top of Settings, the **Board** menu switches boards, and **Each board keeps its own setup** is on by default. When one device is shared, for example by a therapist who works with several people, give each person their own board and name it after them (Vocabularies → **Rename**). Switching boards then also switches:
