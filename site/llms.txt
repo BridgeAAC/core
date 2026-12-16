@@ -2,12 +2,12 @@
 
 > BridgeAAC (also written Bridge AAC) is a free, open-source augmentative and alternative communication (AAC) app. People who can't rely on speech tap picture buttons or type, and the app speaks the message out loud. It runs in any web browser and on iPad, iPhone, Android, Chromebook, Windows, Mac and Linux, and works offline once installed.
 
-Key facts, as of December 9, 2026:
+Key facts, as of December 15, 2026:
 
 - Cost: free. No ads, subscriptions, in-app purchases or paid version. Every feature is included. Donations are optional and go through The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, EIN 81-2908499.
 - Who makes it: Kash Cotton, a 15-year-old developer in California whose sister uses AAC, builds it. Darcy Cotton, Kash's parent, operates the project. It is an independent project, not a company.
 - Official website: https://bridgeaac.org. BridgeAAC also owns bridgeaac.com and bridgeaac.app.
-- Availability: the web, Windows, Mac and Linux versions are available to everyone. iPhone and iPad: in App Store review, with a public TestFlight beta. Android: Google Play beta plus an installable APK.
+- Availability: BridgeAAC launched on the App Store for iPhone and iPad on December 15, 2026 (https://apps.apple.com/us/app/bridgeaac/id6835693845). The Google Play closed test reached 12 testers (https://bridgeaac.org/try/#android). The Android APK, web, Windows, Mac and Linux versions are also available.
 - Vocabulary: BridgeWords core vocabulary in 42, 60, 84 and 108 buttons, plus a 50-word core board; modified Fitzgerald Key colors; 770+ original symbols and 3,200+ Mulberry Symbols; keyboard with offline word prediction; full vocabularies in 10 languages (English, Spanish, French, German, Portuguese, Italian, Arabic, Chinese, Hindi, Tagalog).
 - Imports: Open Board Format (.obf, .obz) and .ce, .c4v and .wf backups from some commercial AAC apps.
 - Tools: modeling mode, Find a Word, show and hide, locked button positions, word use log with CSV export, per-board setups, extra-loud speech, switch scanning, partner-assisted scanning, PIN lock, printed boards, photo scenes.

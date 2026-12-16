@@ -88,7 +88,7 @@ Explore the complete system documentation:
 
 | Guide | Core Content | Audience |
 | :--- | :--- | :--- |
-| **[Getting Started & Installation](Getting-Started)** | Step-by-step setup on iPad (Safari PWA + Guided Access), Android, Windows, macOS, and Linux. | All Users, Families |
+| **[Getting Started & Installation](Getting-Started)** | Step-by-step setup on iPad (App Store, Safari and Guided Access), Android, Windows, macOS, and Linux. | All Users, Families |
 | **[File Interoperability & Migration](Open-Board-and-Backup-Migration)** | Importing `.ce`, `.c4v`, `.wf`, `.obf`, and `.obz` files with full round-trip layout and symbol fidelity. | SLPs, Therapists, Parents |
 | **[Offline Speech & Neural Voices](Speech-and-Offline-Audio)** | The four-tier speech engine, Piper neural ONNX models, audio caching, and pronunciation overrides. | All Users, Caregivers |
 | **[Motor Access & Switch Scanning](Motor-Access-and-Switch-Scanning)** | Touch timing filters (hold/repeat debounce), pointer dwell for eye-gaze, 1/2-switch scanning, and partner-assisted scanning. | OTs, Assistive Tech Specialists |
@@ -116,13 +116,13 @@ If you are an autism parent, caregiver, special education teacher, or therapist 
 ## Platform Support
 
 > [!TIP]
-> On iPad and iPhone, BridgeAAC runs as a standalone full-screen Progressive Web App via Safari (`Add to Home Screen`). It requires zero App Store purchases and remains completely functional offline.
+> [Download BridgeAAC on the App Store](https://apps.apple.com/us/app/bridgeaac/id6835693845) for free on iPad and iPhone. Safari installation is also available.
 
 | Device | Operating System | Installation Method | Offline Storage | Guided Access / Lock |
 | :--- | :--- | :--- | :---: | :---: |
-| **Apple iPad / iPad mini / iPad Pro** | iPadOS 15.0+ | Safari PWA (`Add to Home Screen`) | OPFS & IndexedDB | Apple Guided Access |
-| **Apple iPhone** | iOS 15.0+ | Safari PWA (`Add to Home Screen`) | OPFS & IndexedDB | Apple Guided Access |
-| **Android Tablet / Phone** | Android 8.0+ | Chrome PWA or Native APK | IndexedDB & Cache | Android App Pinning |
+| **Apple iPad / iPad mini / iPad Pro** | iPadOS 17+ (15+ for Safari) | App Store or Safari | OPFS & IndexedDB | Apple Guided Access |
+| **Apple iPhone** | iOS 17+ (15+ for Safari) | App Store or Safari | OPFS & IndexedDB | Apple Guided Access |
+| **Android Tablet / Phone** | Android 8.0+ | Google Play closed test, Chrome or APK | IndexedDB & Cache | Android App Pinning |
 | **Chromebook** | ChromeOS 100+ | Chrome PWA (`Install app`) | IndexedDB & Cache | Kiosk Mode |
 | **Windows PC / Surface** | Windows 10/11 | Desktop Installer (`.exe`) | Local Filesystem | Windows Assigned Access |
 | **macOS** | macOS 12+ | Desktop App (`.dmg`) / Swift | Local Filesystem | Native App Sandbox |

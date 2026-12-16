@@ -4,6 +4,7 @@
   <p><strong>Free, open-source communication software for people who can't rely on speech.</strong></p>
   <p>
     <a href="https://bridgeaac.org"><strong>Website</strong></a> &bull;
+    <a href="https://apps.apple.com/us/app/bridgeaac/id6835693845"><strong>App Store</strong></a> &bull;
     <a href="https://bridgeaac.org/app/"><strong>Open the app</strong></a> &bull;
     <a href="https://github.com/BridgeAAC/core/wiki"><strong>Documentation</strong></a> &bull;
     <a href="#project-status"><strong>Status</strong></a> &bull;
@@ -44,8 +45,8 @@ BridgeAAC was started by Kash Cotton, a 15-year-old developer in California, who
 | Platform | Status |
 | :--- | :--- |
 | Web app | **Available** at [bridgeaac.org/app](https://bridgeaac.org/app/). Installable on any device and works offline. |
-| iPad and iPhone | **Beta** through TestFlight while the App Store version is in review. Join at [bridgeaac.org/try](https://bridgeaac.org/try). |
-| Android | **Closed beta** on Google Play. Join at [bridgeaac.org/try](https://bridgeaac.org/try). |
+| iPad and iPhone | [Download BridgeAAC on the App Store](https://apps.apple.com/us/app/bridgeaac/id6835693845) for free. Launched December 15, 2026. Use the direct link if search hasn’t caught up yet. |
+| Android | Our [Google Play closed test](https://bridgeaac.org/try/#android) reached **12 testers**. Thank you! Please stay opted in for 14 consecutive days and keep using BridgeAAC. |
 | Windows, macOS and Linux | **Beta** installers on [GitHub Releases](https://github.com/BridgeAAC/core/releases). |
 | Interface languages | **10** built in (English, Spanish, French, German, Portuguese, Italian, Arabic, Chinese, Hindi, Tagalog), with more added by volunteers on [Weblate](https://hosted.weblate.org/projects/bridgeaac/). |
 
@@ -205,8 +206,8 @@ Found a security problem? Please follow **[SECURITY.md](SECURITY.md)** instead o
 
 The fastest way to start is the web app: open **[bridgeaac.org/app](https://bridgeaac.org/app/)** and use it right away, or add it to the home screen to run full-screen and offline.
 
-- **iPad and iPhone:** join the TestFlight beta at [bridgeaac.org/try](https://bridgeaac.org/try), or open [bridgeaac.org/app](https://bridgeaac.org/app/) in Safari and choose **Share → Add to Home Screen**.
-- **Android:** join the Google Play beta at [bridgeaac.org/try](https://bridgeaac.org/try), or open [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome and choose **Install app**.
+- **iPad and iPhone:** [Download BridgeAAC on the App Store](https://apps.apple.com/us/app/bridgeaac/id6835693845), or open [bridgeaac.org/app](https://bridgeaac.org/app/) in Safari and choose **Share → Add to Home Screen**.
+- **Android:** join the [Google Play closed test](https://bridgeaac.org/try/#android), or open [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome and choose **Install app**.
 - **Windows, macOS and Linux:** download the installer from [GitHub Releases](https://github.com/BridgeAAC/core/releases).
 
 Step-by-step guides, including setting up a dedicated communication tablet, are in the **[documentation](https://github.com/BridgeAAC/core/wiki)**.

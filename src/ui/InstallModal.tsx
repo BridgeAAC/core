@@ -183,17 +183,17 @@ export function InstallModal() {
             }}
           >
             <div>
-              <strong>{t("App Store & Google Play Beta")}</strong>
+              <strong>{t("App Store and Google Play")}</strong>
               <p class="hint" style={{ margin: '3px 0 0' }}>
-                {t("Want to install BridgeAAC from Apple TestFlight or Google Play instead of the web?")}
+                {t("Free on iPhone and iPad. Android is in closed testing.")}
               </p>
             </div>
             <a
               class="btn primary sm"
-              href="/try"
+              href="https://bridgeaac.org/try/"
               style={{ textDecoration: 'none' }}
             >
-              {t("Get Store Apps (/try)")}
+              {t("See all downloads")}
             </a>
           </div>
 
@@ -244,14 +244,16 @@ export function InstallModal() {
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '8px 0 12px' }}>
                   <a
                     class="btn primary sm"
-                    href="/try#ios"
+                    href="https://apps.apple.com/us/app/bridgeaac/id6835693845"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("Install via Apple TestFlight")}
+                    {t("Download on the App Store")}
                   </a>
                 </div>
                 <p class="hint" style={{ margin: '0 0 10px' }}>
-                  {t("Or install directly from Safari without TestFlight:")}
+                  {t("Or install from Safari")}
                 </p>
                 <ol style={{ margin: '0 0 10px 18px', lineHeight: 1.65 }}>
                   <li>
@@ -300,7 +302,7 @@ export function InstallModal() {
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
                   <a
                     class="btn primary sm"
-                    href="/try#android"
+                    href="https://bridgeaac.org/try/#android"
                     style={{ textDecoration: 'none' }}
                   >
                     {t("Join Google Play Beta")}

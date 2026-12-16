@@ -10,7 +10,7 @@ District tablets run the free BridgeAAC app:
 
 | Platform | How to install |
 |---|---|
-| iPad and iPhone | App Store version in progress. For now, add [bridgeaac.org/app](https://bridgeaac.org/app/) to the Home Screen from Safari. |
+| iPad and iPhone | [Download BridgeAAC on the App Store](https://apps.apple.com/us/app/bridgeaac/id6835693845) or add [bridgeaac.org/app](https://bridgeaac.org/app/) to the Home Screen from Safari. |
 | Android | Google Play version in testing, or the APK from [GitHub Releases](https://github.com/BridgeAAC/core/releases). Or install from [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome. |
 | Chromebook | Open [bridgeaac.org/app](https://bridgeaac.org/app/) in Chrome and install it. |
 | Windows, Mac, Linux | Installers from [GitHub Releases](https://github.com/BridgeAAC/core/releases). |
