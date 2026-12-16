@@ -476,6 +476,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .js-tabs .panel + .panel { margin-top: 0; }
 .panel h2 { font-size: 1.6rem; margin-bottom: 6px; }
 .panel-sub { color: var(--dim); margin-bottom: 24px; }
+#panel-ios .panel-sub { margin-bottom: 18px; }
+.app-store-download { display: flex; width: fit-content; max-width: 100%; padding: 14px 24px; line-height: 1.3; text-wrap: balance; }
+.app-store-download + .alt-line { margin-top: 18px; }
 .step-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-gap: 16px; gap: 16px; align-items: start; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
 .step-list li + li { margin-top: 14px; }
 .step-list .num { margin: 0; }
@@ -657,6 +660,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .board { gap: 8px; }
   .card { font-size: 0.9rem; border-radius: 12px; }
   .actions .btn { flex: 1 1 auto; }
+  .app-store-download { width: 100%; padding-inline: 12px; }
   .cta { padding-top: 60px; }
 }
 
