@@ -491,7 +491,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .notice { margin: 0 0 24px; padding: 16px 20px; background: var(--people-tint); border: 1px solid var(--people-edge); border-radius: 12px; color: #3b3210; }
 .notice strong { color: #241d05; }
 .announce { background: var(--bg-alt); border-bottom: 1px solid var(--line); text-align: center; }
-.announce p { margin: 0; padding: 12px 0; font-size: 1rem; line-height: 1.5; }
+.announce p { margin: 0 auto; padding: 12px 0; font-size: 1rem; line-height: 1.5; }
 .announce strong { color: var(--ink); }
 .announce a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .page-date { margin: 0 0 10px; color: var(--dim); font-size: 1rem; }
