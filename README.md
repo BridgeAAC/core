@@ -42,6 +42,8 @@ BridgeAAC was started by Kash Cotton, a 15-year-old developer in California, who
 
 ## Project status
 
+[Beta testing guide](https://bridgeaac.org/beta/) for TestFlight and Google Play users, including how to update, back up boards and send feedback.
+
 | Platform | Status |
 | :--- | :--- |
 | Web app | **Available** at [bridgeaac.org/app](https://bridgeaac.org/app/). Installable on any device and works offline. |
