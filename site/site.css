@@ -358,6 +358,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cta-band { background: var(--footer); color: var(--footer-dim); }
 .cta-band a:not(.btn) { color: #c8d6ff; }
 .footer a { color: #c8d6ff; }
+.footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .cta { text-align: center; padding-top: 80px; padding-bottom: 56px; border-bottom: 1px solid var(--footer-line); }
 .cta p { margin: 0 auto; font-size: 1.25rem; }
 .cta .actions { justify-content: center; margin-top: 20px; }
