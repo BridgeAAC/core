@@ -26,6 +26,7 @@ Key facts, as of December 15, 2026:
 
 - [BridgeAAC facts](https://bridgeaac.org/facts/): straight, dated answers on cost, devices, privacy, security and HIPAA
 - [Home](https://bridgeaac.org/): what BridgeAAC is
+- [Advisory group](https://bridgeaac.org/advisory/): who can take part and how to express interest
 - [About](https://bridgeaac.org/about/): features and FAQ
 - [Download](https://bridgeaac.org/try/): every device
 - [Open the web app](https://bridgeaac.org/app/)
