@@ -1,0 +1,26 @@
+.advisory { max-width: 1100px; padding-bottom: 64px; overflow-wrap: anywhere; }
+.invitation, .topic { display: grid; align-items: start; gap: clamp(28px, 6vw, 80px); }
+.invitation { grid-template-columns: 1.35fr 1fr; align-items: center; padding-block: clamp(36px, 6vw, 80px); }
+.invitation h1 { font-size: clamp(2.4rem, 4.5vw, 3.5rem); margin-bottom: 18px; }
+.invitation .lead { margin-bottom: 24px; }
+.advisory figure { margin: 0; }
+.phrase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.phrase span { padding: 10px 2px 6px; background: var(--people); border: 2px solid var(--people-edge); border-bottom-width: 5px; border-radius: 14px; text-align: center; font-weight: 700; color: var(--card-ink); }
+.phrase span:nth-child(2) { background: var(--action); border-color: var(--action-edge); }
+.phrase span:last-child { background: var(--describe); border-color: var(--describe-edge); }
+.phrase img { margin: auto; width: 74%; }
+.advisory figcaption { margin-top: 18px; font-size: 1.06rem; }
+.advisory figcaption strong { display: block; color: var(--ink); margin-bottom: 4px; }
+.topic { grid-template-columns: 1fr 2fr; border-top: 1px solid var(--line); padding-block: 36px; }
+.advisory h2 { font-size: 1.65rem; margin: 0; }
+.topic p:last-child { margin-bottom: 0; }
+.advisory #join { background: var(--bg-alt); border-radius: 20px; padding: clamp(20px, 4vw, 44px); scroll-margin-top: 96px; }
+.advisory #join h2 { margin-bottom: 14px; }
+.advisory .address { margin: 16px 0 0; font-size: 1rem; max-width: none; }
+.advisory .other { margin: 24px auto 0; text-align: center; }
+@media (max-width: 800px) {
+  .invitation, .topic { grid-template-columns: minmax(0, 1fr); }
+  .topic { gap: 12px; padding-block: 24px; }
+  .advisory figure { max-width: 420px; }
+  .advisory .btn { width: 100%; padding: 14px; }
+}
