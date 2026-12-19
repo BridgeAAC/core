@@ -3,7 +3,60 @@ import WebKit
 import AVFoundation
 import UniformTypeIdentifiers
 
+enum BridgeNavigation {
+    enum Decision: Equatable { case allow, openOutside, cancel }
+
+    static let outsideSchemes: Set<String> = ["http", "https", "mailto", "tel", "sms"]
+    static let newWindowSchemes: Set<String> = ["http", "https", "mailto"]
+
+    static func decide(_ url: URL?, userTapped: Bool) -> Decision {
+        guard let url, let scheme = url.scheme?.lowercased() else { return .cancel }
+        if scheme == "bridgeaac" { return url.host?.lowercased() == "app" ? .allow : .cancel }
+        if scheme == "about" || scheme == "blob" { return .allow }
+        if outsideSchemes.contains(scheme) { return userTapped ? .openOutside : .cancel }
+        return .cancel
+    }
+
+    static func decideNewWindow(_ url: URL?) -> Decision {
+        guard let scheme = url?.scheme?.lowercased(), newWindowSchemes.contains(scheme) else { return .cancel }
+        return .openOutside
+    }
+}
+
+func finiteRate(_ value: Double?) -> Float {
+    guard let value, value.isFinite else { return 1.0 }
+    return Float(min(max(value, 0.1), 4.0))
+}
+
+func removeStaleFiles(in dir: URL, olderThan age: TimeInterval = 86_400) {
+    let fm = FileManager.default
+    guard let items = try? fm.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.contentModificationDateKey]) else { return }
+    let cutoff = Date().addingTimeInterval(-age)
+    for item in items {
+        let modified = (try? item.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+        if modified < cutoff { try? fm.removeItem(at: item) }
+    }
+}
+
 final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
+    static let maxImportBytes = 512 * 1024 * 1024
+    static let appOrigin = "bridgeaac://app"
+    static let contentSecurityPolicy = [
+        "default-src 'self'",
+        "script-src 'self' 'wasm-unsafe-eval' blob:",
+        "worker-src 'self' blob:",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https:",
+        "media-src 'self' data: blob: https:",
+        "connect-src 'self' https: http:",
+        "font-src 'self' data:",
+        "manifest-src 'self'",
+        "frame-src 'none'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+    ].joined(separator: "; ")
+
     private static let mimeTypes: [String: String] = [
         "html": "text/html; charset=utf-8",
         "js": "text/javascript; charset=utf-8",
@@ -395,12 +448,16 @@ final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
             let data = try Data(contentsOf: targetURL)
             let ext = targetURL.pathExtension.lowercased()
             let mime = Self.mimeTypes[ext] ?? "application/octet-stream"
-            let headers: [String: String] = [
+            var headers: [String: String] = [
                 "Content-Type": mime,
                 "Content-Length": "\(data.count)",
-                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Origin": Self.appOrigin,
+                "X-Content-Type-Options": "nosniff",
                 "Cache-Control": "public, max-age=31536000, immutable"
             ]
+            if ext == "html" {
+                headers["Content-Security-Policy"] = Self.contentSecurityPolicy
+            }
             if let response = HTTPURLResponse(
                 url: url,
                 statusCode: 200,
@@ -476,7 +533,8 @@ final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
         let headers: [String: String] = [
             "Content-Type": mime,
             "Content-Length": "\(data.count)",
-            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Origin": Self.appOrigin,
+            "X-Content-Type-Options": "nosniff",
             "Cache-Control": "no-store"
         ]
         if let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers) {
@@ -492,7 +550,7 @@ final class BridgeBundleSchemeHandler: NSObject, WKURLSchemeHandler {
         let headers: [String: String] = [
             "Content-Type": "text/plain; charset=utf-8",
             "Content-Length": "0",
-            "Access-Control-Allow-Origin": "*"
+            "Access-Control-Allow-Origin": Self.appOrigin
         ]
         if let response = HTTPURLResponse(url: url, statusCode: code, httpVersion: "HTTP/1.1", headerFields: headers) {
             task.didReceive(response)
@@ -588,10 +646,13 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
         let fm = FileManager.default
         let dir = fm.temporaryDirectory.appendingPathComponent("BridgeImports", isDirectory: true)
         try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        removeStaleFiles(in: dir)
         let dest = dir.appendingPathComponent(UUID().uuidString)
         var copied = false
         var coordinationError: NSError?
         NSFileCoordinator().coordinate(readingItemAt: url, options: [.withoutChanges], error: &coordinationError) { readURL in
+            let size = (try? readURL.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+            guard size <= BridgeBundleSchemeHandler.maxImportBytes else { return }
             copied = (try? fm.copyItem(at: readURL, to: dest)) != nil
         }
         let path = copied ? "/__import__/\(BridgeBundleSchemeHandler.registerImport(dest))" : ""
@@ -648,7 +709,7 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
             let text = body["text"] as? String ?? ""
             let voiceId = body["voiceIdentifier"] as? String
             let lang = body["lang"] as? String ?? "en-US"
-            let rate = Float(body["rate"] as? Double ?? 1.0)
+            let rate = finiteRate(body["rate"] as? Double)
             let pitch = Float(body["pitch"] as? Double ?? 1.0)
             let volume = Float(body["volume"] as? Double ?? 1.0)
             speakNative(id: id, text: text, voiceIdentifier: voiceId, lang: lang, rate: rate, pitch: pitch, volume: volume)
@@ -656,7 +717,7 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
         case "playAudio":
             let id = body["id"] as? Int ?? 0
             let base64 = body["base64"] as? String ?? ""
-            let rate = Float(body["rate"] as? Double ?? 1.0)
+            let rate = finiteRate(body["rate"] as? Double)
             let volume = Float(body["volume"] as? Double ?? 1.0)
             playAudioNative(id: id, base64: base64, rate: rate, volume: volume)
 
@@ -847,7 +908,8 @@ final class BridgeNativeCoordinator: NSObject, ObservableObject, WKScriptMessage
     }
 
     private func savePiperFileNative(reqId: String, filename: String, base64: String) {
-        guard !filename.contains("/"),
+        guard !BridgeBundleSchemeHandler.isEngineCode(filename),
+              !filename.contains("/"),
               !filename.contains("\\"),
               !filename.contains(".."),
               let cacheDir = BridgeBundleSchemeHandler.piperCacheDirectory(),
@@ -1104,12 +1166,12 @@ extension BridgeNativeCoordinator: UIDocumentPickerDelegate {
 }
 
 extension BridgeNativeCoordinator: WKNavigationDelegate, WKUIDelegate {
-    static let externalSchemes: Set<String> = ["http", "https", "mailto", "tel", "sms"]
 
     func saveExportedFile(name: String, data: Data) {
         let base = (name as NSString).lastPathComponent.replacingOccurrences(of: "..", with: "_")
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Exports", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        removeStaleFiles(in: dir)
         let url = dir.appendingPathComponent(base.isEmpty ? "BridgeAAC-export" : base)
         do {
             try data.write(to: url, options: .atomic)
@@ -1126,15 +1188,20 @@ extension BridgeNativeCoordinator: WKNavigationDelegate, WKUIDelegate {
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
-        guard let url = navigationAction.request.url,
-              let scheme = url.scheme?.lowercased(),
-              Self.externalSchemes.contains(scheme) else {
+        let url = navigationAction.request.url
+        switch BridgeNavigation.decide(url, userTapped: navigationAction.navigationType == .linkActivated) {
+        case .allow:
             return .allow
+        case .openOutside:
+            if let url {
+                await MainActor.run {
+                    UIApplication.shared.open(url)
+                }
+            }
+            return .cancel
+        case .cancel:
+            return .cancel
         }
-        await MainActor.run {
-            UIApplication.shared.open(url)
-        }
-        return .cancel
     }
 
     func webView(
@@ -1143,9 +1210,7 @@ extension BridgeNativeCoordinator: WKNavigationDelegate, WKUIDelegate {
         for navigationAction: WKNavigationAction,
         windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        if let url = navigationAction.request.url,
-           let scheme = url.scheme?.lowercased(),
-           Self.externalSchemes.contains(scheme) {
+        if let url = navigationAction.request.url, BridgeNavigation.decideNewWindow(url) == .openOutside {
             UIApplication.shared.open(url)
         }
         return nil
@@ -1197,7 +1262,36 @@ extension BridgeNativeCoordinator {
     }
 }
 
-extension BridgeNativeCoordinator: WKUIDelegate {
+extension BridgeNativeCoordinator: WKNavigationDelegate, WKUIDelegate {
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        let url = navigationAction.request.url
+        switch BridgeNavigation.decide(url, userTapped: navigationAction.navigationType == .linkActivated) {
+        case .allow:
+            return .allow
+        case .openOutside:
+            if let url {
+                await MainActor.run {
+                    _ = NSWorkspace.shared.open(url)
+                }
+            }
+            return .cancel
+        case .cancel:
+            return .cancel
+        }
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        createWebViewWith configuration: WKWebViewConfiguration,
+        for navigationAction: WKNavigationAction,
+        windowFeatures: WKWindowFeatures
+    ) -> WKWebView? {
+        if let url = navigationAction.request.url, BridgeNavigation.decideNewWindow(url) == .openOutside {
+            NSWorkspace.shared.open(url)
+        }
+        return nil
+    }
+
     func webView(
         _ webView: WKWebView,
         runOpenPanelWith parameters: WKOpenPanelParameters,
@@ -1219,6 +1313,7 @@ struct ContentView: NSViewRepresentable {
 
     func makeNSView(context: Context) -> WKWebView {
         let webView = createConfiguredWebView(coordinator: coordinator)
+        webView.navigationDelegate = coordinator
         webView.uiDelegate = coordinator
         coordinator.webView = webView
         loadInitialBundle(into: webView)
