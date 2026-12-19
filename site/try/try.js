@@ -74,13 +74,11 @@
             setStatus(
               statusEl,
               'ok',
-              data.alreadyMember
-                ? 'You are already in the beta group. Use step 2 below to install from Google Play.'
-                : 'Added! Use step 2 below to become a tester and install from Google Play.'
+              'You are on the beta list. Use step 2 below to become a tester and install from Google Play.'
             );
             emailInput.value = '';
             var optUrl = data.optInUrl;
-            if (optInBtn && optUrl) {
+            if (optInBtn && typeof optUrl === 'string' && /^https:\/\//i.test(optUrl)) {
               optInBtn.href = optUrl;
               optInBtn.textContent = 'Opt in on Google Play';
               optInBtn.removeAttribute('aria-disabled');

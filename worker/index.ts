@@ -1,10 +1,11 @@
-import { onRequestPost as joinAndroidBetaPost } from '../functions/api/join-android-beta';
+import { onRequestPost as joinAndroidBetaPost, type RateLimiter } from '../functions/api/join-android-beta';
 import { onRequestPost as ttsPost } from '../functions/api/tts';
 
 interface WorkerEnv {
   ASSETS: {
     fetch(request: Request): Promise<Response>;
   };
+  BETA_RATE_LIMITER?: RateLimiter;
   GOOGLE_SERVICE_ACCOUNT_EMAIL?: string;
   GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?: string;
   GOOGLE_WORKSPACE_ADMIN_EMAIL?: string;
