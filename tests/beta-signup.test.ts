@@ -24,7 +24,7 @@ describe('Android beta signup', () => {
   let tokenCalls = 0;
   const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
-    if (url.includes('oauth2.googleapis.com')) {
+    if (new URL(url).hostname === 'oauth2.googleapis.com') {
       tokenCalls++;
       return new Response(JSON.stringify({ access_token: 'tok' }), { status: 200 });
     }

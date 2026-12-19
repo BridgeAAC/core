@@ -48,24 +48,38 @@ function extractFileArg(argv) {
 
 function sendFileToRenderer(filePath) {
   if (!filePath || !BOARD_FILE_RE.test(filePath)) return;
-  try {
-    const stat = fs.statSync(filePath);
-    if (!stat.isFile() || stat.size > MAX_OPEN_FILE_BYTES) return;
-  } catch {
-    return;
-  }
   if (!mainWindow || mainWindow.isDestroyed() || !rendererReady) {
     pendingFilePath = filePath;
     if (app.isReady() && (!mainWindow || mainWindow.isDestroyed())) void createWindow();
     return;
   }
+  const data = readBoardFile(filePath);
+  if (!data) return;
   try {
-    const bytes = new Uint8Array(fs.readFileSync(filePath));
+    const bytes = new Uint8Array(data);
     mainWindow.webContents.send('bridge:open-file', {
       name: path.basename(filePath),
       bytes,
     });
   } catch {}
+}
+
+function readBoardFile(filePath) {
+  let fd;
+  try {
+    fd = fs.openSync(filePath, 'r');
+  } catch {
+    return null;
+  }
+  try {
+    const stat = fs.fstatSync(fd);
+    if (!stat.isFile() || stat.size > MAX_OPEN_FILE_BYTES) return null;
+    return fs.readFileSync(fd);
+  } catch {
+    return null;
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
