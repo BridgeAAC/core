@@ -13,22 +13,28 @@ interface WorkerEnv {
   GOOGLE_PLAY_OPT_IN_URL?: string;
 }
 
+function withApiHeaders(res: Response): Response {
+  const out = new Response(res.body, res);
+  out.headers.set('X-Content-Type-Options', 'nosniff');
+  return out;
+}
+
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/join-android-beta') {
       if (request.method !== 'POST') {
-        return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+        return withApiHeaders(new Response(null, { status: 405, headers: { Allow: 'POST' } }));
       }
-      return joinAndroidBetaPost({ request, env });
+      return withApiHeaders(await joinAndroidBetaPost({ request, env }));
     }
 
     if (url.pathname === '/api/tts') {
       if (request.method !== 'POST') {
-        return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+        return withApiHeaders(new Response(null, { status: 405, headers: { Allow: 'POST' } }));
       }
-      return ttsPost({ request });
+      return withApiHeaders(await ttsPost({ request }));
     }
 
     return env.ASSETS.fetch(request);

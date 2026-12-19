@@ -28,9 +28,12 @@ export function RestoreModal() {
     setBusy(true);
     setError('');
     try {
-      setBackup(await readFullBackup(file.bytes, code));
+      const contents = await readFullBackup(file.bytes, code);
+      if (pendingRestore.value !== file) return;
+      setBackup(contents);
       setUsedCode(normalizeRecoveryCode(code) ?? code);
     } catch (err) {
+      if (pendingRestore.value !== file) return;
       if (!quiet || !(err instanceof BackupError) || err.reason !== 'code') setError(err instanceof Error ? err.message : String(err));
     } finally {
       setBusy(false);
@@ -38,14 +41,23 @@ export function RestoreModal() {
   }
 
   useEffect(() => {
+    setBackup(null);
+    setUsedCode('');
+    setEntered('');
+    setError('');
+    setConfirmReplace(false);
     if (!file) return;
     if (!isSecureBackup(file.bytes)) {
       setError(t("That file isn't an encrypted BridgeAAC backup."));
       return;
     }
+    let live = true;
     void getRecoveryCode().then((saved) => {
-      if (saved) void open(saved, true);
+      if (live && saved) void open(saved, true);
     });
+    return () => {
+      live = false;
+    };
   }, [file]);
 
   if (!file) return null;

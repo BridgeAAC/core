@@ -8,6 +8,7 @@
 
   var base = '/resources/near/data/';
   var help = null;
+  var helpLoading = null;
   var places = null;
   var placesLoading = null;
   var zipFiles = {};
@@ -45,12 +46,17 @@
 
   function loadHelp() {
     if (help) return Promise.resolve(help);
-    return getJSON(base + 'help.json').then(function (d) {
+    if (helpLoading) return helpLoading;
+    helpLoading = getJSON(base + 'help.json').then(function (d) {
       help = d;
       help.byAbbr = {};
       for (var i = 0; i < d.states.length; i++) help.byAbbr[d.states[i].abbr] = i;
       return help;
+    }, function (err) {
+      helpLoading = null;
+      throw err;
     });
+    return helpLoading;
   }
 
   function loadPlaces() {

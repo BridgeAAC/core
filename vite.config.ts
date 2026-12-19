@@ -1,6 +1,6 @@
 import voiceDownloads from './src/engine/voice-downloads.json' with { type: 'json' };
 import { defineConfig } from 'vitest/config';
-import { readFileSync, readdirSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, rmSync, mkdirSync, cpSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
@@ -150,7 +150,7 @@ function bridgeTtsPlugin(): Plugin {
     const wikiImage = pathname.match(/^\/help\/images\/([\w.-]+)$/);
     if (wikiImage) {
       const img = resolve(root, 'wiki', 'images', wikiImage[1]);
-      if (existsSync(img)) {
+      if (existsSync(img) && statSync(img).isFile()) {
         res.setHeader('Content-Type', types[img.split('.').pop() ?? ''] ?? 'application/octet-stream');
         res.end(readFileSync(img));
         return;
@@ -162,7 +162,7 @@ function bridgeTtsPlugin(): Plugin {
       return;
     }
     const full = resolve(siteDir, file);
-    if (!existsSync(full)) {
+    if (!existsSync(full) || !statSync(full).isFile()) {
       next();
       return;
     }
