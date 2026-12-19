@@ -1,5 +1,58 @@
 # Changelog
 
+## Unreleased
+
+### Easier to read
+
+- **Long words on buttons** break at a natural point with a hyphen ("Ques-tions", "Fee-lings") instead of being cut off or split in odd places. Short words and words with accents stay whole.
+- **Bigger pictures and words on wide screens.** On laptops, Chromebooks and desktop windows, wide buttons show larger pictures and labels. Each board's label size setting still applies. Phones and iPads look the same as before.
+- **Sideways phones:** labels next to pictures can use two lines, so they shrink less.
+- **Phone keyboard:** the number keys are wider. The extra ⌫ in the number row is gone, because the Letter key at the bottom does the same thing and now shows ⌫.
+- **Page headers** wrap neatly when there's no room for the edit buttons.
+
+### Caregiver PIN
+
+- Adding a page, adding a photo scene and dropping a board file onto the app now ask for the caregiver PIN when one is set, like the rest of editing.
+- Wrong PIN guesses are counted across every open tab.
+- Exported settings files no longer include the PIN.
+- The Android back button closes the full-screen **Show** message.
+
+### District tablets
+
+- **Offline edits are kept** when the district server makes a tablet start syncing over. Before, edits made while the tablet was offline could be lost.
+- Pictures and sync files only download from secure addresses.
+- On school devices with a voice policy, a voice the school hasn't allowed falls back to the device's own voice instead of a robotic one. Nothing changes outside school devices, and voices you've already downloaded are left alone.
+
+### Safer files and pictures
+
+- Board files, backups and pictures are checked before they're opened. A tiny file that would unpack into gigabytes, or a board file with an extreme number of entries, is refused instead of freezing the app.
+- A damaged or tampered caregiver notes file or PIN can no longer freeze the app. Existing PINs and notes still open.
+- Pictures and sounds saved on the device can only load as pictures and sounds.
+- Opening a second backup while the first is still being read no longer mixes them up.
+
+### iPhone, iPad and Mac
+
+- The app stays on its own pages. Outside links open in Safari or your browser only when you tap them, and unusual link types are blocked.
+- The app's pages now carry a content security policy, so injected scripts can't run.
+- Opened files must be under 512 MB, and leftover temporary copies are cleaned up.
+- A damaged speech rate setting falls back to normal speed.
+
+### Desktop app
+
+- Files opened from the computer are checked to be a board or backup file under 512 MB before they're read.
+- Malformed links can no longer slip past the link check.
+- Opening files no longer runs the import twice.
+
+### Wear OS watch
+
+- Other apps on the watch can no longer make it say arbitrary text. The watch only speaks its own core words, including the labels you've set. Tiles already on your watch keep working.
+- Synced phrases and labels have length limits, and a damaged speech rate setting falls back to normal speed.
+
+### Android beta signup
+
+- The signup page no longer reveals whether an email is already a tester.
+- Signups are limited to a few tries a minute from each internet connection, and oversized requests are refused.
+
 ## 1.1.3 (December 15, 2026)
 
 - BridgeAAC is available free on the [App Store for iPhone and iPad](https://apps.apple.com/us/app/bridgeaac/id6835693845). Use the direct link while search catches up.
