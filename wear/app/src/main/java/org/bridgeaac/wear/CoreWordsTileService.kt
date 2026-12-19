@@ -56,7 +56,7 @@ class CoreWordsTileService : TileService() {
                 ActionBuilders.AndroidActivity.Builder()
                     .setPackageName(packageName)
                     .setClassName(MainActivity::class.java.name)
-                    .addKeyToExtraMapping(MainActivity.EXTRA_SAY, ActionBuilders.AndroidStringExtra.Builder().setValue(text).build())
+                    .addKeyToExtraMapping(MainActivity.EXTRA_WORD, ActionBuilders.AndroidStringExtra.Builder().setValue(word.key).build())
                     .build()
             )
             .build()

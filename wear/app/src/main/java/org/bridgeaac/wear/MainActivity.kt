@@ -141,12 +141,22 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
     }
 
     private fun sayFrom(intent: Intent?) {
-        val text = intent?.getStringExtra(EXTRA_SAY) ?: return
+        if (intent == null) return
+        val key = intent.getStringExtra(EXTRA_WORD)
+        val legacy = intent.getStringExtra(EXTRA_SAY)
+        intent.removeExtra(EXTRA_WORD)
         intent.removeExtra(EXTRA_SAY)
+        val labels = coreWords.associate { it.key to (store.label(it.key) ?: getString(it.label)) }
+        val text = when {
+            key != null -> labels[key]
+            legacy != null -> legacy.takeIf { it in labels.values }
+            else -> null
+        } ?: return
         speaker.say(text)
     }
 
     companion object {
+        const val EXTRA_WORD = "word"
         const val EXTRA_SAY = "say"
     }
 }

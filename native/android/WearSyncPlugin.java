@@ -41,7 +41,7 @@ public class WearSyncPlugin extends Plugin {
         PutDataMapRequest request = PutDataMapRequest.create(PATH);
         request.getDataMap().putStringArrayList("phrases", phrases);
         request.getDataMap().putString("lang", lang == null ? "en" : lang);
-        request.getDataMap().putFloat("rate", rate == null || rate.isNaN() ? 1f : rate.floatValue());
+        request.getDataMap().putFloat("rate", rate == null || rate.isNaN() || rate.isInfinite() ? 1f : rate.floatValue());
         request.getDataMap().putString("labels", labels == null ? "{}" : labels.toString());
         PutDataRequest data = request.asPutDataRequest().setUrgent();
 
