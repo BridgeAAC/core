@@ -74,10 +74,35 @@ function textEms(text: string): number {
   return ems;
 }
 
+const VOWELS = /[aeiouy]/i;
+const NO_SPLIT = new Set(['ch', 'ck', 'gh', 'ng', 'ph', 'qu', 'sh', 'th', 'wh', 'wr']);
+
+function syllableBreak(word: string): number {
+  if (word.length < 7 || !/^[a-z]+$/i.test(word)) return -1;
+  const mid = word.length / 2;
+  let best = -1;
+  for (let i = 3; i <= word.length - 3; i++) {
+    const prev = word[i - 1];
+    const cur = word[i];
+    const next = word[i + 1];
+    if (VOWELS.test(cur) || !VOWELS.test(next)) continue;
+    if (NO_SPLIT.has((prev + cur).toLowerCase())) continue;
+    if (best === -1 || Math.abs(i - mid) < Math.abs(best - mid)) best = i;
+  }
+  return best;
+}
+
+export function softHyphenate(label: string): string {
+  return label.replace(/[^\s]+/g, (word) => {
+    const at = syllableBreak(word);
+    return at === -1 ? word : `${word.slice(0, at)}­${word.slice(at)}`;
+  });
+}
+
 function labelFitChars(label: string): string {
   const text = (label || '').trim();
   const longest = text.split(/\s+/).reduce((m, w) => Math.max(m, textEms(w)), 0);
-  return Math.max(3, longest + 0.3).toFixed(2);
+  return Math.max(3, longest * 1.04 + 0.3).toFixed(2);
 }
 
 export function Board() {
@@ -724,13 +749,14 @@ export function Board() {
               <span
                 class="btn-label"
                 style={{
-                  fontSize: `max(8.5px, min(clamp(0.68rem, ${(((16.5 / Math.max(4, page.cols)) * fontScale)).toFixed(2)}vw, ${((page.cols <= 5 ? 1.15 : page.cols <= 7 ? 1.05 : 0.96) * fontScale).toFixed(2)}rem), calc(100cqi / ${labelFitChars(resolved.label)})))`,
+                  '--label-ems': labelFitChars(resolved.label),
+                  fontSize: `max(8.5px, min(clamp(0.68rem, ${(((16.5 / Math.max(4, page.cols)) * fontScale)).toFixed(2)}vw, ${((page.cols <= 5 ? 1.15 : page.cols <= 7 ? 1.05 : 0.96) * fontScale).toFixed(2)}rem), calc(100cqi / var(--label-ems))))`,
                   fontWeight: st.bold === false ? 600 : 700,
                   fontStyle: st.italic ? 'italic' : undefined,
                   textDecoration: st.underline ? 'underline' : undefined,
                 }}
               >
-                {resolved.label}
+                {softHyphenate(resolved.label)}
               </span>
               {showImg && (
                 <span class="btn-media">

@@ -14,6 +14,7 @@ import {
   pinRequest,
   redo,
   requireUnlock,
+  unlockedEdit,
   toast,
   toasts,
   undo,
@@ -334,7 +335,8 @@ export function App() {
       if (!file) return;
       if (panel.value === 'vocabs') return;
       e.preventDefault();
-      await importBoardFileWithToasts({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      unlockedEdit(() => void importBoardFileWithToasts({ name: file.name, bytes }));
     }
     const anyWin = window as any;
     if (anyWin.launchQueue?.setConsumer) {

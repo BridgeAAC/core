@@ -1142,9 +1142,15 @@ input[type='checkbox'] {
 
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
   margin-bottom: 8px;
+}
+
+.section-head > .edit-actions {
+  width: auto;
 }
 
 .btn {
@@ -2512,7 +2518,7 @@ a.btn {
   }
 
   .aac-btn .btn-label {
-    font-size: clamp(0.62rem, 3.1vh, 0.95rem) !important;
+    font-size: max(8.5px, min(clamp(0.62rem, 3.1vh, 0.95rem), calc(100cqi / var(--label-ems, 3)))) !important;
     -webkit-line-clamp: 1;
   }
 }
@@ -4311,7 +4317,9 @@ html[data-theme='contrast'] .quick-chip {
   }
 
   .btn-label {
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-overflow: clip;
   }
 
   .modal-backdrop {
@@ -4450,17 +4458,23 @@ html[data-theme='contrast'] .quick-chip {
 
   .aac-btn:has(.btn-media) .btn-media {
     order: -1;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     width: auto;
+    max-width: 42%;
     height: 100%;
     aspect-ratio: 1;
   }
 
   .aac-btn:has(.btn-media) .btn-label {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     width: auto;
     min-width: 0;
     text-align: start;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-overflow: clip;
+    font-size: max(8.5px, min(clamp(0.62rem, 3.1vh, 0.95rem), calc(52cqi / var(--label-ems, 3)))) !important;
   }
 }
 
