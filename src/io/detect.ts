@@ -5,7 +5,7 @@ import { importBridge } from './bridge';
 import { importCe } from './ce';
 import { importObf, importObz } from './obf';
 import { isSecureBackup } from './secureBackup';
-import { isZip, safeUnzip } from './util';
+import { isZip, MAX_ZIP_ENTRIES, safeUnzip } from './util';
 
 function hasSqliteMagic(d: Uint8Array): boolean {
   if (d.length < 16) return false;
@@ -19,9 +19,11 @@ const INNER_BOARD = /\.(ce|wf|c4v|obz|obf|bridge)$/;
 
 function listZip(bytes: Uint8Array, fileName: string): string[] {
   const names: string[] = [];
+  let entries = 0;
   try {
     unzipSync(bytes, {
       filter: (f) => {
+        if (++entries > MAX_ZIP_ENTRIES) return false;
         const lower = f.name.toLowerCase();
         if (!lower.includes('__macosx/') && !lower.endsWith('/')) names.push(lower);
         return false;
@@ -32,6 +34,7 @@ function listZip(bytes: Uint8Array, fileName: string): string[] {
       t("\"{0}\" couldn't be opened. It may not have finished copying. Try sending it to the device again.", fileName),
     );
   }
+  if (entries > MAX_ZIP_ENTRIES) throw new Error(t("archive has too many files"));
   return names;
 }
 

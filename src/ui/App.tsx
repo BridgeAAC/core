@@ -135,6 +135,8 @@ function PinModal() {
 function closeTopOverlay(): boolean {
   if (pinRequest.value) {
     pinRequest.value = null;
+  } else if (showText.value) {
+    showText.value = null;
   } else if (pendingRestore.value) {
     if (document.querySelector('[data-restoring]')) return true;
     pendingRestore.value = null;
@@ -155,6 +157,7 @@ function closeTopOverlay(): boolean {
 function overlayKey(): string {
   return [
     pinRequest.value ? 'pin' : '',
+    showText.value !== null ? 'show' : '',
     pendingRestore.value ? 'restore' : '',
     editTarget.value ? 'edit' : '',
     movingButton.value ? 'move' : '',

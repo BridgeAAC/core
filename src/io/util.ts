@@ -1,10 +1,30 @@
 import { t } from '../i18n/t';
 import { randomUuid } from '../store/secure';
-import { gunzipSync, inflateSync, unzipSync, unzlibSync } from 'fflate';
+import { Gunzip, Inflate, Unzlib, unzipSync } from 'fflate';
 
-const MAX_ZIP_ENTRIES = 50_000;
+export const MAX_ZIP_ENTRIES = 50_000;
 const MAX_ZIP_ENTRY_BYTES = 512 * 1024 * 1024;
 const MAX_ZIP_TOTAL_BYTES = 1024 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = 32 * 1024 * 1024;
+
+export function boundedInflate(stream: Inflate | Unzlib | Gunzip, raw: Uint8Array, limit = MAX_IMAGE_BYTES): Uint8Array {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  stream.ondata = (chunk) => {
+    size += chunk.length;
+    if (size > limit) throw new Error(t("picture is too large once unpacked"));
+    chunks.push(chunk);
+  };
+  stream.push(raw, true);
+  if (chunks.length === 1) return chunks[0];
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    out.set(c, at);
+    at += c.length;
+  }
+  return out;
+}
 
 export function safeUnzip(
   data: Uint8Array,
@@ -154,11 +174,11 @@ export function decodeImagePayload(
   const attempts: Array<() => Uint8Array> = [];
   if (!compressedFlag) attempts.push(() => raw);
   attempts.push(
-    () => unzlibSync(raw),
-    () => unzlibSync(raw.subarray(4)),
-    () => inflateSync(raw),
-    () => inflateSync(raw.subarray(4)),
-    () => gunzipSync(raw),
+    () => boundedInflate(new Unzlib(), raw),
+    () => boundedInflate(new Unzlib(), raw.subarray(4)),
+    () => boundedInflate(new Inflate(), raw),
+    () => boundedInflate(new Inflate(), raw.subarray(4)),
+    () => boundedInflate(new Gunzip(), raw),
   );
   if (compressedFlag) attempts.push(() => raw);
   for (const attempt of attempts) {
