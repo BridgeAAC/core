@@ -406,7 +406,7 @@ export class BoardSyncEngine {
         for (const b of Object.keys(this.state.elements)) dirty.add(b);
         for (const op of Object.values(this.state.pending)) dirty.add(op.board);
         this.state.elements = {};
-        this.state.pending = {};
+        for (const op of this.state.inflight?.ops ?? []) this.state.pending[opKey(op.board, op.key)] ??= op;
         this.state.inflight = null;
       }
       for (const el of page.elements) {

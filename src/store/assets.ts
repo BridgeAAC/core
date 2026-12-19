@@ -56,6 +56,11 @@ export function resolveImageSync(ref: ImageRef | undefined): ResolvedImage | 'lo
   }
 }
 
+export function safeAssetMime(mime: string | undefined): string {
+  const m = (mime ?? '').toLowerCase().trim();
+  return /^(image|audio)\/[a-z0-9.+-]+$/.test(m) ? m : 'application/octet-stream';
+}
+
 export function loadAssetUrl(assetId: string): Promise<string | undefined> {
   const cached = urlCache.get(assetId);
   if (cached) return Promise.resolve(cached);
@@ -64,7 +69,7 @@ export function loadAssetUrl(assetId: string): Promise<string | undefined> {
     p = getAsset(assetId)
       .then((a) => {
         if (!a) return undefined;
-        const blob = new Blob([a.data as BlobPart], { type: a.mime });
+        const blob = new Blob([a.data as BlobPart], { type: safeAssetMime(a.mime) });
         const url = URL.createObjectURL(blob);
         urlCache.set(assetId, url);
         return url;

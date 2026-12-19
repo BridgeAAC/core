@@ -9,6 +9,7 @@ import {
   mode,
   panel,
   toast,
+  unlockedEdit,
   vocab,
 } from '../state';
 import { putAssets } from '../store/db';
@@ -277,13 +278,15 @@ export function PagesModal() {
                   class="btn secondary sm"
                   onClick={() => {
                     const name = newPageTitle.trim() || 'New Page';
-                    const id = addPage(name, cur?.rows ?? 6, cur?.cols ?? 8, {
-                      linkFromCurrent: mode.value === 'edit',
+                    unlockedEdit(() => {
+                      const id = addPage(name, cur?.rows ?? 6, cur?.cols ?? 8, {
+                        linkFromCurrent: mode.value === 'edit',
+                      });
+                      setNewPageTitle('');
+                      gotoPage(id);
+                      toast(t("Created page \"{0}\"", name), 'success');
+                      close();
                     });
-                    setNewPageTitle('');
-                    gotoPage(id);
-                    toast(t("Created page \"{0}\"", name), 'success');
-                    close();
                   }}
                 >
                   {t("+ Add Page")}
@@ -296,8 +299,9 @@ export function PagesModal() {
                     style={{ display: 'none' }}
                     onChange={(e) => {
                       const input = e.target as HTMLInputElement;
-                      void addScene(input.files?.[0]);
+                      const file = input.files?.[0];
                       input.value = '';
+                      unlockedEdit(() => void addScene(file));
                     }}
                   />
                 </label>

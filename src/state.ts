@@ -140,6 +140,11 @@ export function requireUnlock(run: () => void): void {
   else pinRequest.value = { run };
 }
 
+export function unlockedEdit(run: () => void): void {
+  if (mode.value === 'edit') run();
+  else requireUnlock(run);
+}
+
 export const currentPage = computed<Page | null>(() => {
   const v = vocab.value;
   if (!v) return null;

@@ -117,6 +117,7 @@ export class HttpSyncAdapter implements RemoteSyncAdapter {
     if (!item) throw new SyncError('protocol');
     if (item.status === 'exists') return;
     if (item.status !== 'upload') throw new SyncError('protocol', `Unexpected presign status ${item.status}`);
+    if (!isAllowedApiBase(item.url)) throw new SyncError('protocol', 'The server sent an unsafe upload address.');
     const put = await this.raw(item.url, { method: 'PUT', headers: item.headers, body: bytes as BodyInit });
     if (!put.ok) throw this.httpError(put.status, null);
   }
@@ -128,6 +129,7 @@ export class HttpSyncAdapter implements RemoteSyncAdapter {
     });
     const item = res.blobs[0];
     if (!item || item.status !== 'download') throw new SyncError('protocol', 'Blob not available');
+    if (!isAllowedApiBase(item.url)) throw new SyncError('protocol', 'The server sent an unsafe download address.');
     const got = await this.raw(item.url, { method: 'GET' });
     if (!got.ok) throw this.httpError(got.status, null);
     const bytes = new Uint8Array(await got.arrayBuffer());

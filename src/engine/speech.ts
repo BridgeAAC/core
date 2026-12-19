@@ -1915,7 +1915,7 @@ export function speak(text: string, opts: SpeakOptions): void {
   const hasDownloadedNeuralVoice =
     !isMockSynth &&
     !settings.voiceURI &&
-    getCachedDownloadedNeuralVoices().some((m) => sameLanguage(m.split(/[_-]/)[0], opts.lang || 'en'));
+    getCachedDownloadedNeuralVoices().filter(neuralModelAllowed).some((m) => sameLanguage(m.split(/[_-]/)[0], opts.lang || 'en'));
 
   if (isAndroidApp() && !wantsBuiltinVoice && !hasDownloadedNeuralVoice) {
     void speakWithAndroidVoice(chunks, processed, text, opts, me);

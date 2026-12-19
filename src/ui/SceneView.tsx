@@ -4,6 +4,7 @@ import type { Button, Hotspot, ImageRef, Page } from '../model';
 import { assetsVersion, loadAssetUrl, resolveImageSync } from '../store/assets';
 import { resolveButton } from '../state';
 import { clampHotspot } from '../edit';
+import { safeImageSrc } from './ButtonPicture';
 
 export function useImageSrc(ref: ImageRef | undefined): string | undefined {
   const [url, setUrl] = useState<string | undefined>(undefined);
@@ -16,11 +17,11 @@ export function useImageSrc(ref: ImageRef | undefined): string | undefined {
     }
     if (ref.startsWith('img:')) {
       void loadAssetUrl(ref.slice(4)).then((u) => {
-        if (!cancelled) setUrl(u);
+        if (!cancelled) setUrl(safeImageSrc(u));
       });
     } else {
       const r = resolveImageSync(ref);
-      setUrl(r && r !== 'loading' && r.kind === 'src' ? r.url : undefined);
+      setUrl(r && r !== 'loading' && r.kind === 'src' ? safeImageSrc(r.url) : undefined);
     }
     return () => {
       cancelled = true;

@@ -1,3 +1,5 @@
+import { readSmallJson } from './join-android-beta';
+
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
 const LANG_TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 
@@ -7,7 +9,10 @@ export const onRequestPost = async (context: { request: Request }) => {
     if (!origin || origin !== new URL(context.request.url).origin) {
       return new Response(null, { status: 403, headers: NO_STORE });
     }
-    const body = (await context.request.json().catch(() => ({}))) as { q?: unknown; tl?: unknown };
+    const body = (await readSmallJson(context.request)) as { q?: unknown; tl?: unknown } | null;
+    if (!body) {
+      return new Response(null, { status: 413, headers: NO_STORE });
+    }
     const q = String(body.q ?? '').trim().slice(0, 200);
     const tl = String(body.tl ?? 'en').trim();
     if (!q || !LANG_TAG.test(tl)) {

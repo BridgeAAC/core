@@ -14,6 +14,7 @@ import {
   pinRequest,
   redo,
   requireUnlock,
+  unlockedEdit,
   toast,
   toasts,
   undo,
@@ -134,6 +135,8 @@ function PinModal() {
 function closeTopOverlay(): boolean {
   if (pinRequest.value) {
     pinRequest.value = null;
+  } else if (showText.value) {
+    showText.value = null;
   } else if (pendingRestore.value) {
     if (document.querySelector('[data-restoring]')) return true;
     pendingRestore.value = null;
@@ -154,6 +157,7 @@ function closeTopOverlay(): boolean {
 function overlayKey(): string {
   return [
     pinRequest.value ? 'pin' : '',
+    showText.value !== null ? 'show' : '',
     pendingRestore.value ? 'restore' : '',
     editTarget.value ? 'edit' : '',
     movingButton.value ? 'move' : '',
@@ -334,7 +338,8 @@ export function App() {
       if (!file) return;
       if (panel.value === 'vocabs') return;
       e.preventDefault();
-      await importBoardFileWithToasts({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      unlockedEdit(() => void importBoardFileWithToasts({ name: file.name, bytes }));
     }
     const anyWin = window as any;
     if (anyWin.launchQueue?.setConsumer) {

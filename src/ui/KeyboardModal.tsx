@@ -302,7 +302,7 @@ export function KeyboardModal() {
                 </button>
                 <button
                   type="button"
-                  class="kb-key kb-wide"
+                  class="kb-key kb-wide kb-letter"
                   onClick={() => backspaceMessage()}
                   aria-label={t("Delete letter")}
                 >

@@ -1,6 +1,22 @@
 import voiceDownloads from './src/engine/voice-downloads.json' with { type: 'json' };
 import { defineConfig } from 'vitest/config';
-import { readFileSync, readdirSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, rmSync, mkdirSync, cpSync, openSync, fstatSync, closeSync } from 'node:fs';
+
+function readRegularFile(path: string): Buffer | null {
+  let fd: number;
+  try {
+    fd = openSync(path, 'r');
+  } catch {
+    return null;
+  }
+  try {
+    return fstatSync(fd).isFile() ? readFileSync(fd) : null;
+  } catch {
+    return null;
+  } finally {
+    closeSync(fd);
+  }
+}
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
@@ -150,9 +166,10 @@ function bridgeTtsPlugin(): Plugin {
     const wikiImage = pathname.match(/^\/help\/images\/([\w.-]+)$/);
     if (wikiImage) {
       const img = resolve(root, 'wiki', 'images', wikiImage[1]);
-      if (existsSync(img)) {
+      const bytes = readRegularFile(img);
+      if (bytes) {
         res.setHeader('Content-Type', types[img.split('.').pop() ?? ''] ?? 'application/octet-stream');
-        res.end(readFileSync(img));
+        res.end(bytes);
         return;
       }
     }
@@ -161,13 +178,13 @@ function bridgeTtsPlugin(): Plugin {
       next();
       return;
     }
-    const full = resolve(siteDir, file);
-    if (!existsSync(full)) {
+    const bytes = readRegularFile(resolve(siteDir, file));
+    if (!bytes) {
       next();
       return;
     }
     res.setHeader('Content-Type', types[file.split('.').pop() ?? ''] ?? 'application/octet-stream');
-    res.end(file.endsWith('.html') ? fillPage(readFileSync(full, 'utf8')) : readFileSync(full));
+    res.end(file.endsWith('.html') ? fillPage(bytes.toString('utf8')) : bytes);
   };
 
   return {

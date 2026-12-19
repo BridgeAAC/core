@@ -22,6 +22,20 @@ object PhraseSync {
     private const val KEY_RATE = "rate"
     private const val KEY_LABELS = "labels"
     private const val MAX = 50
+    private const val MAX_PHRASE_LENGTH = 500
+    private const val MAX_LABELS = 50
+    private const val MAX_LABEL_LENGTH = 100
+
+    fun safeRate(value: Float): Float = if (value.isFinite()) value else 1f
+
+    fun cleanLabels(raw: JSONObject): JSONObject {
+        val out = JSONObject()
+        for (key in raw.keys().asSequence().take(MAX_LABELS)) {
+            val value = raw.optString(key).trim()
+            if (key.length <= MAX_LABEL_LENGTH && value.isNotEmpty()) out.put(key, value.take(MAX_LABEL_LENGTH))
+        }
+        return out
+    }
 
     fun prefs(context: Context): SharedPreferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -29,12 +43,13 @@ object PhraseSync {
         val phrases = (map.getStringArrayList("phrases") ?: arrayListOf())
             .map { it.trim() }
             .filter { it.isNotEmpty() }
+            .map { it.take(MAX_PHRASE_LENGTH) }
             .take(MAX)
-        val labels = runCatching { JSONObject(map.getString("labels") ?: "{}") }.getOrDefault(JSONObject())
+        val labels = runCatching { cleanLabels(JSONObject(map.getString("labels") ?: "{}")) }.getOrDefault(JSONObject())
         prefs(context).edit {
             putString(KEY_SYNCED, JSONArray(phrases).toString())
             putString(KEY_LANG, map.getString("lang"))
-            putFloat(KEY_RATE, map.getFloat("rate", 1f))
+            putFloat(KEY_RATE, safeRate(map.getFloat("rate", 1f)))
             putString(KEY_LABELS, labels.toString())
         }
     }
@@ -46,7 +61,7 @@ object PhraseSync {
             val json = JSONObject(prefs.getString(KEY_LABELS, null) ?: "{}")
             json.keys().asSequence().associateWith { json.optString(it) }.filterValues { it.isNotBlank() }
         }.getOrDefault(emptyMap())
-        return SyncedSettings(prefs.getString(KEY_LANG, null), prefs.getFloat(KEY_RATE, 1f), labels)
+        return SyncedSettings(prefs.getString(KEY_LANG, null), safeRate(prefs.getFloat(KEY_RATE, 1f)), labels)
     }
 
     fun readList(raw: String?): List<String> {

@@ -384,6 +384,20 @@ describe('board sync engine', () => {
     expect(s.pushes).toBe(0);
   });
 
+  it('keeps offline edits when the server starts the tablet over', async () => {
+    const s = seeded();
+    const t = await new Tablet(s, A).start();
+    await t.engine.cycle();
+    s.now += 1000;
+    t.edit('more', { label: 'made offline' });
+    for (const e of s.elements.values()) e.seq += 100;
+    s.seq += 100;
+    s.reset = 'cursor_expired';
+    await t.engine.cycle();
+    expect(s.value('home', 'button:more')).toMatchObject({ label: 'made offline' });
+    expect(t.engine.pendingCount).toBe(0);
+  });
+
   it('reports a reassignment without touching the boards', async () => {
     const s = seeded();
     const t = await new Tablet(s, A).start();

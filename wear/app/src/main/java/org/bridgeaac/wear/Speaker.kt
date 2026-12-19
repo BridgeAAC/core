@@ -59,7 +59,7 @@ class Speaker(context: Context) : TextToSpeech.OnInitListener {
 
     fun configure(language: String?, rate: Float) {
         this.language = language?.takeIf { it.isNotBlank() }
-        this.rate = rate.coerceIn(0.4f, 2f)
+        this.rate = (if (rate.isFinite()) rate else 1f).coerceIn(0.4f, 2f)
     }
 
     private fun applyLanguage() {

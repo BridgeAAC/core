@@ -1,4 +1,9 @@
+export interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 interface Env {
+  BETA_RATE_LIMITER?: RateLimiter;
   GOOGLE_SERVICE_ACCOUNT_EMAIL?: string;
   GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?: string;
   GOOGLE_WORKSPACE_ADMIN_EMAIL?: string;
@@ -8,6 +13,38 @@ interface Env {
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MAX_BODY_BYTES = 2048;
+const TOKEN_LIFETIME_MS = 50 * 60 * 1000;
+
+let cachedToken: { value: string; expires: number } | null = null;
+
+export function resetGoogleTokenCache(): void {
+  cachedToken = null;
+}
+
+export async function readSmallJson(request: Request, maxBytes = MAX_BODY_BYTES): Promise<Record<string, unknown> | null> {
+  const declared = Number(request.headers.get('Content-Length') ?? '0');
+  if (declared > maxBytes) return null;
+  const text = await request.text().catch(() => '');
+  if (new TextEncoder().encode(text).length > maxBytes) return null;
+  try {
+    const parsed = JSON.parse(text || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export async function rateLimited(limiter: RateLimiter | undefined, request: Request): Promise<boolean> {
+  if (!limiter) return false;
+  const key = request.headers.get('CF-Connecting-IP') || 'unknown';
+  try {
+    const { success } = await limiter.limit({ key });
+    return !success;
+  } catch {
+    return false;
+  }
+}
 
 function json(data: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -36,6 +73,7 @@ function pemToArrayBuffer(pem: string): ArrayBuffer {
 }
 
 async function getGoogleAccessToken(env: Env): Promise<string> {
+  if (cachedToken && cachedToken.expires > Date.now()) return cachedToken.value;
   const now = Math.floor(Date.now() / 1000);
   const header = base64UrlEncode(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const claim = base64UrlEncode(
@@ -78,6 +116,7 @@ async function getGoogleAccessToken(env: Env): Promise<string> {
   if (!tokenData.access_token) {
     throw new Error('Missing Google access token.');
   }
+  cachedToken = { value: tokenData.access_token, expires: Date.now() + TOKEN_LIFETIME_MS };
   return tokenData.access_token;
 }
 
@@ -88,13 +127,20 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       return json({ ok: false, error: 'Forbidden' }, 403);
     }
 
-    const body = (await context.request.json().catch(() => ({}))) as {
+    if (await rateLimited(context.env.BETA_RATE_LIMITER, context.request)) {
+      return json({ ok: false, error: 'Too many tries. Please wait a minute and try again.' }, 429);
+    }
+
+    const body = (await readSmallJson(context.request)) as {
       email?: unknown;
       website?: unknown;
-    };
+    } | null;
+    if (!body) {
+      return json({ ok: false, error: 'Please enter a valid email address.' }, 413);
+    }
 
     if (typeof body.website === 'string' && body.website.trim().length > 0) {
-      return json({ ok: true, optInUrl: context.env.GOOGLE_PLAY_OPT_IN_URL || '' });
+      return json({ ok: true });
     }
 
     const email = String(body.email ?? '').trim().toLowerCase();
@@ -130,10 +176,10 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       }),
     });
 
+    if (addRes.status === 401) resetGoogleTokenCache();
     if (addRes.ok || addRes.status === 409) {
       return json({
         ok: true,
-        alreadyMember: addRes.status === 409,
         optInUrl: env.GOOGLE_PLAY_OPT_IN_URL || '',
       });
     }

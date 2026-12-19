@@ -33,10 +33,13 @@ let rendererReady = false;
 let serverPort = 0;
 let launchArgsUsed = false;
 
+const BOARD_FILE_RE = /\.(ce|c4v|wf|obf|obz|bridge|bridgebackup)$/i;
+const MAX_OPEN_FILE_BYTES = 512 * 1024 * 1024;
+
 function extractFileArg(argv) {
   for (const arg of argv.slice(1)) {
     if (arg.startsWith('-')) continue;
-    if (/\.(ce|c4v|wf|obf|obz|bridge|bridgebackup)$/i.test(arg) && fs.existsSync(arg)) {
+    if (BOARD_FILE_RE.test(arg) && fs.existsSync(arg)) {
       return path.resolve(arg);
     }
   }
@@ -44,19 +47,39 @@ function extractFileArg(argv) {
 }
 
 function sendFileToRenderer(filePath) {
-  if (!filePath || !fs.existsSync(filePath)) return;
+  if (!filePath || !BOARD_FILE_RE.test(filePath)) return;
   if (!mainWindow || mainWindow.isDestroyed() || !rendererReady) {
     pendingFilePath = filePath;
     if (app.isReady() && (!mainWindow || mainWindow.isDestroyed())) void createWindow();
     return;
   }
+  const data = readBoardFile(filePath);
+  if (!data) return;
   try {
-    const bytes = new Uint8Array(fs.readFileSync(filePath));
+    const bytes = new Uint8Array(data);
     mainWindow.webContents.send('bridge:open-file', {
       name: path.basename(filePath),
       bytes,
     });
   } catch {}
+}
+
+function readBoardFile(filePath) {
+  let fd;
+  try {
+    fd = fs.openSync(filePath, 'r');
+  } catch {
+    return null;
+  }
+  try {
+    const stat = fs.fstatSync(fd);
+    if (!stat.isFile() || stat.size > MAX_OPEN_FILE_BYTES) return null;
+    return fs.readFileSync(fd);
+  } catch {
+    return null;
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
@@ -138,6 +161,7 @@ async function handleTts(req, res, port) {
     res.writeHead(200, { 'Content-Type': 'audio/mpeg', ...NO_STORE });
     res.end(buf);
   } catch {
+    if (req.destroyed || res.headersSent) return;
     res.writeHead(204, NO_STORE);
     res.end();
   }
@@ -238,9 +262,13 @@ async function openWindow() {
     return { action: 'deny' };
   });
   mainWindow.webContents.on('will-navigate', (event, url) => {
-    if (new URL(url).origin === appOrigin) return;
+    let origin = '';
+    try {
+      origin = new URL(url).origin;
+    } catch {}
+    if (origin === appOrigin) return;
     event.preventDefault();
-    openOutside(url);
+    if (origin) openOutside(url);
   });
   mainWindow.webContents.on('did-start-loading', () => {
     rendererReady = false;

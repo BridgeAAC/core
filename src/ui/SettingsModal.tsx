@@ -1462,7 +1462,8 @@ export function SettingsModal() {
                     type="button"
                     class="btn secondary sm"
                     onClick={() => {
-                      void saveFile('bridgeaac-settings.json', JSON.stringify(s, null, 2), 'application/json')
+                      const { pin: _pin, onboarded: _onboarded, ...exportable } = s;
+                      void saveFile('bridgeaac-settings.json', JSON.stringify(exportable, null, 2), 'application/json')
                         .then(() => toast(t("Settings saved to a file"), 'success'))
                         .catch(() => toast(t("Couldn't save the settings file."), 'error'));
                     }}

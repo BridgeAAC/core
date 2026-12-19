@@ -1142,9 +1142,15 @@ input[type='checkbox'] {
 
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
   margin-bottom: 8px;
+}
+
+.section-head > .edit-actions {
+  width: auto;
 }
 
 .btn {
@@ -2512,7 +2518,7 @@ a.btn {
   }
 
   .aac-btn .btn-label {
-    font-size: clamp(0.62rem, 3.1vh, 0.95rem) !important;
+    font-size: max(8.5px, min(clamp(0.62rem, 3.1vh, 0.95rem), calc(100cqi / var(--label-ems, 3)))) !important;
     -webkit-line-clamp: 1;
   }
 }
@@ -4171,6 +4177,15 @@ html[data-theme='contrast'] .quick-chip {
   container-type: inline-size;
 }
 
+@container (min-width: 120px) {
+  .board-grid .btn-svg-wrap {
+    width: calc(90% * var(--icon-scale, 1));
+    height: calc(90% * var(--icon-scale, 1));
+    max-width: calc(132px * var(--icon-scale, 1));
+    max-height: calc(132px * var(--icon-scale, 1));
+  }
+}
+
 @keyframes sheetUp {
   from {
     transform: translateY(24px);
@@ -4311,7 +4326,9 @@ html[data-theme='contrast'] .quick-chip {
   }
 
   .btn-label {
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-overflow: clip;
   }
 
   .modal-backdrop {
@@ -4434,8 +4451,24 @@ html[data-theme='contrast'] .quick-chip {
     white-space: nowrap;
   }
 
-  .kb-key.kb-wide:not(.kb-speak):not(.kb-backspace) .ui-icon {
+  .kb-key.kb-wide:not(.kb-speak):not(.kb-backspace):not(.kb-letter) .ui-icon {
     display: none;
+  }
+
+  .kb-row .kb-key.kb-backspace {
+    display: none;
+  }
+
+  .kb-key.kb-wide.kb-letter {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .kb-key.kb-wide {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 0.78rem;
   }
 }
 
@@ -4450,17 +4483,23 @@ html[data-theme='contrast'] .quick-chip {
 
   .aac-btn:has(.btn-media) .btn-media {
     order: -1;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     width: auto;
+    max-width: 42%;
     height: 100%;
     aspect-ratio: 1;
   }
 
   .aac-btn:has(.btn-media) .btn-label {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     width: auto;
     min-width: 0;
     text-align: start;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-overflow: clip;
+    font-size: max(8.5px, min(clamp(0.62rem, 3.1vh, 0.95rem), calc(52cqi / var(--label-ems, 3)))) !important;
   }
 }
 

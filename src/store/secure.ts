@@ -1,5 +1,10 @@
 import { t } from '../i18n/t';
 export const PBKDF2_ITERATIONS = 210_000;
+const MAX_ITERATIONS = 2_000_000;
+
+function iterationsInRange(n: unknown): n is number {
+  return Number.isInteger(n) && (n as number) >= 1 && (n as number) <= MAX_ITERATIONS;
+}
 export const KDF = 'PBKDF2-SHA512';
 const HASH_PREFIX = 'pbkdf2-sha512';
 const LEGACY_HASH_PREFIX = 'pbkdf2-sha256';
@@ -119,7 +124,7 @@ export async function verifySecret(entered: string, stored: string | undefined |
     const parts = stored.split('$');
     if (parts.length !== 4) return false;
     const iterations = Number(parts[1]);
-    if (!Number.isFinite(iterations) || iterations < 1) return false;
+    if (!iterationsInRange(iterations)) return false;
     try {
       const salt = b64ToBytes(parts[2]);
       const expected = b64ToBytes(parts[3]);
@@ -218,9 +223,13 @@ export async function decryptJsonWithPasscode<T>(
   if (!sc) return null;
   try {
     const kdf: KdfName = env.v === 1 || env.kdf === 'PBKDF2-SHA256' ? 'PBKDF2-SHA256' : KDF;
-    const dk = await deriveEncryptionKey(passcode, b64ToBytes(env.salt), env.iter, kdf);
+    if (!iterationsInRange(env.iter)) return null;
+    const salt = b64ToBytes(env.salt);
+    const iv = b64ToBytes(env.iv);
+    if (salt.length !== 16 || iv.length !== 12) return null;
+    const dk = await deriveEncryptionKey(passcode, salt, env.iter, kdf);
     const pt = await sc.decrypt(
-      { name: 'AES-GCM', iv: b64ToBytes(env.iv) as BufferSource },
+      { name: 'AES-GCM', iv: iv as BufferSource },
       dk.key,
       b64ToBytes(env.ct) as BufferSource,
     );
@@ -239,16 +248,21 @@ const failedAttempts = new Map<string, Attempts>();
 const ATTEMPTS_PREFIX = 'bridgeaac.attempts.';
 
 function readAttempts(key: string): Attempts | undefined {
-  const held = failedAttempts.get(key);
-  if (held) return held;
+  let stored: string | null;
   try {
-    const raw = JSON.parse(localStorage.getItem(ATTEMPTS_PREFIX + key) ?? 'null') as Partial<Attempts> | null;
+    stored = localStorage.getItem(ATTEMPTS_PREFIX + key);
+  } catch {
+    return failedAttempts.get(key);
+  }
+  try {
+    const raw = JSON.parse(stored ?? 'null') as Partial<Attempts> | null;
     if (raw && Number.isFinite(raw.count) && Number.isFinite(raw.until)) {
       const f = { count: Number(raw.count), until: Number(raw.until) };
       failedAttempts.set(key, f);
       return f;
     }
   } catch {}
+  failedAttempts.delete(key);
   return undefined;
 }
 
