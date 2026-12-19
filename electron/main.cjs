@@ -33,10 +33,13 @@ let rendererReady = false;
 let serverPort = 0;
 let launchArgsUsed = false;
 
+const BOARD_FILE_RE = /\.(ce|c4v|wf|obf|obz|bridge|bridgebackup)$/i;
+const MAX_OPEN_FILE_BYTES = 512 * 1024 * 1024;
+
 function extractFileArg(argv) {
   for (const arg of argv.slice(1)) {
     if (arg.startsWith('-')) continue;
-    if (/\.(ce|c4v|wf|obf|obz|bridge|bridgebackup)$/i.test(arg) && fs.existsSync(arg)) {
+    if (BOARD_FILE_RE.test(arg) && fs.existsSync(arg)) {
       return path.resolve(arg);
     }
   }
@@ -44,7 +47,13 @@ function extractFileArg(argv) {
 }
 
 function sendFileToRenderer(filePath) {
-  if (!filePath || !fs.existsSync(filePath)) return;
+  if (!filePath || !BOARD_FILE_RE.test(filePath)) return;
+  try {
+    const stat = fs.statSync(filePath);
+    if (!stat.isFile() || stat.size > MAX_OPEN_FILE_BYTES) return;
+  } catch {
+    return;
+  }
   if (!mainWindow || mainWindow.isDestroyed() || !rendererReady) {
     pendingFilePath = filePath;
     if (app.isReady() && (!mainWindow || mainWindow.isDestroyed())) void createWindow();
@@ -138,6 +147,7 @@ async function handleTts(req, res, port) {
     res.writeHead(200, { 'Content-Type': 'audio/mpeg', ...NO_STORE });
     res.end(buf);
   } catch {
+    if (req.destroyed || res.headersSent) return;
     res.writeHead(204, NO_STORE);
     res.end();
   }
@@ -238,9 +248,13 @@ async function openWindow() {
     return { action: 'deny' };
   });
   mainWindow.webContents.on('will-navigate', (event, url) => {
-    if (new URL(url).origin === appOrigin) return;
+    let origin = '';
+    try {
+      origin = new URL(url).origin;
+    } catch {}
+    if (origin === appOrigin) return;
     event.preventDefault();
-    openOutside(url);
+    if (origin) openOutside(url);
   });
   mainWindow.webContents.on('did-start-loading', () => {
     rendererReady = false;
