@@ -1,151 +1,123 @@
-# Grid Editor & Customization Guide
+# Editing boards
 
-BridgeAAC includes an intuitive on-device grid editor. Therapists, educators, and parents can customize every button, add personal family photos, change vocabulary grids, search the built-in symbols, and manage page hierarchies directly on the device.
+Every button, picture and page can be changed on the device. Changes save automatically, and **Undo** goes back up to 60 steps.
 
-![Grid and Customization](images/02-calm-sensory-mode.png)
-
-> [!NOTE]
-> **Safe Visual Editing**: Every change is saved automatically to local IndexedDB with continuous **60-step Undo/Redo history**. You can safely experiment with layouts without risking lost work.
+![A board in BridgeAAC](images/02-calm-sensory-mode.png)
 
 ---
 
-## 1. Entering Edit Mode
+## 1. Edit mode
 
-1. Tap the **Edit** icon (pencil icon) in the top toolbar.
-2. If **PIN Protection** is enabled in Settings, enter your 4-digit caregiver PIN.
-3. The interface will switch to Edit Mode:
-   - Cells display editable outlines and dashed drop targets.
-   - The top toolbar displays **Done Editing**, **Undo**, **Redo**, **Page Settings**, and **New Page**.
+1. Tap **Edit** in the top bar. If a PIN is set, enter it.
+2. Edit mode shows **Undo**, **Redo**, **Show & hide**, page settings and **Done**.
+3. Tap **Done** when you're finished.
 
 ---
 
-## 2. Editing a Button
+## 2. Changing a button
 
-Tap any cell on the board to open the **Button Editor Modal**:
+Tap a button in Edit mode, or an empty space to add one.
 
-### Label & Spoken Message
-- **Button Label**: The text displayed visually on the button face (e.g., `bathroom`).
-- **Spoken Vocalization**: The actual phrase spoken by the text-to-speech engine when the button is tapped (e.g., `I need to use the restroom, please.`). If left blank, BridgeAAC speaks the button label.
-
-### Visual Appearance & Colors
-BridgeAAC supports standard **Fitzgerald Key** color-coding conventions used across speech pathology:
-
-| Category | Recommended Color | Fitzgerald Key Significance |
-| :--- | :---: | :--- |
-| **People / Pronouns** | Yellow (`#FEF08A`) | *I, you, he, she, mom, teacher* |
-| **Verbs / Actions** | Green (`#BBF7D0`) | *want, go, eat, play, help, stop* |
-| **Nouns / Objects** | Orange (`#FED7AA`) | *water, apple, ball, iPad, book* |
-| **Descriptors / Feelings** | Blue (`#BFDBFE`) | *happy, sad, big, cold, more* |
-| **Social / Prepositions** | Pink / Magenta (`#FBCFE8` / `#E9D5FF`) | *hello, goodbye, yes, no, thank you* |
-| **Miscellaneous / Grammar** | White / Slate (`#FFFFFF` / `#E2E8F0`) | Articles, conjunctions, punctuation |
-
-You can also customize the **Border Color**, **Text Color**, and **Border Radius** (squared vs rounded pill).
-
-### Multi-Cell Spanning
-Buttons can span multiple grid cells:
-- **Columns (Width)**: Set from 1 to 4 columns.
-- **Rows (Height)**: Set from 1 to 4 rows.
-- *Clinical application*: Make high-priority communication buttons (e.g., `HELP`, `STOP`, `BATHROOM`) twice as large as standard vocabulary tiles for quick motor access.
+- **Button Label** is the word on the button.
+- **Spoken / Inserted Text** is what it says, if that's different. `bathroom` could say "I need to use the bathroom." Leave it empty to say the label.
+- **Phonetic Pronunciation** spells a word the way the voice should say it, for names it gets wrong.
+- **Color** sets the background. Starter boards use Fitzgerald Key colors: yellow for people, green for actions, orange for things, blue for describing words, pink for social words.
+- **Cols** and **Rows** make a button take up more than one space. Make **help** or **stop** bigger so they're easier to hit.
+- **Move**, **Copy** and **Delete** are at the bottom. After **Copy**, tap any empty space to paste.
 
 ---
 
-## 3. Adding Symbols & Custom Photography
+## 3. Pictures
 
-BridgeAAC provides four ways to add visuals to any button:
+### Built-in symbols
 
-### Method 0: Built-in Symbols (Automatic)
-BridgeAAC ships with more than 600 original symbols for core words, people, food, feelings, places, actions, body parts, animals, school, home and the outdoors. When you type a label such as `drink`, `school` or `good`, the matching symbol is used automatically. Nothing is downloaded and nothing leaves the device, so these symbols work completely offline.
+BridgeAAC has more than 1,200 of its own symbols. When you type a label like `drink`, `school` or `good`, the matching symbol is used automatically. They're part of the app, so they work offline.
 
 ![Built-in BridgeAAC symbols](images/symbols.png)
 
-If a button shows the wrong picture, open it in the Button Editor and choose a different symbol, emoji or photo.
+### Searching for a symbol
 
-### Method 1: Symbol Search
-1. In the Button Editor, open the **Symbols** tab. It starts with symbols that match the button's label.
-2. Type any word (e.g., `drink`, `swing`, `school`, `dog`). Results show BridgeAAC's own symbols first, then more than 3,200 [Mulberry Symbols](https://mulberrysymbols.org) by Steve Lee (CC BY-SA 4.0). Words in the app's other languages work for the starter vocabulary too, and French names work for Mulberry.
-3. Tap a symbol to use it. Search runs on the device, so nothing is sent anywhere and it works offline.
+1. Open the **Symbols** tab. It starts with symbols that match the label.
+2. Type a word in **Search symbols**. BridgeAAC's symbols show first, then more than 3,200 [Mulberry Symbols](https://mulberrysymbols.org) by Steve Lee (CC BY-SA 4.0). Words in the starter board languages work too.
+3. Tap one to use it. Search happens on the device.
 
-### Method 2: Custom Photo Upload
-For personal nouns (family members, pets, specific toys, classroom aides):
-1. In the Button Editor, tap **Upload Image** or **Camera**.
-2. Select a photo from your device's photo gallery or take a new picture using the device camera.
-3. BridgeAAC automatically scales and optimizes the image to keep vocabulary file sizes compact.
+### Photos
 
-### Method 3: Emoji Picker
-1. In the Button Editor, tap **Emoji**.
-2. Pick any standard Unicode emoji for instant, colorful representation.
+For family, pets, favorite toys and other personal things, tap **Upload Photo** and pick a photo or take one. BridgeAAC shrinks it so board files stay small. Photos stay on the device and are included in backups.
+
+### Emoji
+
+Tap **Emoji** to use an emoji instead.
 
 ---
 
-## 4. Configuring Button Actions
+## 4. What a button does
 
-Every button can execute one or multiple actions in sequence:
+Pick a **Button Action**:
 
-| Action Type | Behavior | Example Use Case |
-| :--- | :--- | :--- |
-| **Insert Text** | Appends the word to the message bar with automatic spacing. | Core words (`I`, `want`, `go`) |
-| **Speak Vocalization** | Immediately speaks the word aloud. | Quick soundboard tiles, alarms |
-| **Navigate to Page** | Opens another folder page in the vocabulary. | Tapping `Food` opens the Food & Drink page |
-| **Back** | Returns to the previous page in the navigation stack. | `Back` button on sub-pages |
-| **Home** | Returns directly to the root Home communication page. | `Home` button |
-| **Clear** | Erases the entire message bar. | `Clear` button |
-| **Backspace** | Deletes the last word or character from the message bar. | Editing typed sentences |
-| **Grammar Inflection** | Modifies the preceding word with a grammatical ending (`-s`, `-ing`, `-ed`). | Verb conjugation |
+| Action | What it does |
+| :--- | :--- |
+| **Add word to Message Window** | Adds the word to the message. Most buttons do this. |
+| **Speak immediately (do not add to window)** | Says it right away without adding it. Good for quick phrases. |
+| **Navigate to Page (Folder)** | Opens another page, like `Food`. |
+| **Add word and Navigate to Page** | Adds the word and opens a page. |
+| **Go Back to previous page** | Goes back one page. |
+| **Go to Home page** | Goes to Home. |
+| **Speak entire Message Window** | Says the whole message. |
+| **Clear Message Window** | Clears the message. |
+| **Delete Last Word** | Deletes the last word. |
+| **Backspace One Character** | Deletes the last letter. |
+| **Open On-Screen Keyboard** | Opens the keyboard. |
+
+**Attach suffix/punctuation (no space before)** joins the button to the previous word with no space, for endings like `-s` and `-ing`, or punctuation.
 
 ---
 
-## 5. Managing Pages & Grid Dimensions
+## 5. Pages and grid size
 
-Tap **Page Settings** while in Edit Mode to manage grid structure:
+In Edit mode, page settings change the current page:
 
-- **Grid Dimensions (`Cols x Rows`)**: Set grid dimensions from `1x1` up to `30x30`.
-  - Common therapeutic sizes: `3x3` (9 buttons for emerging communicators), `4x4` (16 buttons), `6x6` (36 buttons), `8x10` (80 buttons for robust vocabulary).
-  - **Shrinking a grid** removes the buttons that no longer fit. Tap **Undo** right away to get them back.
-- **New Page**: Create a new blank page or duplicate an existing template.
-- **Set as Home**: Designate any page as the initial root landing board.
-- **Back button**: add a Back button to this page, or to every page that doesn't have one.
+- **Grid size** can be anything from 1 by 1 to 30 by 30. Small grids like 3 by 3 suit people who are just starting. Larger grids hold more words.
+- **Making a grid smaller** removes buttons that no longer fit. Tap **Undo** right away to get them back.
+- **Back button** adds a Back button to this page, or to every page that doesn't have one.
 
-### Photo Scenes
+To add a page, tap the page name → **All Pages**, type a name and tap **+ Add Page**.
+
+### Photo scenes
 A photo scene is a page made from a photo with spots that speak, instead of a grid.
 
-1. Tap the page name &rarr; **All Pages** &rarr; **+ Add Photo Scene** and pick a photo (PNG, JPEG, WebP or GIF).
+1. Tap the page name → **All Pages** → **+ Add Photo Scene** and pick a photo (PNG, JPEG, WebP or GIF).
 2. In Edit mode, **drag across the photo** to draw a spot. The Button Editor opens so you can set its label, what it says, its picture and its action, like any button.
 3. **Drag a spot** to move it, or drag its **blue corner** to resize it. **Tap a spot** to edit or delete it.
 4. **Page settings** on a scene has **Change photo** (spots stay where they are) and **Turn into a grid page** (spots become ordinary buttons).
 
 Behind each scene is a small grid that holds its spots, so other AAC apps that open an exported board show the spots as a grid.
 
-### Show & Hide Words
+### Show and hide words
 Tap **Show & hide** in the Edit toolbar, then tap buttons to hide or show them. Hidden buttons leave a blank space on the board, so nothing else moves. **Hide all words** hides everything except folders and controls; **Show all** brings back every button on the page. Tap **Done hiding** when you're finished.
 
 ![A board with most words hidden and the rest in their usual places](images/start-small.jpg)
 
-### Lock Button Positions
-When **Settings &rarr; Privacy &rarr; Lock button positions** is on, buttons can't be dragged, moved or resized, grids can't change size, and photo scene spots stay put. **Move** and the size controls are hidden in the Button Editor. Everything else still works.
+### Lock button positions
+When **Settings → Privacy → Lock button positions** is on, buttons can't be dragged, moved or resized, grids can't change size, and photo scene spots stay put. **Move** and the size controls are hidden in the Button Editor. Everything else still works.
 
 ### Printing
-**All Pages &rarr; Print** prints this page or every page as a paper communication book, one page per sheet, with buttons in the same places as on screen. Choose landscape or portrait, pictures on or off, and page names on or off. Hidden buttons print as blank spaces.
+**All Pages → Print** prints this page or every page as a paper communication book, one page per sheet, with buttons in the same places as on screen. Choose landscape or portrait, pictures on or off, and page names on or off. Hidden buttons print as blank spaces.
 
 ---
 
-## 6. Undo, Redo & Safety History
+## 6. Undo and redo
 
-Accidents happen during editing. BridgeAAC records a continuous **60-step Undo / Redo history**:
-- Tap **Undo** (or press `Ctrl+Z` / `Cmd+Z`) to reverse any accidental deletion, color change, or move.
-- Tap **Redo** (or press `Ctrl+Y` / `Cmd+Shift+Z`) to restore changes.
-- All modifications are committed to local IndexedDB automatically.
+- **Undo** goes back up to 60 steps. On a keyboard, press Ctrl+Z or Cmd+Z.
+- **Redo** puts a change back. Press Ctrl+Y, or Cmd+Shift+Z on a Mac.
 
 ---
 
-## 7. The Word Finder (Pathfinder) Tool
+## 7. Finding a word
 
-In large vocabularies with hundreds of words spread across sub-folders, it can be challenging for communicators, parents, or teachers to locate specific vocabulary words.
+On a big board, it's easy to lose track of where a word is.
 
-BridgeAAC includes an intelligent **Word Finder**:
-1. Tap the **Search / Pathfinder** icon (magnifying glass) in the top bar.
-2. Type the word you are looking for (e.g., `banana`).
-3. BridgeAAC shows the exact visual navigation path from the Home page:
-   ```
-   [Home] ──> [Food & Drink] ──> [Fruits] ──> [banana (Row 2, Col 3)]
-   ```
-4. Tap **Guide Me**: BridgeAAC takes you to the Home page and highlights the next folder button with a pulsing golden ring, guiding the user step-by-step through the motor pathway to reach the target word.
+1. Tap the page name in the top bar.
+2. Type the word in **Search word or phrase**.
+3. BridgeAAC shows the path from Home, for example Home → Food → banana.
+4. Tap **Guide Me**. BridgeAAC goes to Home and highlights each button on the way, so you can show the person the path.
