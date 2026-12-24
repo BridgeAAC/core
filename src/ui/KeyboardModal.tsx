@@ -263,7 +263,8 @@ export function KeyboardModal() {
                       title={t("Shift / Caps Lock")}
                       aria-label={t("Shift / Caps Lock")}
                     >
-                      {capsLock ? t("⇪ CAPS") : isShifted ? t("⇧ SHIFT") : '⇧'}
+                      <span class="kb-mod-full">{capsLock ? t("⇪ CAPS") : isShifted ? t("⇧ SHIFT") : '⇧'}</span>
+                      <span class="kb-mod-short" aria-hidden="true">{capsLock ? '⇪' : '⇧'}</span>
                     </button>
                   )}
                   {row.map((key) => (
