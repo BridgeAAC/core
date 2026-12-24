@@ -11,8 +11,9 @@ import {
   FORM_DEFAULT,
 } from './model';
 import { settings } from './settings';
-import { boardSetupFor, rememberBoardSetup, sameSetup, setupFromSettings } from './boardSetup';
+import { boardSetupFor, forgetBoardSetup, rememberBoardSetup, sameSetup, setupFromSettings } from './boardSetup';
 import {
+  deleteVocab,
   kvGet,
   kvSet,
   listVocabs,
@@ -23,7 +24,7 @@ import {
   summarize,
   type VocabSummary,
 } from './store/db';
-import { playAsset, preloadMulberryForVocabulary, stopAudio } from './store/assets';
+import { forgetAssetsWithPrefix, playAsset, preloadMulberryForVocabulary, stopAudio } from './store/assets';
 import { replaceRetiredPictures } from './data/retired-pictures';
 import { backspace, deleteWord, insertText } from './engine/message';
 import {
@@ -195,6 +196,7 @@ export async function boot(): Promise<void> {
       const deviceLang = typeof navigator !== 'undefined' ? normalizeLangCode(navigator.language) : 'en';
       const { vocab: starter } = createStarterVocabulary(deviceLang);
       await saveVocab(starter);
+      await kvSet<FirstRunBoard>('firstRunBoard', { id: starter.id, size: 60, locale: deviceLang });
       list = await listVocabs();
     }
     vocabList.value = list;
@@ -843,6 +845,28 @@ export function exitEditMode(): void {
   editTarget.value = null;
   movingButton.value = null;
   void flushSave();
+}
+
+interface FirstRunBoard {
+  id: string;
+  size: PageSetSize;
+  locale: string;
+}
+
+export async function firstRunBoard(): Promise<FirstRunBoard | null> {
+  const saved = await kvGet<FirstRunBoard>('firstRunBoard');
+  if (!saved || !vocabList.value.some((v) => v.id === saved.id)) return null;
+  return saved;
+}
+
+export async function discardSetupBoard(id: string): Promise<void> {
+  if (vocab.value?.id === id || vocabList.value.length < 2) return;
+  await deleteVocab(id);
+  forgetAssetsWithPrefix(`${id}:`);
+  forgetBoardSetup(id);
+  const saved = await kvGet<FirstRunBoard>('firstRunBoard');
+  if (saved?.id === id) await kvSet('firstRunBoard', null);
+  await refreshVocabList();
 }
 
 export async function installStarter(locale = 'en', size: PageSetSize = 60): Promise<ID> {
