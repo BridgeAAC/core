@@ -3,7 +3,7 @@ import { t } from '../i18n/t';
 import { LayoutChoices } from './LayoutPicker';
 import { VoicePicker } from './VoicePicker';
 import { stopVoicePreview } from '../engine/speech';
-import { installStarter, openVocab, panel, toast, vocab } from '../state';
+import { discardSetupBoard, firstRunBoard, installStarter, openVocab, panel, toast, vocab } from '../state';
 import { updateSettings } from '../settings';
 import { PAGE_SETS, starterName, type PageSetSize } from '../data/starter';
 import { SUPPORTED_LANGUAGES, type LangCode, normalizeLangCode, resolveActiveLang } from '../i18n';
@@ -53,12 +53,20 @@ export function PageSetModal({ isOnboarding = false }: PageSetModalProps) {
     try {
       const chosen = PAGE_SETS.find((p) => p.size === selectedSize) ?? PAGE_SETS[1];
       const prior = installed.current;
-      const id =
+      const firstRun = isOnboarding && !prior ? await firstRunBoard() : null;
+      const reuse =
         prior && prior.size === selectedSize && prior.locale === selectedLocale
-          ? prior.id
-          : await installStarter(selectedLocale, selectedSize);
+          ? prior
+          : firstRun && firstRun.size === selectedSize && firstRun.locale === selectedLocale
+            ? firstRun
+            : null;
+      const id = reuse ? reuse.id : await installStarter(selectedLocale, selectedSize);
       installed.current = { size: selectedSize, locale: selectedLocale, id };
       await openVocab(id);
+      if (isOnboarding) {
+        const leftover = prior && prior.id !== id ? prior.id : firstRun && firstRun.id !== id ? firstRun.id : null;
+        if (leftover) await discardSetupBoard(leftover);
+      }
       if (isOnboarding) {
         setStep('voice');
         return;
