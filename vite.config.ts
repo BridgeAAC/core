@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { buildSite, docForPath, fillPage, renderDoc, renderWikiPage, wikiNameForPath } from './scripts/site-build.mjs';
+import { buildSite, docForPath, fillPage, postForPath, renderDoc, renderFeed, renderPost, renderPostsIndex, renderWikiPage, wikiNameForPath } from './scripts/site-build.mjs';
 import { ensureMulberry } from './scripts/fetch-mulberry.mjs';
 
 const base = process.env.BASE_PATH ?? './';
@@ -120,6 +120,7 @@ function bridgeTtsPlugin(): Plugin {
     '/home': 'index.html',
     '/home/': 'index.html',
     '/go.js': 'go.js',
+    '/nav.js': 'nav.js',
     '/video.js': 'video.js',
     '/home.js': 'home.js',
     '/site.css': 'site.css',
@@ -157,6 +158,21 @@ function bridgeTtsPlugin(): Plugin {
       res.setHeader('Content-Type', types.html);
       res.end(renderDoc(docRoute));
       return;
+    }
+    const post = postForPath(pathname);
+    if (post) {
+      res.setHeader('Content-Type', post.kind === 'feed' ? 'application/rss+xml; charset=utf-8' : types.html);
+      res.end(post.kind === 'feed' ? renderFeed() : post.kind === 'index' ? renderPostsIndex() : renderPost(post.slug));
+      return;
+    }
+    const postImage = pathname.match(/^\/posts\/images\/([\w.-]+)$/);
+    if (postImage) {
+      const bytes = readRegularFile(resolve(root, 'posts', 'images', postImage[1]));
+      if (bytes) {
+        res.setHeader('Content-Type', types[postImage[1].split('.').pop() ?? ''] ?? 'application/octet-stream');
+        res.end(bytes);
+        return;
+      }
     }
     const wikiName = wikiNameForPath(pathname);
     if (wikiName) {

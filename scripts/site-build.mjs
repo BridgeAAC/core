@@ -7,6 +7,7 @@ import { Marked } from 'marked';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const siteDir = resolve(root, 'site');
 export const wikiDir = resolve(root, 'wiki');
+export const postsDir = resolve(root, 'posts');
 const partialsDir = resolve(siteDir, '_partials');
 const wikiRepoUrl = 'https://github.com/BridgeAAC/core/wiki';
 const wikiSourceUrl = 'https://github.com/BridgeAAC/core/blob/main/wiki';
@@ -21,7 +22,7 @@ export function fillPage(html) {
     .replace(/<!-- site:header(?: ([\w-]+))? -->/g, (_, current) => {
       let out = partial('header');
       if (current) out = out.split(`data-nav="${current}"`).join(`data-nav="${current}" aria-current="page"`);
-      return out;
+      return out.replace(/<details class="drop">([\s\S]*?)<\/details>/g, (m, inner) => (inner.includes('aria-current="page"') ? `<details class="drop current">${inner}</details>` : m));
     })
     .replace(/<!-- site:footer -->/g, () => partial('footer'));
 }
@@ -276,6 +277,154 @@ export function wikiNameForPath(pathname) {
   return wikiPages().find((p) => p.toLowerCase() === m[1].toLowerCase()) ?? null;
 }
 
+const siteUrl = 'https://bridgeaac.org';
+const feedTitle = 'BridgeAAC News';
+const feedDescription = 'News and updates from BridgeAAC, the free AAC app.';
+
+function frontMatter(md) {
+  const m = md.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) return { meta: {}, body: md };
+  const meta = {};
+  for (const line of m[1].split('\n')) {
+    const kv = line.match(/^(\w+):\s*(.*)$/);
+    if (kv) meta[kv[1]] = kv[2].trim();
+  }
+  return { meta, body: md.slice(m[0].length) };
+}
+
+const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const rssDate = (iso) => new Date(`${iso}T12:00:00Z`).toUTCString();
+const postImage = (src) => (!src ? '' : /^([a-z]+:|\/)/i.test(src) ? src : `/posts/${src}`);
+const absolute = (html) => html.replace(/(href|src)="\//g, `$1="${siteUrl}/`);
+
+export function posts() {
+  if (!existsSync(postsDir)) return [];
+  return readdirSync(postsDir)
+    .map((f) => f.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/))
+    .filter(Boolean)
+    .map(([file, date, slug]) => {
+      const { meta, body } = frontMatter(readFileSync(resolve(postsDir, file), 'utf8'));
+      return {
+        file,
+        date,
+        slug,
+        href: `/posts/${slug}/`,
+        title: meta.title || slug.replace(/-/g, ' '),
+        summary: meta.summary || describe(body),
+        image: postImage(meta.image),
+        imageAlt: meta.imageAlt || '',
+        author: meta.author || 'BridgeAAC',
+        body,
+      };
+    })
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+const postHtml = (post) => labelBlocks(makeMarked(wikiPages()).parse(convertAlerts(post.body)));
+
+export function renderPost(slug) {
+  const post = posts().find((p) => p.slug === slug);
+  if (!post) return null;
+  const url = `${siteUrl}${post.href}`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date,
+    author: { '@type': 'Person', name: post.author },
+    publisher: { '@type': 'Organization', name: 'BridgeAAC', url: `${siteUrl}/` },
+    mainEntityOfPage: url,
+    ...(post.image ? { image: `${siteUrl}${post.image}` } : {}),
+  };
+  const template = readFileSync(resolve(partialsDir, 'post.html'), 'utf8');
+  const fill = {
+    title: escapeHtml(`${post.title} · BridgeAAC News`),
+    heading: escapeHtml(post.title),
+    description: escapeHtml(post.summary),
+    canonical: url,
+    ogImage: post.image ? `${siteUrl}${post.image}` : `${siteUrl}/og-image.jpg`,
+    hero: post.image ? `<img class="post-hero" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt)}" width="1200" height="630" />` : '',
+    date: post.date,
+    dateText: longDate(post.date),
+    author: escapeHtml(post.author),
+    body: postHtml(post),
+    jsonld:
+      breadcrumbs([['BridgeAAC', `${siteUrl}/`], ['News', `${siteUrl}/posts/`], [post.title, url]]) +
+      `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+  };
+  return fillPage(template.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k] ?? ''));
+}
+
+export function renderPostsIndex() {
+  const list = posts();
+  const items = list.length
+    ? list
+        .map(
+          (p) => `<li class="post-card">
+  <a href="${p.href}">
+    ${p.image ? `<img src="${escapeHtml(p.image)}" alt="" width="1200" height="630" loading="lazy" />` : ''}
+    <span class="post-card-text">
+      <time datetime="${p.date}">${longDate(p.date)}</time>
+      <span class="post-card-title">${escapeHtml(p.title)}</span>
+      <span class="post-card-summary">${escapeHtml(p.summary)}</span>
+    </span>
+  </a>
+</li>`,
+        )
+        .join('\n')
+    : '<li>No posts yet.</li>';
+  const template = readFileSync(resolve(partialsDir, 'posts.html'), 'utf8');
+  const fill = {
+    items,
+    jsonld: breadcrumbs([['BridgeAAC', `${siteUrl}/`], ['News', `${siteUrl}/posts/`]]),
+  };
+  return fillPage(template.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k] ?? ''));
+}
+
+const cdata = (s) => `<![CDATA[${s.replace(/\]\]>/g, ']]]]><![CDATA[>')}]]>`;
+const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export function renderFeed() {
+  const list = posts();
+  const items = list
+    .map((p) => {
+      const url = `${siteUrl}${p.href}`;
+      const hero = p.image ? `<p><img src="${siteUrl}${p.image}" alt="${escapeHtml(p.imageAlt)}" /></p>` : '';
+      return `    <item>
+      <title>${xml(p.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${rssDate(p.date)}</pubDate>
+      <dc:creator>${xml(p.author)}</dc:creator>
+      <description>${xml(p.summary)}</description>
+      <content:encoded>${cdata(absolute(hero + postHtml(p)))}</content:encoded>
+    </item>`;
+    })
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>${feedTitle}</title>
+    <link>${siteUrl}/posts/</link>
+    <description>${feedDescription}</description>
+    <language>en-us</language>
+    <atom:link href="${siteUrl}/posts/feed.xml" rel="self" type="application/rss+xml" />
+${list.length ? `    <lastBuildDate>${rssDate(list[0].date)}</lastBuildDate>\n` : ''}    <image><url>${siteUrl}/apple-touch-icon.png</url><title>${feedTitle}</title><link>${siteUrl}/posts/</link></image>
+${items}
+  </channel>
+</rss>
+`;
+}
+
+export function postForPath(pathname) {
+  if (/^\/posts\/?$/.test(pathname)) return { kind: 'index' };
+  if (pathname === '/posts/feed.xml') return { kind: 'feed' };
+  const m = pathname.match(/^\/posts\/([a-z0-9-]+)\/?$/);
+  if (m && posts().some((p) => p.slug === m[1])) return { kind: 'post', slug: m[1] };
+  return null;
+}
+
 function walk(dir) {
   const out = [];
   for (const item of readdirSync(dir)) {
@@ -305,6 +454,16 @@ export function buildSite(outDir) {
     mkdirSync(dir, { recursive: true });
     writeFileSync(resolve(dir, 'index.html'), renderDoc(route));
   }
+  const postList = posts();
+  mkdirSync(resolve(outDir, 'posts'), { recursive: true });
+  writeFileSync(resolve(outDir, 'posts', 'index.html'), renderPostsIndex());
+  writeFileSync(resolve(outDir, 'posts', 'feed.xml'), renderFeed());
+  for (const post of postList) {
+    const dir = resolve(outDir, 'posts', post.slug);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(resolve(dir, 'index.html'), renderPost(post.slug));
+  }
+  if (existsSync(resolve(postsDir, 'images'))) cpSync(resolve(postsDir, 'images'), resolve(outDir, 'posts', 'images'), { recursive: true });
   const sitemap = resolve(outDir, 'sitemap.xml');
   let sitemapXml = null;
   try {
@@ -323,7 +482,11 @@ export function buildSite(outDir) {
         return `  <url><loc>https://bridgeaac.org${r}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}<priority>0.5</priority></url>`;
       })
       .join('\n');
-    writeFileSync(sitemap, sitemapXml.replace('</urlset>', `${urls}\n${docUrls}\n</urlset>`));
+    const postUrls = [
+      `  <url><loc>${siteUrl}/posts/</loc>${postList.length ? `<lastmod>${postList[0].date}</lastmod>` : ''}<priority>0.6</priority></url>`,
+      ...postList.map((p) => `  <url><loc>${siteUrl}${p.href}</loc><lastmod>${p.date}</lastmod><priority>0.5</priority></url>`),
+    ].join('\n');
+    writeFileSync(sitemap, sitemapXml.replace('</urlset>', `${urls}\n${docUrls}\n${postUrls}\n</urlset>`));
   }
   if (existsSync(resolve(wikiDir, 'images'))) cpSync(resolve(wikiDir, 'images'), resolve(outDir, 'help', 'images'), { recursive: true });
   return pages.length;

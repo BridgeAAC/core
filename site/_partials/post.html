@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="/go.js"></script>
+<script src="/video.js" defer></script>
+<title>{{title}}</title>
+<meta name="description" content="{{description}}" />
+<meta name="referrer" content="no-referrer" />
+<link rel="canonical" href="{{canonical}}" />
+<meta property="og:site_name" content="BridgeAAC" />
+<meta property="og:title" content="{{heading}}" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="{{canonical}}" />
+<meta property="og:image" content="{{ogImage}}" />
+<meta property="article:published_time" content="{{date}}" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- site:head -->
+{{jsonld}}
+</head>
+<body class="page">
+<!-- site:header posts -->
+<main id="main" tabindex="-1">
+  <article class="wrap narrow page-body post">
+    <p class="post-back"><a href="/posts/">All news</a></p>
+    <h1>{{heading}}</h1>
+    <p class="post-meta"><time datetime="{{date}}">{{dateText}}</time> · {{author}}</p>
+    {{hero}}
+    <div class="prose">
+{{body}}
+    </div>
+    <p class="post-follow">Follow BridgeAAC news with <a href="/posts/feed.xml">RSS</a>, or see <a href="/posts/">all posts</a>.</p>
+  </article>
+</main>
+<!-- site:footer -->
+</body>
+</html>
