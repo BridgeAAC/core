@@ -17,7 +17,7 @@ A small, locked-down web server that hosts the offline voices for the BridgeAAC 
 3. **Build pack.** Choose **Dockerfile**. Set **Base Directory** to `/voices-server`, and **Dockerfile Location** to `/Dockerfile`.
 4. **Network.** **Ports Exposes** `8080`. **Domains** `https://voices.bridgeaac.org`. Coolify's proxy gets the TLS certificate automatically.
 5. **Health check.** Turn on the health check with path `/healthz`, port `8080`.
-6. **Deploy.** The first build downloads about 1 GB and verifies it. That takes a few minutes, depending on the VPS's connection. Later builds reuse the cached layer unless `files.tsv` changes.
+6. **Deploy.** The first build downloads about 1.2 GB and verifies it. That takes a few minutes, depending on the VPS's connection. Later builds reuse the cached layer unless `files.tsv` changes.
 7. **Check it.** All of these should work:
    - `https://voices.bridgeaac.org/healthz` shows `ok`.
    - `https://voices.bridgeaac.org/LICENSES.md` shows the licenses.
@@ -29,7 +29,7 @@ Coolify's proxy is Traefik. Its access log is off unless someone turned it on. T
 
 ## Resources
 
-The server needs very little CPU and memory: Caddy uses about 20 MB of memory. The image is about 1 GB. Each first-time voice download sends about 60 MB to a tablet, and after that the app keeps the voice offline.
+The server needs very little CPU and memory: Caddy uses about 20 MB of memory. The image is about 1.2 GB. Each first-time voice download sends about 60 MB to a tablet, and after that the app keeps the voice offline.
 
 In Coolify, under **Advanced**, you can set a memory limit of `128m` and a CPU limit of `0.5`.
 

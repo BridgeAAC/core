@@ -8,6 +8,7 @@ const pinnedFiles = Object.fromEntries(
 );
 
 const voiceDownloads = JSON.parse(fs.readFileSync('src/engine/voice-downloads.json', 'utf8'));
+const modernPiper = fs.readFileSync('scripts/piper-modern.js', 'utf8');
 
 try {
   const espeakPath = 'node_modules/mespeak/src/ESpeak.js';
@@ -304,7 +305,7 @@ const downloadableVoices = new Set(${JSON.stringify(voiceDownloads)});
 async function S(e, m) {
   const fileName = e.split("/").at(-1);
   const model = fileName.match(/^(.+)[.]onnx(?:[.]json)?$/);
-  if (model && !downloadableVoices.has(model[1])) throw new Error("Voice download unavailable");
+  if (model && !downloadableVoices.has(model[1]) && fileName !== TASHKEEL_FILE) throw new Error("Voice download unavailable");
   const minBytes = minValidSize(fileName);
   const mime = mimeForName(fileName);
   const candidates = fallbackUrlsFor(e);
@@ -412,6 +413,7 @@ function b(e, m, n) {
   return i.buffer;
 }
 
+${modernPiper}
 let h, _, wasmBytes, phonemizeWasmModule, dataBytes, ortBytes, wasmBlobUrl, dataBlobUrl, ortBlobUrl;
 const sessionCache = new Map();
 let predictQueue = Promise.resolve();
@@ -480,8 +482,10 @@ async function runPredictOnce(e, m) {
   if (!cleanText) {
     return new Blob([b(new Float32Array(1600), 1, 16000)], { type: "audio/x-wav" });
   }
-  const o = JSON.stringify([{ text: cleanText }]);
-  const t = await new Promise(async (v, rej) => {
+  const modern = voiceIsModern(i);
+  const spokenText = modern ? await prepareModernText(cleanText, i, _) : cleanText;
+  const o = JSON.stringify([{ text: spokenText }]);
+  const t = i.phoneme_type === "pinyin" ? await pinyinIds(cleanText, i.phoneme_id_map) : await new Promise(async (v, rej) => {
     let resolved = false;
     try {
       const inst = await h.createPiperPhonemize({
@@ -496,7 +500,10 @@ async function runPredictOnce(e, m) {
         print: (l) => {
           try {
             const parsed = JSON.parse(l);
-            if (parsed && Array.isArray(parsed.phoneme_ids)) {
+            if (modern && parsed && Array.isArray(parsed.phonemes)) {
+              resolved = true;
+              v(espeakPhonemesToIds(mergeVowelClusters(parsed.phonemes, i.vowel_clusters), i.phoneme_id_map));
+            } else if (!modern && parsed && Array.isArray(parsed.phoneme_ids)) {
               resolved = true;
               v(parsed.phoneme_ids);
             }
@@ -590,6 +597,15 @@ async function I(e, m) {
     await p(a, blob);
     progressMap.set(a, { loaded: blob.size, total: blob.size });
     report();
+  }
+  let config = null;
+  try {
+    config = JSON.parse(await (await D(\`\${u}/\${n}.json\`)).text());
+  } catch {}
+  for (const extra of extraFilesForVoice(config)) {
+    if (await D(extra)) continue;
+    const blob = await S(extra);
+    await p(extra, blob);
   }
 }
 
@@ -712,6 +728,9 @@ try {
   let code = fs.readFileSync(vitsPath, 'utf8');
   const extraVoices = {
     'it_IT-paola-medium': 'it/it_IT/paola/medium/it_IT-paola-medium.onnx',
+    'ar_JO-clartts-medium': 'ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx',
+    'hi_IN-rohan-medium': 'hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx',
+    'zh_CN-chaowen-medium': 'zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx',
   };
   const anchor = '"it_IT-riccardo-x_low":';
   let changed = false;

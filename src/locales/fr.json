@@ -1062,5 +1062,8 @@
   "🤖 Android (.apk)": "🤖 Android (.apk)",
   "🧩 Sentence Builder": "🧩 Construis la phrase",
   "🪟 Windows Portable (.exe)": "🪟 Windows portable (.exe)",
-  "🪟 Windows Setup (.exe)": "🪟 Installateur Windows (.exe)"
+  "🪟 Windows Setup (.exe)": "🪟 Installateur Windows (.exe)",
+  "Formal Arabic male neural voice.": "Voix neuronale masculine en arabe littéraire.",
+  "Hindi male neural voice.": "Voix neuronale masculine en hindi.",
+  "Mandarin Chinese neural voice.": "Voix neuronale en chinois mandarin."
 }

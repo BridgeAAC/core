@@ -1066,5 +1066,8 @@
   "Confirm removal": "Conferma rimozione",
   "Disabled on school devices. This voice cannot currently be downloaded again.": "Voce disattivata sui dispositivi scolastici. Al momento non puoi scaricarla di nuovo.",
   "If you remove this voice, you cannot currently download it again.": "Se rimuovi questa voce, al momento non potrai scaricarla di nuovo.",
-  "{0} is unavailable on this device. Speech may sound different. Preview a voice for {1} before choosing it.": "La voce {0} non è disponibile su questo dispositivo. La pronuncia potrebbe cambiare. Ascolta una voce per {1} prima di sceglierla."
+  "{0} is unavailable on this device. Speech may sound different. Preview a voice for {1} before choosing it.": "La voce {0} non è disponibile su questo dispositivo. La pronuncia potrebbe cambiare. Ascolta una voce per {1} prima di sceglierla.",
+  "Formal Arabic male neural voice.": "Voce neurale maschile in arabo formale.",
+  "Hindi male neural voice.": "Voce neurale maschile in hindi.",
+  "Mandarin Chinese neural voice.": "Voce neurale in cinese mandarino."
 }

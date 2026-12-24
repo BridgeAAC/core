@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.1.4 (December 23, 2026)
+## Unreleased
+
+### Voices
+
+- Three new offline voices: ClArTTS for Arabic, Rohan for Hindi and Chaowen for Chinese. Each is about 60 MB and can be used on school devices.
+- Arabic text gets its vowel marks before it's spoken, so board words without them sound right. The last word before a pause drops its final short vowel, the way people say it out loud.
+- Chinese text is read with the right tones, including characters with more than one reading, and numbers are read out in Chinese.
+- In Hindi, the danda (।) now ends a sentence.
+- Voices you already downloaded haven't changed.
 
 ### Buttons and keyboard
 
