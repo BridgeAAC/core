@@ -30,7 +30,7 @@ describe('personal-use voices', () => {
 
   it('offers only reviewed downloads and preserves installed personal voices', async () => {
     const uris = (await listVoices()).map((v) => v.uri);
-    expect(open).toHaveLength(10);
+    expect(open).toHaveLength(13);
     for (const m of open) {
       expect(canDownloadNeuralVoice(m.modelId)).toBe(true);
       expect(uris).toContain(m.voiceURI);
