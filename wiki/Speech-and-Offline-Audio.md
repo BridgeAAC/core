@@ -28,7 +28,7 @@ In Settings → Speech → **Offline audio**, tap **Save Vocabulary Audio**. Bri
 
 ## Piper voices
 
-Piper voices sound more natural than the built-in voice and run on the device once they're downloaded. Each one is about 60 MB.
+Piper voices sound more natural than the built-in voice and run on the device once they're downloaded. Each one is about 60 MB. There's no Piper voice for Tagalog yet, so Tagalog uses your device's voices.
 
 | Language | Voice |
 | :--- | :--- |
@@ -40,6 +40,9 @@ Piper voices sound more natural than the built-in voice and run on the device on
 | German | `de_DE-thorsten-medium` |
 | Portuguese (Brazil) | `pt_BR-faber-medium` |
 | Italian | `it_IT-paola-medium` |
+| Arabic | `ar_JO-clartts-medium`, a formal reading voice. The Arabic voice also downloads a 5 MB file that adds vowel marks to the text. |
+| Hindi | `hi_IN-rohan-medium` |
+| Chinese (Mandarin) | `zh_CN-chaowen-medium` |
 
 Some older Piper voices can no longer be downloaded while we review their licenses. If one is already on your device, it keeps working. If you remove it, you can't download it again for now. School devices can't use these voices.
 

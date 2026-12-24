@@ -14,9 +14,9 @@ BridgeAAC has starter boards in 10 languages, with keyboards and word prediction
 | **German** (*Deutsch*) | `de` | Left to right | QWERTY plus a row with `ä`, `ö`, `ü` and `ß` | Germany |
 | **Portuguese** (*Português*) | `pt` | Left to right | QWERTY plus a row with `ã`, `õ`, `ç` and accents | Brazil |
 | **Italian** (*Italiano*) | `it` | Left to right | QWERTY plus a row with accented vowels | Italy |
-| **Arabic** (*العربية*) | `ar` | Right to left | Arabic letters and Arabic numerals | None yet. Uses the device's voices. |
-| **Chinese** (*中文*) | `zh` | Left to right | QWERTY for pinyin | None yet. Uses the device's voices. |
-| **Hindi** (*हिन्दी*) | `hi` | Left to right | Devanagari letters and vowel signs | None yet. Uses the device's voices. |
+| **Arabic** (*العربية*) | `ar` | Right to left | Arabic letters and Arabic numerals | Formal Arabic (ClArTTS) |
+| **Chinese** (*中文*) | `zh` | Left to right | QWERTY for pinyin | Mandarin (Chaowen) |
+| **Hindi** (*हिन्दी*) | `hi` | Left to right | Devanagari letters and vowel signs | Hindi (Rohan) |
 | **Tagalog** (*Filipino*) | `tl` | Left to right | QWERTY | None yet. Uses the device's voices. |
 
 For which Piper voices you can download, see [Speech and offline voices](Speech-and-Offline-Audio).
@@ -30,7 +30,7 @@ When an Arabic board is open:
 - The grid runs right to left, so the first column is on the right.
 - Words in the message bar run right to left, and deleting removes the last word, at the left end.
 - The keyboard has the Arabic letters, `لا`, `ة`, `ى`, hamza forms and Arabic numerals.
-- Speech uses the device's Arabic voice when it has one.
+- The ClArTTS voice adds vowel marks to board words before speaking them, so words written without them still sound right. It has a formal reading style. The device's Arabic voice works too.
 
 ---
 
