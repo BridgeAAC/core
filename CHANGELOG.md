@@ -1,57 +1,63 @@
 # Changelog
 
-## Unreleased
+## 1.1.4 (December 23, 2026)
 
-### Easier to read
+### Buttons and keyboard
 
-- **Long words on buttons** break at a natural point with a hyphen ("Ques-tions", "Fee-lings") instead of being cut off or split in odd places. Short words and words with accents stay whole.
-- **Bigger pictures and words on wide screens.** On laptops, Chromebooks and desktop windows, wide buttons show larger pictures and labels. Each board's label size setting still applies. Phones and iPads look the same as before.
-- **Sideways phones:** labels next to pictures can use two lines, so they shrink less.
-- **Phone keyboard:** the number keys are wider. The extra ⌫ in the number row is gone, because the Letter key at the bottom does the same thing and now shows ⌫.
-- **Page headers** wrap neatly when there's no room for the edit buttons.
+- Long words on buttons break at a natural point with a hyphen, like "Ques-tions" and "Fee-lings", instead of getting cut off. Short words and words with accents stay whole.
+- Laptops, Chromebooks and desktop windows show bigger pictures and labels on wide buttons. Each board's label size setting still applies. Phones and iPads look the same as before.
+- On a sideways phone, a label next to its picture can use two lines, so it stays larger.
+- The phone keyboard's number keys are wider. The extra ⌫ in the number row is gone, because the Letter key does the same thing and now shows ⌫.
+- On phones, Shift shows ⇧ and Caps Lock shows ⇪ instead of a cut-off word.
+- Page headers wrap onto a second line when the edit buttons don't fit.
 
 ### Caregiver PIN
 
-- Adding a page, adding a photo scene and dropping a board file onto the app now ask for the caregiver PIN when one is set, like the rest of editing.
-- Wrong PIN guesses are counted across every open tab.
-- Exported settings files no longer include the PIN.
-- The Android back button closes the full-screen **Show** message.
+- Adding a page, adding a photo scene or dropping a board file onto the app asks for the caregiver PIN when one is set.
+- Wrong PIN guesses count across every open tab.
+- Exported settings files leave out the PIN.
+
+### Fixes
+
+- The Android back button closes the full-screen Show message.
+- Screen readers read the message without a stray "." at the end.
+- Opening a second backup while the first is still loading no longer mixes them up.
+- Fixed a warning that Chrome logged on every page.
 
 ### District tablets
 
-- **Offline edits are kept** when the district server makes a tablet start syncing over. Before, edits made while the tablet was offline could be lost.
-- Pictures and sync files only download from secure addresses.
-- On school devices with a voice policy, a voice the school hasn't allowed falls back to the device's own voice instead of a robotic one. Nothing changes outside school devices, and voices you've already downloaded are left alone.
+- Edits made while a tablet was offline are kept when the district server makes it sync from the start. Before, they could be lost.
+- Pictures and sync files only download over secure connections.
+- On school devices with a voice policy, a voice the school hasn't allowed falls back to the device's own voice instead of the robotic one. Nothing changes on other devices, and voices you've already downloaded stay as they are.
 
-### Safer files and pictures
+### Files and pictures
 
-- Board files, backups and pictures are checked before they're opened. A tiny file that would unpack into gigabytes, or a board file with an extreme number of entries, is refused instead of freezing the app.
-- A damaged or tampered caregiver notes file or PIN can no longer freeze the app. Existing PINs and notes still open.
-- Pictures and sounds saved on the device can only load as pictures and sounds.
-- Opening a second backup while the first is still being read no longer mixes them up.
+- Board files, backups and pictures are checked before they open. A small file that would unpack into gigabytes, or a board file with an extreme number of files inside, is refused instead of freezing the app.
+- A damaged caregiver notes file or PIN can't freeze the app. Existing PINs and notes still open.
+- Pictures and sounds saved on the device only load as pictures and sounds.
 
 ### iPhone, iPad and Mac
 
-- The app stays on its own pages. Outside links open in Safari or your browser only when you tap them, and unusual link types are blocked.
-- The app's pages now carry a content security policy, so injected scripts can't run.
-- Opened files must be under 512 MB, and leftover temporary copies are cleaned up.
+- Links to websites, email and phone numbers open in Safari, Mail or the right app only when you tap them. Other kinds of links are blocked.
+- The app blocks scripts that aren't part of BridgeAAC.
+- Files you open must be under 512 MB, and old temporary copies are deleted.
 - A damaged speech rate setting falls back to normal speed.
 
 ### Desktop app
 
-- Files opened from the computer are checked to be a board or backup file under 512 MB before they're read.
-- Malformed links can no longer slip past the link check.
-- Opening files no longer runs the import twice.
+- Files opened from the computer must be a board or backup file under 512 MB.
+- Broken links can't get past the app's link check.
+- Opening a file no longer imports it twice.
 
-### Wear OS watch
+### Wear OS
 
-- Other apps on the watch can no longer make it say arbitrary text. The watch only speaks its own core words, including the labels you've set. Tiles already on your watch keep working.
-- Synced phrases and labels have length limits, and a damaged speech rate setting falls back to normal speed.
+- Other apps on the watch can't make it say whatever they want. It only speaks its own core words, using the labels you've set. Tiles already on your watch keep working.
+- Synced phrases and labels have length limits, and a damaged speech rate falls back to normal speed.
 
 ### Android beta signup
 
-- The signup page no longer reveals whether an email is already a tester.
-- Signups are limited to a few tries a minute from each internet connection, and oversized requests are refused.
+- The signup page no longer shows whether an email is already a tester.
+- Each internet connection gets a few tries a minute, and oversized requests are refused.
 
 ## 1.1.3 (December 15, 2026)
 
