@@ -307,6 +307,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section-head { margin-bottom: 44px; }
 .section-head h2 { max-width: 30ch; }
 .section-head .lead { margin: 0; }
+.partner { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 20px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--body); font-size: 1rem; text-decoration: none; }
+.partner:hover { color: var(--ink); background: var(--bg); }
+.partner img { display: block; height: 18px; width: auto; }
 .more { margin: 32px 0 0; }
 .text-link { font-weight: 700; }
 
