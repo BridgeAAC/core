@@ -5,6 +5,12 @@ This page is for parents, speech-language pathologists, special education teache
 > [!IMPORTANT]
 > An AAC device is the person's voice. Don't take it away as a punishment, don't keep it out of reach, and don't move their hands for them.
 
+## Video for SLPs
+
+A short tour for speech-language pathologists: core vocabulary, Find a Word, modeling mode, showing and hiding words, the word use log, switch scanning and languages.
+
+[![Watch BridgeAAC for SLPs on YouTube (2:48)](images/slp-video.jpg)](https://www.youtube.com/watch?v=dSuiCahafhA)
+
 ---
 
 ## Modeling

@@ -427,6 +427,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .prose img { height: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; }
 .prose td img, .prose th img { margin: 0 auto; }
+.prose a.video { position: relative; display: block; margin: 20px 0; border-radius: 12px; }
+.prose a.video img { display: block; width: 100%; margin: 0; }
+.video-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(0, 0, 0, 0.72); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9); transition: transform 0.15s ease, background 0.15s ease; }
+.video-play::after { content: ""; position: absolute; left: 31px; top: 23px; border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent #fff; }
+.prose a.video:hover .video-play, .prose a.video:focus-visible .video-play { transform: scale(1.08); background: rgba(0, 0, 0, 0.85); }
+.video-frame { position: relative; margin: 20px 0; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (prefers-reduced-motion: reduce) { .video-play { transition: none; } }
 .prose blockquote { margin: 0 0 16px; padding: 4px 0 4px 18px; border-left: 4px solid var(--line-strong); color: var(--body); }
 .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.9em; padding: 2px 6px; border-radius: 6px; background: var(--bg-alt); border: 1px solid var(--line); overflow-wrap: anywhere; }
 .prose pre { margin: 0 0 20px; padding: 16px 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; line-height: 1.45; }

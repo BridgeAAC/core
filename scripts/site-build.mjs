@@ -123,6 +123,14 @@ function makeMarked(pages) {
         if (n) id = `${id}-${n}`;
         return `<h${depth} id="${id}">${text}</h${depth}>\n`;
       },
+      link({ href, title, tokens }) {
+        const inner = this.parser.parseInline(tokens);
+        const yt = href.match(/^https:\/\/(?:www\.)?youtube\.com\/watch\?v=([\w-]{11})$/);
+        if (yt && tokens.length === 1 && tokens[0].type === 'image') {
+          return `<a class="video" href="${escapeHtml(href)}" data-video="${yt[1]}">${inner}<span class="video-play" aria-hidden="true"></span></a>`;
+        }
+        return `<a href="${escapeHtml(href)}"${title ? ` title="${escapeHtml(title)}"` : ''}>${inner}</a>`;
+      },
       image({ href, title, text }) {
         return `<img src="${escapeHtml(href)}" alt="${escapeHtml(text || '')}" loading="lazy"${title ? ` title="${escapeHtml(title)}"` : ''} />`;
       },

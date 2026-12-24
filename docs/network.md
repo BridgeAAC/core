@@ -31,6 +31,7 @@ Tapping buttons, building messages and speaking are fully offline. Boards, setti
 
 | Address | Feature | When | What is sent |
 |---|---|---|---|
+| `www.youtube-nocookie.com` | Videos on the help pages | Only when someone presses play on a video | A normal video request. Until then the page shows a picture stored on bridgeaac.org and nothing loads from YouTube. |
 | `oauth2.googleapis.com`, `admin.googleapis.com`, `www.googleapis.com` | Joining the Android beta from the website | Only when someone submits the beta form | The email address entered, which is added to the BridgeAAC Android testers group in Google Workspace so Google Play can offer the beta. Contacted by the website's server, not by the app. |
 
 ## Links that only open when tapped

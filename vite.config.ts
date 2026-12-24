@@ -120,6 +120,7 @@ function bridgeTtsPlugin(): Plugin {
     '/home': 'index.html',
     '/home/': 'index.html',
     '/go.js': 'go.js',
+    '/video.js': 'video.js',
     '/home.js': 'home.js',
     '/site.css': 'site.css',
     '/advisory': 'advisory/index.html',
