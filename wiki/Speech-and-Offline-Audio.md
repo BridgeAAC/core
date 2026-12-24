@@ -1,146 +1,120 @@
-# Offline Speech & Neural Voices
+# Speech and offline voices
 
-A communication device that cannot speak is useless. BridgeAAC is engineered with a **four-layer resilient speech architecture** designed to guarantee speech output in every environment — with or without internet access, and whether or not the operating system provides built-in voices.
+BridgeAAC has more than one way to speak, so if one voice isn't available it uses the next. Most of them work with no internet.
 
 ![Speech and Customization Settings](images/06-offline-voices-customization.png)
 
 > [!NOTE]
-> **On-device by default**: With the default settings, speech is generated on your device (Piper neural voices, the bundled meSpeak voice, or your operating system's voices). BridgeAAC does not send what you say anywhere.
+> **Speech stays on the device by default.** Piper voices, the built-in voice and your device's own voices all run on the device. BridgeAAC doesn't send what you say anywhere.
 >
-> The optional **Online Natural** voices are the exception. They are **off by default**, and when turned on (Settings → Speech → *Allow online speech*) they send the text being spoken to Google's text-to-speech service. See [Privacy & Security](Privacy-HIPAA-and-Security).
+> **Online voices** are the exception. They're off until you turn on Settings → Speech → **Allow online speech**, and then the text being spoken is sent to Google's text-to-speech service. See [Privacy & Security](Privacy-HIPAA-and-Security).
 
 ---
 
-## 1. The Four-Tier Speech Architecture
+## How BridgeAAC picks a voice
 
-```
-User triggers speech ("I want water")
-                │
-                ▼
-┌───────────────────────────────────────────────┐
-│  Tier 1: Pre-Cached Vocabulary Audio (IndexedDB)│ ──> Instant WAV playback (0ms latency)
-└───────────────────────────────────────────────┘
-                │ (if sentence is typed / not in cache)
-                ▼
-┌───────────────────────────────────────────────┐
-│  Tier 2: Offline Neural Voices (Piper ONNX)   │ ──> On-device high-definition neural speech
-└───────────────────────────────────────────────┘
-                │ (if neural voice not installed)
-                ▼
-┌───────────────────────────────────────────────┐
-│  Tier 3: System SpeechSynthesis (OS Voices)   │ ──> Native Apple / Android / Windows voices
-└───────────────────────────────────────────────┘
-                │ (if system voice fails or times out)
-                ▼
-┌───────────────────────────────────────────────┐
-│  Tier 4: Built-in Instant meSpeak Web Audio   │ ──> 100% offline bundled fallback (zero download)
-└───────────────────────────────────────────────┘
-```
+1. **Saved audio.** If you saved audio for your board (see below), a button plays its saved recording right away.
+2. **Piper voice.** If you downloaded a Piper voice and picked it, it speaks. Piper runs on the device.
+3. **Your device's voice.** iPhone, iPad and Mac use Apple's voices, Android uses its text-to-speech engine, and Windows uses its own voices.
+4. **The built-in voice.** If the device voice doesn't start within about 1.5 seconds, BridgeAAC switches to its built-in voice so the person isn't left silent. It ships with the app, so there's nothing to download. It sounds robotic, but it always works.
 
 ---
 
-## 2. Tier Details
+## Saved audio
 
-### Tier 1: Pre-Cached Vocabulary Audio (`tts_cache`)
-- **How it works**: By tapping **Pre-Cache Active Vocabulary** in **Settings** &rarr; **Speech**, BridgeAAC pre-synthesizes spoken WAV audio for every button and grammar inflection on your board and saves it in IndexedDB.
-- **Benefits**: Button presses produce instantaneous sound with zero processing lag, zero network usage, and zero CPU spikes. Ideal for older iPads or low-cost Android tablets.
-
-### Tier 2: Offline Neural Voices (Piper VITS ONNX)
-- **How it works**: Uses the high-performance Piper VITS neural text-to-speech engine compiled to WebAssembly with ONNX Runtime Web.
-- **Storage**: When you download a neural voice, the model (`.onnx`), configuration (`.json`), and phonemizer dictionaries are stored directly in your browser's **Origin Private File System (OPFS)** or IndexedDB.
-- **Benefits**: Produces lifelike, natural human speech for novel sentences typed on the on-screen keyboard, completely on-device without contacting any cloud servers.
-
-### Tier 3: Operating System Voices (`speechSynthesis`)
-- **How it works**: Connects directly to the device's native speech synthesizer (Apple AVSpeechSynthesizer on iPad/iPhone/Mac, Android Text-to-Speech on Samsung/Pixel tablets, SAPI on Windows).
-- **Benefits**: Can use Apple’s premium natural Siri/Samantha voices or Android’s enhanced speech voices.
-- **Watchdog Protection**: If the OS speech synthesizer is muted, silent, or hangs, BridgeAAC’s 350ms watchdog timer aborts and falls back to Tier 4 so the user is never left without a voice.
-
-### Tier 4: Built-in Instant Synthesizer (`meSpeak` Web Audio)
-- **How it works**: Bundled directly into the core application code. Requires **zero downloading** and works on day one out of the box.
-- **Languages Included**: Bundled phoneme tables for English (`en-us`, `en-rp`), Spanish (`es-la`), French (`fr`), German (`de`), Portuguese (`pt`), Italian (`it`), Chinese Pinyin (`zh`), plus phonetic romanization engines for Arabic (`ar`) and Hindi (`hi`).
+In Settings → Speech → **Offline audio**, tap **Save Vocabulary Audio**. BridgeAAC records every button on the current board with your chosen voice and keeps it on the device. Buttons then speak instantly, which helps on older or slower tablets. **Clear** deletes the saved audio.
 
 ---
 
-## 3. Available Offline Neural Voices (Piper)
+## Piper voices
 
-BridgeAAC provides a curated catalog of lightweight, natural-sounding Piper neural models:
+Piper voices sound more natural than the built-in voice and run on the device once they're downloaded. Each one is about 60 MB. There's no Piper voice for Tagalog yet, so Tagalog uses your device's voices.
 
-| Language | Model Identifier | Voice Character | Model Size |
-| :--- | :--- | :--- | :---: |
-| **English (US)** | `en_US-amy-low` | Clear, friendly female child/youth | ~18 MB |
-| **English (US)** | `en_US-hfc_female-medium` | Warm adult female voice | ~35 MB |
-| **English (US)** | `en_US-hfc_male-medium` | Natural adult male voice | ~35 MB |
-| **English (UK)** | `en_GB-alba-medium` | Natural Scottish / British female | ~34 MB |
-| **Spanish (Mexico)** | `es_MX-ald-medium` | Clear Latin American Spanish male | ~35 MB |
-| **Spanish (Spain)** | `es_ES-davefx-medium` | European Castilian Spanish male | ~34 MB |
-| **French (France)** | `fr_FR-siwis-medium` | Expressive European French female | ~36 MB |
-| **German (Germany)**| `de_DE-thorsten-medium` | High-clarity German male | ~35 MB |
-| **Portuguese (Brazil)** | `pt_BR-faber-medium` | Natural Brazilian Portuguese male | ~34 MB |
-| **Italian (Italy)** | `it_IT-riccardo-x_low` | Fast Italian male voice | ~16 MB |
-| **Arabic (Jordan)** | `ar_JO-kareem-medium` | Clear Modern Standard Arabic male | ~34 MB |
-| **Chinese (Mandarin)**| `zh_CN-huayan-medium` | Standard Mandarin Chinese female | ~35 MB |
+| Language | Voice |
+| :--- | :--- |
+| English (US) | `en_US-ljspeech-medium`, `en_US-kristin-medium`, `en_US-joe-medium` |
+| English (UK) | `en_GB-alba-medium` |
+| Spanish (Mexico) | `es_MX-ald-medium` |
+| Spanish (Spain) | `es_ES-davefx-medium` |
+| French | `fr_FR-siwis-medium` |
+| German | `de_DE-thorsten-medium` |
+| Portuguese (Brazil) | `pt_BR-faber-medium` |
+| Italian | `it_IT-paola-medium` |
+| Arabic | `ar_JO-clartts-medium`, a formal reading voice. The Arabic voice also downloads a 5 MB file that adds vowel marks to the text. |
+| Hindi | `hi_IN-rohan-medium` |
+| Chinese (Mandarin) | `zh_CN-chaowen-medium` |
 
-### How to Download a Neural Voice:
-1. Tap **Settings** (gear icon) &rarr; **Speech**.
-2. Scroll to **Offline Neural Voices (Piper)**.
-3. Select your voice and tap **Download**.
-4. A progress bar will show the download percentage. Once completed, a green checkmark will appear.
-5. Tap **Test** to preview the voice output.
+Some older Piper voices can no longer be downloaded while we review their licenses. If one is already on your device, it keeps working. If you remove it, you can't download it again for now. School devices can't use these voices.
 
----
+To download a voice:
 
-## 4. Voice & Speech Customization
+1. Open **Settings** → **Speech** and scroll to **Piper voices**.
+2. Tap **Download** next to a voice. The button shows the progress.
+3. Tap **Use Voice** when it finishes, or **Preview** to hear it first.
 
-In **Settings** &rarr; **Speech**, you can customize every aspect of the spoken output:
-
-- **Speech Rate (`0.5x – 2.0x`)**: Adjust how fast sentences are spoken. A slower rate (0.8x) is recommended for early communicators or individuals with auditory processing needs.
-- **Pitch (`0.5 – 1.5`)**: Modify the pitch of the voice to match the age and personality of the user (e.g., higher pitch for a young child).
-- **Volume (`10% – 100%`)**: BridgeAAC's speech volume. It can't be louder than the device volume.
-- **Extra-loud speech**: makes the natural voices and the built-in voice much louder without clipping. Voices from the device itself (Tier 3) can't be boosted, so pick a natural voice if you need it loud.
-- **Auto-Speak Button Tap**:
-  - **Enabled**: Every button tapped speaks immediately aloud *and* adds the word to the message bar.
-  - **Disabled**: Buttons only add words to the message bar silently; the user taps the message bar or **Speak** button when they are ready to say the full sentence.
+**Personal Voice:** on an iPhone or iPad where you've made a Personal Voice, Settings → Speech has **Use my Personal Voice**. First turn on BridgeAAC in iOS Settings → Accessibility → Personal Voice.
 
 ---
 
-## 5. Custom Pronunciation Overrides
+## Adjusting the voice
 
-Certain family names, nicknames, medical terminology, and brand names are mispronounced by standard text-to-speech engines. BridgeAAC lets you create phonetic pronunciation overrides:
+In Settings → Speech:
 
-1. Tap **Settings** &rarr; **Speech** &rarr; **Pronunciation Overrides**.
-2. Tap **Add Override**.
-3. In **Word**, enter the written word as it appears on the button (e.g., `Joaquin`).
-4. In **Pronounce As**, enter the phonetic respelling (e.g., `Wah-keen`).
-5. Tap **Save**.
-6. When the word `Joaquin` is tapped on the board or spoken in a sentence, BridgeAAC substitutes the phonetic pronunciation under the hood while preserving the correct spelling visually.
-
----
-
-## 6. Troubleshooting Audio Issues
-
-### Too quiet for caregivers to hear
-1. **Turn up the device volume.** Tablets are often turned down for schoolwork or videos. In the BridgeAAC app on iPhone and iPad, a yellow bar on the board warns when the device volume is below 30%.
-2. **Turn on Extra-loud speech** in Settings → Speech, and use a natural voice or the built-in voice.
-3. **Each board keeps its own volume.** If the board was switched, check Settings → Speech on that board.
-4. For a large room, a small Bluetooth speaker helps more than any setting.
-
-### iPad / iPhone is Silent
-1. **Check Hardware Mute Switch**: On iPads with a physical switch, verify it is not switched to mute (orange indicator hidden). On newer iPads, open the iOS Control Center and verify the Bell icon (Silent Mode) is turned off.
-2. **Audio Output Routing**: If Bluetooth headphones or hearing aids were recently connected, the iPad may still be routing audio to them. Open iOS Control Center and check the AirPlay audio destination.
-3. **First-Tap Audio Context**: iOS Safari requires one physical user touch on the screen before the Web Audio system is allowed to play sound. Tap any button once to initialize audio.
-
-### Voice Model Download Fails or Freezes
-1. **Private Browsing / Incognito**: Private browsing modes in Safari and Chrome block persistent IndexedDB and OPFS storage. Make sure BridgeAAC is running in standard mode or installed as a PWA.
-2. **Device Storage Full**: Neural voice models require approximately 20–35 MB of free disk space. Check device storage in `Settings > General > iPad Storage`.
+- **Rate** goes from 0.4x to 1.8x. A slower rate can help early communicators and listeners who need more time.
+- **Pitch** goes from 0.5 to 1.6.
+- **Volume** sets BridgeAAC's speech volume. It can't go louder than the device volume.
+- **Extra-loud speech** makes Piper voices and the built-in voice louder. Your device's own voices can't be boosted, so pick a Piper voice if you need it loud.
+- **When speaking** has these options:
+  - **Speak each button when tapped.**
+  - **Speak sentence when message bar is tapped.**
+  - **Clear message bar after speaking.**
+  - **Return to Home page after adding a word.**
+  - **Highlight words as they are spoken.**
 
 ---
 
-## 7. Custom Voice Server & Local Mirroring
+## Pronunciations
 
-If you run BridgeAAC in a school district, clinic, hospital, or home server environment with restricted internet access, you can host Piper voice models on your own local HTTP(S) server or NAS:
+Voices sometimes get names, places or abbreviations wrong. To fix one:
 
-1. Copy the desired `.onnx` and `.onnx.json` files to your server (e.g., `https://voices.bridgeaac.org` or `http://192.168.1.100:8080/voices/`).
-2. Ensure your server sends standard CORS headers (`Access-Control-Allow-Origin: *`).
-3. In BridgeAAC, navigate to **Settings** &rarr; **Speech** &rarr; **Voice Download Server / Mirror**.
-4. Enter your custom server URL and tap **Test Connection**.
-5. When downloading neural voices, BridgeAAC queries your local server first before falling back to distributed global mirrors.
+1. Open **Settings** → **Speech** → **Pronunciations**.
+2. Type the word as it's written, for example `Kayleigh`.
+3. Type how it should sound, for example `Kay-lee`.
+4. Tap **Add**, then **Test** to hear it.
+
+The button still shows the real spelling. Only the speech changes. You can also set a pronunciation for one button in the Button Editor.
+
+---
+
+## Fixing sound problems
+
+### Too quiet
+
+1. Turn up the device volume. On iPhone and iPad, a yellow bar on the board warns you when it's low.
+2. Turn on **Extra-loud speech** and use a Piper voice or the built-in voice.
+3. Each board keeps its own volume. If you switched boards, check Settings → Speech on that board.
+4. In a big or noisy room, a small Bluetooth speaker helps more than any setting.
+
+### No sound on iPhone or iPad
+
+1. Check that the device isn't in Silent mode, using the switch on the side or the bell in Control Center.
+2. If Bluetooth headphones or hearing aids were connected recently, the sound may still be going to them. Check the audio output in Control Center.
+3. In Safari, tap any button once. Safari doesn't play sound until you've touched the page.
+
+### A voice won't download
+
+1. Private browsing blocks the storage voices need. Use a normal window, or install the app.
+2. Check that the device has at least 100 MB free.
+
+---
+
+## Hosting voices yourself
+
+A school or clinic with limited internet can serve the Piper voice files from its own server.
+
+1. Copy the `.onnx` and `.onnx.json` files to your server.
+2. Make the server send `Access-Control-Allow-Origin: *`.
+3. In BridgeAAC, open **Settings** → **Speech** → **Voice download server**, enter the address and tap **Test Connection**.
+4. BridgeAAC tries your server first, then its own servers. **Reset** goes back to the default servers.
+
+See the [District IT guide](District-IT-and-Network-Guide#hosting-voices-yourself) for the full file list.
