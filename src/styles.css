@@ -1703,6 +1703,10 @@ a.btn {
   flex: 1.2;
 }
 
+.kb-mod-short {
+  display: none;
+}
+
 .kb-key.kb-mod.active-mod {
   background: var(--accent);
   color: #ffffff;
@@ -4439,6 +4443,17 @@ html[data-theme='contrast'] .quick-chip {
 
   .kb-key.kb-mod {
     min-width: 0;
+    padding: 0;
+  }
+
+  .kb-mod-full {
+    display: none;
+  }
+
+  .kb-mod-short {
+    display: inline;
+    font-size: 1rem;
+    line-height: 1;
   }
 
   .kb-key.kb-space {

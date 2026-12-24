@@ -391,7 +391,7 @@ export function MessageDisplay({ pictures = false, compact = false }: { pictures
       }}
       role="button"
       tabIndex={0}
-      aria-label={msg ? t("Message: {0}. Activate to speak.", msg) : t("Message window, empty")}
+      aria-label={msg.trim() ? t("Message: {0}. Activate to speak.", msg.trim()) : t("Message window, empty")}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();

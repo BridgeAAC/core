@@ -20,6 +20,18 @@ try {
 } catch {}
 
 try {
+  const mespeakPath = 'node_modules/mespeak/src/index.js';
+  const code = fs.readFileSync(mespeakPath, 'utf8');
+  const unload = "window.addEventListener('unload', unloadHandler, false);";
+  if (code.includes(unload)) {
+    fs.writeFileSync(
+      mespeakPath,
+      code.replace(unload, "window.addEventListener('pagehide', function (event) { if (!event.persisted) unloadHandler(event); }, false);"),
+    );
+  }
+} catch {}
+
+try {
   const ortPath = 'node_modules/onnxruntime-web/dist/esm/ort.min.js';
   let ortCode = fs.readFileSync(ortPath, 'utf8');
   let changed = false;
