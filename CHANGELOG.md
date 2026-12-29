@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.4 (December 29, 2026)
+
+- BridgeAAC is coming to [Google Play](https://play.google.com/store/apps/details?id=org.bridgeaac.app) for Android phones and tablets. Thank you to our 12 closed test testers.
 
 ### Voices
 
@@ -27,6 +29,7 @@
 
 ### Fixes
 
+- Picking a different board size or language during first-time setup no longer leaves an extra board behind.
 - The Android back button closes the full-screen Show message.
 - Screen readers read the message without a stray "." at the end.
 - Opening a second backup while the first is still loading no longer mixes them up.
