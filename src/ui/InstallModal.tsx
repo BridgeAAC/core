@@ -315,7 +315,7 @@ export function InstallModal() {
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("⬇ Download Android APK (BridgeAAC-android.apk)")}
+                    {t("Download Android APK (BridgeAAC-android.apk)")}
                   </a>
                   {canPromptInstall && (
                     <button
@@ -366,7 +366,7 @@ export function InstallModal() {
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("⬇ Download Windows Installer (.exe)")}
+                    {t("Download Windows Installer (.exe)")}
                   </a>
                   <a
                     class="btn secondary sm"
@@ -376,7 +376,7 @@ export function InstallModal() {
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("⬇ Download Portable (.exe)")}
+                    {t("Download Portable (.exe)")}
                   </a>
                   {canPromptInstall && (
                     <button
@@ -426,7 +426,7 @@ export function InstallModal() {
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("⬇ Download macOS Installer (.dmg)")}
+                    {t("Download macOS Installer (.dmg)")}
                   </a>
                   <a
                     class="btn secondary sm"
@@ -436,7 +436,7 @@ export function InstallModal() {
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("⬇ Download macOS Archive (.zip)")}
+                    {t("Download macOS Archive (.zip)")}
                   </a>
                   <a
                     class="btn secondary sm"
@@ -478,7 +478,7 @@ export function InstallModal() {
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("⬇ Download Linux AppImage")}
+                    {t("Download Linux AppImage")}
                   </a>
                   <a
                     class="btn secondary sm"
@@ -488,7 +488,7 @@ export function InstallModal() {
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'none' }}
                   >
-                    {t("⬇ Download Ubuntu / Debian (.deb)")}
+                    {t("Download Ubuntu / Debian (.deb)")}
                   </a>
                   {canPromptInstall && (
                     <button
@@ -556,7 +556,7 @@ export function InstallModal() {
                 rel="noopener noreferrer"
                 style={{ textDecoration: 'none' }}
               >
-                {t("🤖 Android (.apk)")}
+                {t("Android (.apk)")}
               </a>
               <a
                 class="btn secondary sm"
@@ -565,7 +565,7 @@ export function InstallModal() {
                 rel="noopener noreferrer"
                 style={{ textDecoration: 'none' }}
               >
-                {t("🪟 Windows Setup (.exe)")}
+                {t("Windows Setup (.exe)")}
               </a>
               <a
                 class="btn secondary sm"
@@ -574,7 +574,7 @@ export function InstallModal() {
                 rel="noopener noreferrer"
                 style={{ textDecoration: 'none' }}
               >
-                {t("🪟 Windows Portable (.exe)")}
+                {t("Windows Portable (.exe)")}
               </a>
               <a
                 class="btn secondary sm"
@@ -583,7 +583,7 @@ export function InstallModal() {
                 rel="noopener noreferrer"
                 style={{ textDecoration: 'none' }}
               >
-                {t("🍎 macOS (.dmg)")}
+                {t("macOS (.dmg)")}
               </a>
               <a
                 class="btn secondary sm"
@@ -592,7 +592,7 @@ export function InstallModal() {
                 rel="noopener noreferrer"
                 style={{ textDecoration: 'none' }}
               >
-                {t("🐧 Linux (.AppImage)")}
+                {t("Linux (.AppImage)")}
               </a>
               <a
                 class="btn secondary sm"
@@ -601,7 +601,7 @@ export function InstallModal() {
                 rel="noopener noreferrer"
                 style={{ textDecoration: 'none' }}
               >
-                {t("🐧 Ubuntu / Debian (.deb)")}
+                {t("Ubuntu / Debian (.deb)")}
               </a>
             </div>
 

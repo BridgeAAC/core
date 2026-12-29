@@ -1,6 +1,7 @@
 import { t } from '../i18n/t';
-import { useEffect, useState } from 'preact/hooks';
-import { panel, speakText, toast } from '../state';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { panel, speakText, toast, vocab } from '../state';
+import { buildPictureIndex, normalizeWord, pictureForWord } from '../layout';
 import { settings } from '../settings';
 import { kvGet, kvSet } from '../store/db';
 import {
@@ -17,13 +18,19 @@ import {
   type EncryptedEnvelope,
 } from '../store/secure';
 import { saveFile } from '../io/save';
+import type { ImageRef } from '../model';
+import { symbolIdForWord } from '../data/symbols';
+import { resolveIconForButton } from '../data/icons';
+import { ButtonPicture } from './ButtonPicture';
+import { Icon } from './Icon';
 
 export type ToolsTab = 'planner' | 'mood' | 'games' | 'aboutme' | 'notes';
 
 interface PlannerTask {
   id: string;
   title: string;
-  emoji: string;
+  symbol?: string;
+  emoji?: string;
   period: 'Morning' | 'Afternoon' | 'Evening';
   done: boolean;
 }
@@ -31,21 +38,21 @@ interface PlannerTask {
 const DEFAULT_REWARD = '5 Stars = 15 mins of favorite activity!';
 
 const DEFAULT_PLANNER_TASKS: PlannerTask[] = [
-  { id: 'pl-1', title: 'Wake Up & Stretch', emoji: '☀️', period: 'Morning', done: false },
-  { id: 'pl-2', title: 'Brush Teeth & Wash Face', emoji: '🪥', period: 'Morning', done: false },
-  { id: 'pl-3', title: 'Eat Breakfast', emoji: '🥞', period: 'Morning', done: false },
-  { id: 'pl-4', title: 'School / Learning Time', emoji: '📚', period: 'Morning', done: false },
-  { id: 'pl-5', title: 'Eat Lunch & Drink Water', emoji: '🥪', period: 'Afternoon', done: false },
-  { id: 'pl-6', title: 'AAC Practice / Speech', emoji: '💬', period: 'Afternoon', done: false },
-  { id: 'pl-7', title: 'Play & Free Time', emoji: '🎨', period: 'Afternoon', done: false },
-  { id: 'pl-8', title: 'Eat Dinner with Family', emoji: '🍽️', period: 'Evening', done: false },
-  { id: 'pl-9', title: 'Calm Time & Bedtime', emoji: '🌙', period: 'Evening', done: false },
+  { id: 'pl-1', title: 'Wake Up & Stretch', symbol: 'wake up', period: 'Morning', done: false },
+  { id: 'pl-2', title: 'Brush Teeth & Wash Face', symbol: 'brush teeth', period: 'Morning', done: false },
+  { id: 'pl-3', title: 'Eat Breakfast', symbol: 'breakfast', period: 'Morning', done: false },
+  { id: 'pl-4', title: 'School / Learning Time', symbol: 'school', period: 'Morning', done: false },
+  { id: 'pl-5', title: 'Eat Lunch & Drink Water', symbol: 'sandwich', period: 'Afternoon', done: false },
+  { id: 'pl-6', title: 'AAC Practice / Speech', symbol: 'talk', period: 'Afternoon', done: false },
+  { id: 'pl-7', title: 'Play & Free Time', symbol: 'play', period: 'Afternoon', done: false },
+  { id: 'pl-8', title: 'Eat Dinner with Family', symbol: 'dinner', period: 'Evening', done: false },
+  { id: 'pl-9', title: 'Calm Time & Bedtime', symbol: 'bed', period: 'Evening', done: false },
 ];
 
 interface MoodDefinition {
   id: string;
   label: string;
-  emoji: string;
+  symbol: string;
   color: string;
   spoken: string;
   tip: string;
@@ -56,34 +63,34 @@ const MOODS: MoodDefinition[] = [
   {
     id: 'happy',
     label: 'Happy',
-    emoji: '😊',
+    symbol: 'happy',
     color: '#22c55e',
     spoken: 'I feel happy!',
-    tip: 'Wonderful! Share what made you smile today or keep doing what you enjoy.',
+    tip: 'Tell someone what made you smile today.',
     copingSpeech: 'I am having a great time!',
   },
   {
     id: 'calm',
     label: 'Calm',
-    emoji: '😌',
+    symbol: 'calm',
     color: '#06b6d4',
     spoken: 'I feel calm and comfortable.',
-    tip: 'You are in a great steady zone—this is a great time for learning or chatting.',
+    tip: 'This is a good time to learn something new or talk with someone.',
     copingSpeech: 'I feel calm and ready.',
   },
   {
     id: 'excited',
     label: 'Excited',
-    emoji: '🤩',
+    symbol: 'excited',
     color: '#eab308',
     spoken: 'I feel super excited!',
-    tip: 'Lots of happy energy! If your body feels wiggly, try jumping jacks or a movement break.',
+    tip: 'If your body feels wiggly, try jumping jacks or a movement break.',
     copingSpeech: 'I am really excited! Can I share something?',
   },
   {
     id: 'tired',
     label: 'Tired',
-    emoji: '😴',
+    symbol: 'tired',
     color: '#8b5cf6',
     spoken: 'I feel tired.',
     tip: 'Your body needs rest. Try drinking water, dimming the lights, or resting for 10 minutes.',
@@ -92,7 +99,7 @@ const MOODS: MoodDefinition[] = [
   {
     id: 'sad',
     label: 'Sad',
-    emoji: '😢',
+    symbol: 'sad',
     color: '#3b82f6',
     spoken: 'I feel sad.',
     tip: 'It is okay to feel sad. A hug, a favorite comfort item, or talking to someone you trust can help.',
@@ -101,16 +108,16 @@ const MOODS: MoodDefinition[] = [
   {
     id: 'frustrated',
     label: 'Frustrated',
-    emoji: '😤',
+    symbol: 'angry',
     color: '#f97316',
     spoken: 'I feel frustrated.',
-    tip: 'Take 3 slow deep breaths. Let us break the task into smaller steps or ask for help.',
+    tip: 'Take 3 slow breaths. Try one small step at a time, or ask for help.',
     copingSpeech: 'This is hard and I feel frustrated. Can you help me please?',
   },
   {
     id: 'overwhelmed',
     label: 'Overwhelmed',
-    emoji: '😰',
+    symbol: 'worried',
     color: '#ec4899',
     spoken: 'I feel overwhelmed and anxious.',
     tip: 'Try switching on Calm Mode, putting on headphones, or moving to a quiet space.',
@@ -119,7 +126,7 @@ const MOODS: MoodDefinition[] = [
   {
     id: 'hurting',
     label: 'Sick / Hurting',
-    emoji: '🤒',
+    symbol: 'sick',
     color: '#ef4444',
     spoken: 'I do not feel well. Something hurts.',
     tip: 'Let a caregiver, parent, or nurse know right away where it hurts.',
@@ -147,7 +154,7 @@ interface MoodLogEntry {
 
 interface SentenceChallenge {
   prompt: string;
-  emoji: string;
+  symbol: string;
   target: string[];
   distractors: string[];
 }
@@ -155,37 +162,37 @@ interface SentenceChallenge {
 const SENTENCE_CHALLENGES: SentenceChallenge[] = [
   {
     prompt: 'Ask for a drink of water',
-    emoji: '💧',
+    symbol: 'water',
     target: ['I', 'want', 'water', 'please'],
     distractors: ['sleep', 'hat'],
   },
   {
     prompt: 'Tell someone how you feel',
-    emoji: '😊',
+    symbol: 'happy',
     target: ['I', 'feel', 'very', 'happy'],
     distractors: ['table', 'cold'],
   },
   {
     prompt: 'Ask to go to the park',
-    emoji: '🌳',
+    symbol: 'outside',
     target: ['Can', 'we', 'go', 'outside'],
     distractors: ['spoon', 'red'],
   },
   {
     prompt: 'Ask for help with something',
-    emoji: '🤝',
+    symbol: 'help',
     target: ['Please', 'help', 'me', 'open'],
     distractors: ['yellow', 'dog'],
   },
   {
     prompt: 'Say you want to eat an apple',
-    emoji: '🍎',
+    symbol: 'apple',
     target: ['I', 'would', 'like', 'apple'],
     distractors: ['car', 'shoes'],
   },
   {
     prompt: 'Ask for a quiet break',
-    emoji: '🎧',
+    symbol: 'need a break',
     target: ['I', 'need', 'a', 'break'],
     distractors: ['banana', 'run'],
   },
@@ -193,7 +200,7 @@ const SENTENCE_CHALLENGES: SentenceChallenge[] = [
 
 interface EmotionScenario {
   situation: string;
-  emoji: string;
+  symbol: string;
   correctMoodId: string;
   explanation: string;
 }
@@ -201,37 +208,37 @@ interface EmotionScenario {
 const EMOTION_SCENARIOS: EmotionScenario[] = [
   {
     situation: 'Your sister shares your favorite game and plays with you!',
-    emoji: '🎮',
+    symbol: 'game',
     correctMoodId: 'happy',
     explanation: 'Sharing and playing together makes us feel happy!',
   },
   {
     situation: 'A loud fire truck siren goes past and it hurts your ears.',
-    emoji: '🚒',
+    symbol: 'fire truck',
     correctMoodId: 'overwhelmed',
     explanation: 'Sudden loud noises can make us feel overwhelmed. Headphones can help!',
   },
   {
     situation: 'You stayed up late and yawned all morning.',
-    emoji: '🥱',
+    symbol: 'sleepy',
     correctMoodId: 'tired',
     explanation: 'Yawning and heavy eyes mean our body is tired and needs rest.',
   },
   {
     situation: 'You tried three times to open a tight jar and it still will not open.',
-    emoji: '🫙',
+    symbol: 'jar',
     correctMoodId: 'frustrated',
     explanation: 'When something will not work, it is normal to feel frustrated and ask for help!',
   },
   {
     situation: 'Your ice cream scoop fell onto the sidewalk.',
-    emoji: '🍦',
+    symbol: 'ice cream',
     correctMoodId: 'sad',
     explanation: 'Losing something we were looking forward to can make us feel sad.',
   },
   {
     situation: 'You are snuggled under a warm blanket listening to gentle rain.',
-    emoji: '🌧️',
+    symbol: 'rain',
     correctMoodId: 'calm',
     explanation: 'Cozy, quiet moments help our body and mind feel calm.',
   },
@@ -266,6 +273,47 @@ interface CaregiverNote {
   createdAt: number;
 }
 
+const DEFAULT_TASK_SYMBOLS: Record<string, string> = Object.fromEntries(
+  DEFAULT_PLANNER_TASKS.map((task) => [task.id, task.symbol ?? '']),
+);
+
+function symbolImage(word: string): ImageRef | undefined {
+  const id = symbolIdForWord(word);
+  return id ? `svg:bs-${id}` : undefined;
+}
+
+function pictureForTitle(title: string): ImageRef | undefined {
+  const whole = resolveIconForButton(title);
+  if (whole && !whole.startsWith('badge:') && !whole.startsWith('emoji:')) return whole;
+  for (const word of title.toLowerCase().split(/[^\p{L}\p{N}']+/u)) {
+    if (word.length < 3) continue;
+    const hit = resolveIconForButton(word);
+    if (hit && !hit.startsWith('badge:') && !hit.startsWith('emoji:')) return hit;
+  }
+  return undefined;
+}
+
+function taskPicture(task: PlannerTask): ImageRef | undefined {
+  const symbol = task.symbol || DEFAULT_TASK_SYMBOLS[task.id];
+  return (symbol && symbolImage(symbol)) || pictureForTitle(task.title) || (task.emoji ? `emoji:${task.emoji}` : symbolImage('calendar'));
+}
+
+function balancedColumns(count: number): number {
+  if (count <= 4) return Math.max(count, 1);
+  if (count % 4 === 0) return 4;
+  if (count % 3 === 0) return 3;
+  return 4;
+}
+
+function ToolPicture({ image, size }: { image?: ImageRef; size: number }) {
+  if (!image) return null;
+  return (
+    <span class="tool-picture" style={{ width: `${size}px`, height: `${size}px` }} aria-hidden="true">
+      <ButtonPicture image={image} eager />
+    </span>
+  );
+}
+
 export function ToolsModal() {
   const moods = MOODS.map((m) => ({ ...m, label: t(m.label), spoken: t(m.spoken), tip: t(m.tip), copingSpeech: t(m.copingSpeech) }));
   const scenarios = EMOTION_SCENARIOS.map((sc) => ({ ...sc, situation: t(sc.situation), explanation: t(sc.explanation) }));
@@ -276,6 +324,11 @@ export function ToolsModal() {
     distractors: c.distractors.map((w) => t(w)),
   }));
 
+  const pictureIndex = useMemo(() => buildPictureIndex(vocab.value), [vocab.value]);
+  const boardIsEnglish = (vocab.value?.locale ?? 'en').toLowerCase().startsWith('en');
+  const tilePicture = (word: string) =>
+    boardIsEnglish ? pictureForWord(word, pictureIndex) : pictureIndex.get(normalizeWord(word));
+
   const [tab, setTab] = useState<ToolsTab>('planner');
 
   const [tasks, setTasks] = useState<PlannerTask[]>(DEFAULT_PLANNER_TASKS);
@@ -283,7 +336,6 @@ export function ToolsModal() {
   const [rewardGoal, setRewardGoal] = useState<string>(DEFAULT_REWARD);
   const [dragIdx, setDragIdx] = useState<number | null>(null);
   const [newTaskTitle, setNewTaskTitle] = useState('');
-  const [newTaskEmoji, setNewTaskEmoji] = useState('⭐');
   const [newTaskPeriod, setNewTaskPeriod] = useState<PlannerTask['period']>('Morning');
   const [editingPlan, setEditingPlan] = useState(false);
 
@@ -408,7 +460,6 @@ export function ToolsModal() {
     const item: PlannerTask = {
       id: 'pl-' + Date.now().toString(36),
       title,
-      emoji: newTaskEmoji.trim() || '📅',
       period: newTaskPeriod,
       done: false,
     };
@@ -485,11 +536,12 @@ export function ToolsModal() {
   }
 
   const currentScenario = scenarios[scenarioIdx % scenarios.length];
+  const scenarioMoods = moods.filter((m) => scenarios.some((sc) => sc.correctMoodId === m.id));
 
   function handleGuessEmotion(m: MoodDefinition) {
     if (m.id === currentScenario.correctMoodId) {
       speakText(t("Yes! {0}. {1}", m.label, currentScenario.explanation));
-      setEmotionFeedback(t('✅ Correct! {0}', currentScenario.explanation));
+      setEmotionFeedback(t('Correct! {0}', currentScenario.explanation));
       void awardStars(2);
       setGameStreak((s) => s + 1);
       toast(t("Great match. +2 stars"), 'success');
@@ -666,12 +718,12 @@ export function ToolsModal() {
   const completedTasks = tasks.filter((t) => t.done).length;
   const badgeName =
     stars >= 25
-      ? t('🏆 AAC Champion')
+      ? t('AAC Champion')
       : stars >= 10
-        ? t('🌟 Super Communicator')
+        ? t('Super Communicator')
         : stars >= 5
-          ? t('🎖️ Routine Explorer')
-          : t('⭐ Rising Star');
+          ? t('Routine Explorer')
+          : t('Rising Star');
 
   return (
     <div class="modal-backdrop" onClick={close}>
@@ -687,6 +739,9 @@ export function ToolsModal() {
             <h2>{t("Tools")}</h2>
             <span
               style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
                 background: '#fef08a',
                 color: '#713f12',
                 fontWeight: 700,
@@ -696,7 +751,7 @@ export function ToolsModal() {
                 border: '1px solid #facc15',
               }}
             >
-              {t("⭐ {0} Stars • {1}", stars, badgeName)}
+              <Icon name="star" size={16} />{t("{0} stars · {1}", stars, badgeName)}
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -760,7 +815,7 @@ export function ToolsModal() {
                       />
                     </div>
                     <span class="hint">
-                      🎁 <strong>{t("Reward:")}</strong> {t(rewardGoal)}
+                      <strong>{t("Reward:")}</strong> {t(rewardGoal)}
                     </span>
                   </div>
                   <button type="button" class="btn secondary sm" onClick={() => void resetPlannerDay()}>
@@ -776,7 +831,7 @@ export function ToolsModal() {
                       aria-label={t("Now: {0}", t(tasks[nowIdx].title))}
                     >
                       <span class="now-next-label">{t("Now")}</span>
-                      <span class="now-next-emoji" aria-hidden="true">{tasks[nowIdx].emoji}</span>
+                      <ToolPicture image={taskPicture(tasks[nowIdx])} size={56} />
                       <span class="now-next-title">{t(tasks[nowIdx].title)}</span>
                     </button>
                     {nextIdx >= 0 && (
@@ -789,17 +844,17 @@ export function ToolsModal() {
                           aria-label={t("Next: {0}", t(tasks[nextIdx].title))}
                         >
                           <span class="now-next-label">{t("Next")}</span>
-                          <span class="now-next-emoji" aria-hidden="true">{tasks[nextIdx].emoji}</span>
+                          <ToolPicture image={taskPicture(tasks[nextIdx])} size={56} />
                           <span class="now-next-title">{t(tasks[nextIdx].title)}</span>
                         </button>
                       </>
                     )}
                     <button type="button" class="btn primary now-next-done" onClick={() => void toggleTask(nowIdx)}>
-                      {t("Done ✓")}
+                      {t("Done")}
                     </button>
                   </div>
                 ) : tasks.length > 0 ? (
-                  <p class="now-next-finished">{t("All done for today! 🎉")}</p>
+                  <p class="now-next-finished">{t("All done for today!")}</p>
                 ) : null}
               </div>
 
@@ -827,7 +882,7 @@ export function ToolsModal() {
                     >
                       <label class="planner-main">
                         <input type="checkbox" checked={task.done} onChange={() => void toggleTask(idx)} />
-                        <span class="planner-emoji" aria-hidden="true">{task.emoji}</span>
+                        <ToolPicture image={taskPicture(task)} size={36} />
                         <span class="planner-text">
                           <span class="planner-title">{t(task.title)}</span>
                           <span class="vocab-meta">{t(task.period)}</span>
@@ -874,7 +929,7 @@ export function ToolsModal() {
                             aria-label={t("Speak step")}
                             title={t("Speak step")}
                           >
-                            🔊
+                            <Icon name="speak" size={20} />
                           </button>
                         )}
                       </div>
@@ -885,14 +940,7 @@ export function ToolsModal() {
                   <form class="planner-add" onSubmit={(e) => void handleAddTask(e)}>
                     <strong>{t("Add an activity")}</strong>
                     <div class="inline-row">
-                      <input
-                        type="text"
-                        value={newTaskEmoji}
-                        onInput={(e) => setNewTaskEmoji((e.target as HTMLInputElement).value)}
-                        style={{ maxWidth: '70px' }}
-                        aria-label={t("Emoji")}
-                        placeholder={t("Emoji")}
-                      />
+                      <ToolPicture image={pictureForTitle(newTaskTitle) ?? symbolImage('calendar')} size={40} />
                       <input
                         type="text"
                         value={newTaskTitle}
@@ -940,13 +988,7 @@ export function ToolsModal() {
                   </select>
                 </div>
 
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(135px, 1fr))',
-                    gap: '8px',
-                  }}
-                >
+                <div class="choice-grid" style={{ '--cols': balancedColumns(moods.length) }}>
                   {moods.map((m) => (
                     <button
                       key={m.id}
@@ -966,7 +1008,7 @@ export function ToolsModal() {
                         fontWeight: 700,
                       }}
                     >
-                      <span style={{ fontSize: '2rem' }}>{m.emoji}</span>
+                      <ToolPicture image={symbolImage(m.symbol)} size={48} />
                       <span>{m.label}</span>
                     </button>
                   ))}
@@ -987,7 +1029,7 @@ export function ToolsModal() {
                 >
                   <div style={{ flex: 1, minWidth: '220px' }}>
                     <strong>
-                      {t("{0} Supportive Tip for Feeling {1}", activeMoodTip.emoji, activeMoodTip.label)}
+                      {activeMoodTip.label}
                     </strong>
                     <p style={{ margin: '4px 0 0', fontSize: '0.92rem' }}>{activeMoodTip.tip}</p>
                   </div>
@@ -996,7 +1038,7 @@ export function ToolsModal() {
                     class="btn primary sm"
                     onClick={() => speakText(activeMoodTip.copingSpeech)}
                   >
-                    {t("🔊 Speak: \"{0}\"", activeMoodTip.copingSpeech)}
+                    <Icon name="speak" size={18} />{t("Speak: \"{0}\"", activeMoodTip.copingSpeech)}
                   </button>
                 </div>
               )}
@@ -1016,7 +1058,7 @@ export function ToolsModal() {
                       return (
                         <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                           <span style={{ width: '125px', fontWeight: 600, fontSize: '0.88rem' }}>
-                            {m.emoji} {m.label} ({count})
+                            {m.label} ({count})
                           </span>
                           <div
                             style={{
@@ -1049,7 +1091,7 @@ export function ToolsModal() {
                         return (
                           <div key={entry.id} class="vocab-row">
                             <span>
-                              {m?.emoji} <strong>{m?.label}</strong> &mdash;{' '}
+                              <strong>{m?.label}</strong> ·{' '}
                               <span class="hint">{t(entry.trigger)}</span>
                             </span>
                             <span class="vocab-meta">
@@ -1077,28 +1119,26 @@ export function ToolsModal() {
                     class={`tab-btn ${gameMode === 'sentence' ? 'active' : ''}`}
                     onClick={() => setGameMode('sentence')}
                   >
-                    {t("🧩 Sentence Builder")}
+                    {t("Sentence Builder")}
                   </button>
                   <button
                     type="button"
                     class={`tab-btn ${gameMode === 'emotion' ? 'active' : ''}`}
                     onClick={() => setGameMode('emotion')}
                   >
-                    {t("🎭 Emotion Match")}
+                    {t("Emotion Match")}
                   </button>
                 </div>
                 <span class="hint" style={{ fontWeight: 700 }}>
-                  {t("🔥 Streak: {0}", gameStreak)}
+                  {t("Streak: {0}", gameStreak)}
                 </span>
               </div>
 
               {gameMode === 'sentence' ? (
                 <div class="section-box" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                    <div>
-                      <span style={{ fontSize: '1.8rem', marginRight: '8px' }}>
-                        {currentChallenge.emoji}
-                      </span>
+                    <div class="tool-heading">
+                      <ToolPicture image={symbolImage(currentChallenge.symbol)} size={48} />
                       <strong style={{ fontSize: '1.05rem' }}>
                         {t("Goal: {0}", currentChallenge.prompt)}
                       </strong>
@@ -1108,7 +1148,7 @@ export function ToolsModal() {
                       class="btn secondary sm"
                       onClick={() => speakText(currentChallenge.target.join(' '))}
                     >
-                      {t("🔊 Hear Target Sentence")}
+                      <Icon name="speak" size={18} />{t("Hear the sentence")}
                     </button>
                   </div>
 
@@ -1126,7 +1166,7 @@ export function ToolsModal() {
                     }}
                   >
                     {builtWords.length === 0 ? (
-                      <span class="hint">{t("Tap the word tiles below in order to build the sentence...")}</span>
+                      <span class="hint">{t("Tap the words below in order to build the sentence.")}</span>
                     ) : (
                       builtWords.map((w, idx) => (
                         <span
@@ -1150,11 +1190,13 @@ export function ToolsModal() {
                       <button
                         key={`${w}-${idx}`}
                         type="button"
-                        class="btn secondary"
-                        style={{ fontSize: '1.02rem', padding: '12px 18px' }}
+                        class="btn secondary word-tile"
                         onClick={() => handleTapWordTile(w)}
                       >
-                        {w}
+                        <span class="word-tile-picture" aria-hidden="true">
+                          <ToolPicture image={tilePicture(w)} size={44} />
+                        </span>
+                        <span>{w}</span>
                       </button>
                     ))}
                   </div>
@@ -1178,7 +1220,7 @@ export function ToolsModal() {
                         }
                       }}
                     >
-                      {t("💡 Hint")}
+                      {t("Hint")}
                     </button>
                     <button
                       type="button"
@@ -1195,10 +1237,8 @@ export function ToolsModal() {
               ) : (
                 <div class="section-box" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <div>
-                      <span style={{ fontSize: '2rem', marginRight: '8px' }}>
-                        {currentScenario.emoji}
-                      </span>
+                    <div class="tool-heading">
+                      <ToolPicture image={symbolImage(currentScenario.symbol) ?? pictureForTitle(currentScenario.symbol)} size={52} />
                       <strong style={{ fontSize: '1.05rem' }}>{currentScenario.situation}</strong>
                     </div>
                     <button
@@ -1206,7 +1246,7 @@ export function ToolsModal() {
                       class="btn secondary sm"
                       onClick={() => speakText(currentScenario.situation)}
                     >
-                      {t("🔊 Read Story Aloud")}
+                      <Icon name="speak" size={18} />{t("Read the story aloud")}
                     </button>
                   </div>
 
@@ -1216,14 +1256,8 @@ export function ToolsModal() {
                     </div>
                   )}
 
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
-                      gap: '8px',
-                    }}
-                  >
-                    {moods.slice(0, 6).map((m) => (
+                  <div class="choice-grid" style={{ '--cols': balancedColumns(scenarioMoods.length) }}>
+                    {scenarioMoods.map((m) => (
                       <button
                         key={m.id}
                         type="button"
@@ -1242,7 +1276,7 @@ export function ToolsModal() {
                           gap: '4px',
                         }}
                       >
-                        <span style={{ fontSize: '1.9rem' }}>{m.emoji}</span>
+                        <ToolPicture image={symbolImage(m.symbol)} size={44} />
                         <span>{m.label}</span>
                       </button>
                     ))}
@@ -1280,14 +1314,14 @@ export function ToolsModal() {
                     class="btn primary sm"
                     onClick={() => speakFullAboutMe()}
                   >
-                    {t("🔊 Speak Full Intro")}
+                    <Icon name="speak" size={18} />{t("Speak Full Intro")}
                   </button>
                   <button
                     type="button"
                     class="btn secondary sm"
                     onClick={() => setEditingAbout(!editingAbout)}
                   >
-                    {editingAbout ? t("Cancel Edit") : t("✏️ Edit Profile")}
+                    {editingAbout ? t("Cancel Edit") : t("Edit profile")}
                   </button>
                 </div>
               </div>
@@ -1408,7 +1442,7 @@ export function ToolsModal() {
                           )
                         }
                       >
-                        {t("🔊 Speak")}
+                        <Icon name="speak" size={18} />{t("Speak")}
                       </button>
                     </div>
                     <p class="about-card-text">
@@ -1434,7 +1468,7 @@ export function ToolsModal() {
                         class="sm-btn about-speak"
                         onClick={() => speakText(t("Allergies and medical needs: {0}", aboutMe.allergies))}
                       >
-                        {t("🔊 Speak")}
+                        <Icon name="speak" size={18} />{t("Speak")}
                       </button>
                     </div>
                     <p class="about-card-text">{t(aboutMe.allergies)}</p>
@@ -1448,7 +1482,7 @@ export function ToolsModal() {
                         class="sm-btn about-speak"
                         onClick={() => speakText(t("Things I love include {0}", aboutMe.likes))}
                       >
-                        {t("🔊 Speak")}
+                        <Icon name="speak" size={18} />{t("Speak")}
                       </button>
                     </div>
                     <p class="about-card-text">{t(aboutMe.likes)}</p>
@@ -1462,7 +1496,7 @@ export function ToolsModal() {
                         class="sm-btn about-speak"
                         onClick={() => speakText(t("Things that bother me include {0}", aboutMe.dislikes))}
                       >
-                        {t("🔊 Speak")}
+                        <Icon name="speak" size={18} />{t("Speak")}
                       </button>
                     </div>
                     <p class="about-card-text">{t(aboutMe.dislikes)}</p>
@@ -1476,7 +1510,7 @@ export function ToolsModal() {
                         class="sm-btn about-speak"
                         onClick={() => speakText(t("What helps me feel calm: {0}", aboutMe.calmingStrategies))}
                       >
-                        {t("🔊 Speak")}
+                        <Icon name="speak" size={18} />{t("Speak")}
                       </button>
                     </div>
                     <p class="about-card-text">

@@ -21,6 +21,25 @@
 - On phones, Shift shows ⇧ and Caps Lock shows ⇪ instead of a cut-off word.
 - Page headers wrap onto a second line when the edit buttons don't fit.
 
+### Toolbar and screens
+
+- The top toolbar stays on one row on phones, iPads and laptops. When space runs short, the labels shrink first, then only the icons show.
+- Close buttons, tabs, word type chips and the "Show all device voices" link are bigger and easier to tap.
+- In edit mode on a phone, every edit tool fits on screen in one even row.
+- The button editor's color swatches fit on every screen size, and its options have more room.
+
+### Tools and Phrases
+
+- The planner, moods, games and soundboard use BridgeAAC pictures instead of emoji. New steps and sounds pick a matching picture from their name.
+- Word tiles in the Sentence Builder show the same pictures as the board.
+- Emotion Match always includes the right answer.
+- New pictures for gift, idea and jar. "Talk", "speak" and "tell me" use the say picture.
+- Symbol suggestions for a button match whole words, so "she" no longer suggests sheep.
+
+### Languages
+
+- Every screen is fully translated in all ten languages.
+
 ### Caregiver PIN
 
 - Adding a page, adding a photo scene or dropping a board file onto the app asks for the caregiver PIN when one is set.

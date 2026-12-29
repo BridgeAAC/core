@@ -1,6 +1,6 @@
 import { t } from '../i18n/t';
 import { computed } from '@preact/signals';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import {
   canGoBack,
   clearMessage,
@@ -79,6 +79,32 @@ function useStandalone(): boolean {
   return standalone;
 }
 
+const FIT_LEVELS = ['full', 'compact', 'icons'] as const;
+
+function useFitToOneRow(enabled: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const row = ref.current;
+    if (!row) return;
+    if (!enabled) {
+      delete row.dataset.fit;
+      return;
+    }
+    const fit = () => {
+      for (const level of FIT_LEVELS) {
+        row.dataset.fit = level;
+        if (row.scrollWidth <= row.clientWidth + 1) return;
+      }
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    const observer = new ResizeObserver(fit);
+    observer.observe(row);
+    return () => observer.disconnect();
+  });
+  return ref;
+}
+
 function shown(id: ToolId): boolean {
   return toolShown(settings.value, id, { editing: mode.value === 'edit' });
 }
@@ -132,9 +158,10 @@ export function NavRow({ onQuickImport, placement = 'top' }: { onQuickImport: ()
   const u = useStrings();
   const standalone = useStandalone();
   const iconSize = placement === 'bottom' ? 24 : 20;
+  const rowRef = useFitToOneRow(placement === 'top');
 
   return (
-    <div class={`nav-row ${placement === 'bottom' ? 'nav-tabs' : ''}`} role="toolbar" aria-label={t("Navigation")}>
+    <div ref={rowRef} class={`nav-row ${placement === 'bottom' ? 'nav-tabs' : ''}`} role="toolbar" aria-label={t("Navigation")}>
       <div class="nav-group">
         {shown('home') && (
           <button type="button" class="nav-btn home-btn" onClick={() => goHome()} title={u.home} aria-label={u.home}>

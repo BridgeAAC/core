@@ -43,6 +43,11 @@ export const SYMBOLS: Record<string, () => string> = {
 };
 
 export const SYMBOL_ALIASES: Record<string, string> = {
+  'talk': 'say',
+  'speak': 'say',
+  'tell me': 'say',
+  'present': 'gift',
+  'lightbulb': 'idea',
   'doors': 'door',
   'windows': 'window',
   'sofa': 'couch',

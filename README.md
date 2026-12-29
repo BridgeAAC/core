@@ -130,13 +130,13 @@ Same board, same words, same places. Only the controls around it move. Change it
 BridgeWords is new and hasn't been studied in published research. Communicators who already do well with an established language system should keep it; BridgeAAC can open backups from several of those apps. The design and its limits are explained in **[Vocabulary Design and Clinical Foundations](https://github.com/BridgeAAC/core/wiki/Vocabulary-Design-and-Clinical-Foundations)**.
 
 ### Pictures
-- **1,200+ original symbols**, drawn for BridgeAAC and released under the MIT License, so boards work without an internet connection and can be printed and shared freely.
+- **770+ original symbols**, drawn for BridgeAAC and released under the MIT License, so boards work without an internet connection and can be printed and shared freely.
 - **3,200+ [Mulberry Symbols](https://mulberrysymbols.org)** by Steve Lee (CC BY-SA 4.0), included in the app and used automatically when a word has no BridgeAAC symbol.
 - Offline symbol search in the button editor, emoji, and your own photos.
 - Every symbol set is licensed for any use, including in schools. Non-commercial libraries such as ARASAAC aren't used.
 
 ### Speech
-- **Natural neural voices (Piper)** that run on the device after a one-time download, in English (US and UK), Spanish, French, German, Portuguese and Italian. Arabic and Mandarin users can choose a matching system voice when available.
+- **Natural neural voices (Piper)** that run on the device after a one-time download, in English (US and UK), Spanish, French, German, Portuguese, Italian, Arabic, Hindi and Mandarin Chinese.
 - A **built-in voice** that works immediately with no download, and support for the device's own system voices.
 - An **audio cache** that prepares every button on a board in advance so taps speak instantly.
 - Optional online voices, off by default, sent through BridgeAAC's relay so Google never sees the user's IP address.
@@ -178,9 +178,9 @@ BridgeAAC has 10 starter vocabularies (11 pages each: Home, Questions, Social, P
 | `de` | German | Deutsch | LTR | Yes | `de_DE-thorsten-medium` |
 | `pt` | Portuguese | Português | LTR | Yes | `pt_BR-faber-medium` |
 | `it` | Italian | Italiano | LTR | Yes | `it_IT-paola-medium`, plus `it_IT-riccardo-x_low`* |
-| `ar` | Arabic | العربية | **RTL** | Yes | `ar_JO-kareem-medium`* |
-| `zh` | Chinese (Mandarin) | 中文 (普通话) | LTR | Yes | `zh_CN-huayan-medium`* |
-| `hi` | Hindi | हिन्दी | LTR | Yes | Built-in synth + System TTS |
+| `ar` | Arabic | العربية | **RTL** | Yes | `ar_JO-clartts-medium`, plus `ar_JO-kareem-medium`* |
+| `zh` | Chinese (Mandarin) | 中文 (普通话) | LTR | Yes | `zh_CN-chaowen-medium`, plus `zh_CN-huayan-medium`* |
+| `hi` | Hindi | हिन्दी | LTR | Yes | `hi_IN-rohan-medium` |
 | `tl` | Tagalog / Filipino | Tagalog | LTR | Yes | Built-in synth + System TTS |
 
 \* New downloads of these six voices are paused while we review permissions. Installed copies remain available on personal devices. Removing one prevents reinstallation while downloads are paused. School devices continue to use the other voices.
