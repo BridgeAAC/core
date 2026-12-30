@@ -16,6 +16,31 @@ import {
 import { resolveActiveLang, type LangCode } from '../i18n';
 import { SOUNDBOARD_CATEGORY_NAMES, SOUNDBOARD_TRANSLATIONS, SOUNDBOARD_UI } from '../data/soundboard-i18n';
 import { kvGet, kvSet } from '../store/db';
+import type { ImageRef } from '../model';
+import { symbolIdForWord } from '../data/symbols';
+import { resolveIconForButton } from '../data/icons';
+import { ButtonPicture } from './ButtonPicture';
+
+function symbolImage(word: string): ImageRef | undefined {
+  const id = symbolIdForWord(word);
+  return id ? `svg:bs-${id}` : undefined;
+}
+
+function pictureForPhrase(text: string): ImageRef | undefined {
+  const words = text.toLowerCase().split(/[^\p{L}\p{N}']+/u).filter((w) => w.length > 2);
+  for (const word of [text, ...words.reverse()]) {
+    const hit = resolveIconForButton(word);
+    if (hit && !hit.startsWith('badge:') && !hit.startsWith('emoji:')) return hit;
+  }
+  return symbolImage('say');
+}
+
+function soundPicture(item: SoundboardItem): ImageRef | undefined {
+  if (item.symbol) return symbolImage(item.symbol) ?? pictureForPhrase(item.label);
+  const fallback = DEFAULT_SOUND_SYMBOLS[item.id];
+  if (fallback) return symbolImage(fallback);
+  return item.emoji ? `emoji:${item.emoji}` : pictureForPhrase(item.label);
+}
 
 export type SoundboardCategory = 'wants' | 'needs' | 'feelings' | 'quick' | 'custom';
 
@@ -23,41 +48,46 @@ export interface SoundboardItem {
   id: string;
   label: string;
   speech: string;
-  emoji: string;
+  symbol?: string;
+  emoji?: string;
   category: SoundboardCategory;
   bg: string;
   custom?: boolean;
 }
 
 const DEFAULT_SOUNDBOARD: SoundboardItem[] = [
-  { id: 'sb-w1', label: 'I want water', speech: 'I want water please.', emoji: '💧', category: 'wants', bg: '#dcfce7' },
-  { id: 'sb-w2', label: 'I want something to eat', speech: 'I would like something to eat please.', emoji: '🍎', category: 'wants', bg: '#dcfce7' },
-  { id: 'sb-w3', label: 'I want to play', speech: 'I want to play.', emoji: '🎮', category: 'wants', bg: '#dcfce7' },
-  { id: 'sb-w4', label: 'I want music', speech: 'Can we listen to music please?', emoji: '🎵', category: 'wants', bg: '#dcfce7' },
-  { id: 'sb-w5', label: 'I want to go outside', speech: 'I want to go outside.', emoji: '🌳', category: 'wants', bg: '#dcfce7' },
-  { id: 'sb-w6', label: 'More please', speech: 'More please.', emoji: '➕', category: 'wants', bg: '#dcfce7' },
+  { id: 'sb-w1', label: 'I want water', speech: 'I want water please.', symbol: 'water', category: 'wants', bg: '#dcfce7' },
+  { id: 'sb-w2', label: 'I want something to eat', speech: 'I would like something to eat please.', symbol: 'eat', category: 'wants', bg: '#dcfce7' },
+  { id: 'sb-w3', label: 'I want to play', speech: 'I want to play.', symbol: 'play', category: 'wants', bg: '#dcfce7' },
+  { id: 'sb-w4', label: 'I want music', speech: 'Can we listen to music please?', symbol: 'music', category: 'wants', bg: '#dcfce7' },
+  { id: 'sb-w5', label: 'I want to go outside', speech: 'I want to go outside.', symbol: 'outside', category: 'wants', bg: '#dcfce7' },
+  { id: 'sb-w6', label: 'More please', speech: 'More please.', symbol: 'more', category: 'wants', bg: '#dcfce7' },
 
-  { id: 'sb-n1', label: 'I need the bathroom', speech: 'I need to use the bathroom please.', emoji: '🚻', category: 'needs', bg: '#fef08a' },
-  { id: 'sb-n2', label: 'I need help', speech: 'I need help please.', emoji: '🆘', category: 'needs', bg: '#fecaca' },
-  { id: 'sb-n3', label: 'I need a quiet break', speech: 'It is too loud. I need a quiet break please.', emoji: '🎧', category: 'needs', bg: '#fef08a' },
-  { id: 'sb-n4', label: 'Something hurts', speech: 'Something hurts. Please help me.', emoji: '🩹', category: 'needs', bg: '#fecaca' },
-  { id: 'sb-n5', label: 'Stop please', speech: 'Please stop.', emoji: '🛑', category: 'needs', bg: '#fecaca' },
-  { id: 'sb-n6', label: 'All done / Finished', speech: 'I am all done.', emoji: '✅', category: 'needs', bg: '#fef08a' },
+  { id: 'sb-n1', label: 'I need the bathroom', speech: 'I need to use the bathroom please.', symbol: 'bathroom', category: 'needs', bg: '#fef08a' },
+  { id: 'sb-n2', label: 'I need help', speech: 'I need help please.', symbol: 'help', category: 'needs', bg: '#fecaca' },
+  { id: 'sb-n3', label: 'I need a quiet break', speech: 'It is too loud. I need a quiet break please.', symbol: 'need a break', category: 'needs', bg: '#fef08a' },
+  { id: 'sb-n4', label: 'Something hurts', speech: 'Something hurts. Please help me.', symbol: 'hurt', category: 'needs', bg: '#fecaca' },
+  { id: 'sb-n5', label: 'Stop please', speech: 'Please stop.', symbol: 'stop', category: 'needs', bg: '#fecaca' },
+  { id: 'sb-n6', label: 'All done / Finished', speech: 'I am all done.', symbol: 'finished', category: 'needs', bg: '#fef08a' },
 
-  { id: 'sb-f1', label: 'I feel happy', speech: 'I feel happy!', emoji: '😊', category: 'feelings', bg: '#bae6fd' },
-  { id: 'sb-f2', label: 'I feel calm', speech: 'I feel calm and okay.', emoji: '😌', category: 'feelings', bg: '#bae6fd' },
-  { id: 'sb-f3', label: 'I feel sad', speech: 'I feel sad right now.', emoji: '😢', category: 'feelings', bg: '#bae6fd' },
-  { id: 'sb-f4', label: 'I feel frustrated', speech: 'I am feeling frustrated.', emoji: '😤', category: 'feelings', bg: '#bae6fd' },
-  { id: 'sb-f5', label: 'I feel overwhelmed', speech: 'I feel overwhelmed. Please give me some space.', emoji: '😰', category: 'feelings', bg: '#bae6fd' },
-  { id: 'sb-f6', label: 'I am tired', speech: 'I am tired and need to rest.', emoji: '😴', category: 'feelings', bg: '#bae6fd' },
+  { id: 'sb-f1', label: 'I feel happy', speech: 'I feel happy!', symbol: 'happy', category: 'feelings', bg: '#bae6fd' },
+  { id: 'sb-f2', label: 'I feel calm', speech: 'I feel calm and okay.', symbol: 'calm', category: 'feelings', bg: '#bae6fd' },
+  { id: 'sb-f3', label: 'I feel sad', speech: 'I feel sad right now.', symbol: 'sad', category: 'feelings', bg: '#bae6fd' },
+  { id: 'sb-f4', label: 'I feel frustrated', speech: 'I am feeling frustrated.', symbol: 'angry', category: 'feelings', bg: '#bae6fd' },
+  { id: 'sb-f5', label: 'I feel overwhelmed', speech: 'I feel overwhelmed. Please give me some space.', symbol: 'worried', category: 'feelings', bg: '#bae6fd' },
+  { id: 'sb-f6', label: 'I am tired', speech: 'I am tired and need to rest.', symbol: 'tired', category: 'feelings', bg: '#bae6fd' },
 
-  { id: 'sb-q1', label: 'Yes', speech: 'Yes!', emoji: '👍', category: 'quick', bg: '#fbcfe8' },
-  { id: 'sb-q2', label: 'No thank you', speech: 'No thank you.', emoji: '🙅', category: 'quick', bg: '#fbcfe8' },
-  { id: 'sb-q3', label: 'Wait a moment', speech: 'Please wait a moment, I am typing.', emoji: '✋', category: 'quick', bg: '#fbcfe8' },
-  { id: 'sb-q4', label: 'Thank you', speech: 'Thank you!', emoji: '💛', category: 'quick', bg: '#fbcfe8' },
-  { id: 'sb-q5', label: 'I love you', speech: 'I love you!', emoji: '❤️', category: 'quick', bg: '#fbcfe8' },
-  { id: 'sb-q6', label: 'Tell me more', speech: 'Can you tell me more about that?', emoji: '💬', category: 'quick', bg: '#fbcfe8' },
+  { id: 'sb-q1', label: 'Yes', speech: 'Yes!', symbol: 'yes', category: 'quick', bg: '#fbcfe8' },
+  { id: 'sb-q2', label: 'No thank you', speech: 'No thank you.', symbol: 'no', category: 'quick', bg: '#fbcfe8' },
+  { id: 'sb-q3', label: 'Wait a moment', speech: 'Please wait a moment, I am typing.', symbol: 'wait', category: 'quick', bg: '#fbcfe8' },
+  { id: 'sb-q4', label: 'Thank you', speech: 'Thank you!', symbol: 'thank you', category: 'quick', bg: '#fbcfe8' },
+  { id: 'sb-q5', label: 'I love you', speech: 'I love you!', symbol: 'i love you', category: 'quick', bg: '#fbcfe8' },
+  { id: 'sb-q6', label: 'Tell me more', speech: 'Can you tell me more about that?', symbol: 'say', category: 'quick', bg: '#fbcfe8' },
 ];
+
+const DEFAULT_SOUND_SYMBOLS: Record<string, string> = Object.fromEntries(
+  DEFAULT_SOUNDBOARD.map((item) => [item.id, item.symbol ?? '']),
+);
 
 function localizedSoundboard(locale?: string): SoundboardItem[] {
   const code = (locale || 'en').toLowerCase().replace('_', '-').split('-')[0].replace('fil', 'tl');
@@ -75,7 +105,6 @@ export function MessagesModal() {
   const [showAddCustom, setShowAddCustom] = useState(false);
   const [customLabel, setCustomLabel] = useState('');
   const [customSpeech, setCustomSpeech] = useState('');
-  const [customEmoji, setCustomEmoji] = useState('⭐');
   const [customCat, setCustomCat] = useState<SoundboardCategory>('wants');
   const [newPhrase, setNewPhrase] = useState('');
   const [playing, setPlaying] = useState<string | null>(null);
@@ -112,7 +141,6 @@ export function MessagesModal() {
       id: 'cust-' + Date.now().toString(36),
       label: lbl,
       speech: sp,
-      emoji: customEmoji.trim() || '💬',
       category: customCat,
       bg: bgMap[customCat],
       custom: true,
@@ -251,13 +279,9 @@ export function MessagesModal() {
                 <form class="section-box" onSubmit={(e) => void handleAddSoundboardItem(e)}>
                   <strong>{t("New soundboard button")}</strong>
                   <div class="inline-row" style={{ marginTop: '10px' }}>
-                    <input
-                      type="text"
-                      placeholder={t("Emoji (e.g. 🍕)")}
-                      value={customEmoji}
-                      onInput={(e) => setCustomEmoji((e.target as HTMLInputElement).value)}
-                      style={{ maxWidth: '80px' }}
-                    />
+                    <span class="tool-picture" style={{ width: '40px', height: '40px' }} aria-hidden="true">
+                      <ButtonPicture image={pictureForPhrase(customLabel)} eager />
+                    </span>
                     <input
                       type="text"
                       placeholder={t("Button label (e.g. Pizza please)")}
@@ -299,7 +323,7 @@ export function MessagesModal() {
                       onClick={() => play(item)}
                       aria-label={t("Say \"{0}\"", item.speech)}
                     >
-                      <span class="sound-emoji" aria-hidden="true">{item.emoji}</span>
+                      <span class="sound-emoji" aria-hidden="true"><ButtonPicture image={soundPicture(item)} eager /></span>
                       <span class="sound-label">{item.label}</span>
                     </button>
                     <div class="sound-actions">

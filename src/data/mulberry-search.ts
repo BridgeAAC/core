@@ -3,7 +3,7 @@ import { SYMBOLS, clean } from './mulberry';
 
 const SEARCH = (searchData as unknown as { symbols: [category: string, tags: string][] }).symbols;
 
-export function searchMulberry(terms: string[], limit = 48): string[] {
+export function searchMulberry(terms: string[], limit = 48, wholeWords = false): string[] {
   const wanted = [...new Set(terms.map((t) => t.trim().toLowerCase()).filter(Boolean))];
   if (!wanted.length) return [];
   const scored = new Map<string, number>();
@@ -29,7 +29,11 @@ export function searchMulberry(terms: string[], limit = 48): string[] {
       else if (term.length >= 4 && cat.split(/\s+/).includes(term)) add(name, 6 + bias);
     }
   }
+  const term = wanted[0];
+  const exact = [...scored.values()].some((score) => score === 0);
+  const wholeWord = (name: string) => ` ${clean(name)} `.includes(` ${term} `);
   return [...scored.entries()]
+    .filter(([name, score]) => !(exact || wholeWords) || score <= 1 || score === 4 || score === 5 || wholeWord(name))
     .sort((a, b) => a[1] - b[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))
     .slice(0, limit)
     .map(([name]) => name);

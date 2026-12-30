@@ -36,8 +36,9 @@ export function ButtonEditorModal() {
   const [symbolQuery, setSymbolQuery] = useState('');
   const [newPageName, setNewPageName] = useState('');
   const symbolTerm = (symbolQuery || draft.label || '').trim();
-  const symbolHits = useMemo(() => (picTab === 'symbols' && symbolTerm ? searchSymbols(symbolTerm) : []), [picTab, symbolTerm]);
-  const mulberryHits = useMemo(() => (picTab === 'symbols' && symbolTerm ? searchMulberry(symbolSearchTerms(symbolTerm)) : []), [picTab, symbolTerm]);
+  const fromLabel = !symbolQuery.trim();
+  const symbolHits = useMemo(() => (picTab === 'symbols' && symbolTerm ? searchSymbols(symbolTerm, 48, fromLabel) : []), [picTab, symbolTerm, fromLabel]);
+  const mulberryHits = useMemo(() => (picTab === 'symbols' && symbolTerm ? searchMulberry(symbolSearchTerms(symbolTerm), 48, fromLabel) : []), [picTab, symbolTerm, fromLabel]);
 
   function close() {
     editTarget.value = null;

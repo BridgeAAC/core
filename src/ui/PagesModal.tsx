@@ -182,7 +182,7 @@ export function PagesModal() {
 
               {wordQuery.trim() === '' ? (
                 <p class="hint" style={{ marginTop: '12px' }}>
-                  {t("Enter a word above to search across {0} pages in \" {1}\".", v.pages.length.toLocaleString(), v.name)}
+                  {t("Type a word to search all {0} pages of {1}.", v.pages.length.toLocaleString(), v.name)}
                 </p>
               ) : wordHits.length === 0 ? (
                 <p class="hint" style={{ marginTop: '12px' }}>

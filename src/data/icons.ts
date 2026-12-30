@@ -1273,13 +1273,15 @@ export function symbolSearchTerms(query: string): string[] {
   return candidateKeys(query);
 }
 
-export function searchSymbols(query: string, limit = 48): string[] {
+export function searchSymbols(query: string, limit = 48, wholeWords = false): string[] {
   const keys = candidateKeys(query);
   if (!keys.length) return [];
   const norm = keys[0];
   const scored = new Map<string, number>();
-  const add = (id: string | undefined, score: number) => {
+  const whole = new Set<string>();
+  const add = (id: string | undefined, score: number, wholeWord = true) => {
     if (!id) return;
+    if (wholeWord) whole.add(id);
     const prev = scored.get(id);
     if (prev === undefined || score < prev) scored.set(id, score);
   };
@@ -1287,7 +1289,7 @@ export function searchSymbols(query: string, limit = 48): string[] {
   const terms = new Set([norm]);
   for (const [trans, en] of getReverseMultilingualMap()) {
     if (trans === norm) terms.add(en);
-    else if (norm.length >= 2 && trans.startsWith(norm)) add(symbolIdForWord(en), 3);
+    else if (norm.length >= 2 && trans.startsWith(norm)) add(symbolIdForWord(en), 3, false);
   }
   const rank = (word: string, term: string): number => {
     if (word === term) return 2;
@@ -1296,17 +1298,20 @@ export function searchSymbols(query: string, limit = 48): string[] {
     if (term.length >= 3 && word.includes(term)) return 5;
     return -1;
   };
+  const isWhole = (word: string, term: string) => ` ${word.replace(/-/g, ' ')} `.includes(` ${term} `);
   for (const term of terms) {
     for (const id of Object.keys(SYMBOLS)) {
       const r = rank(id, term);
-      if (r >= 0) add(id, r);
+      if (r >= 0) add(id, r, isWhole(id, term));
     }
     for (const [alias, id] of Object.entries(SYMBOL_ALIASES)) {
       const r = rank(alias, term);
-      if (r >= 0 && Object.prototype.hasOwnProperty.call(SYMBOLS, id)) add(id, r + 1);
+      if (r >= 0 && Object.prototype.hasOwnProperty.call(SYMBOLS, id)) add(id, r + 1, isWhole(alias, term));
     }
   }
+  const exact = [...scored.values()].some((score) => score <= 2);
   return [...scored.entries()]
+    .filter(([id]) => !(exact || wholeWords) || whole.has(id))
     .sort((a, b) => a[1] - b[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))
     .slice(0, limit)
     .map(([id]) => id);

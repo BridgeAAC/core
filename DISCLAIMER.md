@@ -45,7 +45,7 @@ Any reference within the Software, documentation, source code, or file filters t
 ## 4. User Data Ownership & Copyright Compliance
 
 - **User-Owned Content**: Users, speech therapists, and families who import files into BridgeAAC are solely responsible for ensuring they possess the lawful right, license, or authorization to access, export, or convert their personal communication boards and vocabulary backups.
-- **Interoperability Right**: BridgeAAC provides file-reading algorithms to empower communicators with data portability and accessibility across platforms (in accordance with statutory fair use and interoperability provisions).
+- **Interoperability Right**: BridgeAAC can read board files from other apps, so people can move their own boards between platforms (in accordance with statutory fair use and interoperability provisions).
 - **DMCA / Intellectual Property Inquiries**: If any trademark or copyright owner has questions, concerns, or requests regarding trademark attribution or file format references, please contact us directly at [legal@bridgeaac.org](mailto:legal@bridgeaac.org) or [support@bridgeaac.org](mailto:support@bridgeaac.org). We respect intellectual property rights and address inquiries expeditiously.
 
 ---
