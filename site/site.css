@@ -555,6 +555,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .announce p { margin: 0 auto; padding: 12px 0; font-size: 1rem; line-height: 1.5; }
 .announce strong { color: var(--ink); }
 .announce a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.announce p + p { padding-top: 0; margin-top: -4px; }
+.announce-fund { color: var(--body); }
+.announce-dot { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: conic-gradient(var(--people) 0 60deg, var(--action) 60deg 120deg, var(--thing) 120deg 180deg, var(--describe) 180deg 240deg, var(--social) 240deg 300deg, var(--question) 300deg); vertical-align: 1px; }
+.support .fund-total { margin: 8px 0 10px; }
+.support .fund-bar { margin-bottom: 24px; }
 .page-date { margin: 0 0 10px; color: var(--dim); font-size: 1rem; }
 .alt-line { margin: 24px 0 0; color: var(--dim); }
 .dl-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
