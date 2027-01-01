@@ -1064,5 +1064,11 @@
   "Sound is off, so nothing was spoken.": "Naka-off ang tunog, kaya walang nasabi.",
   "Sound is off.": "Naka-off ang tunog.",
   "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "Buburahin nito ang lahat ng board, larawan, tala at naka-save na audio ng pagsasalita sa device na ito. Mananatili ang mga na-download na boses. Hindi na ito maibabalik. I-export muna ang gusto mong itago.",
-  "Turn sound on": "Buksan ang tunog"
+  "Turn sound on": "Buksan ang tunog",
+  "Created page \"{0}\". No button opens it yet. In Edit, add a folder button that links to it.": "Nagawa ang page na \"{0}\". Wala pang button na nagbubukas nito. Sa Edit, magdagdag ng folder button na papunta rito.",
+  "Download and use {0}": "I-download at gamitin ang {0}",
+  "Download {0} ({1})": "I-download ang {0} ({1})",
+  "Remove {0}": "Alisin ang {0}",
+  "Use {0}": "Gamitin ang {0}",
+  "{0} is selected": "Napili ang {0}"
 }

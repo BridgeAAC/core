@@ -213,6 +213,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
                         class={`voice-action-btn voice-use-btn ${isSelected ? 'active' : ''}`}
                         onClick={() => selectVoice(m.voiceURI)}
                         aria-pressed={isSelected}
+                        aria-label={isSelected ? t("{0} is selected", m.name) : t("Use {0}", m.name)}
                       >
                         {isSelected && <Icon name="check" size={16} />}
                         <span>{isSelected ? t("Selected") : t("Use")}</span>
@@ -223,6 +224,7 @@ export function VoicePicker({ locale, keepShownVoice = false }: VoicePickerProps
                         class="voice-action-btn voice-use-btn"
                         disabled={Boolean(downloading)}
                         onClick={() => void handleDownload(m.modelId, m.voiceURI, m.name)}
+                        aria-label={t("Download and use {0}", m.name)}
                       >
                         <Icon name="download" size={16} />
                         <span>{t("Download & Use")}</span>

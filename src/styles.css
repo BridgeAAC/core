@@ -824,6 +824,19 @@ html[data-color-coding='monochrome'] .aac-btn {
   }
 }
 
+.scan-overlay-group,
+.scan-overlay-item {
+  outline: 5px solid var(--scan-outline, #f59e0b) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px #000000 !important;
+  position: relative;
+  z-index: 2;
+}
+
+.scan-overlay-item {
+  outline-width: 6px !important;
+}
+
 .aac-btn.scan-item {
   box-shadow: 0 0 0 4px #ef4444 inset;
 }
@@ -1282,6 +1295,11 @@ input[type='checkbox'] {
 .btn.secondary {
   background: var(--control-bg);
   color: var(--card-fg);
+}
+
+.btn.danger-subtle {
+  background: var(--control-bg);
+  color: var(--danger-text);
 }
 
 .btn.danger {
@@ -4825,4 +4843,67 @@ html[data-theme='contrast'] .quick-chip {
 
 .nav-group:empty {
   display: none;
+}
+
+@media (max-height: 500px) {
+  .keyboard-card .modal-header {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
+  .keyboard-card .modal-body {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .keyboard-card .kb-display {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .keyboard-card .kb-display .kb-message,
+  .keyboard-card .kb-display .kb-native-input {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  .keyboard-card .kb-display .kb-action-btn:not(.danger-subtle) {
+    display: none;
+  }
+
+  .keyboard-card .kb-display .kb-action-btn.danger-subtle {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .keyboard-card .kb-predictions {
+    display: none;
+  }
+
+  .keyboard-card .kb-rows,
+  .keyboard-card .kb-row {
+    gap: 5px;
+  }
+
+  .keyboard-card .kb-rows {
+    margin-top: 6px;
+  }
+
+  .keyboard-card .kb-key {
+    min-height: 40px;
+    font-size: 1.15rem;
+  }
+}
+
+html[lang|='ar'] .btn-label,
+html[lang|='hi'] .btn-label,
+html[lang|='ar'] .aac-btn:has(.btn-media) .btn-label,
+html[lang|='hi'] .aac-btn:has(.btn-media) .btn-label {
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: manual;
+}
+
+html[data-theme='contrast'] .msg-btn:disabled {
+  opacity: 0.6;
 }

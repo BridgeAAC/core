@@ -1064,5 +1064,11 @@
   "Sound is off, so nothing was spoken.": "الصوت مغلق، لذلك لم يُنطق شيء.",
   "Sound is off.": "الصوت مغلق.",
   "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "سيؤدي هذا إلى حذف كل اللوحات والصور والملاحظات والصوت المحفوظ على هذا الجهاز. ستبقى الأصوات التي نزّلتها. لا يمكن التراجع عن ذلك. صدّر أولًا ما تريد الاحتفاظ به.",
-  "Turn sound on": "تشغيل الصوت"
+  "Turn sound on": "تشغيل الصوت",
+  "Created page \"{0}\". No button opens it yet. In Edit, add a folder button that links to it.": "تم إنشاء الصفحة \"{0}\". لا يوجد زر يفتحها بعد. في وضع التعديل، أضف زر مجلد يفتح هذه الصفحة.",
+  "Download and use {0}": "تنزيل {0} واستخدامه",
+  "Download {0} ({1})": "تنزيل {0} ({1})",
+  "Remove {0}": "إزالة {0}",
+  "Use {0}": "استخدام {0}",
+  "{0} is selected": "تم اختيار {0}"
 }

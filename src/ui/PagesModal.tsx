@@ -279,12 +279,14 @@ export function PagesModal() {
                   onClick={() => {
                     const name = newPageTitle.trim() || 'New Page';
                     unlockedEdit(() => {
+                      const linked = mode.value === 'edit' && !!cur && !!firstFreeCell(cur);
                       const id = addPage(name, cur?.rows ?? 6, cur?.cols ?? 8, {
                         linkFromCurrent: mode.value === 'edit',
                       });
                       setNewPageTitle('');
                       gotoPage(id);
-                      toast(t("Created page \"{0}\"", name), 'success');
+                      if (linked) toast(t("Created page \"{0}\"", name), 'success');
+                      else toast(t("Created page \"{0}\". No button opens it yet. In Edit, add a folder button that links to it.", name), 'info', undefined, 10_000);
                       close();
                     });
                   }}

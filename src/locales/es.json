@@ -1064,5 +1064,11 @@
   "Sound is off, so nothing was spoken.": "El sonido está desactivado, así que no se dijo nada.",
   "Sound is off.": "El sonido está desactivado.",
   "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "Esto borra todos los tableros, fotos, notas y audio de voz guardado en este dispositivo. Las voces descargadas se conservan. No se puede deshacer. Exporta primero lo que quieras guardar.",
-  "Turn sound on": "Activar el sonido"
+  "Turn sound on": "Activar el sonido",
+  "Created page \"{0}\". No button opens it yet. In Edit, add a folder button that links to it.": "Se creó la página \"{0}\". Todavía ningún botón la abre. En Editar, añade un botón de carpeta que enlace a ella.",
+  "Download and use {0}": "Descargar y usar {0}",
+  "Download {0} ({1})": "Descargar {0} ({1})",
+  "Remove {0}": "Quitar {0}",
+  "Use {0}": "Usar {0}",
+  "{0} is selected": "{0} está seleccionada"
 }
