@@ -406,6 +406,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn-outline-light:hover { border-color: #ffffff; }
 .btn-donate { background: #c4352b; color: #ffffff; padding-left: 18px; }
 .btn-donate:hover { background: #a62c23; }
+.fund { margin: 8px 0 40px; padding: 28px 28px 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.fund::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--people) 0 16.66%, var(--action) 16.66% 33.33%, var(--thing) 33.33% 50%, var(--describe) 50% 66.66%, var(--social) 66.66% 83.33%, var(--question) 83.33%); }
+.fund-eyebrow { margin: 0 0 4px; color: var(--dim); font-weight: 700; font-size: .95rem; }
+.fund h2 { margin: 0 0 10px; color: var(--ink); }
+.fund-total { margin: 20px 0 10px; font-size: 1.15rem; }
+.fund-total strong { font-size: 1.9rem; letter-spacing: -.02em; margin-right: 4px; }
+.fund-bar { height: 14px; border-radius: 999px; background: var(--strip); overflow: hidden; }
+.fund-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: #c4352b; transition: width .6s ease; }
+.fund-uses { list-style: none; padding: 0; margin: 24px 0 0; }
+.fund-uses li { padding: 12px 0; border-top: 1px solid var(--line); }
+.fund-uses li:last-child { border-bottom: 1px solid var(--line); }
+.fund .actions { margin-top: 20px; }
+.fund-note { margin: 14px 0 0; color: var(--dim); font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .fund-bar i { transition: none; } }
 .btn-donate img { width: 28px; height: 28px; margin-right: 10px; padding: 3px; background: #ffffff; border-radius: 8px; }
 .small-print { margin-top: 14px; font-size: 0.95rem; color: var(--dim); }
 
