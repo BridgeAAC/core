@@ -551,6 +551,7 @@ export function MessageControls({ orientation = 'row', only }: { orientation?: '
           key={c.key}
           type="button"
           class={`msg-btn ${c.cls ?? ''}`}
+          data-scan-key={c.key}
           onClick={c.run}
           disabled={c.disabled}
           aria-label={c.aria}

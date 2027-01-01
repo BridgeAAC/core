@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks';
 import { Scanner, switchAction, type ScanTarget } from '../engine/scan';
-import { overlayOpen, speakText } from '../state';
+import { overlayOpen } from '../state';
+import { playScanCue } from './scanCue';
 import { settings } from '../settings';
 
 const ITEM = 'scan-overlay-item';
@@ -67,10 +68,7 @@ export function OverlayScanner() {
         for (const id of ids) elements[Number(id)]?.classList.add(level === 'group' ? GROUP : ITEM);
         const first = ids.length ? elements[Number(ids[0])] : undefined;
         first?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        if (settings.value.auditoryScanning && ids.length === 1 && first) {
-          const cue = nameOf(first);
-          if (cue) speakText(cue);
-        }
+        if (first) playScanCue(nameOf(first), level === 'item');
       },
       onSelect: (id) => {
         const el = elements[Number(id)];

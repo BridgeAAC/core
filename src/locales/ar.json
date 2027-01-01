@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "تنزيل {0} ({1})",
   "Remove {0}": "إزالة {0}",
   "Use {0}": "استخدام {0}",
-  "{0} is selected": "تم اختيار {0}"
+  "{0} is selected": "تم اختيار {0}",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "الضغطة التي تأتي بعد تحرّك التظليل بهذه السرعة تختار الزر الذي غادره للتو. يفيد هذا عندما تتأخر الضغطات قليلًا.",
+  "Beep only, so nothing private is said aloud": "صفارة فقط، حتى لا يُقال شيء خاص بصوت عالٍ",
+  "Cue sound": "صوت التنبيه",
+  "Cue volume ({0}%)": "مستوى صوت التنبيه ({0}%)",
+  "Keep scanning after a choice, without another press": "متابعة المسح بعد الاختيار، دون ضغطة أخرى",
+  "Late press time (off)": "وقت الضغطة المتأخرة (متوقف)",
+  "Late press time ({0} ms)": "وقت الضغطة المتأخرة ({0} ملّي ثانية)",
+  "Not scanned": "لا يشملها المسح",
+  "Recommended one-switch settings are on.": "تم تشغيل الإعدادات الموصى بها لمفتاح واحد.",
+  "Say the button's word": "قول كلمة الزر",
+  "Scanned first, as their own row": "تُمسح أولًا، في صف خاص بها",
+  "Scanned last, as their own row": "تُمسح أخيرًا، في صف خاص بها",
+  "Speak, Delete Word and Clear": "تحدث، حذف كلمة، ومسح",
+  "Use recommended one-switch settings": "استخدام الإعدادات الموصى بها لمفتاح واحد"
 }

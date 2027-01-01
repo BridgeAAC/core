@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "{0} herunterladen ({1})",
   "Remove {0}": "{0} entfernen",
   "Use {0}": "{0} verwenden",
-  "{0} is selected": "{0} ist ausgewählt"
+  "{0} is selected": "{0} ist ausgewählt",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "Ein Druck, der so kurz nach dem Weiterspringen der Markierung kommt, wählt die Taste, die sie gerade verlassen hat. Das hilft, wenn Drücke etwas spät kommen.",
+  "Beep only, so nothing private is said aloud": "Nur ein Piepton, damit nichts Privates laut gesagt wird",
+  "Cue sound": "Hinweiston",
+  "Cue volume ({0}%)": "Lautstärke des Hinweises ({0} %)",
+  "Keep scanning after a choice, without another press": "Nach einer Auswahl ohne weiteren Druck weiterscannen",
+  "Late press time (off)": "Zeit für späten Druck (aus)",
+  "Late press time ({0} ms)": "Zeit für späten Druck ({0} ms)",
+  "Not scanned": "Nicht gescannt",
+  "Recommended one-switch settings are on.": "Die empfohlenen Einstellungen für einen Taster sind an.",
+  "Say the button's word": "Das Wort der Taste sagen",
+  "Scanned first, as their own row": "Zuerst gescannt, als eigene Zeile",
+  "Scanned last, as their own row": "Zuletzt gescannt, als eigene Zeile",
+  "Speak, Delete Word and Clear": "Sprechen, Wort löschen und Alles löschen",
+  "Use recommended one-switch settings": "Empfohlene Einstellungen für einen Taster verwenden"
 }

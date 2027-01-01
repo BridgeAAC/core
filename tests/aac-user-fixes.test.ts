@@ -79,3 +79,57 @@ describe('screen scanning in right-to-left languages', () => {
     expect(targets.find((t) => t.id === '1')).toMatchObject({ col: 0 });
   });
 });
+
+describe('switch timing', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+  const auto = { pattern: 'linear' as const, mode: 'auto' as const, intervalMs: 1000, firstDelayMs: 500, maxLoops: 3 };
+  const two: ScanTarget[] = [
+    { id: 'yes', row: 0, col: 0, rowSpan: 1, colSpan: 1 },
+    { id: 'no', row: 0, col: 1, rowSpan: 1, colSpan: 1 },
+  ];
+
+  it('picks the button just left when a press comes late', () => {
+    const chosen: string[] = [];
+    const scanner = new Scanner({ onHighlight: () => {}, onSelect: (id) => chosen.push(id) });
+    scanner.setTargets(two, { ...auto, graceMs: 300 });
+    scanner.start();
+    vi.advanceTimersByTime(500);
+    vi.advanceTimersByTime(1000);
+    vi.advanceTimersByTime(200);
+    scanner.select();
+    expect(chosen).toEqual(['yes']);
+  });
+
+  it('picks the new button when the press is not late', () => {
+    const chosen: string[] = [];
+    const scanner = new Scanner({ onHighlight: () => {}, onSelect: (id) => chosen.push(id) });
+    scanner.setTargets(two, { ...auto, graceMs: 300 });
+    scanner.start();
+    vi.advanceTimersByTime(1500);
+    vi.advanceTimersByTime(400);
+    scanner.select();
+    expect(chosen).toEqual(['no']);
+  });
+
+  it('keeps scanning after a choice when asked', () => {
+    const highlights: string[][] = [];
+    const scanner = new Scanner({ onHighlight: (ids) => highlights.push(ids), onSelect: () => {} });
+    scanner.setTargets(two, { ...auto, keepGoing: true });
+    scanner.start();
+    vi.advanceTimersByTime(500);
+    scanner.select();
+    expect(scanner.running).toBe(true);
+    vi.advanceTimersByTime(500);
+    expect(highlights[highlights.length - 1]).toEqual(['yes']);
+  });
+
+  it('stops after a choice by default', () => {
+    const scanner = new Scanner({ onHighlight: () => {}, onSelect: () => {} });
+    scanner.setTargets(two, auto);
+    scanner.start();
+    vi.advanceTimersByTime(500);
+    scanner.select();
+    expect(scanner.running).toBe(false);
+  });
+});

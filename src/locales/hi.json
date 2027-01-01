@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "{0} डाउनलोड करें ({1})",
   "Remove {0}": "{0} हटाएं",
   "Use {0}": "{0} इस्तेमाल करें",
-  "{0} is selected": "{0} चुनी गई है"
+  "{0} is selected": "{0} चुनी गई है",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "हाइलाइट हटने के इतनी जल्दी बाद आया दबाव उसी बटन को चुनता है जिसे हाइलाइट अभी छोड़कर आया है। यह तब मदद करता है जब दबाव थोड़ा देर से आता है।",
+  "Beep only, so nothing private is said aloud": "सिर्फ़ बीप, ताकि कोई निजी बात ज़ोर से न बोली जाए",
+  "Cue sound": "संकेत की आवाज़",
+  "Cue volume ({0}%)": "संकेत की आवाज़ का स्तर ({0}%)",
+  "Keep scanning after a choice, without another press": "चुनने के बाद बिना दोबारा दबाए स्कैनिंग जारी रखें",
+  "Late press time (off)": "देर से दबाने का समय (बंद)",
+  "Late press time ({0} ms)": "देर से दबाने का समय ({0} ms)",
+  "Not scanned": "स्कैन नहीं होते",
+  "Recommended one-switch settings are on.": "एक स्विच के लिए सुझाई गई सेटिंग चालू हैं।",
+  "Say the button's word": "बटन का शब्द बोलें",
+  "Scanned first, as their own row": "सबसे पहले स्कैन होते हैं, अपनी अलग पंक्ति में",
+  "Scanned last, as their own row": "सबसे बाद में स्कैन होते हैं, अपनी अलग पंक्ति में",
+  "Speak, Delete Word and Clear": "बोलें, शब्द मिटाएं और सब मिटाएं",
+  "Use recommended one-switch settings": "एक स्विच के लिए सुझाई गई सेटिंग इस्तेमाल करें"
 }

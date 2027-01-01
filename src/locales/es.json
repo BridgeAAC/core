@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "Descargar {0} ({1})",
   "Remove {0}": "Quitar {0}",
   "Use {0}": "Usar {0}",
-  "{0} is selected": "{0} está seleccionada"
+  "{0} is selected": "{0} está seleccionada",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "Una pulsación que llega tan pronto después de que se mueve el resaltado elige el botón que acaba de dejar. Ayuda cuando las pulsaciones llegan un poco tarde.",
+  "Beep only, so nothing private is said aloud": "Solo un pitido, para no decir nada privado en voz alta",
+  "Cue sound": "Sonido de aviso",
+  "Cue volume ({0}%)": "Volumen del aviso ({0} %)",
+  "Keep scanning after a choice, without another press": "Seguir escaneando después de elegir, sin volver a pulsar",
+  "Late press time (off)": "Tiempo de pulsación tardía (desactivado)",
+  "Late press time ({0} ms)": "Tiempo de pulsación tardía ({0} ms)",
+  "Not scanned": "No se escanean",
+  "Recommended one-switch settings are on.": "Los ajustes recomendados para un pulsador están activados.",
+  "Say the button's word": "Decir la palabra del botón",
+  "Scanned first, as their own row": "Se escanean primero, en su propia fila",
+  "Scanned last, as their own row": "Se escanean al final, en su propia fila",
+  "Speak, Delete Word and Clear": "Hablar, Borrar palabra y Borrar todo",
+  "Use recommended one-switch settings": "Usar los ajustes recomendados para un pulsador"
 }

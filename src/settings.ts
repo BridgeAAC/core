@@ -38,6 +38,11 @@ export interface Settings {
   scanLoops: number;
   scanColor: string;
   auditoryScanning: boolean;
+  scanCueStyle: 'speech' | 'beep';
+  scanCueVolume: number;
+  scanGraceMs: number;
+  scanKeepGoing: boolean;
+  scanMessageRow: 'off' | 'first' | 'last';
   switchSelectKeys: string[];
   switchNextKeys: string[];
   theme: ThemeSetting;
@@ -96,6 +101,11 @@ export const DEFAULT_SETTINGS: Settings = {
   scanLoops: 3,
   scanColor: '#f59e0b',
   auditoryScanning: false,
+  scanCueStyle: 'speech',
+  scanCueVolume: 1,
+  scanGraceMs: 0,
+  scanKeepGoing: false,
+  scanMessageRow: 'off',
   switchSelectKeys: ['Space'],
   switchNextKeys: ['Enter'],
   theme: 'auto',
@@ -177,6 +187,8 @@ const CHOICES: Partial<Record<keyof Settings, readonly string[]>> = {
   access: ['touch', 'scan', 'partner'],
   scanPattern: ['linear', 'row-column', 'column-row'],
   scanMode: ['auto', 'step'],
+  scanCueStyle: ['speech', 'beep'],
+  scanMessageRow: ['off', 'first', 'last'],
   theme: ['auto', 'light', 'dark', 'calm', 'contrast'],
   layout: LAYOUT_IDS,
   fontFamily: ['system', 'rounded', 'dyslexic', 'serif', 'mono'],

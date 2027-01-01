@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "I-download ang {0} ({1})",
   "Remove {0}": "Alisin ang {0}",
   "Use {0}": "Gamitin ang {0}",
-  "{0} is selected": "Napili ang {0}"
+  "{0} is selected": "Napili ang {0}",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "Kapag dumating ang pindot nang ganito kabilis matapos lumipat ang highlight, pipiliin ang button na kaaalis lang nito. Nakakatulong ito kapag medyo huli ang pindot.",
+  "Beep only, so nothing private is said aloud": "Beep lang, para walang pribadong masabi nang malakas",
+  "Cue sound": "Tunog ng cue",
+  "Cue volume ({0}%)": "Lakas ng cue ({0}%)",
+  "Keep scanning after a choice, without another press": "Ituloy ang pag-scan pagkatapos pumili, nang hindi na pumipindot ulit",
+  "Late press time (off)": "Oras para sa huling pindot (naka-off)",
+  "Late press time ({0} ms)": "Oras para sa huling pindot ({0} ms)",
+  "Not scanned": "Hindi sina-scan",
+  "Recommended one-switch settings are on.": "Naka-on na ang inirerekomendang setting para sa isang switch.",
+  "Say the button's word": "Sabihin ang salita ng button",
+  "Scanned first, as their own row": "Unang sina-scan, sa sarili nilang hanay",
+  "Scanned last, as their own row": "Huling sina-scan, sa sarili nilang hanay",
+  "Speak, Delete Word and Clear": "Magsalita, Burahin ang salita at I-clear",
+  "Use recommended one-switch settings": "Gamitin ang inirerekomendang setting para sa isang switch"
 }

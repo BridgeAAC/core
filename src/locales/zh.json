@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "下载 {0}（{1}）",
   "Remove {0}": "移除 {0}",
   "Use {0}": "使用 {0}",
-  "{0} is selected": "已选择 {0}"
+  "{0} is selected": "已选择 {0}",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "高亮移动后这么短的时间内按下，会选择它刚离开的按钮。按得稍晚时很有帮助。",
+  "Beep only, so nothing private is said aloud": "只用提示音，不会大声说出私人内容",
+  "Cue sound": "提示声音",
+  "Cue volume ({0}%)": "提示音量（{0}%）",
+  "Keep scanning after a choice, without another press": "选择后继续扫描，无需再按",
+  "Late press time (off)": "延迟按键时间（关闭）",
+  "Late press time ({0} ms)": "延迟按键时间（{0} 毫秒）",
+  "Not scanned": "不参与扫描",
+  "Recommended one-switch settings are on.": "已开启推荐的单开关设置。",
+  "Say the button's word": "说出按钮上的词",
+  "Scanned first, as their own row": "最先扫描，单独成一行",
+  "Scanned last, as their own row": "最后扫描，单独成一行",
+  "Speak, Delete Word and Clear": "说话、删除词和清除",
+  "Use recommended one-switch settings": "使用推荐的单开关设置"
 }

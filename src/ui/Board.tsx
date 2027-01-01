@@ -31,6 +31,7 @@ import {
 import { orderedHotspots, SceneView } from './SceneView';
 import { readableText } from '../data/palette';
 import { Scanner, switchAction, type ScanLevel, type ScanPosition } from '../engine/scan';
+import { playScanCue } from './scanCue';
 import { getAudioContext, unlockAudio } from '../engine/speech';
 import { ButtonPicture } from './ButtonPicture';
 
@@ -106,6 +107,35 @@ function labelFitChars(label: string): string {
   return Math.max(3, longest * 1.04 + 0.3).toFixed(2);
 }
 
+const MESSAGE_SCAN_KEYS = ['speak', 'word', 'clear'] as const;
+
+function messageControl(key: string): HTMLButtonElement | null {
+  const all = Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-scan-key="${key}"]`));
+  return all.find((el) => el.getBoundingClientRect().width > 0) ?? null;
+}
+
+function markMessageControls(ids: string[], level: ScanLevel): void {
+  document.querySelectorAll('[data-scan-key].scan-overlay-item, [data-scan-key].scan-overlay-group').forEach((el) => {
+    el.classList.remove('scan-overlay-item', 'scan-overlay-group');
+  });
+  for (const id of ids) {
+    if (id.startsWith('msg:')) messageControl(id.slice(4))?.classList.add(level === 'group' ? 'scan-overlay-group' : 'scan-overlay-item');
+  }
+}
+
+function cueText(id: string): string {
+  if (id.startsWith('msg:')) return messageControl(id.slice(4))?.getAttribute('aria-label') ?? '';
+  const btn = currentPage.value?.buttons.find((b) => b.id === id);
+  if (!btn) return '';
+  const r = resolveButton(btn, form.value);
+  return (r.label || r.message || '').trim();
+}
+
+function scanCue(ids: string[], level: ScanLevel): void {
+  if (ids.length === 0) return;
+  playScanCue(cueText(ids[0]), level === 'item');
+}
+
 export function Board() {
   const page = currentPage.value;
   const isEdit = mode.value === 'edit';
@@ -151,6 +181,7 @@ export function Board() {
     if (!page || isEdit || covered || (cfg.access !== 'scan' && cfg.access !== 'partner')) {
       if (!covered) scanResumeRef.current = null;
       scannerRef.current?.stop();
+      markMessageControls([], 'item');
       setScanHighlightIds(new Set());
       return;
     }
@@ -164,29 +195,32 @@ export function Board() {
           ? { id: b.id, row: i, col: 0, rowSpan: 1, colSpan: 1 }
           : { id: b.id, row: b.row, col: b.col, rowSpan: b.rowSpan, colSpan: b.colSpan },
       );
+    if (!partner && cfg.scanMessageRow !== 'off' && visibleTargets.length) {
+      const rows = visibleTargets.map((t) => t.row);
+      const row = cfg.scanMessageRow === 'first' ? Math.min(...rows) - 1 : Math.max(...rows.map((r, i) => r + visibleTargets[i].rowSpan - 1)) + 1;
+      MESSAGE_SCAN_KEYS.forEach((key, col) => visibleTargets.push({ id: `msg:${key}`, row, col, rowSpan: 1, colSpan: 1 }));
+    }
 
     if (!scannerRef.current) {
       scannerRef.current = new Scanner({
         onHighlight: (ids, level) => {
           setScanHighlightIds(new Set(ids));
           setScanLevel(level);
-          if (settings.value.auditoryScanning && ids.length === 1) {
-            const cur = currentPage.value;
-            const btn = cur?.buttons.find((b) => b.id === ids[0]);
-            if (btn) {
-              const r = resolveButton(btn, form.value);
-              const cue = (r.label || r.message || '').trim();
-              if (cue) speakText(cue);
-            }
-          }
+          markMessageControls(ids, level);
+          scanCue(ids, level);
         },
         onSelect: (id) => {
+          if (id.startsWith('msg:')) {
+            messageControl(id.slice(4))?.click();
+            return;
+          }
           const cur = currentPage.value;
           const btn = cur?.buttons.find((b) => b.id === id);
           if (btn) triggerRef.current(btn);
         },
         onIdle: () => {
           setScanHighlightIds(new Set());
+          markMessageControls([], 'item');
         },
       });
     }
@@ -197,6 +231,8 @@ export function Board() {
       intervalMs: cfg.scanIntervalMs,
       firstDelayMs: cfg.scanFirstDelayMs,
       maxLoops: partner ? 0 : cfg.scanLoops,
+      graceMs: partner ? 0 : cfg.scanGraceMs,
+      keepGoing: !partner && cfg.scanKeepGoing,
     });
 
     const saved = scanResumeRef.current;
@@ -248,6 +284,9 @@ export function Board() {
     cfg.scanIntervalMs,
     cfg.scanFirstDelayMs,
     cfg.scanLoops,
+    cfg.scanGraceMs,
+    cfg.scanKeepGoing,
+    cfg.scanMessageRow,
     activeForm,
   ]);
 
