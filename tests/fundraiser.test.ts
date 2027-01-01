@@ -27,3 +27,20 @@ describe('fundraiser total', () => {
     expect((await onRequestGet()).status).toBe(502);
   });
 });
+
+describe('fundraiser route', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('is served by the site worker', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ balances: { total_raised: 2500 } }))));
+    const { default: worker } = await import('../worker/index');
+    const assets = { fetch: vi.fn(async () => new Response('asset')) };
+    const res = await worker.fetch(new Request('https://bridgeaac.org/api/fundraiser'), { ASSETS: assets });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect((await res.json()).raisedCents).toBe(2500);
+    expect(assets.fetch).not.toHaveBeenCalled();
+    const post = await worker.fetch(new Request('https://bridgeaac.org/api/fundraiser', { method: 'POST' }), { ASSETS: assets });
+    expect(post.status).toBe(405);
+  });
+});
