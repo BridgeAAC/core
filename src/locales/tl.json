@@ -835,7 +835,6 @@
   "This archive is missing vocabulary.json and is not a BridgeAAC backup.": "Walang vocabulary.json ang archive na ito at hindi ito BridgeAAC backup.",
   "This backup file is damaged or incomplete. Try copying it to the device again.": "Sira o kulang ang backup file na ito. Subukang kopyahin ulit sa device.",
   "This backup was made by a newer version of BridgeAAC. Update the app, then try again.": "Ginawa ang backup na ito ng mas bagong bersyon ng BridgeAAC. I-update ang app at subukan ulit.",
-  "This deletes every board, photo, note and saved voice on this device. It can't be undone. Export anything you want to keep first.": "Buburahin nito ang bawat board, larawan, tala at naka-save na boses sa device na ito. Hindi na ito maibabalik. I-export muna ang gusto mong itago.",
   "This doesn't look like a .ce file. It may have been damaged while copying. Try sending it to the device again.": "Mukhang hindi ito .ce file. Baka nasira habang kinokopya. Ipadala ulit sa device.",
   "This file doesn't have a vocabulary inside it. Export it again from the original app, using the full backup option, and try that file.": "Walang bokabularyo sa loob ng file na ito. I-export ulit mula sa orihinal na app gamit ang buong backup option, saka subukan ang file na iyon.",
   "This file is not a valid Open Board Format (.obf) board.": "Hindi valid na Open Board Format (.obf) board ang file na ito.",
@@ -1060,5 +1059,10 @@
   "Take 3 slow breaths. Try one small step at a time, or ask for help.": "Huminga nang dahan-dahan nang 3 beses. Isang maliit na hakbang muna, o humingi ng tulong.",
   "If your body feels wiggly, try jumping jacks or a movement break.": "Kung malikot ang katawan mo, subukan ang jumping jacks o saglit na paggalaw.",
   "Type a word to search all {0} pages of {1}.": "Mag-type ng salita para hanapin sa lahat ng {0} pahina ng {1}.",
-  "Tap the words below in order to build the sentence.": "I-tap ang mga salita sa ibaba nang sunod-sunod para mabuo ang pangungusap."
+  "Tap the words below in order to build the sentence.": "I-tap ang mga salita sa ibaba nang sunod-sunod para mabuo ang pangungusap.",
+  "BridgeAAC won't speak until it's turned back on.": "Hindi magsasalita ang BridgeAAC hangga't hindi binubuksan muli ang tunog.",
+  "Sound is off, so nothing was spoken.": "Naka-off ang tunog, kaya walang nasabi.",
+  "Sound is off.": "Naka-off ang tunog.",
+  "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "Buburahin nito ang lahat ng board, larawan, tala at naka-save na audio ng pagsasalita sa device na ito. Mananatili ang mga na-download na boses. Hindi na ito maibabalik. I-export muna ang gusto mong itago.",
+  "Turn sound on": "Buksan ang tunog"
 }

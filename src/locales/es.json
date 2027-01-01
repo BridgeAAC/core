@@ -835,7 +835,6 @@
   "This archive is missing vocabulary.json and is not a BridgeAAC backup.": "A este archivo le falta vocabulary.json y no es una copia de BridgeAAC.",
   "This backup file is damaged or incomplete. Try copying it to the device again.": "Este archivo de copia de seguridad está dañado o incompleto. Intenta copiarlo de nuevo al dispositivo.",
   "This backup was made by a newer version of BridgeAAC. Update the app, then try again.": "Esta copia se hizo con una versión más nueva de BridgeAAC. Actualiza la app e inténtalo de nuevo.",
-  "This deletes every board, photo, note and saved voice on this device. It can't be undone. Export anything you want to keep first.": "Esto borra todos los tableros, fotos, notas y voces guardadas de este dispositivo. No se puede deshacer. Exporta primero lo que quieras conservar.",
   "This doesn't look like a .ce file. It may have been damaged while copying. Try sending it to the device again.": "No parece un archivo .ce. Puede que se dañara al copiarlo. Intenta enviarlo al dispositivo otra vez.",
   "This file doesn't have a vocabulary inside it. Export it again from the original app, using the full backup option, and try that file.": "Este archivo no tiene un vocabulario dentro. Expórtalo otra vez desde la app original con la opción de copia completa y prueba con ese archivo.",
   "This file is not a valid Open Board Format (.obf) board.": "Este archivo no es un tablero Open Board Format (.obf) válido.",
@@ -1060,5 +1059,10 @@
   "Take 3 slow breaths. Try one small step at a time, or ask for help.": "Respira despacio 3 veces. Ve paso a paso, o pide ayuda.",
   "If your body feels wiggly, try jumping jacks or a movement break.": "Si tu cuerpo no se queda quieto, prueba unos saltos o una pausa para moverte.",
   "Type a word to search all {0} pages of {1}.": "Escribe una palabra para buscar en las {0} páginas de {1}.",
-  "Tap the words below in order to build the sentence.": "Toca las fichas de abajo en orden para formar la oración."
+  "Tap the words below in order to build the sentence.": "Toca las fichas de abajo en orden para formar la oración.",
+  "BridgeAAC won't speak until it's turned back on.": "BridgeAAC no hablará hasta que se vuelva a activar.",
+  "Sound is off, so nothing was spoken.": "El sonido está desactivado, así que no se dijo nada.",
+  "Sound is off.": "El sonido está desactivado.",
+  "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "Esto borra todos los tableros, fotos, notas y audio de voz guardado en este dispositivo. Las voces descargadas se conservan. No se puede deshacer. Exporta primero lo que quieras guardar.",
+  "Turn sound on": "Activar el sonido"
 }

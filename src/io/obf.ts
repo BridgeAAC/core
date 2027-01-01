@@ -19,6 +19,7 @@ import {
   newId,
   parseCssColor,
   parseDataUrl,
+  BOARD_ZIP_LIMITS,
   safeUnzip,
 } from './util';
 
@@ -339,6 +340,35 @@ export async function importObf(
   };
 }
 
+function unzipObz(data: Uint8Array): Record<string, Uint8Array> {
+  const lower = (p: string) => normPath(p).toLowerCase();
+  const boards = safeUnzip(data, (n) => n.endsWith('.obf') || n.endsWith('.json'), BOARD_ZIP_LIMITS);
+  const wanted = new Set<string>();
+  const dec = new TextDecoder('utf-8');
+  for (const [name, bytes] of Object.entries(boards)) {
+    let json: unknown;
+    try {
+      json = JSON.parse(dec.decode(bytes));
+    } catch {
+      continue;
+    }
+    if (lower(name) === 'manifest.json') {
+      const paths = (json as ObzManifest | null)?.paths;
+      for (const group of [paths?.images, paths?.sounds]) {
+        if (group && typeof group === 'object') for (const p of Object.values(group)) if (typeof p === 'string') wanted.add(lower(p));
+      }
+      continue;
+    }
+    const board = json as { images?: Array<{ path?: unknown }>; sounds?: Array<{ path?: unknown }> } | null;
+    for (const list of [board?.images, board?.sounds]) {
+      if (Array.isArray(list)) for (const item of list) if (typeof item?.path === 'string') wanted.add(lower(item.path));
+    }
+  }
+  if (wanted.size === 0) return boards;
+  const media = safeUnzip(data, (n) => wanted.has(lower(n)), BOARD_ZIP_LIMITS);
+  return { ...boards, ...media };
+}
+
 export async function importObz(data: Uint8Array, opts: ImportOptions = {}): Promise<ImportResult> {
   if (!isZip(data)) {
     throw new Error(t("Not a valid .obz ZIP archive."));
@@ -346,7 +376,7 @@ export async function importObz(data: Uint8Array, opts: ImportOptions = {}): Pro
   const vocabId = opts.vocabId ?? `obz-${newId()}`;
   let entries: Record<string, Uint8Array>;
   try {
-    entries = safeUnzip(data);
+    entries = unzipObz(data);
   } catch (e) {
     throw new Error(t("Could not unpack .obz archive ({0}).", e instanceof Error ? e.message : 'corrupt zip'));
   }
@@ -578,6 +608,8 @@ export function exportObz(vocab: Vocabulary, assetsById: Map<string, AssetBlob>)
       let loadBoard: ObfButton['load_board'] | undefined;
       let soundId: string | undefined;
       const actionStrings: string[] = [];
+      const spoken = b.actions.filter((a) => a.type !== 'navigate');
+      const implicitInsert = spoken.length === 1 && spoken[0].type === 'insert';
 
       for (const act of b.actions) {
         switch (act.type) {
@@ -605,7 +637,7 @@ export function exportObz(vocab: Vocabulary, assetsById: Map<string, AssetBlob>)
             actionStrings.push(':back');
             break;
           case 'insert':
-            if (act.text && act.text !== b.label && act.text !== b.message) {
+            if (act.text && (!implicitInsert || (act.text !== b.label && act.text !== b.message))) {
               actionStrings.push(`+${act.text}`);
             }
             break;

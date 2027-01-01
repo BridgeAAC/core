@@ -449,6 +449,7 @@ export async function resetAllLocalData(): Promise<void> {
       }
       for (const k of keysToRemove) localStorage.removeItem(k);
     }
+    if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem('bridgeaac.draft');
   } catch {}
   try {
     if (typeof indexedDB !== 'undefined') {

@@ -144,15 +144,27 @@ export function winningButtons(elements: Map<ElementKey, StoredElement>): Elemen
   }
   buttons.sort((a, b) => (a[1].hlc < b[1].hlc ? 1 : a[1].hlc > b[1].hlc ? -1 : a[0] < b[0] ? -1 : 1));
   const taken = new Set<string>();
-  const kept = new Set<ElementKey>();
+  const kept = new Map<ElementKey, ButtonValue>();
+  const cellsOf = (v: ButtonValue): string[] => {
+    const cells: string[] = [];
+    for (let r = v.row; r < v.row + (v.row_span ?? 1); r++) {
+      for (let c = v.col; c < v.col + (v.col_span ?? 1); c++) cells.push(`${r},${c}`);
+    }
+    return cells;
+  };
   for (const [key, el] of buttons) {
     const v = el.value as ButtonValue;
-    const cell = `${v.row},${v.col}`;
-    if (taken.has(cell)) continue;
-    taken.add(cell);
-    kept.add(key);
+    if (taken.has(`${v.row},${v.col}`)) continue;
+    const cells = cellsOf(v);
+    const fits = cells.every((c) => !taken.has(c));
+    const placed = fits ? v : { ...v, row_span: 1, col_span: 1 };
+    for (const c of fits ? cells : [`${v.row},${v.col}`]) taken.add(c);
+    kept.set(key, placed);
   }
-  for (const [key, el] of elements) if (kept.has(key)) out.set(key, el.value);
+  for (const key of elements.keys()) {
+    const v = kept.get(key);
+    if (v) out.set(key, v);
+  }
   return out;
 }
 

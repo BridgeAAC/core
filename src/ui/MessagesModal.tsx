@@ -3,11 +3,9 @@ import { useEffect, useState } from 'preact/hooks';
 import {
   clearHistory,
   insertIntoMessage,
-  message,
   panel,
   removeSavedMessage,
   savedMessages,
-  setMessage,
   speakText,
   spokenHistory,
   toast,
@@ -395,7 +393,7 @@ export function MessagesModal() {
                             type="button"
                             class="sm-btn"
                             onClick={() => {
-                              setMessage(phrase + ' ');
+                              insertIntoMessage(phrase);
                               close();
                             }}
                           >
@@ -444,7 +442,7 @@ export function MessagesModal() {
                             type="button"
                             class="sm-btn"
                             onClick={() => {
-                              message.value = item + ' ';
+                              insertIntoMessage(item);
                               close();
                             }}
                           >

@@ -4,6 +4,16 @@
 
 - Holding down the Select switch no longer makes a selection on its own. Switches and keyboards that repeat a held key sent extra Select presses, which could choose the first item right after scanning restarted. Each selection now needs a new press. Thanks to @codeman101 for the report ([#39](https://github.com/BridgeAAC/core/issues/39)).
 - Updated the glob and minimatch packages used when building the app's offline files.
+- The PIN lock now also covers the Install screen. Before, its Voice Settings and Import a board buttons opened Settings and Vocabularies without asking for the PIN.
+- Switch scanning pauses while another screen is open, such as Phrases, Tools or Settings. Before, a switch press could select a hidden button on the board underneath.
+- When sound is off, a banner says so, with a button to turn it back on. Pressing Speak with sound off now explains why nothing was spoken, and the message isn't saved to history.
+- Tapping a saved or recent phrase adds it to the message bar instead of replacing what's there. The message bar keeps its words if the page reloads.
+- Boards exported as .obz keep buttons that add their own word and then speak. Before, the word was lost, so the button could say nothing or an older message.
+- School district sync: two buttons can no longer end up on top of each other after two people edit a page at the same time, and each word form keeps its own recording after a page is renamed. A tablet also waits at least a minute between check-ins, even if the server's reply is missing the time.
+- Opening an .obz file unpacks only the boards, pictures and sounds it uses, with lower size limits, so an oversized file can't freeze the app.
+- Erase all data now says that downloaded voices are kept.
+- Word suggestions on phones are no longer cut off in longer languages such as Tagalog.
+- The privacy page now lists pictures that imported boards load from other websites, and every device health detail a school district receives.
 
 ## 1.1.4 (December 29, 2026)
 

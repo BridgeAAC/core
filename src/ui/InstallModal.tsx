@@ -2,7 +2,7 @@ import { t } from '../i18n/t';
 import { useEffect, useState } from 'preact/hooks';
 import { precacheVocabularyAudio } from '../engine/speech';
 import { ttsCacheCount } from '../store/db';
-import { panel, speakText, toast, vocab } from '../state';
+import { panel, requireUnlock, speakText, toast, vocab } from '../state';
 import { settings } from '../settings';
 import { getLanguageInfo } from '../i18n';
 import { clearInstallPrompt, installPrompt, isRunningStandalone, isStoreApp } from '../platform';
@@ -159,9 +159,7 @@ export function InstallModal() {
                 <button
                   type="button"
                   class="btn secondary sm"
-                  onClick={() => {
-                    panel.value = 'vocabs';
-                  }}
+                  onClick={() => requireUnlock(() => (panel.value = 'vocabs'))}
                 >
                   {t("Import a board")}
                 </button>
@@ -641,9 +639,7 @@ export function InstallModal() {
             <button
               type="button"
               class="btn secondary"
-              onClick={() => {
-                panel.value = 'settings';
-              }}
+              onClick={() => requireUnlock(() => (panel.value = 'settings'))}
             >
               {t("Voice Settings")}
             </button>

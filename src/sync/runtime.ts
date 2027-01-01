@@ -20,6 +20,12 @@ export const lastHeartbeatAt = signal<number | null>(null);
 const FIRST_HEARTBEAT_DELAY_MS = 5_000;
 const RETRY_MIN_MS = 30_000;
 const RETRY_MAX_MS = 15 * 60_000;
+const DEFAULT_HEARTBEAT_S = 300;
+
+export function heartbeatDelayMs(nextInS: unknown): number {
+  const s = typeof nextInS === 'number' && Number.isFinite(nextInS) ? nextInS : DEFAULT_HEARTBEAT_S;
+  return Math.min(86_400, Math.max(60, s)) * 1000;
+}
 
 export interface SyncHooks {
   enrolled(adapter: HttpSyncAdapter, info: EnrollmentInfo): void | Promise<void>;
@@ -155,7 +161,7 @@ async function beat(): Promise<void> {
       await hooks?.left();
       return;
     }
-    startHeartbeats(Math.max(60, res.next_in_s) * 1000);
+    startHeartbeats(heartbeatDelayMs(res.next_in_s));
     notifyEnrolled();
   } catch (err) {
     applyStatus(await a.status());

@@ -1661,7 +1661,7 @@ export function SettingsModal() {
               <div class="section-box">
                 <strong>{t("Erase all data")}</strong>
                 <p class="hint">
-                  {t("This deletes every board, photo, note and saved voice on this device. It can't be undone. Export anything you want to keep first.")}
+                  {t("This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.")}
                 </p>
                 {confirmErase ? (
                   <div class="link-row">

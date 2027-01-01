@@ -835,7 +835,6 @@
   "This archive is missing vocabulary.json and is not a BridgeAAC backup.": "In diesem Archiv fehlt die vocabulary.json, es ist keine BridgeAAC-Sicherung.",
   "This backup file is damaged or incomplete. Try copying it to the device again.": "Diese Backup-Datei ist beschädigt oder unvollständig. Kopiere sie noch einmal auf das Gerät.",
   "This backup was made by a newer version of BridgeAAC. Update the app, then try again.": "Dieses Backup stammt von einer neueren BridgeAAC-Version. Aktualisiere die App und versuche es erneut.",
-  "This deletes every board, photo, note and saved voice on this device. It can't be undone. Export anything you want to keep first.": "Damit werden alle Tafeln, Fotos, Notizen und gespeicherten Stimmen auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen. Exportiere vorher alles, was du behalten willst.",
   "This doesn't look like a .ce file. It may have been damaged while copying. Try sending it to the device again.": "Das sieht nicht nach einer .ce-Datei aus. Sie wurde vielleicht beim Kopieren beschädigt. Schick sie noch einmal auf das Gerät.",
   "This file doesn't have a vocabulary inside it. Export it again from the original app, using the full backup option, and try that file.": "In dieser Datei ist kein Wortschatz. Exportiere sie noch einmal aus der ursprünglichen App mit der vollständigen Sicherung und versuch es mit dieser Datei.",
   "This file is not a valid Open Board Format (.obf) board.": "Diese Datei ist keine gültige Open-Board-Format-Tafel (.obf).",
@@ -1060,5 +1059,10 @@
   "Take 3 slow breaths. Try one small step at a time, or ask for help.": "Atme 3-mal langsam ein und aus. Mach einen kleinen Schritt nach dem anderen oder bitte um Hilfe.",
   "If your body feels wiggly, try jumping jacks or a movement break.": "Wenn dein Körper zappelig ist, probier Hampelmänner oder eine Bewegungspause.",
   "Type a word to search all {0} pages of {1}.": "Gib ein Wort ein, um alle {0} Seiten von {1} zu durchsuchen.",
-  "Tap the words below in order to build the sentence.": "Tippe die Wortkacheln unten in der richtigen Reihenfolge an, um den Satz zu bauen."
+  "Tap the words below in order to build the sentence.": "Tippe die Wortkacheln unten in der richtigen Reihenfolge an, um den Satz zu bauen.",
+  "BridgeAAC won't speak until it's turned back on.": "BridgeAAC spricht erst wieder, wenn der Ton eingeschaltet ist.",
+  "Sound is off, so nothing was spoken.": "Der Ton ist aus, deshalb wurde nichts gesprochen.",
+  "Sound is off.": "Der Ton ist aus.",
+  "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "Dadurch werden alle Tafeln, Fotos, Notizen und gespeicherten Sprachaufnahmen auf diesem Gerät gelöscht. Heruntergeladene Stimmen bleiben erhalten. Das kann nicht rückgängig gemacht werden. Exportiere zuerst alles, was du behalten möchtest.",
+  "Turn sound on": "Ton einschalten"
 }

@@ -11,6 +11,7 @@ import {
   mode,
   modeledTap,
   movingButton,
+  overlayOpen,
   resolveButton,
   revealMode,
   speakText,
@@ -109,6 +110,7 @@ export function Board() {
   const page = currentPage.value;
   const isEdit = mode.value === 'edit';
   const cfg = settings.value;
+  const covered = overlayOpen.value;
   const activeForm = form.value;
 
   const [scanHighlightIds, setScanHighlightIds] = useState<Set<string>>(new Set());
@@ -144,7 +146,7 @@ export function Board() {
   }, [isEdit]);
 
   useEffect(() => {
-    if (!page || isEdit || (cfg.access !== 'scan' && cfg.access !== 'partner')) {
+    if (!page || isEdit || covered || (cfg.access !== 'scan' && cfg.access !== 'partner')) {
       scannerRef.current?.stop();
       setScanHighlightIds(new Set());
       return;
@@ -199,6 +201,7 @@ export function Board() {
     }
 
     function onKeyDown(e: KeyboardEvent) {
+      if (overlayOpen.value) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       const live = settings.value;
@@ -219,6 +222,7 @@ export function Board() {
     page?.buttons,
     page?.scene,
     isEdit,
+    covered,
     cfg.access,
     cfg.scanPattern,
     cfg.scanMode,

@@ -26,6 +26,8 @@ They leave the device only when you export a file yourself (`.bridge`, `.obz`, `
 | **Online system voices** (such as "Google US English" in Chrome or "Microsoft … Online" in Edge) | **Off**, used only if you pick one; Settings labels them as online | The text being spoken, sent by the browser | The browser maker's speech service |
 | Mulberry Symbols pictures (web app only) | On, for boards that use them | The name of the picture file, the first time it's shown | The bridgeaac.org web host |
 | Piper neural voice downloads | Only when you tap Download | The name of the voice model | The voice CDN, or the custom mirror you configure |
+| Pictures in imported boards | Only for boards that link to pictures on another website | A normal picture request, which shows that website the device's IP address | The websites named in the board file |
+| School district sync (Settings → Privacy) | Off until an adult with the PIN joins a district | Boards, pictures added to buttons and photo scenes, and device health (battery level, charging, free storage, app version, whether the offline voice is ready). Never speech, messages, phrase history, the word use log, sounds, the About Me page or caregiver notes | The school district's BridgeAAC Cloud server shown before joining |
 | Loading or updating the web app | On (web/PWA) | Standard web requests for the app's files | The bridgeaac.org web host |
 
 Online speech is **off by default** and can be switched on or off in **Settings → Privacy → Online features** or **Settings → Speech**. Symbol search in the Button Editor runs on the device and sends nothing. When online speech is off, the Online Natural voices are disabled, and any existing selection of one is spoken by an on-device voice instead.

@@ -26,22 +26,37 @@ export function boundedInflate(stream: Inflate | Unzlib | Gunzip, raw: Uint8Arra
   return out;
 }
 
+export interface UnzipLimits {
+  entryBytes: number;
+  totalBytes: number;
+}
+
+export const BOARD_ZIP_LIMITS: UnzipLimits = { entryBytes: MAX_IMAGE_BYTES, totalBytes: 256 * 1024 * 1024 };
+
 export function safeUnzip(
   data: Uint8Array,
   keep?: (lowerName: string) => boolean,
+  limits: UnzipLimits = { entryBytes: MAX_ZIP_ENTRY_BYTES, totalBytes: MAX_ZIP_TOTAL_BYTES },
 ): Record<string, Uint8Array> {
   let count = 0;
   let total = 0;
-  return unzipSync(data, {
+  const out = unzipSync(data, {
     filter: (file) => {
       if (++count > MAX_ZIP_ENTRIES) throw new Error(t("archive has too many files"));
       if (keep && !keep(file.name.toLowerCase())) return false;
-      if (file.originalSize > MAX_ZIP_ENTRY_BYTES) throw new Error(t("{0} is too large", file.name));
+      if (file.originalSize > limits.entryBytes) throw new Error(t("{0} is too large", file.name));
       total += file.originalSize;
-      if (total > MAX_ZIP_TOTAL_BYTES) throw new Error(t("archive is too large once unpacked"));
+      if (total > limits.totalBytes) throw new Error(t("archive is too large once unpacked"));
       return true;
     },
   });
+  let actual = 0;
+  for (const [name, bytes] of Object.entries(out)) {
+    if (bytes.length > limits.entryBytes) throw new Error(t("{0} is too large", name));
+    actual += bytes.length;
+  }
+  if (actual > limits.totalBytes) throw new Error(t("archive is too large once unpacked"));
+  return out;
 }
 
 export function newId(): string {

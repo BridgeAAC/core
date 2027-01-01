@@ -835,7 +835,6 @@
   "This archive is missing vocabulary.json and is not a BridgeAAC backup.": "此压缩包缺少 vocabulary.json，不是 BridgeAAC 备份。",
   "This backup file is damaged or incomplete. Try copying it to the device again.": "此备份文件已损坏或不完整。请重新复制到设备。",
   "This backup was made by a newer version of BridgeAAC. Update the app, then try again.": "此备份由更新版本的 BridgeAAC 创建。请更新应用后重试。",
-  "This deletes every board, photo, note and saved voice on this device. It can't be undone. Export anything you want to keep first.": "这会删除此设备上的所有词板、照片、笔记和已保存的语音，且无法撤销。请先导出想保留的内容。",
   "This doesn't look like a .ce file. It may have been damaged while copying. Try sending it to the device again.": "这看起来不像 .ce 文件，可能在复制时损坏了。请重新发送到设备。",
   "This file doesn't have a vocabulary inside it. Export it again from the original app, using the full backup option, and try that file.": "此文件里没有词汇。请从原来的 App 用完整备份选项重新导出，再试那个文件。",
   "This file is not a valid Open Board Format (.obf) board.": "此文件不是有效的 Open Board Format（.obf）词板。",
@@ -1060,5 +1059,10 @@
   "Take 3 slow breaths. Try one small step at a time, or ask for help.": "慢慢深呼吸 3 次。一次只做一小步，或者请人帮忙。",
   "If your body feels wiggly, try jumping jacks or a movement break.": "如果身体坐不住，试试开合跳，或者起来活动一下。",
   "Type a word to search all {0} pages of {1}.": "输入一个词，在 {1} 的全部 {0} 个页面中搜索。",
-  "Tap the words below in order to build the sentence.": "按顺序点按下面的词块来组成句子。"
+  "Tap the words below in order to build the sentence.": "按顺序点按下面的词块来组成句子。",
+  "BridgeAAC won't speak until it's turned back on.": "在重新打开声音之前，BridgeAAC 不会说话。",
+  "Sound is off, so nothing was spoken.": "声音已关闭，所以没有说出任何内容。",
+  "Sound is off.": "声音已关闭。",
+  "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "这会删除此设备上的所有词板、照片、笔记和已保存的语音音频。已下载的语音会保留。此操作无法撤销。请先导出你想保留的内容。",
+  "Turn sound on": "打开声音"
 }

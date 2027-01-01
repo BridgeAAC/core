@@ -192,14 +192,20 @@ function variantsForSync(b: Button, ctx: EncodeContext): Record<string, ButtonVa
   return out;
 }
 
-function variantsFromSync(v: Record<string, ButtonVariant> | undefined, ctx: DecodeContext): Button['variants'] {
+function variantsFromSync(
+  v: Record<string, ButtonVariant> | undefined,
+  ctx: DecodeContext,
+  previous: Button['variants'],
+): Button['variants'] {
   if (!v) return undefined;
   const out: Record<number, ButtonVariant> = {};
   for (const [form, value] of Object.entries(v)) {
+    const sounds = (previous?.[Number(form)]?.actions ?? []).filter((a) => a.type === 'playSound');
+    const synced = value.actions ? localActions(value.actions) : undefined;
     out[Number(form)] = stripUndefined({
       ...value,
       image: fromSyncImageRef(value.image, ctx),
-      actions: value.actions ? localActions(value.actions) : undefined,
+      actions: synced || sounds.length ? [...(synced ?? []), ...sounds] : undefined,
     });
   }
   return out;
@@ -317,7 +323,7 @@ export function elementsToPage(
         image,
         style,
         actions: [...actions, ...localSounds],
-        variants: variantsFromSync(ext.variants, ctx),
+        variants: variantsFromSync(ext.variants, ctx, prevButtons.get(id)?.variants),
         row: v.row,
         col: v.col,
         rowSpan: v.row_span ?? 1,

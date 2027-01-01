@@ -10,7 +10,7 @@ import {
   type Vocabulary,
   FORM_DEFAULT,
 } from './model';
-import { settings } from './settings';
+import { settings, updateSettings } from './settings';
 import { boardSetupFor, forgetBoardSetup, rememberBoardSetup, sameSetup, setupFromSettings } from './boardSetup';
 import {
   deleteVocab,
@@ -88,7 +88,26 @@ effect(() => {
 export const pageId = signal<ID>('');
 export const backStack = signal<ID[]>([]);
 export const form = signal<number>(FORM_DEFAULT);
-export const message = signal('');
+const DRAFT_KEY = 'bridgeaac.draft';
+
+function readDraft(): string {
+  try {
+    return typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(DRAFT_KEY) ?? '' : '';
+  } catch {
+    return '';
+  }
+}
+
+export const message = signal(readDraft());
+
+effect(() => {
+  const text = message.value;
+  try {
+    if (typeof sessionStorage === 'undefined') return;
+    if (text) sessionStorage.setItem(DRAFT_KEY, text);
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {}
+});
 export const speaking = signal(false);
 export const spokenRange = signal<{ start: number; end: number } | null>(null);
 export const mode = signal<'use' | 'edit'>('use');
@@ -136,6 +155,15 @@ export function toast(
 
 export const pendingRestore = signal<{ name: string; bytes: Uint8Array } | null>(null);
 export const pinRequest = signal<{ run: () => void } | null>(null);
+export const overlayOpen = computed(
+  () =>
+    panel.value !== null ||
+    keyboardOpen.value ||
+    showText.value !== null ||
+    editTarget.value !== null ||
+    pendingRestore.value !== null ||
+    pinRequest.value !== null,
+);
 export function requireUnlock(run: () => void): void {
   if (!settings.value.pin) run();
   else pinRequest.value = { run };
@@ -557,11 +585,21 @@ function pushHistory(text: string): void {
   schedulePredictorSave();
 }
 
+export const soundOff = computed(() => settings.value.muted || settings.value.volume <= 0);
+
+export function turnSoundOn(): void {
+  updateSettings({ muted: false, volume: settings.value.volume > 0 ? settings.value.volume : 1 });
+}
+
 export function speakMessage(): void {
   const text = message.value;
   if (!text.trim()) return;
   if (speaking.value && isMessageSpeaking) {
     stopAllSpeech();
+    return;
+  }
+  if (soundOff.value) {
+    toast(t("Sound is off, so nothing was spoken."), 'info', { label: t("Turn sound on"), run: turnSoundOn }, 8000);
     return;
   }
   stopAllSpeech();

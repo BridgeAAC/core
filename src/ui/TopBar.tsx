@@ -22,6 +22,8 @@ import {
   redo,
   redoDepth,
   requireUnlock,
+  soundOff,
+  turnSoundOn,
   revealMode,
   saveCurrentMessage,
   showText,
@@ -136,7 +138,20 @@ export function ModelingBanner() {
 
 export function LowVolumeBanner() {
   const level = deviceVolume.value;
-  if (level === null || level >= LOW_DEVICE_VOLUME || lowVolumeDismissed.value || settings.value.muted) return null;
+  if (soundOff.value) {
+    return (
+      <div class="volume-banner" role="status">
+        <Icon name="speak" size={20} />
+        <span>
+          <strong>{t("Sound is off.")}</strong> {t("BridgeAAC won't speak until it's turned back on.")}
+        </span>
+        <button type="button" class="sm-btn" onClick={turnSoundOn}>
+          {t("Turn sound on")}
+        </button>
+      </div>
+    );
+  }
+  if (level === null || level >= LOW_DEVICE_VOLUME || lowVolumeDismissed.value) return null;
   return (
     <div class="volume-banner" role="status">
       <Icon name="speak" size={20} />
@@ -286,7 +301,7 @@ export function NavRow({ onQuickImport, placement = 'top' }: { onQuickImport: ()
           <button
             type="button"
             class="nav-btn nav-install"
-            onClick={() => (panel.value = 'help')}
+            onClick={() => requireUnlock(() => (panel.value = 'help'))}
             title={t("Install the app and set up offline voices")}
             aria-label={u.install}
           >
@@ -612,7 +627,7 @@ export function FocusBar({ onQuickImport, pictures }: { onQuickImport: () => voi
     { key: 'save', icon: 'star', label: t("Save message to phrases"), run: () => saveCurrentMessage(), disabled: !msg.trim() },
     { key: 'show', icon: 'show', label: t("Show message in large text"), run: () => (showText.value = msg.trim()), disabled: !msg.trim() },
     { key: 'edit', icon: isEdit ? 'check' : 'pencil', label: isEdit ? u.done : u.edit, run: toggleEdit },
-    ...(standalone ? [] : [{ key: 'install', icon: 'download' as IconName, label: u.install, run: () => (panel.value = 'help') }]),
+    ...(standalone ? [] : [{ key: 'install', icon: 'download' as IconName, label: u.install, run: () => requireUnlock(() => (panel.value = 'help')) }]),
     { key: 'settings', icon: 'gear', label: u.settings, run: () => requireUnlock(() => (panel.value = 'settings')) },
   ];
   const items = allItems.filter(
