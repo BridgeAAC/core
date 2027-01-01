@@ -39,8 +39,6 @@ export async function rasterizeSvg(markup: string, size = SIZE): Promise<Uint8Ar
       img.src = url;
     });
     if (!ok) return null;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, size, size);
     ctx.drawImage(img, 0, 0, size, size);
     const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
     return blob ? new Uint8Array(await blob.arrayBuffer()) : null;

@@ -15,6 +15,22 @@
 - Word suggestions on phones are no longer cut off in longer languages such as Tagalog.
 - The privacy page now lists pictures that imported boards load from other websites, and every device health detail a school district receives.
 
+### From testing with AAC users
+
+- **Switch scanning works in every screen.** The keyboard, Phrases, Tools, Settings and PIN entry are now scanned row by row, so switch users can spell, reach Done and close screens on their own. Rows follow the reading direction, so Arabic scans right to left.
+- Switch presses go only to scanning. A held switch no longer repeats the focused button, and a press while the keyboard is open no longer speaks the message by accident.
+- Scanning picks up where it left off after another screen closes.
+- The keyboard works without a mouse: Enter and Space press the focused key, and Shift+Tab no longer turns on the on-screen Shift. A typed "i" becomes "I".
+- When a screen opens, keyboard focus moves into it and stays there, and it goes back to the button that opened it when the screen closes.
+- Hold Duration and Ignore Repeat now also protect the toolbar and message bar buttons, such as Clear and Home. Ignore Repeat now catches a shaky second tap even when Hold Duration is on.
+- The Arabic keyboard keeps the standard key order. On short screens and at 200% zoom the keyboard fits without cutting off the bottom rows.
+- Arabic and Hindi words on buttons no longer break in the middle.
+- In high contrast, message bar buttons stay easier to see when they're not available yet.
+- In dark mode, the keyboard's Clear button matches the theme.
+- Voice buttons include the voice's name for screen readers.
+- Adding a page when the current page is full now says that no button opens it yet.
+- Exported boards keep transparent backgrounds behind pictures.
+
 ## 1.1.4 (December 29, 2026)
 
 - BridgeAAC is coming to [Google Play](https://play.google.com/store/apps/details?id=org.bridgeaac.app) for Android phones and tablets. Thank you to our 12 closed test testers.

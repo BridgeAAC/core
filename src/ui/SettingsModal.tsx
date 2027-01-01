@@ -820,6 +820,7 @@ export function SettingsModal() {
                                 class="btn secondary sm"
                                 onClick={() => void handleRemoveNeural(m.modelId, m.voiceURI)}
                                 title={t("Remove downloaded model")}
+                                aria-label={t("Remove {0}", m.name)}
                               >
                                 {t("Remove")}
                               </button>
@@ -841,6 +842,7 @@ export function SettingsModal() {
                                 class="btn secondary sm"
                                 onClick={() => togglePreviewVoice(m.voiceURI, m.lang)}
                                 title={t("Preview voice sound")}
+                                aria-label={previewingUri === m.voiceURI ? t("Stop preview") : t("Preview {0}", m.name)}
                               >
                                 {previewingUri === m.voiceURI ? t("Stop") : t("Test")}
                               </button>
@@ -849,6 +851,7 @@ export function SettingsModal() {
                                 class="btn secondary sm"
                                 onClick={() => void handleRemoveNeural(m.modelId, m.voiceURI)}
                                 title={t("Remove downloaded model")}
+                                aria-label={t("Remove {0}", m.name)}
                               >
                                 {t("Remove")}
                               </button>
@@ -860,6 +863,7 @@ export function SettingsModal() {
                                 class="btn secondary sm"
                                 onClick={() => togglePreviewVoice(m.voiceURI, m.lang)}
                                 title={t("Preview voice sound")}
+                                aria-label={previewingUri === m.voiceURI ? t("Stop preview") : t("Preview {0}", m.name)}
                               >
                                 {previewingUri === m.voiceURI ? t("Stop") : t("Preview")}
                               </button>
@@ -870,6 +874,7 @@ export function SettingsModal() {
                                 onClick={() =>
                                   void handleDownloadNeural(m.modelId, m.voiceURI, m.name)
                                 }
+                                aria-label={t("Download {0} ({1})", m.name, m.sizeLabel)}
                               >
                                 {t("Download ({0})", m.sizeLabel)}
                               </button>

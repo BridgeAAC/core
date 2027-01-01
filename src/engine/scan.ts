@@ -19,6 +19,12 @@ export interface ScanConfig {
 
 export type ScanLevel = 'group' | 'item';
 
+export interface ScanPosition {
+  gi: number;
+  ii: number;
+  inner: boolean;
+}
+
 export type SwitchAction = 'select' | 'next' | 'repeat' | null;
 
 export function switchAction(
@@ -118,6 +124,28 @@ export class Scanner {
       this.pending = false;
       this.highlight();
     }
+  }
+
+  snapshot(): ScanPosition | null {
+    if (!this.active || this.pending) return null;
+    return { gi: this.gi, ii: this.ii, inner: this.inner };
+  }
+
+  resume(pos: ScanPosition): boolean {
+    if (this.groups.length === 0) return false;
+    const group = this.groups[pos.gi];
+    if (!group || (pos.inner && !group[pos.ii])) return false;
+    this.clearTimer();
+    this.active = true;
+    this.pending = false;
+    this.inner = pos.inner;
+    this.gi = pos.gi;
+    this.ii = pos.inner ? pos.ii : 0;
+    this.loops = 0;
+    this.outerLoops = 0;
+    this.highlight();
+    this.scheduleNext();
+    return true;
   }
 
   stop(): void {

@@ -1064,5 +1064,11 @@
   "Sound is off, so nothing was spoken.": "声音已关闭，所以没有说出任何内容。",
   "Sound is off.": "声音已关闭。",
   "This deletes every board, photo, note and saved speech audio on this device. Downloaded voices are kept. It can't be undone. Export anything you want to keep first.": "这会删除此设备上的所有词板、照片、笔记和已保存的语音音频。已下载的语音会保留。此操作无法撤销。请先导出你想保留的内容。",
-  "Turn sound on": "打开声音"
+  "Turn sound on": "打开声音",
+  "Created page \"{0}\". No button opens it yet. In Edit, add a folder button that links to it.": "已创建页面\"{0}\"。还没有按钮能打开它。请在编辑中添加一个链接到它的文件夹按钮。",
+  "Download and use {0}": "下载并使用 {0}",
+  "Download {0} ({1})": "下载 {0}（{1}）",
+  "Remove {0}": "移除 {0}",
+  "Use {0}": "使用 {0}",
+  "{0} is selected": "已选择 {0}"
 }

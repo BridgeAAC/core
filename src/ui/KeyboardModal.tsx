@@ -101,6 +101,15 @@ export function KeyboardModal() {
     }
   }
 
+  function typeTyped(ch: string) {
+    const finalChar = capsLock ? ch.toUpperCase() : ch;
+    if (finalChar === ',' || finalChar === '.' || finalChar === '?' || finalChar === '!') {
+      insertIntoMessage(finalChar, { attach: true });
+    } else {
+      insertIntoMessage(finalChar, { noSpace: true });
+    }
+  }
+
   useEffect(() => {
     if (!isOpen) return;
     if (showNativeInput && inputRef.current) {
@@ -108,8 +117,11 @@ export function KeyboardModal() {
     }
     function onKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if ((e.key === 'Enter' || e.key === ' ') && target?.closest('button, a[href], [role="button"]')) return;
+      if (e.key === 'Tab' || e.key === 'Shift' || e.key === 'Escape' || e.key.startsWith('Arrow')) return;
       if (e.key === 'Backspace') {
         e.preventDefault();
         backspaceMessage();
@@ -118,17 +130,15 @@ export function KeyboardModal() {
         speakMessage();
       } else if (e.key === ' ') {
         e.preventDefault();
-        if (!message.value.endsWith(' ')) message.value += ' ';
-      } else if (e.key === 'Shift') {
-        setIsShifted((s) => !s);
+        insertIntoMessage(' ', { noSpace: true });
       } else if (e.key.length === 1) {
         e.preventDefault();
-        typeChar(e.key);
+        typeTyped(e.key);
       }
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, showNativeInput]);
+  }, [isOpen, showNativeInput, capsLock]);
 
   if (!isOpen) return null;
 
@@ -245,7 +255,7 @@ export function KeyboardModal() {
           </div>
 
           {!showNativeInput && (
-            <div class="kb-rows">
+            <div class="kb-rows" dir="ltr">
               {rows.map((row, ri) => (
                 <div key={ri} class="kb-row">
                   {ri === 2 && lang !== 'ar' && lang !== 'hi' && (
@@ -295,7 +305,7 @@ export function KeyboardModal() {
                   type="button"
                   class="kb-key kb-space"
                   onClick={() => {
-                    if (!message.value.endsWith(' ')) message.value += ' ';
+                    insertIntoMessage(' ', { noSpace: true });
                   }}
                   aria-label={t("Space bar")}
                 >

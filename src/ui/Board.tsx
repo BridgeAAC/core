@@ -30,7 +30,7 @@ import {
 } from '../edit';
 import { orderedHotspots, SceneView } from './SceneView';
 import { readableText } from '../data/palette';
-import { Scanner, switchAction, type ScanLevel } from '../engine/scan';
+import { Scanner, switchAction, type ScanLevel, type ScanPosition } from '../engine/scan';
 import { getAudioContext, unlockAudio } from '../engine/speech';
 import { ButtonPicture } from './ButtonPicture';
 
@@ -120,10 +120,12 @@ export function Board() {
   const [dwellBtnId, setDwellBtnId] = useState<string | null>(null);
 
   const lastActivationRef = useRef<{ id: string; time: number }>({ id: '', time: 0 });
+  const lastReleaseRef = useRef<{ id: string; time: number }>({ id: '', time: 0 });
   const pressStateRef = useRef<{ id: string; downAt: number } | null>(null);
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const dwellTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const scannerRef = useRef<Scanner | null>(null);
+  const scanResumeRef = useRef<{ pageId: string; pos: ScanPosition } | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const dropTargetRef = useRef<DropTarget | null>(null);
@@ -147,6 +149,7 @@ export function Board() {
 
   useEffect(() => {
     if (!page || isEdit || covered || (cfg.access !== 'scan' && cfg.access !== 'partner')) {
+      if (!covered) scanResumeRef.current = null;
       scannerRef.current?.stop();
       setScanHighlightIds(new Set());
       return;
@@ -196,7 +199,10 @@ export function Board() {
       maxLoops: partner ? 0 : cfg.scanLoops,
     });
 
-    if (!partner && cfg.scanMode === 'auto') {
+    const saved = scanResumeRef.current;
+    scanResumeRef.current = null;
+    const resumed = saved?.pageId === page.id && scannerRef.current.resume(saved.pos);
+    if (!resumed && !partner && cfg.scanMode === 'auto') {
       scannerRef.current.start();
     }
 
@@ -208,13 +214,26 @@ export function Board() {
       const action = switchAction(e.code, e.repeat, live.switchSelectKeys, live.switchNextKeys);
       if (!action) return;
       e.preventDefault();
+      e.stopPropagation();
       if (action === 'select') scannerRef.current?.select();
       else if (action === 'next') scannerRef.current?.next();
     }
 
-    window.addEventListener('keydown', onKeyDown);
+    function onKeyUp(e: KeyboardEvent) {
+      if (overlayOpen.value) return;
+      const live = settings.value;
+      if (!switchAction(e.code, false, live.switchSelectKeys, live.switchNextKeys)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('keyup', onKeyUp, true);
     return () => {
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('keyup', onKeyUp, true);
+      const pos = scannerRef.current?.snapshot();
+      scanResumeRef.current = pos ? { pageId: page.id, pos } : null;
       scannerRef.current?.stop();
     };
   }, [
@@ -288,7 +307,18 @@ export function Board() {
 
   function handlePointerDown(b: Button) {
     unlockAudio();
-    pressStateRef.current = { id: b.id, downAt: Date.now() };
+    const now = Date.now();
+    if (
+      !isEdit &&
+      cfg.ignoreRepeatMs > 0 &&
+      lastReleaseRef.current.id === b.id &&
+      now - lastReleaseRef.current.time < cfg.ignoreRepeatMs
+    ) {
+      pressStateRef.current = null;
+      clearTimeout(holdTimerRef.current);
+      return;
+    }
+    pressStateRef.current = { id: b.id, downAt: now };
     if (isEdit) return;
     clearTimeout(holdTimerRef.current);
     if (!cfg.activateOnRelease) {
@@ -307,6 +337,7 @@ export function Board() {
   function handlePointerUp(b: Button) {
     const press = pressStateRef.current;
     pressStateRef.current = null;
+    if (press?.id === b.id) lastReleaseRef.current = { id: b.id, time: Date.now() };
     clearTimeout(holdTimerRef.current);
     if (isEdit) {
       if (!press || press.id === b.id) {
@@ -679,6 +710,7 @@ export function Board() {
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
+                  if (e.repeat) return;
                   if (isEdit) {
                     handleEditTap(b);
                   } else {

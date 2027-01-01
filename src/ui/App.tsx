@@ -31,6 +31,9 @@ import {
   verifySecret,
 } from '../store/secure';
 import { getLanguageInfo, isBuiltInLanguage, resolveActiveLang } from '../i18n';
+import { OverlayScanner } from './OverlayScanner';
+import { installTouchGuard } from './touchGuard';
+import { installFocusManager } from './focusManager';
 import { EditToolbar, FocusBar, MessageControls, MessageDisplay, LowVolumeBanner, ModelingBanner, NavRow, PredictionStrip, TopBar } from './TopBar';
 import { QuickBar } from './QuickPhrases';
 import { Board } from './Board';
@@ -270,6 +273,14 @@ export function App() {
     void boot().then(() => whenIdle(() => void preloadViews()));
   }, []);
 
+  useEffect(() => installTouchGuard(), []);
+
+  useEffect(() => {
+    if (!booted.value) return;
+    const shell = document.querySelector<HTMLElement>('.app-shell');
+    return shell ? installFocusManager(shell) : undefined;
+  }, [booted.value]);
+
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
@@ -440,6 +451,7 @@ export function App() {
       {editTarget.value && <ButtonEditorModal />}
       {pendingRestore.value && <RestoreModal />}
       <PinModal />
+      <OverlayScanner />
 
       <div class="toast-stack" aria-live="polite">
         {toasts.value.map((t) => (
