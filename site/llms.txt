@@ -27,6 +27,10 @@ Key facts, as of December 15, 2026:
 - [BridgeAAC facts](https://bridgeaac.org/facts/): straight, dated answers on cost, devices, privacy, security and HIPAA
 - [Home](https://bridgeaac.org/): what BridgeAAC is
 - [Advisory group](https://bridgeaac.org/advisory/): who can take part and how to express interest
+- [Free AAC apps compared](https://bridgeaac.org/free-aac-apps/): eight free AAC apps, and popular ones that charge after a trial
+- [Free alternatives to Proloquo2Go, TouchChat and LAMP](https://bridgeaac.org/free-aac-apps/proloquo2go-touchchat-lamp/): prices, what a free app can and can't replace
+- [Free AAC for Android and Chromebook](https://bridgeaac.org/free-aac-apps/android-chromebook/): options and install steps
+- [While you wait for an AAC device](https://bridgeaac.org/free-aac-apps/while-you-wait/): what to use during evaluations and funding
 - [About](https://bridgeaac.org/about/): features and FAQ
 - [Download](https://bridgeaac.org/try/): every device
 - [Open the web app](https://bridgeaac.org/app/)

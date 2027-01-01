@@ -479,6 +479,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .prose tr:last-child td { border-bottom: 0; }
 .prose th[align="center"], .prose td[align="center"] { text-align: center; }
 .prose .table-wrap + .table-wrap { margin-top: -4px; }
+.table-wide table { min-width: 760px; }
 .callout { margin: 0 0 20px; padding: 16px 20px 2px; border: 1px solid var(--describe-edge); border-radius: 12px; background: var(--describe-tint); color: var(--card-ink); }
 .callout strong, .callout .callout-title { color: var(--card-ink); }
 .callout a { color: #163f9e; }
