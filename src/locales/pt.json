@@ -1084,5 +1084,6 @@
   "Scanned first, as their own row": "Primeiro na varredura, em uma linha própria",
   "Scanned last, as their own row": "Por último na varredura, em uma linha própria",
   "Speak, Delete Word and Clear": "Falar, Apagar palavra e Limpar",
-  "Use recommended one-switch settings": "Usar as configurações recomendadas para um acionador"
+  "Use recommended one-switch settings": "Usar as configurações recomendadas para um acionador",
+  "Scan quick phrases first, before everything else": "Varrer primeiro as frases rápidas, antes de todo o resto"
 }

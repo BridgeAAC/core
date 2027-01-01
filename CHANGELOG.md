@@ -35,7 +35,8 @@
   - **Speak, Delete Word and Clear** can be scanned as their own row, first or last, so one switch can speak and fix a message.
   - **Keep scanning after a choice** starts the next scan without another press.
   - **Cue sound** can be a beep instead of the button's word, so private requests aren't said aloud before they're chosen, and **Cue volume** makes cues quieter than speech. Rows now get a cue too.
-  - **Use recommended one-switch settings** turns these on in one tap.
+  - **Scan quick phrases first** puts urgent phrases like "Stop" and "Help" ahead of everything else, so they take one or two presses.
+  - **Use recommended one-switch settings** turns these on, including quick phrases first, in one tap.
 
 ## 1.1.4 (December 29, 2026)
 

@@ -1084,5 +1084,6 @@
   "Scanned first, as their own row": "تُمسح أولًا، في صف خاص بها",
   "Scanned last, as their own row": "تُمسح أخيرًا، في صف خاص بها",
   "Speak, Delete Word and Clear": "تحدث، حذف كلمة، ومسح",
-  "Use recommended one-switch settings": "استخدام الإعدادات الموصى بها لمفتاح واحد"
+  "Use recommended one-switch settings": "استخدام الإعدادات الموصى بها لمفتاح واحد",
+  "Scan quick phrases first, before everything else": "مسح العبارات السريعة أولًا، قبل كل شيء آخر"
 }

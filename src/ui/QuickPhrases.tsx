@@ -26,7 +26,7 @@ export function QuickBar() {
   return (
     <div class="quick-bar" role="toolbar" aria-label={t("Quick phrases")}>
       {phrases.map((p, i) => (
-        <button key={`${i}:${p}`} type="button" class="quick-chip" onClick={() => speakQuickPhrase(p)}>
+        <button key={`${i}:${p}`} type="button" class="quick-chip" data-scan-key={`quick${i}`} onClick={() => speakQuickPhrase(p)}>
           {p}
         </button>
       ))}

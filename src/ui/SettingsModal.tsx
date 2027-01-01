@@ -1205,6 +1205,17 @@ export function SettingsModal() {
                   <label class="check-label">
                     <input
                       type="checkbox"
+                      checked={s.scanQuickBar && s.quickBar}
+                      onChange={(e) => {
+                        const on = (e.target as HTMLInputElement).checked;
+                        updateSettings(on ? { scanQuickBar: true, quickBar: true } : { scanQuickBar: false });
+                      }}
+                    />
+                    {t("Scan quick phrases first, before everything else")}
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
                       checked={s.scanKeepGoing}
                       onChange={(e) => updateSettings({ scanKeepGoing: (e.target as HTMLInputElement).checked })}
                     />
@@ -1220,6 +1231,8 @@ export function SettingsModal() {
                         scanGraceMs: 300,
                         scanKeepGoing: true,
                         scanMessageRow: 'first',
+                        scanQuickBar: true,
+                        quickBar: true,
                       });
                       toast(t("Recommended one-switch settings are on."), 'success');
                     }}

@@ -32,6 +32,7 @@ import { orderedHotspots, SceneView } from './SceneView';
 import { readableText } from '../data/palette';
 import { Scanner, switchAction, type ScanLevel, type ScanPosition } from '../engine/scan';
 import { playScanCue } from './scanCue';
+import { quickPhraseList } from './QuickPhrases';
 import { getAudioContext, unlockAudio } from '../engine/speech';
 import { ButtonPicture } from './ButtonPicture';
 
@@ -124,7 +125,10 @@ function markMessageControls(ids: string[], level: ScanLevel): void {
 }
 
 function cueText(id: string): string {
-  if (id.startsWith('msg:')) return messageControl(id.slice(4))?.getAttribute('aria-label') ?? '';
+  if (id.startsWith('msg:')) {
+    const el = messageControl(id.slice(4));
+    return (el?.getAttribute('aria-label') || el?.textContent || '').trim();
+  }
   const btn = currentPage.value?.buttons.find((b) => b.id === id);
   if (!btn) return '';
   const r = resolveButton(btn, form.value);
@@ -199,6 +203,10 @@ export function Board() {
       const rows = visibleTargets.map((t) => t.row);
       const row = cfg.scanMessageRow === 'first' ? Math.min(...rows) - 1 : Math.max(...rows.map((r, i) => r + visibleTargets[i].rowSpan - 1)) + 1;
       MESSAGE_SCAN_KEYS.forEach((key, col) => visibleTargets.push({ id: `msg:${key}`, row, col, rowSpan: 1, colSpan: 1 }));
+    }
+    if (!partner && cfg.scanQuickBar && cfg.quickBar && visibleTargets.length) {
+      const row = Math.min(...visibleTargets.map((t) => t.row)) - 1;
+      quickPhraseList(cfg).forEach((_, col) => visibleTargets.push({ id: `msg:quick${col}`, row, col, rowSpan: 1, colSpan: 1 }));
     }
 
     if (!scannerRef.current) {
@@ -287,6 +295,9 @@ export function Board() {
     cfg.scanGraceMs,
     cfg.scanKeepGoing,
     cfg.scanMessageRow,
+    cfg.scanQuickBar,
+    cfg.quickBar,
+    cfg.quickPhrases,
     activeForm,
   ]);
 

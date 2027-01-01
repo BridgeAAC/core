@@ -1084,5 +1084,6 @@
   "Scanned first, as their own row": "Scansionati per primi, in una riga a parte",
   "Scanned last, as their own row": "Scansionati per ultimi, in una riga a parte",
   "Speak, Delete Word and Clear": "Parla, Cancella parola e Cancella tutto",
-  "Use recommended one-switch settings": "Usa le impostazioni consigliate per un sensore"
+  "Use recommended one-switch settings": "Usa le impostazioni consigliate per un sensore",
+  "Scan quick phrases first, before everything else": "Scansiona prima le frasi rapide, prima di tutto il resto"
 }
