@@ -43,6 +43,7 @@ export interface Settings {
   scanGraceMs: number;
   scanKeepGoing: boolean;
   scanMessageRow: 'off' | 'first' | 'last';
+  scanQuickBar: boolean;
   switchSelectKeys: string[];
   switchNextKeys: string[];
   theme: ThemeSetting;
@@ -106,6 +107,7 @@ export const DEFAULT_SETTINGS: Settings = {
   scanGraceMs: 0,
   scanKeepGoing: false,
   scanMessageRow: 'off',
+  scanQuickBar: false,
   switchSelectKeys: ['Space'],
   switchNextKeys: ['Enter'],
   theme: 'auto',

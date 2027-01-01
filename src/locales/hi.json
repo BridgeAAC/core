@@ -1084,5 +1084,6 @@
   "Scanned first, as their own row": "सबसे पहले स्कैन होते हैं, अपनी अलग पंक्ति में",
   "Scanned last, as their own row": "सबसे बाद में स्कैन होते हैं, अपनी अलग पंक्ति में",
   "Speak, Delete Word and Clear": "बोलें, शब्द मिटाएं और सब मिटाएं",
-  "Use recommended one-switch settings": "एक स्विच के लिए सुझाई गई सेटिंग इस्तेमाल करें"
+  "Use recommended one-switch settings": "एक स्विच के लिए सुझाई गई सेटिंग इस्तेमाल करें",
+  "Scan quick phrases first, before everything else": "झटपट वाक्यों को सबसे पहले स्कैन करें, बाकी सब से पहले"
 }

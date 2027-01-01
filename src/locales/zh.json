@@ -1084,5 +1084,6 @@
   "Scanned first, as their own row": "最先扫描，单独成一行",
   "Scanned last, as their own row": "最后扫描，单独成一行",
   "Speak, Delete Word and Clear": "说话、删除词和清除",
-  "Use recommended one-switch settings": "使用推荐的单开关设置"
+  "Use recommended one-switch settings": "使用推荐的单开关设置",
+  "Scan quick phrases first, before everything else": "先扫描快捷短语，再扫描其他内容"
 }

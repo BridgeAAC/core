@@ -1084,5 +1084,6 @@
   "Scanned first, as their own row": "Se escanean primero, en su propia fila",
   "Scanned last, as their own row": "Se escanean al final, en su propia fila",
   "Speak, Delete Word and Clear": "Hablar, Borrar palabra y Borrar todo",
-  "Use recommended one-switch settings": "Usar los ajustes recomendados para un pulsador"
+  "Use recommended one-switch settings": "Usar los ajustes recomendados para un pulsador",
+  "Scan quick phrases first, before everything else": "Escanear primero las frases rápidas, antes que todo lo demás"
 }
