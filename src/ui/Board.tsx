@@ -14,7 +14,6 @@ import {
   overlayOpen,
   resolveButton,
   revealMode,
-  speakText,
   toast,
 } from '../state';
 import { settings } from '../settings';
