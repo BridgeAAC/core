@@ -1148,6 +1148,84 @@ export function SettingsModal() {
                     />
                     {t("Auditory scanning (announce each button aloud when highlighted)")}
                   </label>
+                  {s.auditoryScanning && (
+                    <div class="inline-row">
+                      <label class="field" style={{ flex: 1 }}>
+                        <span>{t("Cue sound")}</span>
+                        <select
+                          value={s.scanCueStyle}
+                          onChange={(e) =>
+                            updateSettings({ scanCueStyle: (e.target as HTMLSelectElement).value as 'speech' | 'beep' })
+                          }
+                        >
+                          <option value="speech">{t("Say the button's word")}</option>
+                          <option value="beep">{t("Beep only, so nothing private is said aloud")}</option>
+                        </select>
+                      </label>
+                      <label class="field" style={{ flex: 1 }}>
+                        <span>{t("Cue volume ({0}%)", Math.round(s.scanCueVolume * 100))}</span>
+                        <input
+                          type="range"
+                          min={10}
+                          max={100}
+                          step={10}
+                          value={Math.round(s.scanCueVolume * 100)}
+                          onInput={(e) => updateSettings({ scanCueVolume: Number((e.target as HTMLInputElement).value) / 100 })}
+                        />
+                      </label>
+                    </div>
+                  )}
+                  <label class="field">
+                    <span>{s.scanGraceMs > 0 ? t("Late press time ({0} ms)", s.scanGraceMs) : t("Late press time (off)")}</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={800}
+                      step={50}
+                      value={s.scanGraceMs}
+                      onInput={(e) => updateSettings({ scanGraceMs: Number((e.target as HTMLInputElement).value) })}
+                    />
+                    <small class="hint">
+                      {t("A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.")}
+                    </small>
+                  </label>
+                  <label class="field">
+                    <span>{t("Speak, Delete Word and Clear")}</span>
+                    <select
+                      value={s.scanMessageRow}
+                      onChange={(e) =>
+                        updateSettings({ scanMessageRow: (e.target as HTMLSelectElement).value as 'off' | 'first' | 'last' })
+                      }
+                    >
+                      <option value="off">{t("Not scanned")}</option>
+                      <option value="first">{t("Scanned first, as their own row")}</option>
+                      <option value="last">{t("Scanned last, as their own row")}</option>
+                    </select>
+                  </label>
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      checked={s.scanKeepGoing}
+                      onChange={(e) => updateSettings({ scanKeepGoing: (e.target as HTMLInputElement).checked })}
+                    />
+                    {t("Keep scanning after a choice, without another press")}
+                  </label>
+                  <button
+                    type="button"
+                    class="btn secondary sm"
+                    onClick={() => {
+                      updateSettings({
+                        scanMode: 'auto',
+                        scanPattern: 'row-column',
+                        scanGraceMs: 300,
+                        scanKeepGoing: true,
+                        scanMessageRow: 'first',
+                      });
+                      toast(t("Recommended one-switch settings are on."), 'success');
+                    }}
+                  >
+                    {t("Use recommended one-switch settings")}
+                  </button>
                 </div>
               )}
               <div class="section-box">

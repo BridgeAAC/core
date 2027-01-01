@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "Télécharger {0} ({1})",
   "Remove {0}": "Supprimer {0}",
   "Use {0}": "Utiliser {0}",
-  "{0} is selected": "{0} est sélectionnée"
+  "{0} is selected": "{0} est sélectionnée",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "Un appui qui arrive aussi vite après le déplacement de la surbrillance choisit le bouton qu'elle vient de quitter. Utile quand les appuis arrivent un peu tard.",
+  "Beep only, so nothing private is said aloud": "Bip seulement, pour ne rien dire de privé à voix haute",
+  "Cue sound": "Son de repère",
+  "Cue volume ({0}%)": "Volume du repère ({0} %)",
+  "Keep scanning after a choice, without another press": "Continuer le balayage après un choix, sans nouvel appui",
+  "Late press time (off)": "Délai d'appui tardif (désactivé)",
+  "Late press time ({0} ms)": "Délai d'appui tardif ({0} ms)",
+  "Not scanned": "Non balayés",
+  "Recommended one-switch settings are on.": "Les réglages recommandés pour un contacteur sont activés.",
+  "Say the button's word": "Dire le mot du bouton",
+  "Scanned first, as their own row": "Balayés en premier, sur leur propre ligne",
+  "Scanned last, as their own row": "Balayés en dernier, sur leur propre ligne",
+  "Speak, Delete Word and Clear": "Parler, Effacer le mot et Tout effacer",
+  "Use recommended one-switch settings": "Utiliser les réglages recommandés pour un contacteur"
 }

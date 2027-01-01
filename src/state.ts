@@ -536,7 +536,7 @@ function speechSettings() {
 
 export function speakText(
   text: string,
-  opts: { highlight?: boolean; onDone?: () => void } = {},
+  opts: { highlight?: boolean; onDone?: () => void; volumeScale?: number } = {},
 ): void {
   const clean = text.trim();
   if (!clean) {
@@ -544,8 +544,9 @@ export function speakText(
     return;
   }
   unlockAudio();
+  const base = speechSettings();
   ttsSpeak(clean, {
-    settings: speechSettings(),
+    settings: opts.volumeScale !== undefined ? { ...base, volume: base.volume * opts.volumeScale } : base,
     lang: speechLang(vocab.value?.locale),
     replacements: settings.value.pronunciations,
     onStart: () => {

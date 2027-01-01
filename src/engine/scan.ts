@@ -15,6 +15,8 @@ export interface ScanConfig {
   intervalMs: number;
   firstDelayMs: number;
   maxLoops: number;
+  graceMs?: number;
+  keepGoing?: boolean;
 }
 
 export type ScanLevel = 'group' | 'item';
@@ -87,6 +89,8 @@ export class Scanner {
   private loops = 0;
   private outerLoops = 0;
   private timer: ReturnType<typeof setTimeout> | undefined;
+  private movedAt = 0;
+  private before: ScanPosition | null = null;
 
   constructor(events: ScannerEvents) {
     this.events = events;
@@ -159,6 +163,13 @@ export class Scanner {
       return;
     }
     if (this.pending) return;
+    const grace = this.config.graceMs ?? 0;
+    if (grace > 0 && this.before && Date.now() - this.movedAt < grace) {
+      this.gi = this.before.gi;
+      this.ii = this.before.ii;
+      this.inner = this.before.inner;
+      this.before = null;
+    }
     if (this.inner || this.topLevel() === 'item') {
       this.choose(this.currentItemId());
       return;
@@ -170,6 +181,7 @@ export class Scanner {
     }
     this.inner = true;
     this.ii = 0;
+    this.before = null;
     this.outerLoops = this.loops;
     this.loops = 0;
     this.highlight();
@@ -228,6 +240,8 @@ export class Scanner {
   }
 
   private advance(dir: 1 | -1): void {
+    this.before = { gi: this.gi, ii: this.ii, inner: this.inner };
+    this.movedAt = Date.now();
     const n = this.count();
     let idx = (this.inner ? this.ii : this.gi) + dir;
     if (idx >= n) {
@@ -259,7 +273,9 @@ export class Scanner {
     this.reset();
     this.events.onHighlight([], 'item');
     this.events.onSelect(id);
-    if (!this.active) this.events.onIdle?.();
+    if (this.active) return;
+    if (this.config.keepGoing && this.config.mode === 'auto' && this.groups.length) this.start();
+    else this.events.onIdle?.();
   }
 
   private goIdle(): void {
@@ -270,6 +286,8 @@ export class Scanner {
 
   private reset(): void {
     this.clearTimer();
+    this.before = null;
+    this.movedAt = 0;
     this.active = false;
     this.pending = false;
     this.inner = false;

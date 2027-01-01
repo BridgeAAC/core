@@ -30,6 +30,12 @@
 - Voice buttons include the voice's name for screen readers.
 - Adding a page when the current page is full now says that no button opens it yet.
 - Exported boards keep transparent backgrounds behind pictures.
+- **New switch scanning options** in Settings → Access. They start off, so nothing changes until you turn them on:
+  - **Late press time:** a press that comes just after the highlight moves picks the button it just left, so a slightly late press on "yes" doesn't become "no".
+  - **Speak, Delete Word and Clear** can be scanned as their own row, first or last, so one switch can speak and fix a message.
+  - **Keep scanning after a choice** starts the next scan without another press.
+  - **Cue sound** can be a beep instead of the button's word, so private requests aren't said aloud before they're chosen, and **Cue volume** makes cues quieter than speech. Rows now get a cue too.
+  - **Use recommended one-switch settings** turns these on in one tap.
 
 ## 1.1.4 (December 29, 2026)
 

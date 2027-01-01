@@ -1070,5 +1070,19 @@
   "Download {0} ({1})": "Baixar {0} ({1})",
   "Remove {0}": "Remover {0}",
   "Use {0}": "Usar {0}",
-  "{0} is selected": "{0} está selecionada"
+  "{0} is selected": "{0} está selecionada",
+  "A press that comes this soon after the highlight moves picks the button it just left. This helps when presses come a little late.": "Um toque que chega tão logo depois que o destaque se move escolhe o botão que ele acabou de deixar. Ajuda quando os toques chegam um pouco atrasados.",
+  "Beep only, so nothing private is said aloud": "Só um bipe, para não dizer nada privado em voz alta",
+  "Cue sound": "Som de aviso",
+  "Cue volume ({0}%)": "Volume do aviso ({0}%)",
+  "Keep scanning after a choice, without another press": "Continuar a varredura depois de uma escolha, sem outro toque",
+  "Late press time (off)": "Tempo de toque atrasado (desligado)",
+  "Late press time ({0} ms)": "Tempo de toque atrasado ({0} ms)",
+  "Not scanned": "Fora da varredura",
+  "Recommended one-switch settings are on.": "As configurações recomendadas para um acionador estão ligadas.",
+  "Say the button's word": "Dizer a palavra do botão",
+  "Scanned first, as their own row": "Primeiro na varredura, em uma linha própria",
+  "Scanned last, as their own row": "Por último na varredura, em uma linha própria",
+  "Speak, Delete Word and Clear": "Falar, Apagar palavra e Limpar",
+  "Use recommended one-switch settings": "Usar as configurações recomendadas para um acionador"
 }
