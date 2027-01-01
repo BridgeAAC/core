@@ -1,5 +1,6 @@
 import { onRequestPost as joinAndroidBetaPost, type RateLimiter } from '../functions/api/join-android-beta';
 import { onRequestPost as ttsPost } from '../functions/api/tts';
+import { onRequestGet as fundraiserGet } from '../functions/api/fundraiser';
 
 interface WorkerEnv {
   ASSETS: {
@@ -35,6 +36,13 @@ export default {
         return withApiHeaders(new Response(null, { status: 405, headers: { Allow: 'POST' } }));
       }
       return withApiHeaders(await ttsPost({ request }));
+    }
+
+    if (url.pathname === '/api/fundraiser') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return withApiHeaders(new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } }));
+      }
+      return withApiHeaders(await fundraiserGet());
     }
 
     return env.ASSETS.fetch(request);
