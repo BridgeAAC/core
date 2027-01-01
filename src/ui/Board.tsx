@@ -29,7 +29,7 @@ import {
 } from '../edit';
 import { orderedHotspots, SceneView } from './SceneView';
 import { readableText } from '../data/palette';
-import { Scanner, type ScanLevel } from '../engine/scan';
+import { Scanner, switchAction, type ScanLevel } from '../engine/scan';
 import { getAudioContext, unlockAudio } from '../engine/speech';
 import { ButtonPicture } from './ButtonPicture';
 
@@ -202,13 +202,11 @@ export function Board() {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       const live = settings.value;
-      if (live.switchSelectKeys.includes(e.code)) {
-        e.preventDefault();
-        scannerRef.current?.select();
-      } else if (live.switchNextKeys.includes(e.code)) {
-        e.preventDefault();
-        scannerRef.current?.next();
-      }
+      const action = switchAction(e.code, e.repeat, live.switchSelectKeys, live.switchNextKeys);
+      if (!action) return;
+      e.preventDefault();
+      if (action === 'select') scannerRef.current?.select();
+      else if (action === 'next') scannerRef.current?.next();
     }
 
     window.addEventListener('keydown', onKeyDown);

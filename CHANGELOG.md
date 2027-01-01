@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Holding down the Select switch no longer makes a selection on its own. Switches and keyboards that repeat a held key sent extra Select presses, which could choose the first item right after scanning restarted. Each selection now needs a new press. Thanks to @codeman101 for the report ([#39](https://github.com/BridgeAAC/core/issues/39)).
+- Updated the glob and minimatch packages used when building the app's offline files.
+
 ## 1.1.4 (December 29, 2026)
 
 - BridgeAAC is coming to [Google Play](https://play.google.com/store/apps/details?id=org.bridgeaac.app) for Android phones and tablets. Thank you to our 12 closed test testers.

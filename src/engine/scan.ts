@@ -19,6 +19,19 @@ export interface ScanConfig {
 
 export type ScanLevel = 'group' | 'item';
 
+export type SwitchAction = 'select' | 'next' | 'repeat' | null;
+
+export function switchAction(
+  code: string,
+  repeat: boolean,
+  selectKeys: readonly string[],
+  nextKeys: readonly string[],
+): SwitchAction {
+  if (selectKeys.includes(code)) return repeat ? 'repeat' : 'select';
+  if (nextKeys.includes(code)) return 'next';
+  return null;
+}
+
 export interface ScannerEvents {
   onHighlight(ids: string[], level: ScanLevel): void;
   onSelect(id: string): void;
